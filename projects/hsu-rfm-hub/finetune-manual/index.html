@@ -836,6 +836,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#35-libero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 시뮬레이터 성공률 평가(LIBERO)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1348,11 +1359,68 @@
 </tr>
 </tbody>
 </table>
+<h3 id="35-libero">3.5 시뮬레이터 성공률 평가(LIBERO)<a class="headerlink" href="#35-libero" title="Permanent link">&para;</a></h3>
+<p>open-loop 행동 오차는 모델 비교에 약하다(합성 데이터에서는 상태 복사 기준선이 더 좋다). 정책을 실제로 돌려 <strong>성공률</strong>을 재는 것이 기준이다. LeRobot 공개 체크포인트로 재현한 절차다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 환경: LeRobot 0.7 + hf-libero 0.1.5 + robosuite 1.4.0 + mujoco 3.8 (헤드리스는 EGL)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">MUJOCO_GL</span><span class="o">=</span>egl
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>lerobot-eval<span class="w"> </span>--policy.path<span class="o">=</span>lerobot/pi05_libero_finetuned_v044<span class="w"> </span>--policy.device<span class="o">=</span>cuda<span class="w"> </span>--policy.dtype<span class="o">=</span>bfloat16<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span>--policy.n_action_steps<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span>--env.type<span class="o">=</span>libero<span class="w"> </span>--env.task<span class="o">=</span>libero_spatial<span class="w"> </span>--eval.batch_size<span class="o">=</span><span class="m">1</span><span class="w"> </span>--eval.n_episodes<span class="o">=</span><span class="m">10</span><span class="w"> </span>--output_dir<span class="o">=</span>out/spatial
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># task: libero_spatial · libero_object · libero_goal · libero_10 (각 작업 10개)</span>
+</code></pre></div>
+<p><strong><code>n_action_steps</code>를 반드시 기록한다.</strong> 같은 체크포인트(RTX 5080, 작업 10개 × 10회)에서:</p>
+<table>
+<thead>
+<tr>
+<th>suite</th>
+<th>체크포인트 기본값 50(묶음 전체 실행)</th>
+<th>10(10개마다 재예측)</th>
+<th>OpenPI 보고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spatial</td>
+<td>85 %</td>
+<td>99 %</td>
+<td>98.8 %</td>
+</tr>
+<tr>
+<td>Object</td>
+<td>93 %</td>
+<td>100 %</td>
+<td>98.2 %</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>89 %</td>
+<td>93 %</td>
+<td>98.0 %</td>
+</tr>
+<tr>
+<td>Long(LIBERO-10)</td>
+<td>86 %</td>
+<td>95 %</td>
+<td>92.4 %</td>
+</tr>
+<tr>
+<td>평균</td>
+<td>88.3 %</td>
+<td><strong>96.75 %</strong></td>
+<td>96.85 %</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>체크포인트의 <code>config.json</code>은 <code>n_action_steps=50</code>이지만, 공개 결과는 10으로 잰 값이다. 설정 하나로 suite별 4–14 %p 차이가 난다. 다른 기관 결과와 비교할 때 이 값과 에피소드 수를 함께 적는다.</li>
+<li>첫 실행은 LIBERO 설정 질문에 표준입력으로 답해야 한다(<code>&lt; /dev/null</code> 또는 <code>n</code>). 자산은 <code>~/.cache/libero/assets</code>.</li>
+<li>체크포인트가 <code>compile_model: true</code>(max-autotune)라 프로세스마다 첫 에피소드 전 컴파일에 약 3.5분이 걸린다. 이후 에피소드당 5–10초.</li>
+<li>CLOiD 과제도 같은 방식으로 시뮬레이터에 정책을 붙여 성공률을 잰다.</li>
+</ul>
 <hr />
 <h2 id="4">4. 다음 갱신<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <ul>
 <li>π0-FAST 3,000 step: 체크포인트 1k·2k·3k별 오차 — 학습 길이 권장값을 2.5절에 반영</li>
-<li>LIBERO: π0.5-LIBERO 공개 체크포인트의 4개 suite 성공률 재현 — 시뮬레이터 평가 절차 추가</li>
 <li>실측 셀 데이터: 같은 레시피로 실측만 대 실측 + 증강 비교</li>
 </ul>
 

@@ -247,10 +247,37 @@ lerobot-train --dataset.repo_id=<데이터셋> --policy.push_to_hub=false --step
 | `Feature mismatch between dataset and policy` | 카메라 이름 불일치 | 학습·병합·평가에 같은 `--rename_map` |
 | 가중치 적재 중 프로세스 종료 | 네트워크 드라이브 mmap 불안정 | 로컬 NVMe에 복사 |
 
+### 3.5 시뮬레이터 성공률 평가(LIBERO)
+
+open-loop 행동 오차는 모델 비교에 약하다(합성 데이터에서는 상태 복사 기준선이 더 좋다). 정책을 실제로 돌려 **성공률**을 재는 것이 기준이다. LeRobot 공개 체크포인트로 재현한 절차다.
+
+```bash
+# 환경: LeRobot 0.7 + hf-libero 0.1.5 + robosuite 1.4.0 + mujoco 3.8 (헤드리스는 EGL)
+export MUJOCO_GL=egl
+lerobot-eval --policy.path=lerobot/pi05_libero_finetuned_v044 --policy.device=cuda --policy.dtype=bfloat16 \
+  --policy.n_action_steps=10 \
+  --env.type=libero --env.task=libero_spatial --eval.batch_size=1 --eval.n_episodes=10 --output_dir=out/spatial
+# task: libero_spatial · libero_object · libero_goal · libero_10 (각 작업 10개)
+```
+
+**`n_action_steps`를 반드시 기록한다.** 같은 체크포인트(RTX 5080, 작업 10개 × 10회)에서:
+
+| suite | 체크포인트 기본값 50(묶음 전체 실행) | 10(10개마다 재예측) | OpenPI 보고 |
+|---|---|---|---|
+| Spatial | 85 % | 99 % | 98.8 % |
+| Object | 93 % | 100 % | 98.2 % |
+| Goal | 89 % | 93 % | 98.0 % |
+| Long(LIBERO-10) | 86 % | 95 % | 92.4 % |
+| 평균 | 88.3 % | **96.75 %** | 96.85 % |
+
+- 체크포인트의 `config.json`은 `n_action_steps=50`이지만, 공개 결과는 10으로 잰 값이다. 설정 하나로 suite별 4–14 %p 차이가 난다. 다른 기관 결과와 비교할 때 이 값과 에피소드 수를 함께 적는다.
+- 첫 실행은 LIBERO 설정 질문에 표준입력으로 답해야 한다(`< /dev/null` 또는 `n`). 자산은 `~/.cache/libero/assets`.
+- 체크포인트가 `compile_model: true`(max-autotune)라 프로세스마다 첫 에피소드 전 컴파일에 약 3.5분이 걸린다. 이후 에피소드당 5–10초.
+- CLOiD 과제도 같은 방식으로 시뮬레이터에 정책을 붙여 성공률을 잰다.
+
 ---
 
 ## 4. 다음 갱신
 
 - π0-FAST 3,000 step: 체크포인트 1k·2k·3k별 오차 — 학습 길이 권장값을 2.5절에 반영
-- LIBERO: π0.5-LIBERO 공개 체크포인트의 4개 suite 성공률 재현 — 시뮬레이터 평가 절차 추가
 - 실측 셀 데이터: 같은 레시피로 실측만 대 실측 + 증강 비교

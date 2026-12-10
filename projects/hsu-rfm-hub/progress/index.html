@@ -760,7 +760,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-10 17:15 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+<p><strong>최종 갱신: 2026-12-10 17:35 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">읽는 법</p>
@@ -795,12 +795,16 @@
 <td>병합 체크포인트로 추론 지연·메모리가 base 모델 수준으로 복귀 확인</td>
 </tr>
 <tr>
+<td>LIBERO 재현</td>
+<td>π0.5 공개 평가 설정 <strong>평균 96.75 %</strong>(제작사 보고 96.85 %)</td>
+</tr>
+<tr>
 <td><strong>분석 기준</strong></td>
 <td><strong>LG CLOiD 실로봇 + 증강 시뮬레이션 데이터</strong> — 아래 「CLOiD 기준 RFM 분석」</td>
 </tr>
 <tr>
 <td><strong>진행 중</strong></td>
-<td>LIBERO 시뮬레이터 성공률 재현(π0.5), CLOiD 형상 데이터로 GR00T N1.7·π0.5 실측</td>
+<td>CLOiD 형상 데이터로 GR00T N1.7·π0.5 실측</td>
 </tr>
 <tr>
 <td>다음</td>
@@ -820,13 +824,13 @@
 <tbody>
 <tr>
 <td>LIBERO 재현 ② 공개 평가 설정(행동 10개마다 재예측)</td>
-<td>실행 중 — Spatial <strong>99 %</strong></td>
-<td>18:00 전후</td>
+<td><strong>완료</strong> — 평균 96.75 %</td>
+<td>17:27</td>
 </tr>
 <tr>
 <td>CLOiD 형상 실측: GR00T N1.7(34차원)·π0.5(16차원) zero-shot → LoRA → 평가</td>
-<td>LIBERO 다음 순서로 대기</td>
-<td>19:30 전후</td>
+<td>실행 중</td>
+<td>19:00 전후</td>
 </tr>
 <tr>
 <td>CLOiD 형상 합성 데이터(카메라 6대, 34·16차원)</td>
@@ -900,14 +904,32 @@
 <td>①보다 14 %p 높음, OpenPI 보고 98.8 %와 같은 수준</td>
 </tr>
 <tr>
-<td>② 공개 평가 설정 — Object · Goal · Long</td>
+<td>② 공개 평가 설정 — Object</td>
 <td>작업 10개 × 10회</td>
-<td>실행 중</td>
+<td><strong>100 %</strong></td>
 <td></td>
+</tr>
+<tr>
+<td>② 공개 평가 설정 — Goal</td>
+<td>작업 10개 × 10회</td>
+<td><strong>93 %</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>② 공개 평가 설정 — Long</td>
+<td>작업 10개 × 10회</td>
+<td><strong>95 %</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>② 평균</strong></td>
+<td>400에피소드</td>
+<td><strong>96.75 %</strong></td>
+<td>제작사 보고 96.85 %와 0.1 %p 차이 — <strong>재현 성공</strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>설정 차이.</strong> 이 체크포인트의 기본값은 행동 묶음 50개를 모두 실행한 뒤 다시 예측합니다(<code>n_action_steps=50</code>). LeRobot이 공개한 LIBERO 결과는 10개마다 다시 예측하는 설정(<code>n_action_steps=10</code>, OpenPI 원 구현과 같음)으로 잰 값입니다. 이 차이만으로 π0.5 성공률이 suite별로 7–14 %p 달라진다는 보고가 있어, 두 설정을 모두 잽니다. 참고값: OpenPI 보고 Spatial 98.8 · Object 98.2 · Goal 98.0 · Long 92.4(평균 96.85).</p>
+<p><strong>설정 차이.</strong> 같은 체크포인트가 설정 하나로 평균 88.3 % → 96.75 %가 됐습니다. 다른 결과와 비교할 때는 이 값과 시행 수를 함께 적어야 합니다.  이 체크포인트의 기본값은 행동 묶음 50개를 모두 실행한 뒤 다시 예측합니다(<code>n_action_steps=50</code>). LeRobot이 공개한 LIBERO 결과는 10개마다 다시 예측하는 설정(<code>n_action_steps=10</code>, OpenPI 원 구현과 같음)으로 잰 값입니다. 이 차이만으로 π0.5 성공률이 suite별로 7–14 %p 달라진다는 보고가 있어, 두 설정을 모두 잽니다. 참고값: OpenPI 보고 Spatial 98.8 · Object 98.2 · Goal 98.0 · Long 92.4(평균 96.85).</p>
 <h2 id="cloid-rfm">CLOiD 기준 RFM 분석<a class="headerlink" href="#cloid-rfm" title="Permanent link">&para;</a></h2>
 <p>허브의 모델 비교 기준을 <strong>LG CLOiD(이동형 휴머노이드)</strong> 로 옮겼습니다. 지금까지의 SO-101 합성 데이터는 파이프라인 검증용으로 남깁니다.
 CLOiD는 몸체 20관절(허리 4 · 목 2 · 팔 7×2)과 손당 구동 10관절의 손 2개, 이동 베이스, RGB 카메라 6대를 가집니다.
@@ -1077,6 +1099,10 @@ CLOiD는 몸체 20관절(허리 4 · 목 2 · 팔 7×2)과 손당 구동 10관�
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026-12-10 17:35</td>
+<td>LIBERO ② 4개 suite 완료(평균 96.75 %, 공개값 재현), 매뉴얼에 LIBERO 평가 절차 추가</td>
+</tr>
 <tr>
 <td>2026-12-10 17:15</td>
 <td>분석 기준을 CLOiD로 전환(배치별 호환 모델 판정), LIBERO ② Spatial 99 %</td>
