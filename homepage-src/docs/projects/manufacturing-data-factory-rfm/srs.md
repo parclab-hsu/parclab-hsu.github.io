@@ -18,7 +18,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SRS-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 시스템 요구사항 명세서 |
-| 버전 | v0.9.3 검토안 |
+| 버전 | v0.9.4 검토안 |
 | 기준일 | 2026-12-10 |
 | 작성 | 한성대학교 PARC Lab |
 | 검토 | 컨소시엄 PMO, 제조·로봇·RFM·Digital Twin 참여기관 |
@@ -33,6 +33,7 @@ noindex: true
 | 0.9.1 | 2026-12-09 | CLOiD 수집·MDE 증강·ODD 분류와 RFM 평가 경로 보완 | 검토안 |
 | 0.9.2 | 2026-12-09 | 6대 공정, ODD·온톨로지 범위 및 KPI 성과 증거 정합화 | 검토안 |
 | 0.9.3 | 2026-12-10 | 장시간 연속처리·DB 관측 요구사항, Aging·Migration 리허설 인수 시나리오 추가 (플랫폼 구현 검증 반영) | 검토안 |
+| 0.9.4 | 2026-12-10 | 학생 수집자(Student Operator) 역할 추가, 1차년도 학생 6명 운영 전제 명시 | 검토안 |
 | 1.0 | TBC | 컨소시엄 Use Case, KPI, 보안등급 반영 | 기준선 예정 |
 
 ### 0.2 요구사항 표기 규칙
@@ -138,7 +139,8 @@ flowchart LR
 | Organization Administrator | 소속기관 사용자, Namespace, 반출승인 관리 |
 | Data Engineer | 수집 Connector, Schema, 변환·품질 Job 운영 |
 | MDE Engineer | Material·Scenario·Engine 버전 및 생성 Job 관리 |
-| Student Reviewer | 할당 Episode 재생, 후보 태깅, 1차 확인·반려 요청 |
+| Student Operator | 배정된 수집 세션에서 Tele-op 수집, Episode 등록·제출, 실패·중단 시도 기록, 본인 진행 조회 |
+| Student Reviewer | 할당 Episode 재생, 후보 태깅, 1차 확인·반려 요청 (본인 수집 Episode는 배정 제외) |
 | Expert Reviewer | Edge Case 최종 승인, 병합, 재현 요청, 품질 판정 |
 | RFM Engineer | Dataset 조회·승인본 Export, 모델 평가결과 등록 |
 | Auditor/Viewer | 허용된 Metadata·Report 열람, 감사증적 조회 |
@@ -159,6 +161,7 @@ flowchart LR
 - 대상 로봇·센서·Use Case·초기 저장용량은 `TBC`이다.
 - 제조사 원본 데이터의 외부 반출·공개는 소유기관 승인 없이는 금지한다.
 - 학생 교육 데이터와 과제 Dataset 생산 데이터는 사용자·품질·비용·승인 흐름을 구분한다.
+- 1차년도 학생 유급 참여자는 6명(3개 조 × 2명)이며, 한 학생이 Student Operator와 Student Reviewer 역할을 함께 가진다. 교차검수 배정과 유효시간 산정은 이 인원을 기준으로 한다(SDP 5.3).
 - 안전제어는 로봇 제어기와 현장 안전시스템이 담당하고 Portal은 이를 대체하지 않는다.
 
 ---

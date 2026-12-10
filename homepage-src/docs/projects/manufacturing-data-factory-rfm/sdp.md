@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.3 검토안 |
+| 버전 | v0.9.4 검토안 |
 | 기준일 | 2026-12-10 |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -32,6 +32,7 @@ noindex: true
 | 0.9.1 | 2026-12-09 | CLOiD 수집·MDE 증강·ODD 분류와 RFM 평가 경로 보완 | 검토안 |
 | 0.9.2 | 2026-12-09 | 6대 공정, ODD·온톨로지 범위 및 KPI 성과 증거 정합화 | 검토안 |
 | 0.9.3 | 2026-12-10 | Aging 시험·Migration 리허설 시험 계층, DB 관측 SLI, 복원 리허설 절차 추가 (플랫폼 구현 검증 반영) | 검토안 |
+| 0.9.4 | 2026-12-10 | 학생 6명 기준 파트 배치(5.3)·1차년도 파트별 일정(4.4)·수집 용량 산정과 위험(R-13) 추가 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -189,6 +190,19 @@ Interface Control Document(ICD)로 고정합니다.
 | MS-07 | Dataset Release v1 | M10 | Manifest·Checksum·LeRobot Export |
 | MS-08 | Pilot Closed Loop | M12 | AC-E2E 전체·Pilot 결과서 |
 
+### 4.4 1차년도 학생 6명 파트별 일정
+
+정규 수집은 2027-01-04에 시작한다. 방학(1~2월)에는 1인 주 20시간(수집 12시간), 학기 중에는 주 14시간(수집 8시간)으로 참여하고 시험 주간에는 수집하지 않는다.
+
+| 기간 | 공통 | P1 수집·Edge | P2 QC·검수 | P3 플랫폼·운영 | P4 MDE·시뮬레이션 | P5 ODD·온톨로지 | P6 LeRobot·RFM |
+|---|---|---|---|---|---|---|---|
+| 2026-12 | 온보딩: 보안 서약, 계정, 안전교육, SILS 실습 | 채널·Topic 점검 | 검수 가이드 v0 | 개발 스택 실행 | SILS 키트 완주 | ODD·온톨로지 학습 | LeRobot 변환 실습 |
+| 2027-01~02 | 방학 집중 수집 | 실측 20건 Bitrate·용량, Backfill, Calibration 실값 | Golden Set, Foxglove 실측 검수·동기 확인 | DB 서버·백업 가동, 복원 시험 | 트윈 Scene, MDE MCAP 스키마 대조 | 실패유형 목록, 태깅 규칙 v0 | 정책 Runner, 유효시간 집계 대조 |
+| 2027-03~04 | 학기 수집 | 두 조 동시 운영 인수 | 검수자 일치도 측정 | Replication, 학생 배정 API | 2개 공정 Scene 검증 | 실패유형·좌표계 규격안 | Split 설계, Export 왕복시험·Release v0 |
+| 2027-05~06 | 학기 수집, 기말 후 재개 | 1,000시간 증빙 배치 | 연차 품질 보고 | G3 증거 배치 추출 | 동일 Seed 재현 시험 | Edge 후보 초안·평가 | 베이스라인 RFM 평가, 연차 실적 집계 |
+
+학생 산출물은 초안·후보이며 조교·전문가 승인 후 확정한다.
+
 ---
 
 ## 5. 조직·인력·RACI
@@ -205,7 +219,7 @@ Interface Control Document(ICD)로 고정합니다.
 | Ontology/ML Engineer | 1 FTE | Ontology, Detector, Embedding, 평가 |
 | DevOps/Security Engineer | 0.5 FTE | CI/CD, Infra, Monitoring, Backup, IAM |
 | QA/Data Quality Engineer | 0.5~1 FTE | Test, 품질규칙, Release 검증 |
-| 학생 유급 참여자 | 6~9명/3개 조 | Teleoperation, 1차 검수, 재현·복구 수집 |
+| 학생 유급 참여자 | 1차년도 6명/3개 조(2명씩) | Teleoperation, 1차 검수, 재현·복구 수집, 파트별 검토·시험(5.3). 2차년도 이후 로드맵 인원에 따라 파트별 증원 |
 
 실제 인력은 기관별 예산과 역할분담 확정 후 조정하며, Core 역할의 단일인 의존성을 줄이기 위해
 Architect–Backend, MDE–Ontology, DevOps–Data 간 교차 검토자를 지정합니다.
@@ -226,6 +240,23 @@ Architect–Backend, MDE–Ontology, DevOps–Data 간 교차 검토자를 지�
 | RFM 학습·모델 평가 | C | I | C | A/R | C |
 | 데이터 소유·반출 승인 | C | C | C | C | A/R |
 | Production 운영 | R/TBC | C | C | C | A/TBC |
+
+### 5.3 학생 6명 파트 배치
+
+모든 학생은 Tele-op 수집과 다른 조 Episode의 교차검수를 공통으로 수행하고, 아키텍처 구성요소에 대응하는 파트 하나를 맡는다. 파트마다 부담당을 두어 한 사람에게만 의존하지 않게 한다.
+
+| 파트 | 구성요소 | 담당 / 부담당 | 조 |
+|---|---|---|---|
+| P1 수집·Edge | Tele-op Station, Edge Gateway, MCAP·Manifest | S1 / S2 | A조 |
+| P2 QC·검수 품질 | Ingest/QC Worker, Review Queue, Foxglove 검수 | S2 / S1 | B조 |
+| P3 플랫폼·운영 | Backend API, PostgreSQL, Object Storage, Job Queue, 관측 | S3 / S6 | C조 |
+| P4 MDE·시뮬레이션 | MDE Adapter/Worker, Isaac Sim, SILS/HILS | S4 / S5 | A조 |
+| P5 ODD·온톨로지 | ODD 평가, Edge Detector(후보) | S5 / S4 | B조 |
+| P6 LeRobot·RFM | Dataset Builder, LeRobot 평가 | S6 / S3 | C조 |
+
+- 조마다 로봇 채널 2개를 운영하고, 교차검수는 A조 → B조 → C조 → A조 순으로 배정한다.
+- Safety 당번과 주간 Reporter는 6명이 주 단위로 번갈아 맡는다.
+- 산정: 6명 × (방학 주 12시간, 학기 주 8시간 수집) × QC 통과율 80 %로 2027-06 말 누적 약 1,035 유효시간(목표 대비 +3.5 %).
 
 ---
 
@@ -673,7 +704,7 @@ flowchart LR
 - 검수자는 자신이 생성한 데이터의 최종 승인을 할 수 없다.
 - Annotation Guideline, Golden Set, 정기 일치도 평가를 운영한다.
 - 일치도가 기준 미달이면 재교육 후 재검수하며 기준은 Pilot에서 확정한다.
-- 모든 조가 Operator, Safety, Data, Simulation, Validation, Reporter 역할을 순환 경험한다.
+- 모든 조가 Operator, Safety, Data, Simulation, Validation, Reporter 역할을 순환 경험한다. 6명 기준에서는 파트(5.3)와 주 단위 Safety·Reporter 순환으로 모든 역할을 경험한다.
 
 ### 15.3 Dataset Release 승인
 
@@ -742,6 +773,7 @@ Release에는 다음 승인자가 필요합니다.
 | R-10 | 외부 Framework 변경 | 중/중 | Build/API 파손 | Version Pin, Adapter, Contract Test | Architect |
 | R-11 | Graph/K8s 등 조기 과설계 | 중/중 | 운영복잡도·개발지연 | MVP 기술선정 Gate, 측정 후 도입 | Architect |
 | R-12 | RFM Feedback 미연계 | 중/상 | 실패 Episode ID 부재 | Evaluation Contract 선행·Dummy Adapter | RFM |
+| R-13 | 학생 6명 수집 용량 여유 부족(+3.5 %) | 중/상 | 월말 누적이 관리선의 90 % 미만, 학기 중 참여 감소 | 방학 선행 수집, 방학 주 14시간, 보조 수집, 2교대 | PO |
 
 위험은 매 Sprint 검토하고, 가능성·영향·완화상태가 바뀌면 Risk Register와 관련 Issue를 갱신합니다.
 
