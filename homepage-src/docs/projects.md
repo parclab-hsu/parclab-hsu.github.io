@@ -20,13 +20,13 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
 <div class="grid cards" markdown>
 
--   <span class="parc-status on">진행 중</span> <span class="parc-kind">정부과제</span>
+-   <span class="parc-status on">진행 중</span> <span class="parc-kind">국책과제 · 산업통상부</span>
 
     [__HSU RFM HUB · 제조 로봇 데이터팩토리__](projects/hsu-rfm-hub.md)
 
     ---
 
-    과제 선정 후 협약 준비와 실환경–가상환경 연계형 데이터 증강 연구를 함께 진행하고 있습니다. 대표 제조 작업에서 실제 실패를 재현하고, 복구 에피소드를 증강해 로봇 파운데이션 모델(RFM)의 성능을 평가합니다.
+    **산업통상부 국책과제 「로봇 데이터팩토리 구축 및 로봇파운데이션모델(RFM) 개발」** (공고 제2026-549호). 과제 선정 후 협약 준비와 실환경–가상환경 연계형 데이터 증강 연구를 함께 진행하고 있습니다. 대표 제조 작업에서 실제 실패를 재현하고, 복구 에피소드를 증강해 로봇 파운데이션 모델(RFM)의 성능을 평가합니다.
 
     `RFM` · `VLA` · `MCAP` · `LeRobot` · `Data Augmentation`
 
@@ -232,11 +232,11 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
     <span class="parc-status done">완료</span> [의료·수술로봇 기술협력](projects/connecteve-shenzhen-partnership.md)
 
--   :material-factory:{ .lg .middle } __제조 로봇 데이터팩토리 정부과제__
+-   :material-factory:{ .lg .middle } __산업통상부 · 국책과제__
 
     ---
 
-    제조 로봇 파운데이션 모델 국책과제 컨소시엄에 참여해 실환경–가상환경 연계형 데이터 증강과 RFM 평가를 담당합니다.
+    「로봇 데이터팩토리 구축 및 로봇파운데이션모델(RFM) 개발」 과제(공고 제2026-549호) 컨소시엄에 참여해 실환경–가상환경 연계형 데이터 증강과 RFM 평가를 담당합니다.
 
     <span class="parc-status on">진행 중</span> [HSU RFM HUB](projects/hsu-rfm-hub.md)
 
