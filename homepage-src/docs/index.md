@@ -93,6 +93,13 @@ AI 지능, 결정론적 통신, 제어 아키텍처, 로봇 배포를 하나의 
 
     `EtherCAT` · `RTOS` · `C/C++` · `Linux`
 
+
+-   [__:material-robot-industrial: Robot Data Factory 개발 현황__](projects/robot-data-factory-development.md)
+
+    실로봇 작업 기록의 수집·품질 검수에서 LeRobot 학습 데이터셋과 모델 평가까지 이어지는 개발 흐름을 소개합니다.
+
+    `MCAP` · `Foxglove` · `MDE` · `LeRobot`
+
 </div>
 
 [전체 프로젝트 →](projects.md){ .md-button }

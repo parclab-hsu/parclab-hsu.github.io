@@ -128,7 +128,7 @@ PARC Lab에서 진행 중인 정부과제, 산학협력, 자체 연구 프로젝
 
     `World Foundation Model` · `Real-to-Sim-to-Real` · `Zero-shot Transfer` · `Edge Case` · `Physics Twin` · `HIL` · `RFM`
 
-    [:octicons-arrow-right-24: 자세히 보기](projects/manufacturing-data-factory-rfm/index.md) · [연차별 목표](projects/manufacturing-data-factory-rfm/roadmap.md) · [기술 상세](projects/manufacturing-data-factory-rfm/technical.md)
+    [개발 현황](projects/robot-data-factory-development.md) · [:octicons-arrow-right-24: 자세히 보기](projects/manufacturing-data-factory-rfm/index.md) · [연차별 목표](projects/manufacturing-data-factory-rfm/roadmap.md) · [기술 상세](projects/manufacturing-data-factory-rfm/technical.md)
 
 -   :material-circle-outline:{ style="color:#e0a800" } __계획중 · Lean VLA 제조·물류 로봇 적용 연구__
 
