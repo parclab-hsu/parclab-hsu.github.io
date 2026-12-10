@@ -1,6 +1,6 @@
 ---
 title: HSU RFM HUB
-description: 한성대학교 PARC Lab의 제조 로봇 데이터팩토리, 실환경–가상환경 연계형 데이터 증강 및 로봇 파운데이션 모델 평가 연구
+description: PARC Lab의 제조 로봇 데이터팩토리, 실환경–가상환경 연계형 데이터 증강 및 로봇 파운데이션 모델 평가 연구
 noindex: true
 hide:
   - toc
@@ -12,13 +12,13 @@ hide:
 
 <section class="rfm-hub-hero" markdown="1">
 
-<p class="parc-eyebrow">한성대학교 PARC Lab · Manufacturing Physical AI</p>
+<p class="parc-eyebrow">PARC Lab · Manufacturing Physical AI</p>
 
 # HSU RFM HUB
 
 <p class="rfm-hub-lead">실제 로봇의 실패를 재현하고, 복구 행동을 학습 데이터로 만듭니다.</p>
 
-한성대학교는 제조 현장의 로봇 작업을 기록하고, 디지털 트윈에서 접촉·변형과 실패 조건을 재현해 학습 데이터를 증강합니다. 증강 데이터가 로봇 파운데이션 모델(RFM)의 실제 작업 성능에 미치는 영향을 검증합니다.
+제조 현장의 로봇 작업을 기록하고, 디지털 트윈에서 접촉·변형과 실패 조건을 재현해 학습 데이터를 증강합니다. 증강 데이터가 로봇 파운데이션 모델(RFM)의 실제 작업 성능에 미치는 영향을 검증합니다.
 
 <p class="rfm-hub-status">과제 선정 · 협약 준비 및 진행 중 <small>2026년 12월 8일 기준</small></p>
 
@@ -36,9 +36,9 @@ hide:
 
 ## 최신 RFM 모델 비교 { #latest-rfm-models }
 
-**2026년 12월 10일 기준.** Hugging Face의 Robotics 최신 등록 목록에서 출발해 제작사 모델 카드, 공개 체크포인트, LeRobot 연동 문서를 확인했습니다. 아래는 한성대의 제조 조작·실패 복구 평가에 참고할 후보입니다. [Robotics 모델 목록](https://huggingface.co/models?p=0&pipeline_tag=robotics&sort=created) · [LeRobot v0.7.0 릴리스](https://huggingface.co/blog/lerobot/lerobot-release-v070)
+**2026년 12월 10일 기준.** Hugging Face의 Robotics 최신 등록 목록에서 출발해 제작사 모델 카드, 공개 체크포인트, LeRobot 연동 문서를 확인했습니다. 아래는 제조 조작·실패 복구 평가에 참고할 후보입니다. [Robotics 모델 목록](https://huggingface.co/models?p=0&pipeline_tag=robotics&sort=created) · [LeRobot v0.7.0 릴리스](https://huggingface.co/blog/lerobot/lerobot-release-v070)
 
-| 모델 | 공개 자료에서 확인한 특징 | 한성대 평가에서 볼 항목 |
+| 모델 | 공개 자료에서 확인한 특징 | 평가 항목 |
 | --- | --- | --- |
 | **LingBot-VLA 2.0** | 6B VLA. 여러 로봇의 상태와 행동을 공통 표현으로 매핑하며 LeRobot용 기본 체크포인트가 공개돼 있습니다. [모델 카드](https://huggingface.co/lerobot/lingbot_vla_v2_base) · [연동 문서](https://huggingface.co/docs/lerobot/v0.7.0/lingbot_vla_v2) | 카메라 순서와 관절·그리퍼 채널을 맞춘 후 미학습 배치에서 전이 성능을 확인합니다. |
 | **Wall-OSS-0.5** | 4B VLA. 행동과 텍스트를 생성하며 LeRobot에서 작업 중 장면 질의와 하위 작업 지시를 지원합니다. [모델 카드](https://huggingface.co/lerobot/wall-oss-0.5) · [연동 문서](https://huggingface.co/docs/lerobot/main/en/wall_oss_05) | 실패 이벤트 뒤 하위 작업을 다시 지시했을 때 복구 성공률과 응답 지연을 함께 측정합니다. |
@@ -47,7 +47,7 @@ hide:
 | **Cosmos 3 Edge Policy (DROID)** | DROID 조작 데이터로 후학습한 4B WAM입니다. Cosmos 3 계열은 행동과 그에 따른 시각적 변화를 예측할 수 있습니다. [NVIDIA 모델 카드](https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID) · [제작사 발표](https://huggingface.co/blog/nvidia/cosmos3edge) | 예측된 장면과 Physics Twin·실측 결과를 비교해 접촉 시점, 미끄럼, 물체 상태 변화가 일치하는지 확인합니다. |
 | **SenseNova-RoboRSI-27B** | 11월 25일 공개 발표. VLA가 제안한 행동을 검토하고, 필요한 구간에서 코드 기반 제어를 호출하는 상위 판단 모델입니다. 제작사는 Piper와 Piper X에서 소규모 실로봇 시험을 보고했습니다. [모델 카드](https://huggingface.co/sensenova/SenseNova-RoboRSI-27B) · [실험 보고](https://huggingface.co/blog/sensenova/roborsi) | 복구 전략과 재시도 판단을 검토할 때 참고합니다. 저수준 정책과 상위 판단의 성능을 각각 기록합니다. |
 
-**비교 기준.** 같은 제조 작업·초기 상태·판정 규칙을 적용하고, 모델 체크포인트와 카메라·행동 매핑을 기록합니다. 증강 효과를 볼 때는 같은 모델과 학습 예산으로 실측만 사용한 경우와 실측에 증강을 더한 경우를 비교합니다. 제작사 벤치마크의 점수는 평가 환경과 로봇 조건이 달라 한성대 실증 결과와 별도로 다룹니다.
+**비교 기준.** 같은 제조 작업·초기 상태·판정 규칙을 적용하고, 모델 체크포인트와 카메라·행동 매핑을 기록합니다. 증강 효과를 볼 때는 같은 모델과 학습 예산으로 실측만 사용한 경우와 실측에 증강을 더한 경우를 비교합니다. 제작사 벤치마크의 점수는 평가 환경과 로봇 조건이 달라 실증 결과와 별도로 다룹니다.
 
 ## 실세계와 시뮬레이션을 잇는 데이터 순환 { #data-loop }
 
@@ -60,7 +60,7 @@ hide:
 
 실로봇에서 다시 관찰한 실패는 다음 수집과 시뮬레이션 조건에 반영합니다.
 
-## 한성대학교 연구 범위 { #research-scope }
+## 연구 범위 { #research-scope }
 
 <div class="grid cards" markdown="1">
 
@@ -93,7 +93,7 @@ hide:
 
 **Robot Data Factory**는 MCAP 에피소드 등록, 품질 검수, Foxglove 재생 및 LeRobot 학습 데이터 구성 흐름을 개발하고 있습니다. 실물 Pilot과 모델 비교의 단계별 상태는 [개발 현황](robot-data-factory-development.md#status)에서 확인할 수 있습니다.
 
-**HSU-PAC**은 한성대의 Physical AI 교육·실습 환경입니다. 시뮬레이션과 실로봇 검증에 사용하는 연산 환경의 구성은 [HSU-PAC 소개](hsu-pac.md)에서 확인할 수 있습니다.
+**HSU-PAC**은 Physical AI 교육·실습 환경입니다. 시뮬레이션과 실로봇 검증에 사용하는 연산 환경의 구성은 [HSU-PAC 소개](hsu-pac.md)에서 확인할 수 있습니다.
 
 [PARC Lab 프로젝트 목록](../projects.md){ .md-button }
 [연구 협력 문의](../contact.md){ .md-button }

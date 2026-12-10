@@ -63,7 +63,7 @@ LeRobot 공개 체크포인트 `lerobot/pi05_libero_finetuned_v044`를 LIBERO �
 
 ### 재현 실행 영상
 
-아래 영상은 한성대 RTX 5080에서 실행한 재현 평가에서 저장한 실제 에피소드입니다(시뮬레이터 카메라 360×360, 20 fps).
+아래 영상은 RTX 5080으로 진행한 재현 평가에서 녹화한 에피소드입니다(시뮬레이터 카메라 360×360, 20 fps).
 
 **② 공개 평가 설정 — suite별 성공 에피소드.** 왼쪽 위부터 Spatial · Object · Goal · Long. 에피소드가 끝나면 마지막 장면에 결과를 표시합니다.
 
@@ -75,7 +75,7 @@ LeRobot 공개 체크포인트 `lerobot/pi05_libero_finetuned_v044`를 LIBERO �
 
 [LIBERO 공개 데이터셋 시연 영상 보기](https://huggingface.co/spaces/lerobot/visualize_dataset?path=/HuggingFaceVLA/libero/episode_0){ .md-button }
 
-영상은 Hugging Face가 공개한 LIBERO 데이터셋 시연입니다. 이 페이지의 한성대 재현 실행과 별개의 참고 자료입니다.
+영상은 Hugging Face가 공개한 LIBERO 데이터셋 시연입니다. 벤치마크 작업을 살펴볼 수 있는 참고 자료입니다.
 
 ## L5 시뮬레이션 정책 연결 검증 { #l5-policy-server }
 
