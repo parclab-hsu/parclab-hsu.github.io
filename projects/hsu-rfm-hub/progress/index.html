@@ -687,6 +687,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#libero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LIBERO 시뮬레이터 재현
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#16-gb-gpu" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -738,7 +749,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-10 16:30 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+<p><strong>최종 갱신: 2026-12-10 16:35 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">읽는 법</p>
@@ -793,14 +804,40 @@
 </thead>
 <tbody>
 <tr>
-<td>LIBERO 재현 — π0.5-LIBERO, 4개 suite</td>
-<td>실행 중(시험 실행 → 4개 suite 작업당 10회)</td>
-<td>시험 실행 후 소요 시간 확정</td>
+<td>LIBERO 재현 — π0.5-LIBERO, 4개 suite 작업당 10회(400에피소드)</td>
+<td>실행 중 — 시험 실행 LIBERO-Object 20/20 성공</td>
+<td>17:30 전후</td>
 </tr>
 <tr>
 <td>π0-FAST 장기 학습(3,000 step)</td>
 <td><strong>완료</strong> — 아래 표</td>
 <td>16:17</td>
+</tr>
+</tbody>
+</table>
+<h2 id="libero">LIBERO 시뮬레이터 재현<a class="headerlink" href="#libero" title="Permanent link">&para;</a></h2>
+<p>LeRobot 공개 체크포인트 <code>lerobot/pi05_libero_finetuned_v044</code>를 LIBERO 시뮬레이터(MuJoCo, 헤드리스 렌더링)에서 그대로 돌려 성공률을 잽니다. 제작사 보고값은 4개 suite 평균 96.85 %입니다.</p>
+<table>
+<thead>
+<tr>
+<th>suite</th>
+<th>에피소드</th>
+<th>성공률</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LIBERO-Object (시험 실행)</td>
+<td>작업 10개 × 2회</td>
+<td><strong>100 %</strong> (20/20)</td>
+<td>첫 작업에 모델 컴파일 약 3.5분, 이후 에피소드당 약 5.5초</td>
+</tr>
+<tr>
+<td>LIBERO-Spatial · Object · Goal · Long</td>
+<td>작업 10개 × 10회</td>
+<td>실행 중</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -933,6 +970,10 @@
 <tbody>
 <tr>
 <td>2026-12-10 16:30</td>
+<td>LIBERO 시험 실행(Object 20/20), 4개 suite 실행 시작</td>
+</tr>
+<tr>
+<td>2026-12-10 16:20</td>
 <td>π0-FAST 3,000 step 학습·체크포인트별 평가(최저 0.050), LIBERO 실행 시작</td>
 </tr>
 <tr>
