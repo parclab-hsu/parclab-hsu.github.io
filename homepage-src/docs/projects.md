@@ -11,7 +11,7 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 <div class="parc-legend" markdown>
 <span class="parc-status on">진행 중</span> 5건
 <span class="parc-status plan">계획 중</span> 2건
-<span class="parc-status done">완료</span> 5건
+<span class="parc-status done">완료</span> 6건
 </div>
 
 ---
@@ -141,6 +141,16 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
     `Surgical Robot` · `3D Scanner` · `Robot Actuator` · `OEM/ODM` · `Medical Robotics`
 
     [:octicons-arrow-right-24: 미팅 아젠다](projects/connecteve-shenzhen-partnership.md) · [:material-translate: 中文版](projects/connecteve-shenzhen-partnership-zh.md)
+
+-   <span class="parc-status done">완료</span> <span class="parc-kind">산학협력</span>
+
+    __LG전자 Hand Project · 10축 로봇 손 모터 드라이버__
+
+    ---
+
+    LG전자와 산학연구로 10축 로봇 손(Hand) 모터 드라이버를 개발했습니다. 드라이버 보드와 CiA 402 프로파일 기반 제어 펌웨어, 결상·과전류 등 고장 보호와 진단 CLI를 구현했습니다.
+
+    `Robot Hand` · `BLDC` · `FOC` · `CiA 402` · `Embedded Firmware` · `Fault Protection`
 
 -   <span class="parc-status done">완료</span> <span class="parc-kind">산업체 수탁</span>
 
