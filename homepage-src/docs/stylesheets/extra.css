@@ -276,3 +276,72 @@
     display: block;
   }
 }
+
+/* HSU RFM HUB */
+.rfm-hub .rfm-hub-hero {
+  margin: 1rem 0 1.75rem;
+  padding: clamp(1rem, 4vw, 2.6rem);
+  border: 1px solid #38566e;
+  border-radius: 0.8rem;
+  background: radial-gradient(ellipse at top right, #254e65, transparent 68%), #101f34;
+  color: #e6edf4;
+}
+
+.rfm-hub .rfm-hub-hero h1 {
+  margin: .25rem 0 .6rem;
+  color: #fff;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1.08;
+}
+
+.rfm-hub .rfm-hub-lead {
+  color: #fff;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 640;
+}
+
+.rfm-hub .rfm-hub-hero .parc-eyebrow,
+.rfm-hub .rfm-hub-status {
+  color: #aeeadf;
+}
+
+.rfm-hub .rfm-hub-status small {
+  display: inline-block;
+  margin-inline-start: .4em;
+  color: #c6d8e7;
+}
+
+.rfm-hub .rfm-hub-hero .md-button {
+  margin: 0 .25rem .25rem 0;
+  border-color: #aeeadf;
+  color: #aeeadf;
+}
+
+.rfm-hub .rfm-hub-hero .md-button--primary,
+.rfm-hub .rfm-hub-hero .md-button:hover,
+.rfm-hub .rfm-hub-hero .md-button:focus-visible {
+  background: #aeeadf;
+  color: #101f34;
+}
+
+.rfm-hub .rfm-hub-loop {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rfm-hub .rfm-hub-loop li {
+  margin: 0;
+  padding: .7rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-top: 3px solid var(--md-primary-fg-color);
+  border-radius: .35rem;
+}
+
+.rfm-hub .rfm-hub-loop span {
+  display: block;
+  margin-top: .25rem;
+}

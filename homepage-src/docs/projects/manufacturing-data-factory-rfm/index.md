@@ -23,6 +23,8 @@ noindex: true
 }
 </style>
 
+[HSU RFM HUB](../hsu-rfm-hub.md) · 과제 현황 및 연구 자료
+
 # 제조환경 Digital Twin·Deformation Engine 기반 로봇 파운데이션 모델(RFM) 데이터팩토리
 
 :material-circle-outline:{ style="color:#e0a800" } **컨소시엄 제안** · 산업통상부 공고 제2026-549호
