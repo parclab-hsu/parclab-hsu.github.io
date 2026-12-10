@@ -7,7 +7,7 @@ noindex: true
 
 # RFM 실측 진행 현황
 
-**최종 갱신: 2026-12-10 20:00 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+**최종 갱신: 2026-12-10 20:50 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 [fine-tune 매뉴얼](finetune-manual.md)에 정리했습니다.
 
 !!! warning "읽는 법"
@@ -60,6 +60,18 @@ LeRobot 공개 체크포인트 `lerobot/pi05_libero_finetuned_v044`를 LIBERO �
 | **② 평균** | 400에피소드 | **96.75 %** | 제작사 보고 96.85 %와 0.1 %p 차이 — **재현 성공** |
 
 **재예측 주기.** 같은 π0.5 체크포인트로 설정별 400개 에피소드를 실행했습니다. 행동 50개마다 재예측했을 때 평균 성공률은 88.25%, 공개 평가 설정과 같이 10개마다 재예측했을 때는 96.75%였습니다. L5 평가에서도 재예측 주기, 초기 시드, 시행 수와 종료 조건을 기록합니다. [LeRobot LIBERO 평가 설정](https://huggingface.co/docs/lerobot/libero)
+
+### 재현 실행 영상
+
+아래 영상은 한성대 RTX 5080에서 실행한 재현 평가에서 저장한 실제 에피소드입니다(시뮬레이터 카메라 360×360, 20 fps).
+
+**② 공개 평가 설정 — suite별 성공 에피소드.** 왼쪽 위부터 Spatial · Object · Goal · Long. 에피소드가 끝나면 마지막 장면에 결과를 표시합니다.
+
+<video controls preload="metadata" muted playsinline loop width="100%" poster="../../../assets/hsu-rfm-hub/libero_pi05_4suites.jpg" src="../../../assets/hsu-rfm-hub/libero_pi05_4suites.mp4"></video>
+
+**같은 작업 · 같은 초기 상태에서 재예측 주기만 다르게.** 「pick up the black bowl on the ramekin and place it on the plate」(Spatial 작업 5, 에피소드 1). ① 행동 50개마다 재예측(왼쪽)은 그릇을 집으려다 램킨 밖으로 밀어 테이블에 기울어지게 했고, 다시 집었지만 제한 시간(280프레임) 안에 접시에 놓지 못했습니다. ② 10개마다 재예측(오른쪽)은 87프레임 만에 성공했습니다. 이 작업의 성공률은 ① 3/10, ② 10/10입니다.
+
+<video controls preload="metadata" muted playsinline loop width="100%" poster="../../../assets/hsu-rfm-hub/libero_pi05_nsteps_compare.jpg" src="../../../assets/hsu-rfm-hub/libero_pi05_nsteps_compare.mp4"></video>
 
 [LIBERO 공개 데이터셋 시연 영상 보기](https://huggingface.co/spaces/lerobot/visualize_dataset?path=/HuggingFaceVLA/libero/episode_0){ .md-button }
 
@@ -142,6 +154,7 @@ RTX 5080 16 GB, bf16, 모델이 본 적 없는 로봇(SO-101)에서 zero-shot.
 | 일시 | 내용 |
 |---|---|
 | 2026-12-10 20:00 | CLOiD 34차원 GR00T N1.7 3,000 step 완료(행동 오차 0.054) |
+| 2026-12-10 20:50 | LIBERO 재현 실행 영상 추가(suite별 성공 에피소드, 재예측 주기 비교) |
 | 2026-12-10 18:55 | CLOiD 형상 데이터 fine-tune(GR00T N1.7 34차원·π0.5 16차원) 완료, 정책 서버용 체크포인트 내보내기 추가 |
 | 2026-12-10 17:35 | LIBERO ② 4개 suite 완료(평균 96.75 %, 공개값 재현), 매뉴얼에 LIBERO 평가 절차 추가 |
 | 2026-12-10 17:15 | 분석 기준을 CLOiD로 전환(배치별 호환 모델 판정), LIBERO ② Spatial 99 % |
