@@ -7,7 +7,7 @@ noindex: true
 
 # RFM 실측 진행 현황
 
-**최종 갱신: 2026-12-10 21:00 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+**최종 갱신: 2026-12-10 23:40 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 [fine-tune 매뉴얼](finetune-manual.md)에 정리했습니다.
 
 !!! warning "읽는 법"
@@ -24,7 +24,7 @@ noindex: true
 | 16 GB GPU 추론 실측 | SmolVLA · X-VLA · WALL-OSS 0.5 · π0 · π0.5 · GR00T N1.7 완료 |
 | 16 GB GPU fine-tune | SmolVLA · X-VLA · GR00T N1.7 · π0.5 · π0-FAST 학습→평가 루프 완료 |
 | LoRA 병합 | 병합 체크포인트로 추론 지연·메모리가 base 모델 수준으로 복귀 확인 |
-| LIBERO 재현 | π0.5 공개 평가 설정 **평균 96.75 %**(제작사 보고 96.85 %) |
+| LIBERO 재현 | π0.5 **96.75 %**(제작사 보고 96.85 %) · X-VLA 94.75 % · SmolVLA 81.0 % · π0 70.5 % |
 | **분석 기준** | **LG CLOiD 실로봇 + 증강 시뮬레이션 데이터** — 아래 「CLOiD 기준 RFM 분석」 |
 | CLOiD 형상 fine-tune | GR00T N1.7(34차원)·π0.5(16차원) 모두 16 GB에서 학습→병합→평가 완료 |
 | 시뮬레이션 정책 연결 | CPU 합성 학습본의 저장·적재·행동 반환 검증 완료 |
@@ -74,6 +74,10 @@ LeRobot 공개 체크포인트 `lerobot/pi05_libero_finetuned_v044`를 LIBERO �
 
 같은 벤치마크에서 각 체크포인트의 입력·제어 조건을 적용했습니다. 결과는 해당 체크포인트와 설정의 조합에 해당합니다.
 
+- **X-VLA**는 행동이 절대 말단 목표라 절대 위치 제어로 돌려야 합니다. 환경 기본값(상대 제어)으로 돌리면 성공률이 0 %입니다.
+- **π0-FAST**(`lerobot/pi0fast-libero-v044`, 모델 카드 보고 82.5 %)는 측정하지 못했습니다. 이전 LeRobot 버전으로 학습한 체크포인트가 현재 버전의 출력 형식(`Action:` 접두어)과 다른 형식으로 답해 행동을 복원하지 못합니다. 이전 버전 환경이나 재학습으로 다시 잽니다.
+- 공개 보고값은 대부분 다른 체크포인트·학습 조건의 값이라, 차이가 곧 재현 실패를 뜻하지는 않습니다.
+
 ### 재현 실행 영상
 
 아래 영상은 RTX 5080으로 진행한 재현 평가에서 녹화한 에피소드입니다(시뮬레이터 카메라 360×360, 20 fps).
@@ -85,6 +89,10 @@ LeRobot 공개 체크포인트 `lerobot/pi05_libero_finetuned_v044`를 LIBERO �
 **같은 작업 · 같은 초기 상태에서 재예측 주기만 다르게.** 「pick up the black bowl on the ramekin and place it on the plate」(Spatial 작업 5, 에피소드 1). ① 행동 50개마다 재예측(왼쪽)은 그릇을 집으려다 램킨 밖으로 밀어 테이블에 기울어지게 했고, 다시 집었지만 제한 시간(280프레임) 안에 접시에 놓지 못했습니다. ② 10개마다 재예측(오른쪽)은 87프레임 만에 성공했습니다. 이 작업의 성공률은 ① 3/10, ② 10/10입니다.
 
 <video controls preload="metadata" muted playsinline loop width="100%" poster="../../../assets/hsu-rfm-hub/libero_pi05_nsteps_compare.jpg" src="../../../assets/hsu-rfm-hub/libero_pi05_nsteps_compare.mp4"></video>
+
+**같은 작업 · 같은 초기 상태에서 모델 4종.** 「put both the alphabet soup and the tomato sauce in the basket」(Long 작업 0, 에피소드 0). 왼쪽 위부터 π0.5 · X-VLA · SmolVLA · π0. π0.5(249프레임)와 X-VLA(252프레임)는 두 물체를 모두 바구니에 넣었습니다. SmolVLA는 캔 위에서 머뭇거리다 집지 못했고, π0는 첫 물체(캔)만 바구니에 넣고 두 번째 물체를 집지 못해 둘 다 제한 시간(520프레임)을 넘겼습니다. 이 작업의 모델별 성공은 π0.5 10/10, X-VLA 10/10, SmolVLA 3/10, π0 1/10입니다.
+
+<video controls preload="metadata" muted playsinline loop width="100%" poster="../../../assets/hsu-rfm-hub/libero_models_compare.jpg" src="../../../assets/hsu-rfm-hub/libero_models_compare.mp4"></video>
 
 [LIBERO 공개 데이터셋 시연 영상 보기](https://huggingface.co/spaces/lerobot/visualize_dataset?path=/HuggingFaceVLA/libero/episode_0){ .md-button }
 
@@ -169,6 +177,7 @@ RTX 5080 16 GB, bf16, 모델이 본 적 없는 로봇(SO-101)에서 zero-shot.
 
 | 일시 | 내용 |
 |---|---|
+| 2026-12-10 23:40 | LIBERO 모델 4종 비교 영상 추가(같은 작업·초기 상태), π0-FAST 측정 불가 원인 기록 |
 | 2026-12-10 20:00 | CLOiD 34차원 GR00T N1.7 3,000 step 완료(행동 오차 0.054) |
 | 2026-12-10 21:00 | CLOiD 16차원 후보 4종 비교 완료(SmolVLA · GR00T N1.7 · X-VLA 추가) |
 | 2026-12-10 20:50 | LIBERO 재현 실행 영상 추가(suite별 성공 에피소드, 재예측 주기 비교) |

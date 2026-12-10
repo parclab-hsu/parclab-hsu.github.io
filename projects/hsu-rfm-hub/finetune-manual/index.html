@@ -1413,6 +1413,47 @@
 </table>
 <ul>
 <li>체크포인트의 <code>config.json</code>은 <code>n_action_steps=50</code>이지만, 공개 결과는 10으로 잰 값이다. 설정 하나로 suite별 4–14 %p 차이가 난다. 다른 기관 결과와 비교할 때 이 값과 에피소드 수를 함께 적는다.</li>
+</ul>
+<p><strong>모델별 LIBERO 평가 설정</strong>(LeRobot 공식 LIBERO 체크포인트, LeRobot 0.7):</p>
+<table>
+<thead>
+<tr>
+<th>체크포인트</th>
+<th>추가 인자</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lerobot/pi05_libero_finetuned_v044</code></td>
+<td><code>--policy.n_action_steps=10</code></td>
+<td>기본값 50은 공개값보다 평균 8.5 %p 낮음</td>
+</tr>
+<tr>
+<td><code>lerobot/pi0_libero_finetuned_v044</code></td>
+<td><code>--policy.n_action_steps=10 --policy.dtype=bfloat16</code></td>
+<td>π0.5와 같은 이유</td>
+</tr>
+<tr>
+<td><code>lerobot/smolvla_libero</code></td>
+<td><code>--rename_map='{"observation.images.image":"observation.images.camera1","observation.images.image2":"observation.images.camera2"}'</code></td>
+<td>학습 때 카메라 이름(<code>train_config.json</code>의 rename_map)</td>
+</tr>
+<tr>
+<td><code>lerobot/xvla-libero</code></td>
+<td><code>--env.control_mode=absolute</code></td>
+<td>행동이 <strong>절대</strong> 말단 목표(위치 + 6D 회전 → 축-각). 환경 기본값(relative)으로 돌리면 성공률 0 %</td>
+</tr>
+<tr>
+<td><code>lerobot/pi0fast-libero-v044</code></td>
+<td><code>--rename_map='{"observation.images.image":"observation.images.base_0_rgb","observation.images.image2":"observation.images.left_wrist_0_rgb"}'</code> + 상태 shape 수정본</td>
+<td>체크포인트 <code>config.json</code>이 상태를 패딩 크기(32)로 적어 LeRobot 0.7의 형상 검사에서 거절됨. 정규화 통계는 8차원이므로 사본의 <code>config.json</code>·전처리 설정에서 <code>observation.state</code> shape만 8로 고친다. <strong>이렇게 해도 LeRobot 0.7에서는 디코딩 단계에서 멈춘다</strong>(모델이 <code>Action:</code> 대신 <code>Subtask:</code>를 냄). LeRobot 0.4.4 환경이 필요하다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>성공률이 0 %면 모델보다 설정(제어 모드·카메라 이름·행동 형식)을 먼저 의심한다.</li>
+<li><code>compile_model: true</code> 체크포인트(π0·π0.5)는 첫 에피소드 전에 CUDA graph를 캡처한다. <strong>같은 GPU에서 다른 평가를 동시에 돌리면 캡처가 깨져 실패한다</strong>(<code>cudaErrorStreamCaptureInvalidated</code>). 평가는 한 번에 하나씩.</li>
 <li>첫 실행은 LIBERO 설정 질문에 표준입력으로 답해야 한다(<code>&lt; /dev/null</code> 또는 <code>n</code>). 자산은 <code>~/.cache/libero/assets</code>.</li>
 <li>체크포인트가 <code>compile_model: true</code>(max-autotune)라 프로세스마다 첫 에피소드 전 컴파일에 약 3.5분이 걸린다. 이후 에피소드당 5–10초.</li>
 <li>CLOiD 과제도 같은 방식으로 시뮬레이터에 정책을 붙여 성공률을 잰다.</li>

@@ -701,14 +701,14 @@
           <li class="md-nav__item">
   <a href="#libero-model-comparison" class="md-nav__link">
     <span class="md-ellipsis">
-
+      
         공개 체크포인트 4종 평가
-
+      
     </span>
   </a>
-
+  
 </li>
-
+        
           <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
@@ -816,7 +816,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-10 21:00 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+<p><strong>최종 갱신: 2026-12-10 23:40 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">읽는 법</p>
@@ -852,7 +852,7 @@
 </tr>
 <tr>
 <td>LIBERO 재현</td>
-<td>π0.5 공개 평가 설정 <strong>평균 96.75 %</strong>(제작사 보고 96.85 %)</td>
+<td>π0.5 <strong>96.75 %</strong>(제작사 보고 96.85 %) · X-VLA 94.75 % · SmolVLA 81.0 % · π0 70.5 %</td>
 </tr>
 <tr>
 <td><strong>분석 기준</strong></td>
@@ -1049,6 +1049,11 @@
 </tbody>
 </table>
 <p>같은 벤치마크에서 각 체크포인트의 입력·제어 조건을 적용했습니다. 결과는 해당 체크포인트와 설정의 조합에 해당합니다.</p>
+<ul>
+<li><strong>X-VLA</strong>는 행동이 절대 말단 목표라 절대 위치 제어로 돌려야 합니다. 환경 기본값(상대 제어)으로 돌리면 성공률이 0 %입니다.</li>
+<li><strong>π0-FAST</strong>(<code>lerobot/pi0fast-libero-v044</code>, 모델 카드 보고 82.5 %)는 측정하지 못했습니다. 이전 LeRobot 버전으로 학습한 체크포인트가 현재 버전의 출력 형식(<code>Action:</code> 접두어)과 다른 형식으로 답해 행동을 복원하지 못합니다. 이전 버전 환경이나 재학습으로 다시 잽니다.</li>
+<li>공개 보고값은 대부분 다른 체크포인트·학습 조건의 값이라, 차이가 곧 재현 실패를 뜻하지는 않습니다.</li>
+</ul>
 <h3 id="_3">재현 실행 영상<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>아래 영상은 RTX 5080으로 진행한 재현 평가에서 녹화한 에피소드입니다(시뮬레이터 카메라 360×360, 20 fps).</p>
 <p><strong>② 공개 평가 설정 — suite별 성공 에피소드.</strong> 왼쪽 위부터 Spatial · Object · Goal · Long. 에피소드가 끝나면 마지막 장면에 결과를 표시합니다.</p>
@@ -1056,6 +1061,9 @@
 
 <p><strong>같은 작업 · 같은 초기 상태에서 재예측 주기만 다르게.</strong> 「pick up the black bowl on the ramekin and place it on the plate」(Spatial 작업 5, 에피소드 1). ① 행동 50개마다 재예측(왼쪽)은 그릇을 집으려다 램킨 밖으로 밀어 테이블에 기울어지게 했고, 다시 집었지만 제한 시간(280프레임) 안에 접시에 놓지 못했습니다. ② 10개마다 재예측(오른쪽)은 87프레임 만에 성공했습니다. 이 작업의 성공률은 ① 3/10, ② 10/10입니다.</p>
 <video controls preload="metadata" muted playsinline loop width="100%" poster="../../../assets/hsu-rfm-hub/libero_pi05_nsteps_compare.jpg" src="../../../assets/hsu-rfm-hub/libero_pi05_nsteps_compare.mp4"></video>
+
+<p><strong>같은 작업 · 같은 초기 상태에서 모델 4종.</strong> 「put both the alphabet soup and the tomato sauce in the basket」(Long 작업 0, 에피소드 0). 왼쪽 위부터 π0.5 · X-VLA · SmolVLA · π0. π0.5(249프레임)와 X-VLA(252프레임)는 두 물체를 모두 바구니에 넣었습니다. SmolVLA는 캔 위에서 머뭇거리다 집지 못했고, π0는 첫 물체(캔)만 바구니에 넣고 두 번째 물체를 집지 못해 둘 다 제한 시간(520프레임)을 넘겼습니다. 이 작업의 모델별 성공은 π0.5 10/10, X-VLA 10/10, SmolVLA 3/10, π0 1/10입니다.</p>
+<video controls preload="metadata" muted playsinline loop width="100%" poster="../../../assets/hsu-rfm-hub/libero_models_compare.jpg" src="../../../assets/hsu-rfm-hub/libero_models_compare.mp4"></video>
 
 <p><a class="md-button" href="https://huggingface.co/spaces/lerobot/visualize_dataset?path=/HuggingFaceVLA/libero/episode_0">LIBERO 공개 데이터셋 시연 영상 보기</a></p>
 <p>영상은 Hugging Face가 공개한 LIBERO 데이터셋 시연입니다. 벤치마크 작업을 살펴볼 수 있는 참고 자료입니다.</p>
@@ -1290,6 +1298,10 @@ CLOiD는 몸체 20관절(허리 4 · 목 2 · 팔 7×2)과 손당 구동 10관�
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026-12-10 23:40</td>
+<td>LIBERO 모델 4종 비교 영상 추가(같은 작업·초기 상태), π0-FAST 측정 불가 원인 기록</td>
+</tr>
 <tr>
 <td>2026-12-10 20:00</td>
 <td>CLOiD 34차원 GR00T N1.7 3,000 step 완료(행동 오차 0.054)</td>

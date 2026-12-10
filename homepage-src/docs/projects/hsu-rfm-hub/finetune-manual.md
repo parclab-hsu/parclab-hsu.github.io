@@ -271,6 +271,19 @@ lerobot-eval --policy.path=lerobot/pi05_libero_finetuned_v044 --policy.device=cu
 | 평균 | 88.3 % | **96.75 %** | 96.85 % |
 
 - 체크포인트의 `config.json`은 `n_action_steps=50`이지만, 공개 결과는 10으로 잰 값이다. 설정 하나로 suite별 4–14 %p 차이가 난다. 다른 기관 결과와 비교할 때 이 값과 에피소드 수를 함께 적는다.
+
+**모델별 LIBERO 평가 설정**(LeRobot 공식 LIBERO 체크포인트, LeRobot 0.7):
+
+| 체크포인트 | 추가 인자 | 이유 |
+|---|---|---|
+| `lerobot/pi05_libero_finetuned_v044` | `--policy.n_action_steps=10` | 기본값 50은 공개값보다 평균 8.5 %p 낮음 |
+| `lerobot/pi0_libero_finetuned_v044` | `--policy.n_action_steps=10 --policy.dtype=bfloat16` | π0.5와 같은 이유 |
+| `lerobot/smolvla_libero` | `--rename_map='{"observation.images.image":"observation.images.camera1","observation.images.image2":"observation.images.camera2"}'` | 학습 때 카메라 이름(`train_config.json`의 rename_map) |
+| `lerobot/xvla-libero` | `--env.control_mode=absolute` | 행동이 **절대** 말단 목표(위치 + 6D 회전 → 축-각). 환경 기본값(relative)으로 돌리면 성공률 0 % |
+| `lerobot/pi0fast-libero-v044` | `--rename_map='{"observation.images.image":"observation.images.base_0_rgb","observation.images.image2":"observation.images.left_wrist_0_rgb"}'` + 상태 shape 수정본 | 체크포인트 `config.json`이 상태를 패딩 크기(32)로 적어 LeRobot 0.7의 형상 검사에서 거절됨. 정규화 통계는 8차원이므로 사본의 `config.json`·전처리 설정에서 `observation.state` shape만 8로 고친다. **이렇게 해도 LeRobot 0.7에서는 디코딩 단계에서 멈춘다**(모델이 `Action:` 대신 `Subtask:`를 냄). LeRobot 0.4.4 환경이 필요하다 |
+
+- 성공률이 0 %면 모델보다 설정(제어 모드·카메라 이름·행동 형식)을 먼저 의심한다.
+- `compile_model: true` 체크포인트(π0·π0.5)는 첫 에피소드 전에 CUDA graph를 캡처한다. **같은 GPU에서 다른 평가를 동시에 돌리면 캡처가 깨져 실패한다**(`cudaErrorStreamCaptureInvalidated`). 평가는 한 번에 하나씩.
 - 첫 실행은 LIBERO 설정 질문에 표준입력으로 답해야 한다(`< /dev/null` 또는 `n`). 자산은 `~/.cache/libero/assets`.
 - 체크포인트가 `compile_model: true`(max-autotune)라 프로세스마다 첫 에피소드 전 컴파일에 약 3.5분이 걸린다. 이후 에피소드당 5–10초.
 - CLOiD 과제도 같은 방식으로 시뮬레이터에 정책을 붙여 성공률을 잰다.
