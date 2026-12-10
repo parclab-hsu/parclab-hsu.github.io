@@ -4,7 +4,7 @@ description: 한성대학교 PARC Lab의 실로봇 데이터 수집, 검수, 증
 noindex: true
 ---
 
-[PARC Lab 프로젝트](../projects.md) / Robot Data Factory
+[PARC Lab 프로젝트](../projects.md) / [HSU RFM HUB](hsu-rfm-hub.md) / Robot Data Factory
 
 # Robot Data Factory
 

@@ -94,9 +94,9 @@ AI 지능, 결정론적 통신, 제어 아키텍처, 로봇 배포를 하나의 
     `EtherCAT` · `RTOS` · `C/C++` · `Linux`
 
 
--   [__:material-robot-industrial: Robot Data Factory 개발 현황__](projects/robot-data-factory-development.md)
+-   [__:material-robot-industrial: HSU RFM HUB__](projects/hsu-rfm-hub.md)
 
-    실로봇 작업 기록의 수집·품질 검수에서 LeRobot 학습 데이터셋과 모델 평가까지 이어지는 개발 흐름을 소개합니다.
+    제조 로봇 데이터팩토리의 연구 범위, 실로봇 데이터 수집·검수, 물리 기반 증강과 RFM 평가를 한곳에서 살펴봅니다.
 
     `MCAP` · `Foxglove` · `MDE` · `LeRobot`
 
