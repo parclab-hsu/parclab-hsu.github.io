@@ -698,6 +698,17 @@
 </li>
 
         <li class="md-nav__item">
+  <a href="#synthetic-check" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        합성 데이터 실행 결과
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
 
@@ -763,6 +774,31 @@
 <h2 id="_4">유효 실로봇 수집시간<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>시간 동기와 필수 메타데이터가 확인되고 QC를 통과한 실로봇 원격조작 수집 구간을 사용합니다. 준비·대기·정비 시간을 빼고, 복제된 원본은 한 번만 셉니다. 검토 집계에서는 같은 로봇 채널에서 겹친 구간은 한 번만 세고, 서로 다른 로봇 채널의 유효시간은 합산합니다.</p>
 <p>한 채널에서 0~40분과 30~50분의 기록이 겹치고, 그중 20~25분이 대기 구간이면 그 채널의 유효시간은 <strong>45분</strong>입니다. 다른 로봇 채널에서 20분을 확보했다면 예시 합계는 <strong>65 로봇 채널·분</strong>입니다.</p>
+<h2 id="synthetic-check">합성 데이터 실행 결과<a class="headerlink" href="#synthetic-check" title="Permanent link">&para;</a></h2>
+<p>준비된 합성 에피소드 묶음을 집계 도구에 입력해 아래 결과를 재현했습니다. 결과의 상태는 <strong>합성 데이터 · 검토용</strong>입니다.</p>
+<table>
+<thead>
+<tr>
+<th>검증 대상</th>
+<th>실행 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검수 건수</td>
+<td>생성 4건, 판정 완료 3건, 합격 2건. 완료율 75%, 판정 완료 기준 합격률 약 66.7%.</td>
+</tr>
+<tr>
+<td>모델 비교 집계</td>
+<td>기준 환경 2회 중 2회 성공. 미학습 조건은 3회 중 1회 성공, 1회 실패, 1회 판정 불가. 판정 가능한 2회 기준 성공률과 성능 유지율 모두 50%.</td>
+</tr>
+<tr>
+<td>유효 수집시간 집계</td>
+<td>원본 중복 및 제외 구간을 처리한 뒤 두 채널의 유효시간 70초와 20초를 합산. 총 90 로봇 채널·초.</td>
+</tr>
+</tbody>
+</table>
+<p>자동 시험 6건을 통과했습니다. 검수 분모, 중복 시험 기록, 판정 불가와 비교군 누락, 기준 성공률이 0인 경우, 동일 채널의 겹친 구간, 중복 원본의 불일치 처리 등을 확인했습니다. <strong>실로봇 MCAP의 시간 동기와 QC, 실제 모델 성능은 현장 시험에서 확인합니다.</strong></p>
 <h2 id="_5">결과를 다시 확인할 때<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>각 집계에는 평가 조건, 판정 기준 버전, 분자·분모 또는 유효 구간을 함께 남깁니다. 모델 평가 결과에서 모델 체크포인트와 LeRobot 데이터셋 버전을 확인하고, 데이터셋 버전에서 원본 에피소드와 검수 근거를 찾을 수 있도록 연결합니다. 공식 실적은 승인된 시험 계획과 집계 기준에 따릅니다.</p>
 <p><a class="md-button" href="../">개발 현황으로 돌아가기</a></p>
