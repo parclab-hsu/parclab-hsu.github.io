@@ -699,6 +699,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#libero-model-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        공개 체크포인트 4종 평가
+
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -984,6 +995,60 @@
 </tbody>
 </table>
 <p><strong>재예측 주기.</strong> 같은 π0.5 체크포인트로 설정별 400개 에피소드를 실행했습니다. 행동 50개마다 재예측했을 때 평균 성공률은 88.25%, 공개 평가 설정과 같이 10개마다 재예측했을 때는 96.75%였습니다. L5 평가에서도 재예측 주기, 초기 시드, 시행 수와 종료 조건을 기록합니다. <a href="https://huggingface.co/docs/lerobot/libero">LeRobot LIBERO 평가 설정</a></p>
+<h3 id="libero-model-comparison">공개 체크포인트 4종 평가<a class="headerlink" href="#libero-model-comparison" title="Permanent link">&para;</a></h3>
+<p>모델별로 Spatial·Object·Goal·Long에서 각각 100회, 총 400회를 실행했습니다. 아래 값은 로컬 평가 로그의 작업별 성공 건수를 합산한 결과입니다.</p>
+<table>
+<thead>
+<tr>
+<th>체크포인트</th>
+<th style="text-align: right;">Spatial</th>
+<th style="text-align: right;">Object</th>
+<th style="text-align: right;">Goal</th>
+<th style="text-align: right;">Long</th>
+<th style="text-align: right;">전체</th>
+<th>실행 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>π0.5</td>
+<td style="text-align: right;">99/100</td>
+<td style="text-align: right;">100/100</td>
+<td style="text-align: right;">93/100</td>
+<td style="text-align: right;">95/100</td>
+<td style="text-align: right;"><strong>387/400 (96.75%)</strong></td>
+<td>행동 10개마다 재예측</td>
+</tr>
+<tr>
+<td>X-VLA</td>
+<td style="text-align: right;">89/100</td>
+<td style="text-align: right;">100/100</td>
+<td style="text-align: right;">99/100</td>
+<td style="text-align: right;">91/100</td>
+<td style="text-align: right;"><strong>379/400 (94.75%)</strong></td>
+<td>절대 위치 제어</td>
+</tr>
+<tr>
+<td>SmolVLA</td>
+<td style="text-align: right;">76/100</td>
+<td style="text-align: right;">89/100</td>
+<td style="text-align: right;">87/100</td>
+<td style="text-align: right;">72/100</td>
+<td style="text-align: right;"><strong>324/400 (81.00%)</strong></td>
+<td>학습 시 카메라 키로 매핑</td>
+</tr>
+<tr>
+<td>π0</td>
+<td style="text-align: right;">71/100</td>
+<td style="text-align: right;">87/100</td>
+<td style="text-align: right;">81/100</td>
+<td style="text-align: right;">43/100</td>
+<td style="text-align: right;"><strong>282/400 (70.50%)</strong></td>
+<td>행동 10개마다 재예측</td>
+</tr>
+</tbody>
+</table>
+<p>같은 벤치마크에서 각 체크포인트의 입력·제어 조건을 적용했습니다. 결과는 해당 체크포인트와 설정의 조합에 해당합니다.</p>
 <h3 id="_3">재현 실행 영상<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>아래 영상은 RTX 5080으로 진행한 재현 평가에서 녹화한 에피소드입니다(시뮬레이터 카메라 360×360, 20 fps).</p>
 <p><strong>② 공개 평가 설정 — suite별 성공 에피소드.</strong> 왼쪽 위부터 Spatial · Object · Goal · Long. 에피소드가 끝나면 마지막 장면에 결과를 표시합니다.</p>
