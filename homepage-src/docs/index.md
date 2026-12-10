@@ -112,14 +112,19 @@ hide:
 
 <div class="parc-news" markdown>
 <div class="item" markdown>
+<span class="date">2026 · DEC</span>
+#### LG전자 Hand Project 완료
+10축 로봇 손 모터 드라이버 보드와 제어 펌웨어 개발을 완료하였습니다.
+</div>
+<div class="item" markdown>
+<span class="date">2026 · NOV</span>
+#### 현대자동차 L-Project 완료
+달 탐사 로버 12축 HILS 시스템 개발을 완료하였습니다.
+</div>
+<div class="item" markdown>
 <span class="date">2026 · SEP</span>
 #### Connecteve 의료·수술로봇 부품사 기술 미팅
 선전의 Revopoint·ZeroErr를 방문해 수술로봇용 3D Vision Sensor·Actuator 적용을 검토하였습니다.
-</div>
-<div class="item" markdown>
-<span class="date">2026 · APR</span>
-#### PARC Lab 출범
-한성대학교 미래모빌리티학과 PARC Lab이 출범하였습니다.
 </div>
 </div>
 
