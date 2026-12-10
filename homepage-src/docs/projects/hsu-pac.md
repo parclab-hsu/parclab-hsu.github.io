@@ -4,7 +4,7 @@ noindex: true
 
 # 한성대학교 Physical AI 교육·연구 플랫폼 (HSU-PAC)
 
-:material-circle-outline:{ style="color:#e0a800" } **구축 제안** · Hansung University Physical AI Computing Platform
+<span class="parc-status on">개발 중</span> · Hansung University Physical AI Computing Platform
 
 !!! abstract "프로젝트 한눈에 보기"
     HSU-PAC는 **30명 규모(6명 × 5개 조)**의 Physical AI 교육을 위해 학생 노트북, 교내 GPU

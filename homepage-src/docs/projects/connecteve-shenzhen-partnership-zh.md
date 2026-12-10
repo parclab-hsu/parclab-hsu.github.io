@@ -4,7 +4,7 @@ noindex: true
 
 # Connecteve 医疗及手术机器人核心部件技术合作
 
-:material-circle:{ style="color:#2e9e44" } **产学合作进行中** · 深圳合作伙伴会议 · 2026-09-01
+<span class="parc-status done">已完成</span> **产学合作** · 深圳合作伙伴会议 · 2026-09-01
 
 [:material-translate: 한국어 원문](connecteve-shenzhen-partnership.md){ .md-button }
 

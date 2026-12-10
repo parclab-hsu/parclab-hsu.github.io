@@ -4,7 +4,7 @@ noindex: true
 
 # Connecteve 의료·수술로봇 핵심부품 기술협력
 
-:material-circle:{ style="color:#2e9e44" } **산학협력 진행 중** · Shenzhen Partner Meeting · 2026-09-01
+<span class="parc-status done">완료</span> **산학협력** · Shenzhen Partner Meeting · 2026-09-01
 
 [:material-translate: 简体中文版](connecteve-shenzhen-partnership-zh.md){ .md-button }
 

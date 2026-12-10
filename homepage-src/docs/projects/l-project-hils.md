@@ -4,10 +4,10 @@ noindex: true
 
 # 현대자동차 L-Project — 달 탐사 로버 12축 HILS 시스템
 
-:material-circle:{ style="color:#2e9e44" } **진행중** · Hyundai Motor L-Project — Lunar Rover 12-Axis HILS Platform
+<span class="parc-status done">완료</span> · Hyundai Motor L-Project — Lunar Rover 12-Axis HILS Platform
 
 !!! abstract "프로젝트 한눈에 보기"
-    현대자동차 L-Project팀 과제로 개발 중인 **달 탐사 로버 구동계 HILS(Hardware-In-the-Loop
+    현대자동차 L-Project팀 과제로 개발한 **달 탐사 로버 구동계 HILS(Hardware-In-the-Loop
     Simulation) 시스템**입니다. 4륜 독립조향(4WS) + 액티브 서스펜션의 **12축 로버**를
     Navigation(NVIDIA Jetson) — HILS 보드(STM32H7, micro-ROS) — 시뮬레이션 PC(Isaac Sim)의
     3계층 폐루프로 검증합니다.

@@ -1,10 +1,18 @@
 ---
 noindex: true
+hide:
+  - navigation
 ---
 
-# 프로젝트 (Research Projects)
+# 프로젝트 (Projects)
 
-PARC Lab에서 진행 중인 정부과제, 산학협력, 자체 연구 프로젝트입니다. 각 프로젝트는 Physical AI와 실시간 제어의 실용적 적용을 목표로 합니다.
+PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트입니다.
+
+<div class="parc-legend" markdown>
+<span class="parc-status on">진행 중</span> 5건
+<span class="parc-status plan">계획 중</span> 2건
+<span class="parc-status done">완료</span> 5건
+</div>
 
 ---
 
@@ -12,87 +20,63 @@ PARC Lab에서 진행 중인 정부과제, 산학협력, 자체 연구 프로젝
 
 <div class="grid cards" markdown>
 
--   :material-circle:{ style="color:#2e9e44" } __진행중 · 달 탐사 로봇 디지털 트윈 및 HILS 플랫폼__
+-   <span class="parc-status on">진행 중</span> <span class="parc-kind">정부과제</span>
+
+    [__HSU RFM HUB · 제조 로봇 데이터팩토리__](projects/hsu-rfm-hub.md)
 
     ---
 
-    Isaac Sim + OmniLRS 기반 달 탐사 로버 디지털 트윈 플랫폼 개발. ROS2 통합, 강화학습(RL) 기반 자율주행 정책 학습, HILS 검증 환경 구축. KASA 연계 탐사 임무 MBSE/Digital Twin 연구 수행.
+    과제 선정 후 협약 준비와 연구를 함께 진행하고 있습니다. 한성대학교는 실환경–가상환경 연계형 데이터 증강을 담당합니다. 대표 제조 작업에서 실제 실패를 재현하고, 복구 에피소드를 증강해 로봇 파운데이션 모델(RFM)의 성능을 평가합니다.
 
-    `Isaac Sim` · `OmniLRS` · `ROS2` · `HILS` · `Reinforcement Learning` · `SysML` · `Jetson Orin`
+    `RFM` · `VLA` · `MCAP` · `LeRobot` · `Data Augmentation`
 
--   :material-circle:{ style="color:#2e9e44" } [__진행중 · 현대차 L-Project 달 로버 12축 HILS 시스템__](projects/l-project-hils.md)
+    [:octicons-arrow-right-24: RFM 허브](projects/hsu-rfm-hub.md) · [:octicons-arrow-right-24: 개발 현황](projects/robot-data-factory-development.md) · [:octicons-arrow-right-24: 연차별 연구 계획](projects/manufacturing-data-factory-rfm/roadmap.md) · [:octicons-arrow-right-24: 기술 상세](projects/manufacturing-data-factory-rfm/technical.md)
 
-    ---
+-   <span class="parc-status on">진행 중</span> <span class="parc-kind">자체 연구</span>
 
-    현대자동차 L-Project팀 과제 — 4륜 독립조향+액티브 서스펜션 12축 로버의 구동계 HILS. Navigation(Jetson)–HILS 보드(STM32H7 micro-ROS)–시뮬레이션 PC 3계층 폐루프, EPOS4 CANopen 에뮬레이터(12축 소프트웨어 프로토콜 시험 통과, 실물 검증 별도), 노드 헬스 모니터링.
-
-    `ROS2` · `micro-ROS` · `STM32H7` · `CANopen` · `4WS` · `EPOS4 Emulator` · `Isaac Sim`
-
-    [:octicons-arrow-right-24: 자세히 보기](projects/l-project-hils.md) · [:octicons-arrow-right-24: 중간 보고](projects/l-project-interim.md) · [:octicons-arrow-right-24: 로버 USD 설명](projects/l-project-usd-asset.md) · [:octicons-arrow-right-24: 지형 변형 엔진 분석](projects/l-project-deformation.md) · [:octicons-arrow-right-24: 차년도 과제 제안](projects/l-project-terramechanics.md) · [:octicons-arrow-right-24: 능동 서스펜션 강화학습](projects/l-project-active-suspension.md)
-
--   :material-circle:{ style="color:#2e9e44" } [__진행중 · Manufacturing Deformation Engine (MDE)__](projects/mde.md)
+    [__Manufacturing Deformation Engine (MDE)__](projects/mde.md)
 
     ---
 
-    로봇의 접촉으로 부품이 어떻게 변형되고 무엇을 남기는지를 계산하는 Isaac Sim 기반 엔진. 소재별 Material Profile, 교체형 Response Model, 부품별 누적 이력, 학습용 Ground Truth(접촉·변형·실패 이벤트) 자동 생성. Allegro Hand로 소재 5종 가압·종이컵 쥐기 시뮬레이션 실험, 실계측 보정 준비 중. 특허·논문 준비 중.
+    로봇의 접촉으로 부품이 어떻게 변형되고 무엇을 남기는지를 계산하는 Isaac Sim 기반 엔진. 소재별 Material Profile, 교체형 Response Model, 부품별 누적 이력, 학습용 Ground Truth(접촉·변형·실패 이벤트)를 자동 생성합니다. Allegro Hand로 소재 5종 가압·종이컵 쥐기 실험을 수행했으며 실계측 보정을 준비하고 있습니다.
 
-    `Isaac Sim` · `Allegro Hand` · `Deformation` · `Contact Mechanics` · `Digital Twin` · `Robot Learning Data`
+    `Isaac Sim` · `Allegro Hand` · `Deformation` · `Contact Mechanics` · `Robot Learning Data`
 
     [:octicons-arrow-right-24: 자세히 보기](projects/mde.md) · [:octicons-arrow-right-24: 실험 결과(영상·토크)](https://parclab-hsu.github.io/hsu-mde/)
 
--   :material-circle:{ style="color:#2e9e44" } [__산학협력 · Connecteve 의료·수술로봇 핵심부품 기술협력__](projects/connecteve-shenzhen-partnership.md)
+-   <span class="parc-status on">개발 중</span> <span class="parc-kind">교육 인프라</span>
+
+    [__한성대 Physical AI 교육 클러스터 (HSU-PAC)__](projects/hsu-pac.md)
 
     ---
 
-    Connecteve 의료·수술로봇에 적용할 3D Vision Sensor와 Robot Actuator의 기술 적합성을 검토하는 산학협력 프로젝트. Revopoint POP 3 Plus/POP 4의 광학 특성·대형 물체 스캔 정확도·의료기기 적용과 ZeroErr Actuator의 핵심 구성품·Aging Test·QDD 개발·장기공급을 함께 평가합니다.
+    30명 규모 Physical AI 실습을 위한 한성대 전용 GPU 클러스터. RTX PRO 6000 Blackwell 공유 학습 서버(MIG 분할), 조별 DGX Spark 5대, 10G 백본·NAS로 구성하고, Isaac Sim WebRTC 스트리밍과 JupyterHub로 학생 노트북에서 접속합니다. 대규모 학습 피크는 AWS로 확장하는 하이브리드 운영입니다.
 
-    `Surgical Robot` · `3D Scanner` · `Robot Actuator` · `OEM/ODM` · `Medical Robotics` · `Korea Localization`
+    `RTX PRO 6000` · `DGX Spark` · `Isaac Sim` · `JupyterHub` · `AWS Hybrid`
 
-    [:octicons-arrow-right-24: 미팅 아젠다 보기](projects/connecteve-shenzhen-partnership.md) · [:material-translate: 中文版](projects/connecteve-shenzhen-partnership-zh.md)
+    [:octicons-arrow-right-24: 자세히 보기](projects/hsu-pac.md)
 
--   :material-circle:{ style="color:#2e9e44" } [__진행중 · Mobile Manipulator (AMR + 매니퓰레이터)__](projects/mobile-manipulator.md)
+-   <span class="parc-status on">진행 중</span> <span class="parc-kind">자체 연구</span>
+
+    [__Mobile Manipulator (AMR + 매니퓰레이터)__](projects/mobile-manipulator.md)
 
     ---
 
-    자율주행 모바일 베이스 위에 FAIRINO FR16 협동로봇(가반 16kg, 리치 1034mm)을 올려 "이동 + 조작"을 하나의 작업으로 수행하는 플랫폼. Jetson Orin NX 단일 보드에서 Livox Mid-360 기반 FAST-LIO2 오도메트리, slam_toolbox 2D SLAM, Nav2(MPPI) 자율주행, 팔 제어를 기능별 컨테이너로 분리 구동. 전도 안전율 계산으로 베이스를 사이징하고, 주행 중 팔을 접는 순차 실행 정책 적용.
+    자율주행 모바일 베이스 위에 FAIRINO FR16 협동로봇(가반 16 kg, 리치 1,034 mm)을 올려 이동과 조작을 하나의 작업으로 수행하는 플랫폼. Jetson Orin NX에서 FAST-LIO2 오도메트리, slam_toolbox, Nav2(MPPI), 팔 제어를 기능별 컨테이너로 구동합니다. 전도 안전율 계산으로 베이스를 사이징했습니다.
 
-    `ROS2 Jazzy` · `Jetson Orin NX` · `FAIRINO FR16` · `Livox Mid-360` · `FAST-LIO2` · `slam_toolbox` · `Nav2 MPPI` · `MoveIt 2` · `Docker`
+    `ROS 2 Jazzy` · `Jetson Orin NX` · `FAIRINO FR16` · `Livox Mid-360` · `Nav2` · `MoveIt 2`
 
     [:octicons-arrow-right-24: 자세히 보기](projects/mobile-manipulator.md)
 
--   :material-circle:{ style="color:#2e9e44" } __진행중 · EtherCAT 기반 실시간 모션 제어 시스템__
+-   <span class="parc-status on">진행 중</span> <span class="parc-kind">자체 연구</span>
+
+    __EtherCAT 기반 실시간 모션 제어 시스템__
 
     ---
 
-    EtherCAT 마스터 기반 고속 실시간 제어 시스템 개발. 산업용 서보 드라이브 다축 동기화, DS402 프로파일 구현, 리눅스 RT 환경 최적화. 모빌리티 플랫폼 및 협동 로봇 적용.
+    EtherCAT 마스터 기반 고속 실시간 제어 시스템. 산업용 서보 드라이브 다축 동기화, DS402 프로파일 구현, Linux RT 환경 최적화를 수행하며 모빌리티 플랫폼과 협동로봇에 적용합니다.
 
-    `EtherCAT` · `SOEM` · `Linux RT` · `DS402` · `C/C++` · `ROS2`
-
--   :material-circle:{ style="color:#2e9e44" } __진행중 · 스마트 모빌리티 보조 시스템 (HSU Smart Cart)__
-
-    ---
-
-    이동약자를 위한 AI 기반 보행 보조 및 자율 모빌리티 시스템. 300kg 듀얼 500W 모터 플랫폼에 완전 어드미턴스 제어 구현. 로드셀 입력, 차동 구동 운동학, PySerial Arduino 통합.
-
-    `Admittance Control` · `Python` · `Arduino` · `Differential Drive` · `Load Cell` · `PySerial`
-
--   :material-circle:{ style="color:#2e9e44" } __진행중 · 착용형 보행 보조 로봇 임상 효과 검증__
-
-    ---
-
-    성북 시니어 복지관 노인 대상 착용형 보행 보조 로봇 임상 적용 연구. 10MWT 보행 능력 평가, 심리·사회적 수용도 조사, 정부 성과지표 보고서 작성.
-
-    `Wearable Robot` · `Clinical Study` · `10MWT` · `Data Analysis`
-
--   :material-circle:{ style="color:#2e9e44" } [__진행중 · 가전 도어 속도 측정 (ArUco)__](projects/door-motion-aruco.md)
-
-    ---
-
-    고정 카메라와 쌍 ArUco 마커로 회전 도어·슬라이드 서랍의 위치·속도 profile 을 30 fps 로 계측. 추가 보정 없이 알고리즘만으로 기존 코드 대비 반사 띠·어두움·저대비·모션 블러 조건 확보율 개선(반사 띠 0 → 59~100 %), 고속 위치 오차 2.32 → 0.31 mm, 처리 시간 3.1~3.7 → 2.2~2.5 ms. 결측으로 틀린 stroke 요약값은 표시해 걸러 냄. PC·Jetson Nano 급 CPU 대상 프레임 시간 예산.
-
-    `OpenCV` · `ArUco` · `Pose Estimation` · `Rolling Shutter` · `Jetson Nano`
-
-    [:octicons-arrow-right-24: 결과 보고 보기](projects/door-motion-aruco.md)
+    `EtherCAT` · `SOEM` · `Linux RT` · `DS402` · `C/C++` · `ROS 2`
 
 </div>
 
@@ -102,67 +86,93 @@ PARC Lab에서 진행 중인 정부과제, 산학협력, 자체 연구 프로젝
 
 <div class="grid cards" markdown>
 
--   :material-circle-outline:{ style="color:#e0a800" } [__계획 중 · HD로보틱스 적외선 광학 추적 기반 로봇 캘리브레이션__](projects/hd-robotics-ots-calibration.md)
+-   <span class="parc-status plan">계획 중</span> <span class="parc-kind">산학협력</span>
+
+    [__HD현대로보틱스 · 적외선 광학 추적 기반 로봇 캘리브레이션__](projects/hd-robotics-ots-calibration.md)
 
     ---
 
-    적외선 스테레오 카메라와 로봇 장착형 강체 마커로 로봇 말단의 3차원 위치·자세를 측정하고, 기존 보정 알고리즘과 연계하는 자동 캘리브레이션 시스템 개발 계획. OTS 하드웨어·추적 소프트웨어·로봇 인터페이스를 통합하고, 가려짐 대응과 자동 측정·보정·검증 절차를 확보합니다.
+    적외선 스테레오 카메라와 로봇 장착형 강체 마커로 로봇 말단의 3차원 위치·자세를 측정하고, 기존 보정 알고리즘과 연계하는 자동 캘리브레이션 시스템 개발 계획. 가려짐 대응과 자동 측정·보정·검증 절차를 확보합니다.
 
-    **개발 목표** — 절대 위치 오차 0.5 mm 이하 · 자세 회전 오차 0.1° 이하 · OTS 공간 분해능 0.05 mm 이하. 목표값이며 달성 실적을 의미하지 않습니다.
+    **개발 목표** — 절대 위치 오차 0.5 mm 이하 · 자세 회전 오차 0.1° 이하 · OTS 공간 분해능 0.05 mm 이하 (목표값이며 달성 실적이 아닙니다).
 
-    `Infrared Stereo Vision` · `Optical Tracking` · `Rigid Body Marker` · `Robot Calibration` · `In-Line Automation`
+    `Optical Tracking` · `Infrared Stereo Vision` · `Robot Calibration` · `In-Line Automation`
 
-    [:octicons-arrow-right-24: 연구개발 계획서 보기](projects/hd-robotics-ots-calibration.md) · [:material-book-open-page-variant-outline: 핵심 논문·기술 동향 분석](projects/hd-robotics-ots-literature.md) · [:material-chart-line: 개발 컨셉·세부 사양·시뮬레이션](projects/hd-robotics-ots-concept.md)
+    [:octicons-arrow-right-24: 연구개발 계획서](projects/hd-robotics-ots-calibration.md) · [:octicons-arrow-right-24: 핵심 논문·기술 동향](projects/hd-robotics-ots-literature.md) · [:octicons-arrow-right-24: 개발 컨셉·시뮬레이션](projects/hd-robotics-ots-concept.md)
 
--   :material-circle:{ style="color:#2e9e44" } [__HSU RFM HUB · 제조 로봇 데이터팩토리__](projects/hsu-rfm-hub.md)
+-   <span class="parc-status plan">계획 중</span> <span class="parc-kind">자체 연구</span>
 
-    ---
-
-    **과제 선정 · 협약 준비 및 진행 중.** 한성대학교는 실환경–가상환경 연계형 데이터 증강을 담당합니다. 대표 제조 작업에서 실제 실패를 재현하고, 복구 에피소드를 증강해 로봇 파운데이션 모델의 성능을 평가합니다.
-
-    [RFM 허브](projects/hsu-rfm-hub.md) · [개발 현황](projects/robot-data-factory-development.md) · [연차별 연구 계획](projects/manufacturing-data-factory-rfm/roadmap.md) · [기술 상세](projects/manufacturing-data-factory-rfm/technical.md)
-
--   :material-circle-outline:{ style="color:#e0a800" } __계획중 · Lean VLA 제조·물류 로봇 적용 연구__
+    __Physical AI 기반 협동로봇 품질 검사__
 
     ---
 
-    경량화 Vision-Language-Action 모델을 제조·물류 로봇에 적용. LoRA 기반 태스크 전환, Flow Matching Policy Head(π0), Grounding DINO + SAM + FoundationPose 인식 스택 통합.
+    협동로봇·F/T 센서·Vision을 활용한 가전제품 감촉 품질 자동 평가 시스템. 피크 힘·히스테리시스·DTW·CV% 등 햅틱 파라미터를 분석하고 ML로 분류합니다.
 
-    `VLA` · `LoRA` · `Diffusion Policy` · `Grounding DINO` · `SAM`
+    `Collaborative Robot` · `F/T Sensor` · `Haptics` · `ML` · `Quality Inspection`
 
--   :material-circle-outline:{ style="color:#e0a800" } __계획중 · 수술 로봇 정렬 유도 시스템 (Align-Metrics)__
+</div>
 
-    ---
+---
 
-    6축 IMU 기반 수술 중 정렬 유도 시스템 개발. HJC 추정(SCoRE/LM), LSTM 기반 자기장 없는 관절 각도 추정, 무릎 치환술 적용.
+## :material-check-decagram-outline: 완료 프로젝트
 
-    `IMU` · `LSTM` · `SCoRE` · `Surgical Robot` · `HJC Estimation`
+<div class="grid cards" markdown>
 
--   :material-circle-outline:{ style="color:#e0a800" } __계획중 · Physical AI 기반 협동 로봇 품질 검사__
+-   <span class="parc-status done">완료</span> <span class="parc-kind">산학협력</span>
 
-    ---
-
-    협동 로봇 + F/T 센서 + Vision을 활용한 가전제품 감촉 품질 자동 평가 시스템. 햅틱 피드백 파라미터 분석(피크 힘, 히스테리시스, DTW, CV%) 및 ML 분류.
-
-    `Collaborative Robot` · `F/T Sensor` · `ArUco` · `ML` · `Quality Inspection`
-
--   :material-circle-outline:{ style="color:#e0a800" } [__계획중 · 한성대 Physical AI 교육 클러스터 (HSU-PAC)__](projects/hsu-pac.md)
+    [__현대자동차 L-Project · 달 로버 12축 HILS 시스템__](projects/l-project-hils.md)
 
     ---
 
-    30명 규모 Physical AI 실습을 위한 한성대 전용 GPU 클러스터 구축. RTX PRO 6000 Blackwell 공유 학습 서버(MIG 분할) + 조별 전용 DGX Spark 5대(128GB, Isaac Sim/GR00T 공식 지원) + 10G 백본·NAS 구성. Isaac Sim WebRTC 스트리밍과 JupyterHub로 학생 노트북에서 접속하고, 대규모 학습 피크는 AWS 버스트로 처리하는 하이브리드 운영.
+    현대자동차 L-Project팀 과제. 4륜 독립조향·액티브 서스펜션 12축 로버의 구동계 HILS를 개발했습니다. Navigation(Jetson)–HILS 보드(STM32H7 micro-ROS)–시뮬레이션 PC(Isaac Sim) 3계층 폐루프, EPOS4 CANopen 에뮬레이터(12축 소프트웨어 프로토콜 시험), 노드 헬스 모니터링을 구축했습니다.
 
-    `RTX PRO 6000` · `DGX Spark ×5` · `Isaac Sim` · `GR00T` · `MIG` · `JupyterHub` · `10G Ethernet` · `AWS Hybrid`
+    `ROS 2` · `micro-ROS` · `STM32H7` · `CANopen` · `4WS` · `Isaac Sim`
 
-    [:octicons-arrow-right-24: 자세히 보기](projects/hsu-pac.md)
+    [:octicons-arrow-right-24: 자세히 보기](projects/l-project-hils.md) · [:octicons-arrow-right-24: 중간 보고](projects/l-project-interim.md) · [:octicons-arrow-right-24: 로버 USD 설명](projects/l-project-usd-asset.md) · [:octicons-arrow-right-24: 지형 변형 엔진 분석](projects/l-project-deformation.md) · [:octicons-arrow-right-24: 차년도 과제 제안](projects/l-project-terramechanics.md) · [:octicons-arrow-right-24: 능동 서스펜션 강화학습](projects/l-project-active-suspension.md)
 
--   :material-circle-outline:{ style="color:#e0a800" } __계획중 · AI 기반 대학 교육 인프라 구축__
+-   <span class="parc-status done">완료</span> <span class="parc-kind">산학협력</span>
+
+    [__Connecteve · 의료·수술로봇 핵심부품 기술협력__](projects/connecteve-shenzhen-partnership.md)
 
     ---
 
-    AI-LMS, HSU AI-Hub, AI Scholar(소크라테스식 에이전트) 등 대학 AI 기본교육 인프라 개발. 데이터 거버넌스(Data Owner, RBAC) 프레임워크 적용.
+    Connecteve 정형외과 수술로봇에 적용할 3D Vision Sensor와 Robot Actuator의 기술 적합성을 검토했습니다. Revopoint POP 3 Plus/POP 4의 광학 특성·대형 물체 스캔 정확도와 ZeroErr Actuator의 핵심 구성품·Aging Test·QDD 개발·장기공급 조건을 평가했습니다.
 
-    `AI Education` · `LMS` · `LLM Agent` · `RBAC` · `Data Governance`
+    `Surgical Robot` · `3D Scanner` · `Robot Actuator` · `OEM/ODM` · `Medical Robotics`
+
+    [:octicons-arrow-right-24: 미팅 아젠다](projects/connecteve-shenzhen-partnership.md) · [:material-translate: 中文版](projects/connecteve-shenzhen-partnership-zh.md)
+
+-   <span class="parc-status done">완료</span> <span class="parc-kind">산업체 수탁</span>
+
+    [__가전 도어 속도 측정 (ArUco)__](projects/door-motion-aruco.md)
+
+    ---
+
+    고정 카메라와 쌍 ArUco 마커로 회전 도어·슬라이드 서랍의 위치·속도 profile을 30 fps로 계측했습니다. 기존 코드 대비 반사 띠 조건 확보율 0 → 59~100 %, 고속 위치 오차 2.32 → 0.31 mm, 처리 시간 3.1~3.7 → 2.2~2.5 ms로 개선했습니다.
+
+    `OpenCV` · `ArUco` · `Pose Estimation` · `Rolling Shutter` · `Jetson Nano`
+
+    [:octicons-arrow-right-24: 결과 보고](projects/door-motion-aruco.md)
+
+-   <span class="parc-status done">완료</span> <span class="parc-kind">자체 연구</span>
+
+    __스마트 모빌리티 보조 시스템 (HSU Smart Cart)__
+
+    ---
+
+    이동약자를 위한 보행 보조 모빌리티 시스템. 300 kg급 듀얼 500 W 모터 플랫폼에 로드셀 입력 기반 어드미턴스 제어와 차동 구동 운동학을 구현했습니다.
+
+    `Admittance Control` · `Differential Drive` · `Load Cell` · `Python` · `Arduino`
+
+-   <span class="parc-status done">완료</span> <span class="parc-kind">임상 연구</span>
+
+    __착용형 보행 보조 로봇 임상 효과 검증__
+
+    ---
+
+    성북 시니어 복지관 노인 대상 착용형 보행 보조 로봇 적용 연구. 10MWT 보행 능력 평가와 심리·사회적 수용도 조사를 수행하고 성과지표 보고서를 작성했습니다.
+
+    `Wearable Robot` · `Clinical Study` · `10MWT` · `Data Analysis`
 
 </div>
 
@@ -170,26 +180,38 @@ PARC Lab에서 진행 중인 정부과제, 산학협력, 자체 연구 프로젝
 
 ## :material-handshake-outline: 산학연 협력
 
-PARC Lab은 정부 기관, 기업 파트너, 연구 기관과의 협력을 통해 연구 성과의 실용화를 추구합니다.
-
 <div class="grid cards" markdown>
 
--   :material-rocket-launch:{ .lg .middle } __KASA (한국항공우주청)__
+-   :material-car-connected:{ .lg .middle } __현대자동차 (Hyundai Motor Company)__
 
     ---
 
-    달 탐사 임무 MBSE/Digital Twin 연구. OmniLRS 시뮬레이션 및 HILS-RL 통합 플랫폼 개발.
+    L-Project팀과 달 탐사 로버 12축 구동계 HILS 시스템을 공동 개발했습니다. 3계층 폐루프 검증 환경, EPOS4 CANopen 에뮬레이터, 지형 변형·능동 서스펜션 강화학습 분석을 수행했고, 차년도 테라메카닉스 과제를 제안했습니다.
 
--   :material-factory:{ .lg .middle } __현대자동차 (Hyundai Motor)__
+    <span class="parc-status done">완료</span> [L-Project 12축 HILS](projects/l-project-hils.md)
 
-    ---
-
-    2026 미래기술챌린지 Isaac Sim/ROS2 기반 달 탐사 로버 HILS-RL 디지털 트윈 플랫폼 제안. [L-Project 12축 HILS 시스템](projects/l-project-hils.md) 개발 진행 중.
-
--   :material-cellphone:{ .lg .middle } __LG Electronics__
+-   :material-robot-industrial:{ .lg .middle } __HD현대로보틱스 (HD Hyundai Robotics)__
 
     ---
 
-    Lean VLA 경량화 VLA 모델 제조·물류 로봇 적용 RFP. π0 Flow Matching Policy Head 연구.
+    산업용 로봇의 위치·자세 정밀도 향상을 위한 적외선 광학 추적(OTS) 기반 자동 캘리브레이션 공동 연구를 계획하고 있습니다. 연구개발 계획서, 핵심 논문·기술 동향 분석, 개발 컨셉·설계 시뮬레이션을 공개했습니다.
+
+    <span class="parc-status plan">계획 중</span> [OTS 로봇 캘리브레이션](projects/hd-robotics-ots-calibration.md)
+
+-   :material-medical-bag:{ .lg .middle } __Connecteve__
+
+    ---
+
+    AI 기반 정형외과 수술로봇 기업. PARC Lab은 기술 자문으로 수술로봇 핵심부품(3D Vision Sensor·Robot Actuator)의 적합성과 실현 가능성을 검토하고, 선전 부품사(Revopoint·ZeroErr) 기술 미팅(2026-09-01)을 지원했습니다.
+
+    <span class="parc-status done">완료</span> [의료·수술로봇 기술협력](projects/connecteve-shenzhen-partnership.md)
+
+-   :material-factory:{ .lg .middle } __제조 로봇 데이터팩토리 정부과제__
+
+    ---
+
+    제조 로봇 파운데이션 모델 국책과제 컨소시엄에 참여해 실환경–가상환경 연계형 데이터 증강과 RFM 평가를 담당합니다.
+
+    <span class="parc-status on">진행 중</span> [HSU RFM HUB](projects/hsu-rfm-hub.md)
 
 </div>

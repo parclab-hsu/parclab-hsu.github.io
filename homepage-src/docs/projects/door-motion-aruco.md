@@ -4,7 +4,7 @@ noindex: true
 
 # 가전 도어 속도 측정 — ArUco marker 기반 profile 계측
 
-:material-circle:{ style="color:#2e9e44" } **진행 중** · 산업체 수탁 과제
+<span class="parc-status done">완료</span> · 산업체 수탁 과제
 
 !!! abstract "문서 정보"
     고정 camera 하나와 도어에 붙인 **쌍 ArUco marker** 로 도어의 위치·속도·가속도 profile 을
