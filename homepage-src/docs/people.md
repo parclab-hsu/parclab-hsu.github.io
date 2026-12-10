@@ -53,6 +53,15 @@
 
 </div>
 
+### 학부 연구생 혜택
+
+- **연구실 티 제공** — PARC Lab 연구실 단체복(티셔츠)을 제공합니다.
+
+<figure markdown>
+  ![PARC Lab 연구실 단체복 디자인 — 후드, 집업 후드, 메쉬 티셔츠, 메쉬 폴로, 한성대학교 소매 패치](assets/parc-lab-tee.jpg){ loading=lazy }
+  <figcaption>PARC Lab 연구실 단체복 디자인</figcaption>
+</figure>
+
 ---
 
 ## 졸업생 (Alumni)
