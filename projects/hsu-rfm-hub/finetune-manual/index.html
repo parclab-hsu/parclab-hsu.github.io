@@ -1,0 +1,1427 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="공개 로봇 파운데이션 모델(SmolVLA·X-VLA·π0·π0.5·π0-FAST·GR00T N1.7·WALL-OSS)의 구조·장단점과 16 GB GPU fine-tune 레시피">
+      
+      
+        <meta name="author" content="KyungBok Lee">
+      
+      
+        <link rel="canonical" href="https://parclab-hsu.github.io/projects/hsu-rfm-hub/finetune-manual/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>RFM fine-tune 매뉴얼 - PARC Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rfm-fine-tune" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../../.." title="PARC Lab" class="md-header__button md-logo" aria-label="PARC Lab" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PARC Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RFM fine-tune 매뉴얼
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="다크 모드로"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="라이트 모드로"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/parclab-hsu/parclab-hsu.github.io" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    parclab-hsu.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  홈
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../research/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  연구분야
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  프로젝트
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../people/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  구성원
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../publications/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  논문·성과
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../courses/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  강의
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../news/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  소식
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../contact/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  연락처
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="PARC Lab" class="md-nav__button md-logo" aria-label="PARC Lab" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    PARC Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/parclab-hsu/parclab-hsu.github.io" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    parclab-hsu.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연구분야
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    구성원
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    논문·성과
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../courses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    강의
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../news/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    소식
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연락처
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 공통 구조
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 모델별 정리
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 모델별 정리">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-smolvla-045b-apache-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 SmolVLA (0.45B, Apache-2.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-x-vla-09b-apache-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 X-VLA (0.9B, Apache-2.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-0-33b-gemma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 π0 (3.3B, Gemma 약관 — 상용 가능)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-05-41b-paligemma-3b-03b-gemma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 π0.5 (4.1B 측정값: PaliGemma 3B + 전문가 0.3B 등, Gemma 약관 — 상용 가능)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-0-fast-29b-gemma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 π0-FAST (2.9B, Gemma 약관 — 상용 가능)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-gr00t-n17-3b-nvidia-open-model-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 GR00T N1.7 (3B, NVIDIA Open Model License — 상용 가능)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-wall-oss-05-4b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 WALL-OSS 0.5 (4B, 라이선스 미표기)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-16-gb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 16 GB에서 실행 불가
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fine-tune" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. fine-tune 절차
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. fine-tune 절차">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 순서
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-lora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 LoRA를 병합해야 하는 이유
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 레시피 고르기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 문제 해결
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 다음 갱신
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM fine-tune 매뉴얼</p>
+<h1 id="rfm-fine-tune">RFM 모델별 아키텍처·장단점·fine-tune 매뉴얼<a class="headerlink" href="#rfm-fine-tune" title="Permanent link">&para;</a></h1>
+<p><strong>기준: LeRobot 0.7.0, RTX 5080 16 GB, 2026-12-10 실측.</strong> 진행 중인 측정이 끝나면 갱신합니다. 실측 진행 상황은 <a href="../progress/">RFM 실측 진행 현황</a>에 있습니다.</p>
+<div class="admonition warning">
+<p class="admonition-title">먼저 읽을 것</p>
+<p>이 문서의 행동 오차는 합성 SO-101 데이터(다음 행동 ≈ 현재 상태)에서 잰 값입니다. 현재 상태를 그대로 내는 기준선이 0.013으로,
+지금까지 fine-tune한 모든 모델보다 낫습니다. 표의 오차는 <strong>레시피가 학습되는지와 자원 사용</strong>을 보여 줄 뿐 모델 성능 순위가 아닙니다.
+모델 선택은 실측 셀 데이터와 시뮬레이터 성공률로 합니다. 공개 벤치마크 수치는 각 제작사 보고값입니다.</p>
+</div>
+<h2 id="1">1. 공통 구조<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>조작 VLA는 거의 모두 <strong>시각·언어 백본(VLM)</strong> 과 <strong>행동 생성기</strong> 두 부분으로 되어 있다. 모델의 차이는 주로 행동 생성기를 어떻게 만들었는지에서 나온다.</p>
+<table>
+<thead>
+<tr>
+<th>행동 생성 방식</th>
+<th>모델</th>
+<th>원리</th>
+<th>장점</th>
+<th>단점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flow matching + 행동 전문가</td>
+<td>π0, π0.5, SmolVLA</td>
+<td>VLM 옆에 작은 트랜스포머(행동 전문가)를 두고, 잡음에서 행동 묶음(chunk)으로 가는 흐름을 10단계로 적분</td>
+<td>연속 행동이 매끄럽고 빠름(고정 10단계)</td>
+<td>전문가 크기가 작으면 표현력이 제한됨</td>
+</tr>
+<tr>
+<td>Flow matching + DiT 행동 헤드</td>
+<td>GR00T N1.7</td>
+<td>VLM 중간층 특징을 조건으로 받는 Diffusion Transformer(32블록)가 행동 묶음을 생성</td>
+<td>헤드가 커서 표현력이 크고, 로봇별 인코더·디코더를 따로 둠</td>
+<td>헤드 자체가 커서 학습 메모리가 큼</td>
+</tr>
+<tr>
+<td>Flow matching + soft prompt</td>
+<td>X-VLA</td>
+<td>로봇(도메인)마다 학습되는 soft prompt를 정책 트랜스포머에 넣어 여러 로봇을 한 모델로 다룸</td>
+<td>0.9B로 작고 빠름, 다중 로봇 적응이 쉬움</td>
+<td>행동 공간이 고정(20차원) — 우리 6자유도는 잘라 씀</td>
+</tr>
+<tr>
+<td>자기회귀 행동 토큰(FAST)</td>
+<td>π0-FAST</td>
+<td>행동 묶음을 DCT로 압축한 뒤 BPE 토큰으로 바꿔 언어모델이 한 토큰씩 생성</td>
+<td>별도 행동 헤드 없이 VLM 하나로 학습, 고주파 동작 표현</td>
+<td>토큰을 하나씩 생성해 추론이 가장 느림, 정규화 범위에 민감</td>
+</tr>
+<tr>
+<td>텍스트 + 행동 동시 생성</td>
+<td>WALL-OSS 0.5</td>
+<td>Qwen2.5-VL 기반, 하위 작업 텍스트와 flow 행동을 함께 출력</td>
+<td>작업 중 질의·하위 작업 재지시 가능</td>
+<td>4B로 무겁고 느림(386 ms), 라이선스 미표기</td>
+</tr>
+</tbody>
+</table>
+<p>공통 입력 처리:
+- <strong>상태·행동 차원 맞춤.</strong> π 계열은 최대 32차원, GR00T는 132차원, X-VLA는 20차원, WALL-OSS는 26차원으로 고정돼 있다. 우리 6자유도는 0으로 채워(zero-pad) 넣고 출력은 앞 6차원만 쓴다. LeRobot 전처리기가 채우고, 우리는 학습 전에 차원·카메라 호환성을 자동 판정한다.
+- <strong>카메라 이름 맞춤.</strong> 모델마다 기대하는 카메라 키가 다르다(π: <code>base_0_rgb</code>·<code>left_wrist_0_rgb</code>, X-VLA: <code>image</code>·<code>image2</code>, SmolVLA: <code>camera1</code>·<code>camera2</code>). LeRobot의 <code>--rename_map</code>으로 데이터셋 카메라 이름을 모델 이름으로 바꿔 넣는다.
+- <strong>행동 묶음(chunk).</strong> 한 번 추론에 여러 스텝을 낸다(π 50, GR00T 40, WALL-OSS 32, X-VLA 30). 지연은 묶음 하나를 만드는 시간이다.</p>
+<hr />
+<h2 id="2">2. 모델별 정리<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h3 id="21-smolvla-045b-apache-20">2.1 SmolVLA (0.45B, Apache-2.0)<a class="headerlink" href="#21-smolvla-045b-apache-20" title="Permanent link">&para;</a></h3>
+<p><strong>아키텍처.</strong> SmolVLM2-500M의 앞 16층만 쓰는 VLM + 폭 0.75배의 flow matching 행동 전문가. 전문가는 VLM 특징에 cross-attention을 하고 2층마다 self-attention을 섞는다. 행동 묶음 50, 적분 10단계. 기본 설정이 비전 인코더 동결·전문가만 학습이다.</p>
+<table>
+<thead>
+<tr>
+<th>장점</th>
+<th>단점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가장 가볍다(추론 0.9 GB, 학습 3.8 GB, 11 step/s)</td>
+<td>용량이 작아 복잡한 작업·다중 로봇 일반화가 약함(LIBERO 87.3, 공개 보고)</td>
+</tr>
+<tr>
+<td>SO-100/101 커뮤니티 데이터로 사전학습돼 우리 로봇과 가깝다</td>
+<td>큰 모델 대비 언어 지시 이해가 약함</td>
+</tr>
+<tr>
+<td>Apache-2.0, 상용 제약 없음</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>16 GB 레시피:</strong> LeRobot 기본 그대로(비전 동결, 전문가 학습). LoRA 불필요.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>lerobot-train<span class="w"> </span>--dataset.repo_id<span class="o">=</span>&lt;데이터셋&gt;<span class="w"> </span>--policy.push_to_hub<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--steps<span class="o">=</span><span class="m">1000</span><span class="w"> </span>--batch_size<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--policy.path<span class="o">=</span>lerobot/smolvla_base<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>--rename_map<span class="o">=</span><span class="s1">'{"observation.images.front":"observation.images.camera1","observation.images.wrist":"observation.images.camera2"}'</span>
+</code></pre></div>
+<p>실측(1,000 step): 학습 100M/450M, 3.8 GB, 11.0 step/s. 평가 오차 0.066 → 0.032, 추론 81 ms.</p>
+<p><strong>용도:</strong> 파이프라인 시험, 빠른 반복 실험, 저사양 배포 기준선.</p>
+<h3 id="22-x-vla-09b-apache-20">2.2 X-VLA (0.9B, Apache-2.0)<a class="headerlink" href="#22-x-vla-09b-apache-20" title="Permanent link">&para;</a></h3>
+<p><strong>아키텍처.</strong> Florence-2 계열 비전·언어 인코더 + 폭 1,024·16헤드 정책 트랜스포머(flow matching, 10단계). 로봇·데이터셋(도메인, 최대 30개)마다 soft prompt를 두어 한 모델이 여러 로봇을 다룬다. 행동 묶음 30, 상태·행동 20차원, 카메라 최대 3대.</p>
+<table>
+<thead>
+<tr>
+<th>장점</th>
+<th>단점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작고 빠르다(추론 47 ms, 1.8 GB)</td>
+<td>출력 20차원을 우리 6차원으로 잘라 쓴다</td>
+</tr>
+<tr>
+<td>공개 보고 성능이 높다(LIBERO 98.1, Simpler WidowX 95.8)</td>
+<td>full fine-tune(879M)은 fp32 AdamW 상태만 14 GB라 16 GB에서 OOM</td>
+</tr>
+<tr>
+<td>soft prompt로 새 로봇 적응 구조가 명확</td>
+<td>zero-shot 오차가 커서(0.37) 새 로봇에는 학습이 필수</td>
+</tr>
+</tbody>
+</table>
+<p><strong>16 GB 레시피:</strong> VLM 비전·언어 인코더 동결, 정책 트랜스포머·soft prompt 학습(311M).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>lerobot-train<span class="w"> </span>--dataset.repo_id<span class="o">=</span>&lt;데이터셋&gt;<span class="w"> </span>--policy.push_to_hub<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--steps<span class="o">=</span><span class="m">1000</span><span class="w"> </span>--batch_size<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--policy.path<span class="o">=</span>lerobot/xvla-base<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>--rename_map<span class="o">=</span><span class="s1">'{"observation.images.front":"observation.images.image","observation.images.wrist":"observation.images.image2"}'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>--policy.freeze_vision_encoder<span class="o">=</span><span class="nb">true</span><span class="w"> </span>--policy.freeze_language_encoder<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>실측: 11.2 GB, 4.0 step/s. 평가 오차 0.372 → 0.083, 추론 45 ms.</p>
+<p><strong>용도:</strong> 작은 모델로 여러 로봇을 함께 다룰 때, 지연이 중요한 배포.</p>
+<h3 id="23-0-33b-gemma">2.3 π0 (3.3B, Gemma 약관 — 상용 가능)<a class="headerlink" href="#23-0-33b-gemma" title="Permanent link">&para;</a></h3>
+<p><strong>아키텍처.</strong> PaliGemma(SigLIP 비전 + Gemma 2B 언어) + Gemma 300M 행동 전문가. 두 트랜스포머가 층마다 attention을 공유(혼합 전문가 구조)하고 전문가가 flow matching으로 행동 묶음 50을 생성(10단계). 카메라 3슬롯(224×224), 상태·행동 32차원.</p>
+<table>
+<thead>
+<tr>
+<th>장점</th>
+<th>단점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다중 로봇 대규모 사전학습, flow matching VLA의 표준</td>
+<td>3.3B — 16 GB에서 full fine-tune 불가</td>
+</tr>
+<tr>
+<td>LeRobot에서 바로 실행</td>
+<td>Gemma 토크나이저가 게이트(라이선스 동의·토큰 필요)</td>
+</tr>
+<tr>
+<td></td>
+<td>같은 계열 π0.5가 대부분 벤치마크에서 우위</td>
+</tr>
+</tbody>
+</table>
+<p><strong>16 GB 레시피:</strong> π0.5와 같은 LoRA 레시피를 그대로 쓴다(2.4 참고, 모듈 이름 동일). 아직 실측하지 않았다.</p>
+<p><strong>용도:</strong> π0.5와의 비교 기준. 새 과제는 π0.5를 우선한다.</p>
+<h3 id="24-05-41b-paligemma-3b-03b-gemma">2.4 π0.5 (4.1B 측정값: PaliGemma 3B + 전문가 0.3B 등, Gemma 약관 — 상용 가능)<a class="headerlink" href="#24-05-41b-paligemma-3b-03b-gemma" title="Permanent link">&para;</a></h3>
+<p><strong>아키텍처.</strong> π0와 같은 PaliGemma(Gemma 2B) + Gemma 300M 행동 전문가 구조. 차이는 상태를 이산 토큰으로 언어 쪽에 넣고, 시간 조건을 전문가의 정규화층(adaRMS)에 넣으며, 더 넓은 데이터로 사전학습해 open-world 일반화를 높인 점이다. 행동 묶음 50, 10단계.</p>
+<table>
+<thead>
+<tr>
+<th>장점</th>
+<th>단점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상용 가능한 모델 중 강건성 최상위(LIBERO-Plus 86.5, 공개 보고)</td>
+<td>LeRobot 기본 LoRA로는 1,000 step에 수렴하지 않음(아래)</td>
+</tr>
+<tr>
+<td>16 GB에서 LoRA 학습 13.2 GB, 추론 8.9 GB로 여유</td>
+<td>원본 가중치 fp32 14 GB — bf16으로 적재해야 함</td>
+</tr>
+<tr>
+<td>우리 시험에서 가장 낮은 오차(0.021)</td>
+<td>학습이 느림(0.57 step/s, 1,000 step 30분)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>16 GB 레시피(권장): 행동 전문가 전체 LoRA.</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>lerobot-train<span class="w"> </span>--dataset.repo_id<span class="o">=</span>&lt;데이터셋&gt;<span class="w"> </span>--policy.push_to_hub<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--steps<span class="o">=</span><span class="m">1000</span><span class="w"> </span>--batch_size<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>--policy.path<span class="o">=</span>lerobot/pi05_base<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>--rename_map<span class="o">=</span><span class="s1">'{"observation.images.front":"observation.images.base_0_rgb","observation.images.wrist":"observation.images.left_wrist_0_rgb"}'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span>--peft.method_type<span class="o">=</span>LORA<span class="w"> </span>--peft.r<span class="o">=</span><span class="m">32</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span>--policy.dtype<span class="o">=</span>bfloat16<span class="w"> </span>--policy.gradient_checkpointing<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span>--policy.optimizer_lr<span class="o">=</span>1e-4<span class="w"> </span>--policy.scheduler_decay_lr<span class="o">=</span>1e-5<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="s1">'--peft.target_modules=(.*\.gemma_expert\..*\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)|model\.(action_in_proj|action_out_proj|time_mlp_in|time_mlp_out))'</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>설정</th>
+<th>학습 파라미터</th>
+<th>loss</th>
+<th>평가 오차</th>
+<th>학습 메모리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LeRobot 기본 LoRA(r=16, 전문가 q/v만, lr 2.5e-5)</td>
+<td>1.35M</td>
+<td>0.452 → 0.182</td>
+<td>0.391 → 0.201</td>
+<td>13.0 GB</td>
+</tr>
+<tr>
+<td><strong>권장(r=32, 전문가 attn·mlp 전체, lr 1e-4)</strong></td>
+<td>14.1M</td>
+<td>0.444 → 0.012</td>
+<td>0.391 → <strong>0.021</strong></td>
+<td>13.2 GB</td>
+</tr>
+</tbody>
+</table>
+<p>기본 설정이 안 되는 이유: 학습 대상이 너무 작고, 기본 스케줄(warmup 1,000 step, 최대 2.5e-5)이 짧은 학습에서는 warmup도 끝나지 않는다.</p>
+<p><strong>용도:</strong> 상용 산출물의 1순위 정책 모델.</p>
+<h3 id="25-0-fast-29b-gemma">2.5 π0-FAST (2.9B, Gemma 약관 — 상용 가능)<a class="headerlink" href="#25-0-fast-29b-gemma" title="Permanent link">&para;</a></h3>
+<p><strong>아키텍처.</strong> PaliGemma(Gemma 2B) 하나만 쓴다. 행동 묶음(50스텝)을 DCT로 주파수 계수로 바꾸고 BPE로 압축한 <strong>FAST 행동 토큰</strong>을 언어모델이 자기회귀로 생성한다. 상태도 [-1, 1] 범위를 256 bin으로 나눈 토큰으로 넣는다. 별도 행동 전문가가 없다.</p>
+<table>
+<thead>
+<tr>
+<th>장점</th>
+<th>단점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구조가 단순(VLM 하나), 언어모델 학습 기법을 그대로 씀</td>
+<td>토큰을 하나씩 생성해 추론이 가장 느림(298 ms)</td>
+</tr>
+<tr>
+<td>고주파·정밀 동작 표현에 유리하다고 보고됨</td>
+<td><strong>base 체크포인트는 zero-shot 측정 불가</strong>(base가 내는 토큰 형식이 LeRobot 디코더가 기대하는 형식과 다름)</td>
+</tr>
+<tr>
+<td></td>
+<td>상태·행동이 [-1, 1]을 벗어나면 bin이 깨짐 — 정규화를 바꿔야 함</td>
+</tr>
+<tr>
+<td></td>
+<td>16 GB에서 학습 피크 15.1 GB로 한계에 가깝고 가장 느림(0.37 step/s)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>16 GB 레시피:</strong> 언어모델 전체 LoRA + <strong>MIN_MAX 정규화</strong>(필수).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>lerobot-train<span class="w"> </span>--dataset.repo_id<span class="o">=</span>&lt;데이터셋&gt;<span class="w"> </span>--policy.push_to_hub<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--steps<span class="o">=</span><span class="m">1000</span><span class="w"> </span>--batch_size<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>--policy.path<span class="o">=</span>lerobot/pi0fast-base<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--rename_map<span class="o">=</span><span class="s1">'{"observation.images.front":"observation.images.base_0_rgb","observation.images.wrist":"observation.images.left_wrist_0_rgb"}'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>--peft.method_type<span class="o">=</span>LORA<span class="w"> </span>--peft.r<span class="o">=</span><span class="m">32</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span>--policy.dtype<span class="o">=</span>bfloat16<span class="w"> </span>--policy.gradient_checkpointing<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span>--policy.optimizer_lr<span class="o">=</span>1e-4<span class="w"> </span>--policy.scheduler_decay_lr<span class="o">=</span>1e-5<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="s1">'--policy.normalization_mapping={"VISUAL":"IDENTITY","STATE":"MIN_MAX","ACTION":"MIN_MAX"}'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="s1">'--peft.target_modules=.*language_model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)'</span>
+</code></pre></div>
+<p>실측(1,000 step): 39.2M/3,489M, loss 11.4 → 1.40(토큰 cross-entropy), 디코딩 오류 0회, 평가 오차 0.129, 추론 298 ms·7.5 GB. loss가 끝까지 내려가는 중이었다 — 3,000 step 결과는 측정 중(갱신 예정).</p>
+<p><strong>용도:</strong> 정밀·고주파 동작 비교군. 지연 요구가 낮은 작업.</p>
+<h3 id="26-gr00t-n17-3b-nvidia-open-model-license">2.6 GR00T N1.7 (3B, NVIDIA Open Model License — 상용 가능)<a class="headerlink" href="#26-gr00t-n17-3b-nvidia-open-model-license" title="Permanent link">&para;</a></h3>
+<p><strong>아키텍처.</strong> Cosmos-Reason2-2B VLM(16번째 층 특징 사용) + <strong>DiT 행동 헤드</strong>(32블록, 32헤드×48, adaptive norm, self/cross-attention 교차) flow matching. 로봇(embodiment)마다 state encoder·action encoder·action decoder를 따로 두고(최대 32종), 상태·행동은 132차원, 행동 묶음 40. 체크포인트는 비전 1.52B가 fp32, 나머지 1.62B가 bf16인 혼합 정밀도다.</p>
+<table>
+<thead>
+<tr>
+<th>장점</th>
+<th>단점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>휴머노이드·양팔 cross-embodiment, Isaac Sim·Cosmos 생태계 연계</td>
+<td>새 로봇(<code>new_embodiment</code>)의 인코더·디코더는 사전학습되지 않음 — zero-shot 무의미</td>
+</tr>
+<tr>
+<td>추론이 빠름(76 ms, 9.4 GB)</td>
+<td>LeRobot 기본 학습(projector·DiT·vlln 1.62B)은 16 GB에서 OOM</td>
+</tr>
+<tr>
+<td>LeRobot 0.7 내장 <code>groot</code> 정책으로 원본 체크포인트 실행</td>
+<td>백본 Cosmos-Reason2-2B가 게이트(약관 동의)</td>
+</tr>
+<tr>
+<td></td>
+<td>원본 <code>embodiment_id.json</code>에 <code>new_embodiment</code>가 없어 LeRobot이 경고 없이 id 0으로 바꿈 — 학습·평가 모두 id 10으로 고정해야 함</td>
+</tr>
+</tbody>
+</table>
+<p><strong>16 GB 레시피:</strong> DiT LoRA + 로봇별 인코더·디코더 전체 학습, bf16 유지. LeRobot은 <code>--policy.path</code> 없이 PEFT를 허용하지 않으므로, 원본 <code>nvidia/GR00T-N1.7-3B</code>를 <code>groot</code> 정책(<code>base_model_path</code>, <code>embodiment_tag=new_embodiment</code>)으로 적재해 <code>save_pretrained</code>로 LeRobot 체크포인트를 먼저 만든다. 이때 저장된 config의 device·dtype이 cpu·float32로 남지 않게 cuda·bfloat16으로 고친다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lerobot-train<span class="w"> </span>--dataset.repo_id<span class="o">=</span>&lt;데이터셋&gt;<span class="w"> </span>--policy.push_to_hub<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--steps<span class="o">=</span><span class="m">1000</span><span class="w"> </span>--batch_size<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--policy.path<span class="o">=</span>&lt;LeRobot<span class="w"> </span>형식으로<span class="w"> </span>내보낸<span class="w"> </span>GR00T<span class="w"> </span>N1.7&gt;<span class="w"> </span>--policy.dtype<span class="o">=</span>bfloat16<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--peft.method_type<span class="o">=</span>LORA<span class="w"> </span>--peft.r<span class="o">=</span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="s1">'--peft.target_modules=.*action_head\.model\.transformer_blocks\.\d+\.(attn1\.(to_q|to_k|to_v|to_out\.0)|ff\.net\.(0\.proj|2))'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="s1">'--peft.full_training_modules=["state_encoder","action_encoder","action_decoder"]'</span>
+</code></pre></div>
+<p>실측: 340M/3,484M, 15.4 GB, 5.2 step/s. 평가 오차 0.508 → 0.054, 추론(병합 후) 77 ms.</p>
+<p><strong>용도:</strong> 상용 2순위·양팔/휴머노이드 확장 후보. DROID 체크포인트가 있어 π0.5와 같은 조건 비교가 가능하다.</p>
+<h3 id="27-wall-oss-05-4b">2.7 WALL-OSS 0.5 (4B, 라이선스 미표기)<a class="headerlink" href="#27-wall-oss-05-4b" title="Permanent link">&para;</a></h3>
+<p><strong>아키텍처.</strong> Qwen2.5-VL 기반 VLM + flow 행동 가지. 하위 작업 텍스트와 행동을 함께 생성한다(손실 가중 flow 1.0, text 0.1). 행동 묶음 32, 26차원, 카메라 448×448.</p>
+<table>
+<thead>
+<tr>
+<th>장점</th>
+<th>단점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작업 중 장면 질의·하위 작업 재지시 — 실패 후 복구 지시 실험에 적합</td>
+<td>라이선스 미표기 → 연구용 평가만</td>
+</tr>
+<tr>
+<td></td>
+<td>추론이 느림(386 ms), 8.0 GB</td>
+</tr>
+<tr>
+<td></td>
+<td>fine-tune 미측정</td>
+</tr>
+</tbody>
+</table>
+<h3 id="28-16-gb">2.8 16 GB에서 실행 불가<a class="headerlink" href="#28-16-gb" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DM0.5</td>
+<td>추론만으로 15.1 GB 초과(OOM). RTX PRO 6000급 필요</td>
+</tr>
+<tr>
+<td>LingBot-VLA(8B)</td>
+<td>추론·학습 모두 16 GB 초과 예상(미측정)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-fine-tune">3. fine-tune 절차<a class="headerlink" href="#3-fine-tune" title="Permanent link">&para;</a></h2>
+<h3 id="31">3.1 순서<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>데이터 분리.</strong> LeRobot v3 데이터셋을 학습용과 <strong>다른 에피소드의 평가용</strong>으로 나눈다. 같은 에피소드로 평가하면 과적합을 못 본다.</li>
+<li><strong>호환성 확인.</strong> 상태·행동 차원, 카메라 수와 이름, GPU 메모리를 모델 요구와 맞춰 보고 <code>--rename_map</code>을 정한다.</li>
+<li><strong>가중치 로컬 캐시.</strong> 네트워크 드라이브에서 바로 mmap으로 읽으면 연결이 흔들릴 때 프로세스가 죽고 적재도 느렸다. 로컬 NVMe에 받아 쓴다.</li>
+<li><strong>학습.</strong> 2절의 모델별 <code>lerobot-train</code> 명령을 쓴다. 3B급은 LoRA·bf16·gradient checkpointing이 16 GB의 전제다.</li>
+<li><strong>LoRA 병합.</strong> 학습된 어댑터를 PEFT <code>merge_and_unload()</code>로 기본 가중치에 합쳐 <code>save_pretrained</code>로 따로 저장한다. CPU에서 해도 1분 남짓이다(π0.5 66 s, RAM 약 27 GB). 저장할 때 학습에 쓴 <code>rename_map</code>으로 정책을 만들어야 카메라 특징이 맞는다.</li>
+<li><strong>평가.</strong> 평가용 에피소드에서 zero-shot(원본)과 fine-tune(병합본)을 같은 프레임으로 재고, <strong>현재 상태를 그대로 내는 기준선</strong>과 함께 본다. 이 기준선보다 나쁘면 모델이 상태 이상의 정보를 쓰지 못한 것이다.</li>
+</ol>
+<h3 id="32-lora">3.2 LoRA를 병합해야 하는 이유<a class="headerlink" href="#32-lora" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>지연 base / 어댑터 / 병합</th>
+<th>피크 VRAM 어댑터 → 병합 체크포인트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>π0.5</td>
+<td>122 / 167 / 121 ms</td>
+<td>8.92 → 8.87 GB</td>
+</tr>
+<tr>
+<td>GR00T N1.7</td>
+<td>76 / 94 / 75 ms</td>
+<td>11.71 → 9.44 GB</td>
+</tr>
+</tbody>
+</table>
+<p>병합 전후 오차는 같다(샘플링 잡음 범위). 배포와 평가는 병합 체크포인트로 한다.</p>
+<h3 id="33">3.3 레시피 고르기<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>GPU 메모리</th>
+<th>0.5B급(SmolVLA)</th>
+<th>1B급(X-VLA)</th>
+<th>3B급(π0.5, π0-FAST, GR00T)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 GB</td>
+<td>기본 학습</td>
+<td>인코더 동결</td>
+<td>LoRA + bf16 + gradient checkpointing</td>
+</tr>
+<tr>
+<td>96 GB급(RTX PRO 6000)</td>
+<td>기본 학습</td>
+<td>full fine-tune 가능(예상)</td>
+<td>full fine-tune 가능(예상, 미측정)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34">3.4 문제 해결<a class="headerlink" href="#34" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>조치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학습 시작 직후 CUDA OOM(3B급)</td>
+<td>fp32로 캐스팅됨(GrootConfig 기본 float32 등)</td>
+<td><code>--policy.dtype=bfloat16</code></td>
+</tr>
+<tr>
+<td>full fine-tune OOM</td>
+<td>AdamW 상태가 파라미터의 2배 메모리</td>
+<td>인코더 동결 또는 LoRA</td>
+</tr>
+<tr>
+<td>loss가 거의 안 내려감</td>
+<td>LoRA 대상이 너무 작음, warmup이 학습 길이보다 김</td>
+<td>대상 확대(attn+mlp 전체), lr 1e-4</td>
+</tr>
+<tr>
+<td><code>--policy.path</code> 없이 PEFT 거부</td>
+<td>LeRobot 제약</td>
+<td>원본 GR00T를 LeRobot 체크포인트로 내보낸 뒤 학습</td>
+</tr>
+<tr>
+<td>GR00T 학습이 CPU에서 돎</td>
+<td>내보낸 config의 device=cpu</td>
+<td>저장 후 config를 cuda로 고침</td>
+</tr>
+<tr>
+<td>π0-FAST <code>Error decoding tokens</code></td>
+<td>base zero-shot 형식 불일치, 정규화 범위 이탈</td>
+<td>MIN_MAX 정규화로 fine-tune</td>
+</tr>
+<tr>
+<td><code>Feature mismatch between dataset and policy</code></td>
+<td>카메라 이름 불일치</td>
+<td>학습·병합·평가에 같은 <code>--rename_map</code></td>
+</tr>
+<tr>
+<td>가중치 적재 중 프로세스 종료</td>
+<td>네트워크 드라이브 mmap 불안정</td>
+<td>로컬 NVMe에 복사</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. 다음 갱신<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<ul>
+<li>π0-FAST 3,000 step: 체크포인트 1k·2k·3k별 오차 — 학습 길이 권장값을 2.5절에 반영</li>
+<li>LIBERO: π0.5-LIBERO 공개 체크포인트의 4개 suite 성공률 재현 — 시뮬레이터 평가 절차 추가</li>
+<li>실측 셀 데이터: 같은 레시피로 실측만 대 실측 + 증강 비교</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 PARC Lab · Hansung University
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/parclab-hsu" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:kblee@hansung.ac.kr" target="_blank" rel="noopener" title="Email" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://hansung.ac.kr" target="_blank" rel="noopener" title="한성대학교" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m48 195.8 209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1c-9.8-4-20.2-6.1-30.8-6.1s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160v296c0 13.3 10.7 24 24 24s24-10.7 24-24zm48 71.7V384c0 53 86 96 192 96s192-43 192-96V267.4l-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.footer", "content.code.copy", "search.suggest", "search.highlight", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-prepare.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-render.js"></script>
+      
+    
+  </body>
+</html>
