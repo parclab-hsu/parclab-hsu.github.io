@@ -18,11 +18,11 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SRS-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 시스템 요구사항 명세서 |
-| 버전 | v0.9 Draft Baseline |
-| 기준일 | 2026-10-25 |
-| 작성 주체 | 한성대학교 PARC Lab |
-| 검토 주체 | 컨소시엄 PMO, 제조·로봇·RFM·Digital Twin 참여기관 |
-| 승인 주체 | 컨소시엄 기술책임자 및 데이터 거버넌스 책임자(TBC) |
+| 버전 | v0.9.3 검토안 |
+| 기준일 | 2026-12-10 |
+| 작성 | 한성대학교 PARC Lab |
+| 검토 | 컨소시엄 PMO, 제조·로봇·RFM·Digital Twin 참여기관 |
+| 승인 | 컨소시엄 기술책임자 및 데이터 거버넌스 책임자(TBC) |
 | 적용 단계 | Pilot → 통합개발 → 실증 → 운영 |
 
 ### 0.1 개정 이력
@@ -30,6 +30,9 @@ noindex: true
 | 버전 | 일자 | 변경 내용 | 상태 |
 |---|---|---|---|
 | 0.9 | 2026-10-25 | DB·Portal·MDE·Edge Case 요구사항 최초 기준안 | 검토 요청 |
+| 0.9.1 | 2026-12-09 | CLOiD 수집·MDE 증강·ODD 분류와 RFM 평가 경로 보완 | 검토안 |
+| 0.9.2 | 2026-12-09 | 6대 공정, ODD·온톨로지 범위 및 KPI 성과 증거 정합화 | 검토안 |
+| 0.9.3 | 2026-12-10 | 장시간 연속처리·DB 관측 요구사항, Aging·Migration 리허설 인수 시나리오 추가 (플랫폼 구현 검증 반영) | 검토안 |
 | 1.0 | TBC | 컨소시엄 Use Case, KPI, 보안등급 반영 | 기준선 예정 |
 
 ### 0.2 요구사항 표기 규칙
@@ -187,6 +190,29 @@ flowchart LR
 | Model·Checkpoint | Object Storage/Registry | Run, Dataset Release, Metric, Artifact URI |
 
 ---
+
+### 3.3 한성대 CLOiD Pilot 데이터 흐름
+
+한성대는 CLOiD 작업을 Episode 단위로 수집하고 MDE에서 재현·증강한다. Foxglove에서 MCAP의 영상, 로봇 상태 및 이벤트를 같은 시간축으로 검수한다. 승인된 Episode를 LeRobot Dataset으로 변환한 뒤 여러 RFM을 동일 과제로 평가하고, 실패 사례를 다음 수집과 증강 조건에 반영한다.
+
+![한성대 CLOiD 데이터 생산 및 RFM 검증 아키텍처](hsu-cloid-architecture.svg)
+
+| 적용 요구사항 | Pilot 인수 조건 |
+|---|---|
+| FR-ING · FR-QC · FR-CAT | Episode별 MCAP과 Manifest를 등록하고 Checksum을 확인한다. 관측과 실제 제어 명령을 별도 Topic으로 보존하며, 명령이 누락된 실측 Episode를 관측 전용으로 표시한다. Foxglove 재생에서 필수 Topic과 시간 정렬을 확인한다. |
+| FR-ONT · FR-EDGE · FR-MDE | 작업 결과, 데이터 QC, ODD 구간 판정과 안전 검토를 각각 기록한다. 파생 Episode에는 새 ID를 부여하고 원본 ID, 생성 조건, 물성·시나리오 버전과 Seed를 연결한다. |
+| FR-REL · FR-RFM | Release에 변환 버전, Episode 인덱스 매핑과 Split을 기록한다. 원본과 파생본은 같은 Split에 배정한다. 평가 결과는 모델·체크포인트·Release·평가 프로토콜·실행 환경·실패 Episode에서 추적할 수 있어야 한다. |
+
+### 3.4 6대 대표공정과 성과 증거 계약
+
+한성대는 토트 박스 이송, 토트 박스 적층, 비전 불량검사, 포장 마감, Bin Picking, Kitting의 공정 트윈을 연계·검증한다. 공정군–Task–Subtask를 버전으로 관리하며 30개 세부 Task까지 확장하는 공통 규약을 사용한다. 첫해 트윈 2개에서 2차 누계 4개, 3차 누계 6개로 확대하고 최종 버전을 동결·이관한다. 대표 작업 1~2개에 대해 물성 보정, 실패 재현, 복구 데이터 생성 및 실물 재검증을 심화 수행한다. CLOiD는 Pilot 실측 경로이며 공정별 로봇·도구의 적용성은 Task 승인 시 확인한다.
+
+| 연계 요구사항 | 필요한 검증 근거 |
+|---|---|
+| FR-ING · FR-QC · FR-ONT | 공정·Task·Cell·로봇·Asset 버전과 MCAP 해시·Topic·시간구간을 연결한다. 작업 결과, 관측 이벤트, 데이터 QC, ODD 판정, 안전 검토를 별개 값으로 저장한다. |
+| FR-MDE · FR-REL | Geometry와 Physics Profile의 대응, 원본–파생 계보 및 Checkpoint를 보존한다. 동일 계보 그룹의 Split 일치와 LeRobot 인덱스 역추적을 확인한다. |
+| FR-RFM · 인수 기준 | 공통 프로토콜의 모델·체크포인트·Release·비교군·시도·실패 증거를 연결한다. Sim·HILS·실물 결과는 환경별로 조회할 수 있어야 한다. |
+| 과제 성과 증거 | 검수 완료와 통과, 기준·미학습 성공과 유지율, 적격 실로봇 채널시간을 구분한다. 공식 보고에는 승인한 시험 범위, 분자·분모, 계산 버전, 집계 기준일과 증거 링크를 기록한다. |
 
 ## 4. 기능 요구사항
 
@@ -537,6 +563,7 @@ POST   /api/v1/dataset-releases/{id}/publish
 | NFR-AVL-003 | Metadata DB RTO | 4시간 이하, Production TBC |
 | NFR-AVL-004 | Object Storage 복구 | Versioning/Replication 정책에 따라 TBC |
 | NFR-AVL-005 | Backup 복원시험 | 분기 1회 이상 |
+| NFR-AVL-006 | 장시간 연속처리(Aging) | 등록→Checksum→QC→Preview 순환을 Pilot 60분·Release 전 8시간 연속 실행해 기대 판정 100%, Job 실패·재시도 0건, 처음과 마지막 구간의 처리시간 p95 증가 10% 이내, API·Worker 메모리 단조 증가 없음 |
 
 ### 7.4 보안·개인정보
 
@@ -563,6 +590,8 @@ POST   /api/v1/dataset-releases/{id}/publish
 | NFR-MNT-004 | 분산 Job은 실행환경·입력·출력·오류를 추적할 수 있어야 한다. |
 | NFR-MNT-005 | 장애 Alert는 담당자·심각도·대응 Runbook과 연결되어야 한다. |
 | NFR-MNT-006 | DB Migration은 순방향과 Rollback 또는 Roll-forward 절차를 제공해야 한다. |
+| NFR-MNT-007 | DB Metric(연결 수, DB 크기, Commit·Rollback·Deadlock 비율)은 통계 조회 권한만 가진 감시 계정으로 수집해야 하며, 감시 계정은 업무 Table을 읽을 수 없어야 한다. |
+| NFR-MNT-008 | 적용된 Migration은 파일 Hash로 기록하고, 이미 적용된 Migration 파일이 바뀌면 적용을 중단해야 한다. |
 
 ---
 
@@ -596,6 +625,8 @@ POST   /api/v1/dataset-releases/{id}/publish
 | AC-E2E-006 | RFM Feedback | 평가 실패 Episode가 신규 후보로 환류되고 Model·Dataset Version 추적 | FR-RFM |
 | AC-SEC-001 | 기관 격리 | 타 기관 Restricted Episode 검색·재생·URL 발급 차단 | FR-CAT-003, FR-ADM |
 | AC-REC-001 | Backup 복원 | 격리환경에서 DB와 Release Manifest 복원 성공 | NFR-AVL |
+| AC-REC-002 | Migration 업그레이드 리허설 | 운영 DB 덤프를 격리환경에 복원해 신규 Migration 적용, 행 수 보존, Index 무결성(amcheck) 통과, 기존 Episode를 신규 API로 조회 | NFR-MNT-006, NFR-MNT-008 |
+| AC-OPS-001 | 장시간 연속처리 | NFR-AVL-006 조건의 Aging 시험 결과와 30초 간격 자원 표본을 증거로 보관 | NFR-AVL-006, NFR-MNT-003 |
 
 ### 9.2 Definition of Done
 

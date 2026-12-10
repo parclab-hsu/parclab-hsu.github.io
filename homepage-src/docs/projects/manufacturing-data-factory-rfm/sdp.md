@@ -6,8 +6,8 @@ noindex: true
 
 !!! abstract "문서 목적"
     본 문서는 [SRS](srs.md)를 구현·검증·배포하기 위한 **Software Development Plan(SDP)**입니다.
-    43개월 연구개발사업의 연차 목표와, 실제 소프트웨어 개발팀이 수행할 2주 Sprint·Release·시험·
-    형상관리·데이터 운영 절차를 함께 정의합니다.
+    연구개발사업의 연차 목표와, 실제 소프트웨어 개발팀이 수행할 2주 Sprint·Release·시험·
+    형상 관리·데이터 운영 절차를 함께 정의합니다.
 
     일정과 인력 수치는 기준안이며 컨소시엄 역할과 Pilot Use Case 확정 후 v1.0에서 동결합니다.
 
@@ -17,10 +17,10 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9 Draft Baseline |
-| 기준일 | 2026-10-25 |
+| 버전 | v0.9.3 검토안 |
+| 기준일 | 2026-12-10 |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
-| 작성 주체 | 한성대학교 PARC Lab |
+| 작성 | 한성대학교 PARC Lab |
 | 적용 기간 | 착수일부터 사업 종료 및 기술이전·운영이관까지 |
 | 개발 주기 | 2주 Sprint, 분기 Release Train, 연차 Phase Gate |
 
@@ -29,6 +29,9 @@ noindex: true
 | 버전 | 일자 | 변경 내용 | 상태 |
 |---|---|---|---|
 | 0.9 | 2026-10-25 | 개발전략·WBS·일정·품질·배포 기준안 작성 | 검토 요청 |
+| 0.9.1 | 2026-12-09 | CLOiD 수집·MDE 증강·ODD 분류와 RFM 평가 경로 보완 | 검토안 |
+| 0.9.2 | 2026-12-09 | 6대 공정, ODD·온톨로지 범위 및 KPI 성과 증거 정합화 | 검토안 |
+| 0.9.3 | 2026-12-10 | Aging 시험·Migration 리허설 시험 계층, DB 관측 SLI, 복원 리허설 절차 추가 (플랫폼 구현 검증 반영) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -162,12 +165,14 @@ Interface Control Document(ICD)로 고정합니다.
 | M10~M11 | RFM Feedback | Model Evaluation, 실패 Episode 환류, Dashboard |
 | M11~M12 | Pilot 안정화 | 부하·보안·복구시험, 운영 Runbook, Pilot 인수 |
 
-### 4.2 43개월 연차 계획과 정렬
+### 4.2 연차 계획과 정렬
+
+수정연구개발계획서 표지에는 39개월, 기존 로드맵에는 43개월이 기재되어 있다. 아래 표의 Gate는 개발 순서를 나타낸다. 공식 연차 마감은 3차년도 종료일 정정을 포함한 협약·PMO 일정 확정 후 적용한다.
 
 | 차년도 | 연구·개발 목표 | Software Release | 주요 Gate |
 |---|---|---|---|
-| 1차년도(9개월) | Pilot Use Case, Schema, MDE Prototype, Portal MVP | v0.1~v0.5 | G1~G4 |
-| 2차년도 | Ontology·Detector 고도화, MDE Calibration, 다기관 연계 | v1.x | G5 |
+| 1차년도(9개월) | Pilot Use Case, Schema, MDE Prototype, Portal MVP | v0.1~v0.5 | G1~G3 |
+| 2차년도 | Ontology·Detector 고도화, MDE Calibration, 다기관 연계 | v1.x | G4~G5 |
 | 3차년도 | 다로봇·다공정 확장, Active Edge Mining, RFM Closed Loop | v2.x | Production Trial |
 | 4차년도 | 실증, KPI 검증, 안정화, 기술이전·운영이관 | v3.x/LTS | G6~G7 |
 
@@ -253,11 +258,35 @@ flowchart TB
     OBS --- MDE
 ```
 
+#### 한성대 CLOiD Pilot 구현과 검증 순서
+
+![한성대 CLOiD 데이터 생산 및 RFM 검증 아키텍처](hsu-cloid-architecture.svg)
+
+| 단계 | 구현 및 인수 증거 |
+|---|---|
+| 수집·검수 | CLOiD Topic·타입·시간 기준을 승인한다. 종이컵 파지 실측 MCAP을 등록하고 Checksum 및 Foxglove 재생을 확인한다. |
+| 분류·증강 | ODD 구간 판정과 실패 이벤트에 증거 시각을 연결한다. MDE에서 원본을 재현하고 승인된 조건으로 증강하며 원본과 파생본의 계보를 확인한다. |
+| 변환·평가 | LeRobot Release에서 원본 ID를 역추적하고 원본·파생본의 Split 일치를 검사한다. 호환 모델 2개 이상을 대상으로 실측 학습군과 실측·증강 학습군을 동일한 실물 프로토콜에서 비교한다. |
+| 결과 환류 | 모델별 평가 조건·시도 수·성공 수·실패 이벤트를 기록하고, 실패 MCAP을 후속 재현·수집 대상으로 연결한다. |
+
+2026-12-09 개발 스택 재검증에서 Manifest·QC 단위시험 24건, 분류·KPI 검토 시험 12건, PostgreSQL·MinIO 통합시험 19건을 통과했다. 통합시험에는 대용량 Checksum, QC Job 결과 저장, 기관별 조회와 운영 지표 API가 포함된다. 실물 임계값 검증, Foxglove 동기 재생, 변환 왕복시험, 모델 비교와 안전 검토는 Pilot 인수 단계에서 별도 증거로 확인한다.
+
+#### 6대 공정 확장과 성과 인수
+
+| 단계 | 계획과 인수 기준 |
+|---|---|
+| 1차 | 공정군·Task·ODD 및 자산 인수규격을 승인한다. 우선 트윈 2개를 연계해 기준 시나리오를 실행하고, Tele-op 유효시간 1,000시간의 증빙 계약을 점검한다. |
+| 2차 | 트윈 누계 4개, 유효시간 누계 3,000시간. MDE 물성 보정, 접촉력·잔류변형 비교, 체크포인트와 미학습조건 평가를 연결한다. |
+| 3차 | 트윈 누계 6개, 유효시간 누계 6,000시간. Sim–HILS–Real, 복구 분기, 데이터 검수, LeRobot Release 계보 및 검증 근거를 확인한다. |
+| 4차 | 트윈 기준 버전 동결·이관, 유효시간 누계 7,000시간. 실패 재현부터 실물 성공률 재측정까지 대표 폐루프 1회 이상과 전문가 입회 지표를 확인한다. |
+
+현행 FastAPI 웹 화면은 수집·QC와 Episode 조회를 지원한다. PostgreSQL Job 기반 Worker가 대용량 Checksum과 MCAP·Parquet QC를 처리한다. 공정별 센서 정합 검수, OIDC, ODD 저장/API, MDE·LeRobot·RFM 연결은 단계별 인수로 검증한다. 운영 통계와 오프라인 KPI 검토 계산은 각각 운영 점검과 산식 검토에 사용한다. 과제 보고는 합의된 집계 정의, 시도 목록과 원본 증거를 보존한다.
+
 ### 6.2 기술선정 기준
 
 | 영역 | 초기 기준안 | 확장 판단 기준 |
 |---|---|---|
-| Web | React/Next.js | 조직 표준과 인력역량 |
+| Web | FastAPI 기반 운영 웹 | Portal 확장 시 조직 표준과 인력역량 |
 | API | FastAPI | OpenAPI·Python Robot/ML 생태계 |
 | Metadata | PostgreSQL | Transaction, JSONB, 권한, Migration |
 | 유사검색 | pgvector | 데이터·Latency Benchmark 후 별도 Vector DB 검토 |
@@ -285,7 +314,7 @@ ADR에는 Context, Decision, Alternative, Consequence, Security/Data Impact, 승
 
 ---
 
-## 7. Repository와 형상관리
+## 7. Repository와 형상 관리
 
 ### 7.1 권장 Repository 구조
 
@@ -360,7 +389,7 @@ Engine Source, Platform Source, 비공개 Parameter는 컨소시엄 접근통제
 |---|---|---|---|
 | Local | 합성·Fixture | 개발·Unit Test | 없음 |
 | Dev | 비식별 Sample | 기능 통합 | 개발팀 |
-| Staging | 승인된 Pilot 복제·합성 | E2E·성능·인수시험 | 검수자 |
+| Staging | 승인된 Pilot 복제·합성 | E2E·성능·인수 시험 | 검수자 |
 | Pilot | 실제 Pilot 데이터 | 제한 실증 | 승인 참여기관 |
 | Production | 운영 데이터 | 컨소시엄 서비스 | 정책 기반 |
 
@@ -409,6 +438,8 @@ M1에 실제 Sample 20개 이상을 이용해 평균·p95 Episode 크기와 변�
 - Schema 변경은 Backward Compatible 기간을 두고 `expand → migrate → contract` 순서로 진행한다.
 - 대용량 Index 생성과 Backfill은 서비스 영향·Rollback 계획을 검토한다.
 - Migration 전 Backup과 Staging 복원시험을 수행한다.
+- 운영 DB 적용 전에는 운영 DB 덤프를 격리 컨테이너에 복원해 신규 Migration을 먼저 적용하고, 행 수·제약·Index 무결성과 기존 데이터 조회를 확인한다(SRS AC-REC-002).
+- 적용 기록에 Migration 파일 Hash를 남기고, 적용된 파일은 수정하지 않는다. 기존 행을 예외로 두는 제약은 `NOT VALID`로 추가하고 그 이유를 Migration에 적는다.
 
 ### 9.2 Schema 개발 순서
 
@@ -419,7 +450,7 @@ M1에 실제 Sample 20개 이상을 이용해 평균·p95 Episode 크기와 변�
 | 3 | Episode·Stream·Event·QC | Pilot Package 등록·재생 |
 | 4 | Ontology·Edge Case·Evidence | Review Workflow 통과 |
 | 5 | Scenario·Generation Job·Lineage | MDE Replay 계보 확인 |
-| 6 | Dataset Release·Model Evaluation | Closed Loop 인수시험 통과 |
+| 6 | Dataset Release·Model Evaluation | Closed Loop 인수 시험 통과 |
 | 7 | Partition·Index·Archive | 부하시험·용량시험 통과 |
 
 ### 9.3 데이터 Partition·Index 계획
@@ -530,6 +561,8 @@ edge_score_vN
 | Performance | QA/DevOps | Release Gate | 검색, Viewer, Upload, Job Queue |
 | Security | Security/DevOps | Release Gate | 인증, IDOR, 서명 URL, 격리, Secret |
 | Recovery | DevOps | 분기 | DB/Object 복원, Queue 재처리 |
+| Aging(장시간) | DevOps/QA | Pilot 60분, Release 전 8시간 | 등록→QC→Preview 순환, 삭제·복원, 자원 추세 (SRS NFR-AVL-006) |
+| Migration 리허설 | Data·DevOps | 운영 DB Migration마다 | 덤프 복원 사본에 순방향 적용, amcheck, 기존 데이터 조회 (SRS AC-REC-002) |
 | Scientific Validation | MDE/ML | 주요 모델별 | 실측 대조, 재현성, Detector 평가 |
 
 ### 12.2 Release 품질 Gate
@@ -664,7 +697,7 @@ Release에는 다음 승인자가 필요합니다.
 | Ingest | Upload 성공률, Checksum 실패, QC 시간, 재시도 |
 | Queue | 대기 Job, 가장 오래된 Job, Worker 사용률 |
 | Storage | 사용량, 증가율, Object Error, 복제 상태 |
-| DB | Connection, Query Latency, Lock, Replication/Backup 상태 |
+| DB | Connection, Query Latency, Lock, Replication/Backup 상태, DB 크기, Commit·Rollback·Deadlock 비율 (감시 전용 계정, SRS NFR-MNT-007) |
 | Edge | 후보 수, 승인율, Detector별 FP/FN, 검수시간 |
 | MDE | Job 성공률, GPU 시간, 재현율, Episode 생성량 |
 | Release | QC 통과율, 중복률, Split Leakage, Export 시간 |
@@ -689,6 +722,7 @@ Release에는 다음 승인자가 필요합니다.
 - 분기 복원시험은 격리환경에서 수행하고 RPO/RTO 실측값을 기록한다.
 - 원본과 Metadata 중 하나만 복원된 상태를 정상으로 판정하지 않는다.
 - 복원 후 무작위 Episode의 Manifest–Object Checksum을 대조한다.
+- 복원 사본에서 Migration 이력 Hash, `NOT VALID` 제약 목록, 행 수, btree Index 무결성(amcheck)을 확인하고 대시보드 읽기 계정이 KPI View만 조회하는지 점검한다.
 
 ---
 
