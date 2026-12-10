@@ -749,7 +749,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-10 16:45 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+<p><strong>최종 갱신: 2026-12-10 16:55 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">읽는 법</p>
@@ -804,14 +804,14 @@
 </thead>
 <tbody>
 <tr>
-<td>LIBERO 재현 ① 체크포인트 기본 설정(행동 50개 실행 후 재예측)</td>
-<td>실행 중 — Spatial 85 % 완료</td>
-<td>17:00 전후</td>
+<td>LIBERO 재현 ② 공개 평가 설정(행동 10개마다 재예측)</td>
+<td>실행 중</td>
+<td>18:00 전후</td>
 </tr>
 <tr>
-<td>LIBERO 재현 ② 공개 평가 설정(행동 10개마다 재예측)</td>
-<td>① 직후 자동 실행</td>
-<td>18:00 전후</td>
+<td>LIBERO 재현 ① 체크포인트 기본 설정(행동 50개 실행 후 재예측)</td>
+<td><strong>완료</strong> — 평균 88.3 %</td>
+<td>16:52</td>
 </tr>
 <tr>
 <td>π0-FAST 장기 학습(3,000 step)</td>
@@ -839,21 +839,39 @@
 <td>첫 작업에 모델 컴파일 약 3.5분, 이후 에피소드당 약 5.5초</td>
 </tr>
 <tr>
-<td>LIBERO-Spatial ① 기본 설정</td>
+<td>① 기본 설정 — Spatial</td>
 <td>작업 10개 × 10회</td>
-<td><strong>85 %</strong> (85/100, 95 % 구간 77–91 %)</td>
-<td>작업 10개 중 9개는 8–10/10, 「램킨 위의 검은 그릇」 작업만 3/10</td>
+<td><strong>85 %</strong></td>
+<td>9개 작업 8–10/10, 「램킨 위의 검은 그릇」 작업만 3/10</td>
 </tr>
 <tr>
-<td>LIBERO-Object · Goal · Long ①</td>
+<td>① 기본 설정 — Object</td>
 <td>작업 10개 × 10회</td>
-<td>실행 중</td>
+<td><strong>93 %</strong></td>
 <td></td>
 </tr>
 <tr>
-<td>4개 suite ② 공개 평가 설정</td>
+<td>① 기본 설정 — Goal</td>
 <td>작업 10개 × 10회</td>
-<td>대기</td>
+<td><strong>89 %</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>① 기본 설정 — Long(LIBERO-10)</td>
+<td>작업 10개 × 10회</td>
+<td><strong>86 %</strong></td>
+<td>긴 작업이라 에피소드당 시간이 가장 김</td>
+</tr>
+<tr>
+<td><strong>① 평균</strong></td>
+<td>400에피소드</td>
+<td><strong>88.3 %</strong></td>
+<td>OpenPI 보고 평균 96.85 %보다 8.6 %p 낮음</td>
+</tr>
+<tr>
+<td>② 공개 평가 설정 — 4개 suite</td>
+<td>작업 10개 × 10회</td>
+<td>실행 중</td>
 <td></td>
 </tr>
 </tbody>
@@ -986,6 +1004,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026-12-10 16:55</td>
+<td>LIBERO ① 기본 설정 4개 suite 완료(평균 88.3 %), ② 공개 평가 설정 실행 시작</td>
+</tr>
 <tr>
 <td>2026-12-10 16:45</td>
 <td>LIBERO-Spatial 85 %(기본 설정), 공개 평가 설정(행동 10개마다 재예측) 재실행 예약</td>
