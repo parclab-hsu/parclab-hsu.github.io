@@ -749,7 +749,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-10 16:35 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+<p><strong>최종 갱신: 2026-12-10 16:45 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">읽는 법</p>
@@ -804,9 +804,14 @@
 </thead>
 <tbody>
 <tr>
-<td>LIBERO 재현 — π0.5-LIBERO, 4개 suite 작업당 10회(400에피소드)</td>
-<td>실행 중 — 시험 실행 LIBERO-Object 20/20 성공</td>
-<td>17:30 전후</td>
+<td>LIBERO 재현 ① 체크포인트 기본 설정(행동 50개 실행 후 재예측)</td>
+<td>실행 중 — Spatial 85 % 완료</td>
+<td>17:00 전후</td>
+</tr>
+<tr>
+<td>LIBERO 재현 ② 공개 평가 설정(행동 10개마다 재예측)</td>
+<td>① 직후 자동 실행</td>
+<td>18:00 전후</td>
 </tr>
 <tr>
 <td>π0-FAST 장기 학습(3,000 step)</td>
@@ -834,13 +839,26 @@
 <td>첫 작업에 모델 컴파일 약 3.5분, 이후 에피소드당 약 5.5초</td>
 </tr>
 <tr>
-<td>LIBERO-Spatial · Object · Goal · Long</td>
+<td>LIBERO-Spatial ① 기본 설정</td>
+<td>작업 10개 × 10회</td>
+<td><strong>85 %</strong> (85/100, 95 % 구간 77–91 %)</td>
+<td>작업 10개 중 9개는 8–10/10, 「램킨 위의 검은 그릇」 작업만 3/10</td>
+</tr>
+<tr>
+<td>LIBERO-Object · Goal · Long ①</td>
 <td>작업 10개 × 10회</td>
 <td>실행 중</td>
 <td></td>
 </tr>
+<tr>
+<td>4개 suite ② 공개 평가 설정</td>
+<td>작업 10개 × 10회</td>
+<td>대기</td>
+<td></td>
+</tr>
 </tbody>
 </table>
+<p><strong>설정 차이.</strong> 이 체크포인트의 기본값은 행동 묶음 50개를 모두 실행한 뒤 다시 예측합니다(<code>n_action_steps=50</code>). LeRobot이 공개한 LIBERO 결과는 10개마다 다시 예측하는 설정(<code>n_action_steps=10</code>, OpenPI 원 구현과 같음)으로 잰 값입니다. 이 차이만으로 π0.5 성공률이 suite별로 7–14 %p 달라진다는 보고가 있어, 두 설정을 모두 잽니다. 참고값: OpenPI 보고 Spatial 98.8 · Object 98.2 · Goal 98.0 · Long 92.4(평균 96.85).</p>
 <h2 id="16-gb-gpu">16 GB GPU 추론 실측<a class="headerlink" href="#16-gb-gpu" title="Permanent link">&para;</a></h2>
 <p>RTX 5080 16 GB, bf16, 모델이 본 적 없는 로봇(SO-101)에서 zero-shot.</p>
 <table>
@@ -968,6 +986,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026-12-10 16:45</td>
+<td>LIBERO-Spatial 85 %(기본 설정), 공개 평가 설정(행동 10개마다 재예측) 재실행 예약</td>
+</tr>
 <tr>
 <td>2026-12-10 16:30</td>
 <td>LIBERO 시험 실행(Object 20/20), 4개 suite 실행 시작</td>
