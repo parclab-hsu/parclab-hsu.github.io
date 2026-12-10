@@ -30,7 +30,8 @@ hide:
 ## RFM 평가 진행 현황 { #rfm-progress }
 
 - **데이터 파이프라인 검증** — 2026년 12월 10일 개발 환경에서 합성 MCAP으로 통합시험 62건을 통과했습니다. 등록·품질 검수, 대표 카메라 프레임 미리보기, 원본·증강 에피소드의 동일 데이터 분할 배정, LeRobot 변환 후 원본 해시·부모 에피소드 ID 보존을 확인했습니다. 변환기와 품질 검수 시험 51건도 통과했습니다. [합성 데이터 검증 결과](robot-data-factory-development/validation.md#synthetic-check)
-- **16 GB GPU 모델 실측** — 공개 RFM 61종을 확보·무결성 검증하고, RTX 5080 16 GB에서 π0.5·GR00T N1.7·SmolVLA·X-VLA·π0-FAST의 추론과 fine-tune 경로를 시험했습니다. 합성 데이터 결과라 학습·평가 경로와 자원 사용의 검증이며 모델 성능 비교는 아닙니다. LIBERO 시뮬레이터 성공률 재현을 진행 중입니다. [실측 진행 현황](hsu-rfm-hub/progress.md) · [모델별 fine-tune 매뉴얼](hsu-rfm-hub/finetune-manual.md)
+- **16 GB GPU 모델 실측** — 공개 RFM 61종을 확보·무결성 검증하고, RTX 5080 16 GB에서 π0.5·GR00T N1.7·SmolVLA·X-VLA·π0-FAST의 추론과 fine-tune 경로를 시험했습니다. 합성 데이터 결과라 학습·평가 경로와 자원 사용의 검증이며 모델 성능 비교는 아닙니다. π0.5의 LIBERO 재현은 공개 평가 설정에서 평균 성공률 96.75%를 기록했습니다. [실측 진행 현황](hsu-rfm-hub/progress.md) · [모델별 fine-tune 매뉴얼](hsu-rfm-hub/finetune-manual.md)
+- **L5 정책 서버 연결 확인** — 합성 입력으로 학습한 CPU 시험 모델을 저장하고, 정책 서버에서 다시 적재해 16차원 행동 반환을 확인했습니다. [학습·적재 검증 결과](hsu-rfm-hub/progress.md#l5-policy-server)
 - **실로봇 검증 예정** — 실측 MCAP의 시간 동기와 필수 관측값을 확인하고, 대표 제조 작업에서 동일한 조건으로 모델을 평가할 계획입니다. 모델별 작업 성공률과 실패 후 복구율은 현장 시험에서 계측합니다. [다음 검증 항목](robot-data-factory-development.md#next-validation)
 
 ## 최신 RFM 모델 비교 { #latest-rfm-models }
