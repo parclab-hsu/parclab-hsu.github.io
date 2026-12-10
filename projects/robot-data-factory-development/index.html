@@ -697,6 +697,28 @@
 
 </li>
 
+        <li class="md-nav__item">
+  <a href="#episode-example" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        예시 에피소드
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#next-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        다음 검증 항목
+
+    </span>
+  </a>
+
+</li>
+
     </ul>
 
 </nav>
@@ -718,7 +740,8 @@
 <h1 id="robot-data-factory">Robot Data Factory<a class="headerlink" href="#robot-data-factory" title="Permanent link">&para;</a></h1>
 <p>실제 로봇의 한 번의 작업 시도를 <strong>에피소드</strong>로 기록하고, 검수부터 학습 데이터 배포와 모델 평가까지 같은 기록을 추적하는 플랫폼입니다. 한성대학교 PARC Lab은 수집·검수 도구, 제조환경 시뮬레이션과 학습 데이터로의 변환 경로를 개발하고 있습니다.</p>
 <p><a class="md-button md-button--primary" href="#pipeline">데이터 흐름 보기</a>
-<a class="md-button" href="#status">개발 현황 보기</a></p>
+<a class="md-button" href="#status">개발 현황 보기</a>
+<a class="md-button" href="#episode-example">예시 에피소드 보기</a></p>
 <h2 id="pipeline">데이터 흐름<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
     A["실로봇 수집&lt;br/&gt;MCAP · Episode"] --&gt; B["등록 및 검수&lt;br/&gt;Checksum · QC · Foxglove"]
@@ -776,6 +799,69 @@
 </div>
 <h2 id="_1">작업 결과와 기록 품질<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>에피소드에는 작업이 수행된 조건(ODD)과 작업 결과 유형을 남깁니다. 작업 결과는 성공·실패·중단·판정 불가로 기록합니다. 별도의 기록 품질 검사는 파일 손상, 필수 관측값 누락, 시간 동기 등을 확인합니다. 기록이 완전한 실패 시도는 모델의 실패 원인을 분석하고 평가 사례를 만드는 데 사용할 수 있습니다.</p>
+<h2 id="episode-example">예시 에피소드<a class="headerlink" href="#episode-example" title="Permanent link">&para;</a></h2>
+<p><strong>설명용 가상 사례</strong> · 로봇이 부품을 집어 지정된 구역으로 옮기는 도중 부품을 떨어뜨린 상황입니다.</p>
+<table>
+<thead>
+<tr>
+<th>확인 항목</th>
+<th>예시 기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작업 조건(ODD)</td>
+<td>지정된 부품, 그리퍼, 카메라 위치와 배출 구역</td>
+</tr>
+<tr>
+<td>작업 결과</td>
+<td>실패 · 이동 중 부품 낙하</td>
+</tr>
+<tr>
+<td>기록 품질</td>
+<td>필수 영상·관절 기록이 있고 시간 동기를 확인함</td>
+</tr>
+<tr>
+<td>검수 근거</td>
+<td>Foxglove에서 부품 이탈 순간의 영상과 그리퍼 상태를 함께 확인</td>
+</tr>
+<tr>
+<td>후속 작업</td>
+<td>같은 조건에서 낙하가 재현되는지 확인하고, 승인된 변경 조건에서 MDE 증강을 시험</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>이 사례가 학습 데이터에 들어갈 때</summary>
+<p>검수가 끝난 에피소드는 데이터셋 후보에 넣습니다. 같은 원본에서 파생된 기록이 학습과 시험에 흩어지지 않도록 분할을 검토합니다. 승인된 버전을 LeRobot으로 변환하고, 평가에 사용한 데이터셋과 모델 버전을 기록합니다.</p>
+</details>
+<h2 id="next-validation">다음 검증 항목<a class="headerlink" href="#next-validation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>확인할 항목</th>
+<th>완료를 확인하는 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>실로봇 수집 인수</strong></td>
+<td>승인된 작업 조건에서 실제 MCAP을 수집하고, 같은 에피소드의 등록·QC·Foxglove 재생 결과를 대조</td>
+</tr>
+<tr>
+<td><strong>원본–증강 연결</strong></td>
+<td>원본과 파생 에피소드의 관계, 변경 변수, QC 결과를 한 건의 증거 묶음으로 확인</td>
+</tr>
+<tr>
+<td><strong>데이터셋 배포 재현</strong></td>
+<td>승인한 분할을 변환 결과와 비교하고, 배포 데이터에서 원본 에피소드를 역추적</td>
+</tr>
+<tr>
+<td><strong>여러 RFM 평가</strong></td>
+<td>공통 평가 조건과 모델·데이터셋 버전을 기록하고, 모델별 실패 근거를 재수집 계획에 반영</td>
+</tr>
+</tbody>
+</table>
 <p><a class="md-button" href="../">PARC Lab 프로젝트 목록</a>
 <a class="md-button" href="../../contact/">연구실 문의</a></p>
 
