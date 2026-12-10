@@ -738,7 +738,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-10 15:30 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+<p><strong>최종 갱신: 2026-12-10 16:30 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">읽는 법</p>
@@ -774,7 +774,7 @@
 </tr>
 <tr>
 <td><strong>진행 중</strong></td>
-<td>π0-FAST 3,000 step 학습 · LIBERO 시뮬레이터 성공률 재현(π0.5)</td>
+<td>LIBERO 시뮬레이터 성공률 재현(π0.5)</td>
 </tr>
 <tr>
 <td>다음</td>
@@ -793,19 +793,14 @@
 </thead>
 <tbody>
 <tr>
-<td>π0-FAST 장기 학습(3,000 step)</td>
-<td>진행 중 — loss 11.4 → 0.85(1,500 step)</td>
-<td>16:20 종료</td>
-</tr>
-<tr>
-<td>π0-FAST 체크포인트별 평가(1k·2k·3k)</td>
-<td>대기</td>
-<td>학습 직후</td>
-</tr>
-<tr>
 <td>LIBERO 재현 — π0.5-LIBERO, 4개 suite</td>
-<td>환경 구축 완료, 대기</td>
-<td>π0-FAST 평가 직후</td>
+<td>실행 중(시험 실행 → 4개 suite 작업당 10회)</td>
+<td>시험 실행 후 소요 시간 확정</td>
+</tr>
+<tr>
+<td>π0-FAST 장기 학습(3,000 step)</td>
+<td><strong>완료</strong> — 아래 표</td>
+<td>16:17</td>
 </tr>
 </tbody>
 </table>
@@ -872,7 +867,7 @@
 </tbody>
 </table>
 <h2 id="16-gb-gpu-fine-tune">16 GB GPU fine-tune<a class="headerlink" href="#16-gb-gpu-fine-tune" title="Permanent link">&para;</a></h2>
-<p>합성 학습 데이터(6에피소드) 1,000 step, batch 8. 평가는 학습에 쓰지 않은 에피소드에서 합니다.</p>
+<p>합성 학습 데이터(6에피소드) 1,000 step(π0-FAST는 3,000 step 학습의 2,000 step 체크포인트), batch 8. 평가는 학습에 쓰지 않은 에피소드에서 합니다.</p>
 <table>
 <thead>
 <tr>
@@ -915,8 +910,8 @@
 <tr>
 <td>π0-FAST</td>
 <td>LoRA r=32 + 상태·행동 MIN_MAX 정규화</td>
-<td>15.1 GB</td>
-<td>측정 불가 → 0.129</td>
+<td>15.4 GB</td>
+<td>측정 불가 → <strong>0.050</strong>(2,000 step)</td>
 <td>298 ms</td>
 </tr>
 </tbody>
@@ -924,7 +919,7 @@
 <p>확인한 점:</p>
 <ul>
 <li><strong>π0.5</strong>: LeRobot 기본 LoRA(파라미터 1.35M)는 1,000 step에 수렴하지 않았습니다(0.201). 학습 대상을 행동 전문가 전체로 넓히고 학습률을 올리자 같은 시간·메모리로 0.021이 됐습니다.</li>
-<li><strong>π0-FAST</strong>: 상태 정규화를 [-1, 1] 범위로 바꾸고 fine-tune하자 행동 토큰 디코딩이 모든 프레임에서 성공했습니다. 행동을 토큰으로 하나씩 생성해 추론이 가장 느립니다.</li>
+<li><strong>π0-FAST</strong>: 상태 정규화를 [-1, 1] 범위로 바꾸고 fine-tune하자 행동 토큰 디코딩이 모든 프레임에서 성공했습니다. 3,000 step 학습에서 1k·2k·3k 체크포인트의 오차는 0.073·0.050·0.055로, 2,000 step 이후에는 줄지 않았습니다. 행동을 토큰으로 하나씩 생성해 추론이 가장 느립니다.</li>
 <li><strong>LoRA 병합</strong>: 어댑터를 병합하지 않으면 추론이 느려집니다(π0.5 122 → 167 ms). 병합 체크포인트로 저장하면 지연과 메모리가 base 모델과 같아집니다.</li>
 </ul>
 <h2 id="_3">변경 이력<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
@@ -936,6 +931,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026-12-10 16:30</td>
+<td>π0-FAST 3,000 step 학습·체크포인트별 평가(최저 0.050), LIBERO 실행 시작</td>
+</tr>
 <tr>
 <td>2026-12-10</td>
 <td>π0.5 LoRA 개선(0.021), LoRA 병합, π0-FAST fine-tune 디코딩 해소, LIBERO 환경 구축</td>

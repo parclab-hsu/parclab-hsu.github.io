@@ -1123,7 +1123,39 @@
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="s1">'--policy.normalization_mapping={"VISUAL":"IDENTITY","STATE":"MIN_MAX","ACTION":"MIN_MAX"}'</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="s1">'--peft.target_modules=.*language_model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)'</span>
 </code></pre></div>
-<p>실측(1,000 step): 39.2M/3,489M, loss 11.4 → 1.40(토큰 cross-entropy), 디코딩 오류 0회, 평가 오차 0.129, 추론 298 ms·7.5 GB. loss가 끝까지 내려가는 중이었다 — 3,000 step 결과는 측정 중(갱신 예정).</p>
+<p>실측: 39.2M/3,489M, 학습 0.37 step/s, 피크 15.4 GB. 디코딩 오류는 모든 체크포인트에서 0회, 추론 298 ms·7.5 GB.</p>
+<table>
+<thead>
+<tr>
+<th>학습</th>
+<th>loss(토큰 cross-entropy)</th>
+<th>평가 오차</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000 step 단독 실행</td>
+<td>11.4 → 1.40</td>
+<td>0.129</td>
+</tr>
+<tr>
+<td>3,000 step 실행의 1,000 step 시점</td>
+<td>1.20</td>
+<td>0.073</td>
+</tr>
+<tr>
+<td>3,000 step 실행의 2,000 step 시점</td>
+<td>0.80</td>
+<td><strong>0.050</strong></td>
+</tr>
+<tr>
+<td>3,000 step 실행의 3,000 step 시점</td>
+<td>0.41</td>
+<td>0.055</td>
+</tr>
+</tbody>
+</table>
+<p>같은 1,000 step이라도 3,000 step 일정으로 돌린 쪽이 낫다(0.129 → 0.073). 학습률 일정이 전체 step 수에 맞춰 늘어나 같은 시점의 학습률이 달라서다. 2,000 step 이후에는 loss가 계속 내려가도 평가 오차가 줄지 않아(0.050 → 0.055) 학습 데이터(6에피소드)에 맞춰지기 시작한 것으로 본다. <strong>이 데이터 규모에서는 3,000 step 일정으로 2,000 step 체크포인트를 쓴다(학습 약 1.5시간).</strong> 데이터가 늘면 다시 정한다.</p>
 <p><strong>용도:</strong> 정밀·고주파 동작 비교군. 지연 요구가 낮은 작업.</p>
 <h3 id="26-gr00t-n17-3b-nvidia-open-model-license">2.6 GR00T N1.7 (3B, NVIDIA Open Model License — 상용 가능)<a class="headerlink" href="#26-gr00t-n17-3b-nvidia-open-model-license" title="Permanent link">&para;</a></h3>
 <p><strong>아키텍처.</strong> Cosmos-Reason2-2B VLM(16번째 층 특징 사용) + <strong>DiT 행동 헤드</strong>(32블록, 32헤드×48, adaptive norm, self/cross-attention 교차) flow matching. 로봇(embodiment)마다 state encoder·action encoder·action decoder를 따로 두고(최대 32종), 상태·행동은 132차원, 행동 묶음 40. 체크포인트는 비전 1.52B가 fp32, 나머지 1.62B가 bf16인 혼합 정밀도다.</p>
