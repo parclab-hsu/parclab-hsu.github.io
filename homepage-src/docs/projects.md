@@ -182,6 +182,14 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
 <div class="grid cards" markdown>
 
+-   :material-rocket-launch:{ .lg .middle } __KASA (우주항공청)__
+
+    ---
+
+    달 탐사 임무 MBSE/Digital Twin 연구. OmniLRS 기반 달 표면 시뮬레이션과 HILS-RL 통합 플랫폼을 개발하고 있습니다.
+
+    <span class="parc-status on">진행 중</span>
+
 -   :material-car-connected:{ .lg .middle } __현대자동차 (Hyundai Motor Company)__
 
     ---

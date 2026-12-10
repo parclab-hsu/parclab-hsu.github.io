@@ -26,7 +26,7 @@ hide:
 <div class="stat"><strong>5</strong><span>진행 중인 프로젝트</span></div>
 <div class="stat"><strong>5</strong><span>완료 프로젝트</span></div>
 <div class="stat"><strong>2</strong><span>계획 중인 프로젝트</span></div>
-<div class="stat"><strong>4</strong><span>산학연 협력</span></div>
+<div class="stat"><strong>5</strong><span>산학연 협력</span></div>
 </div>
 
 <p class="parc-eyebrow">Research</p>

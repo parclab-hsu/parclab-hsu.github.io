@@ -8,9 +8,9 @@
 <div class="avatar">이</div>
 <div markdown>
 ### 이경복 (KyungBok Lee)
-**Lab Director**
+**Lab Director · 조교수 · 교육혁신 부처장**
 
-한성대학교 미래모빌리티학과 조교수. Physical AI, 실시간 제어(EtherCAT), 모빌리티 플랫폼, 로보틱스 시스템을 연구하며 산학협력과 정부 R&D 과제를 수행합니다.
+한성대학교 미래모빌리티학과 조교수이자 교육혁신 부처장. Physical AI, 실시간 제어(EtherCAT), 모빌리티 플랫폼, 로보틱스 시스템을 연구하며 산학협력과 정부 R&D 과제를 수행합니다.
 
 **Research:** Physical AI · Real-Time Control · EtherCAT · Mobility · Digital Twin · HILS
 
