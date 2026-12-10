@@ -208,6 +208,14 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
     <span class="parc-status done">완료</span> [L-Project 12축 HILS](projects/l-project-hils.md)
 
+-   :material-hand-back-right:{ .lg .middle } __LG전자 (LG Electronics)__
+
+    ---
+
+    산학연구로 10축 로봇 손(Hand) 모터 드라이버를 개발했습니다. 드라이버 보드와 CiA 402 기반 제어 펌웨어, 고장 보호·진단 기능을 구현했습니다.
+
+    <span class="parc-status done">완료</span> LG전자 Hand Project
+
 -   :material-robot-industrial:{ .lg .middle } __HD현대로보틱스 (HD Hyundai Robotics)__
 
     ---
