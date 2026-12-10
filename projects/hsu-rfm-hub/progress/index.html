@@ -788,7 +788,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-10 18:55 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+<p><strong>최종 갱신: 2026-12-10 20:00 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">읽는 법</p>
@@ -835,10 +835,6 @@
 <td>GR00T N1.7(34차원)·π0.5(16차원) 모두 16 GB에서 학습→병합→평가 완료</td>
 </tr>
 <tr>
-<td><strong>진행 중</strong></td>
-<td>GR00T N1.7 CLOiD 34차원 3,000 step 학습</td>
-</tr>
-<tr>
 <td>시뮬레이션 정책 연결</td>
 <td>CPU 합성 학습본의 저장·적재·행동 반환 검증 완료</td>
 </tr>
@@ -865,8 +861,8 @@
 </tr>
 <tr>
 <td>GR00T N1.7 CLOiD 34차원 3,000 step</td>
-<td>실행 중</td>
-<td>19:00 전후</td>
+<td><strong>완료</strong> — 행동 오차 0.054</td>
+<td>18:58</td>
 </tr>
 <tr>
 <td>CLOiD 형상 실측: GR00T N1.7(34차원)·π0.5(16차원) zero-shot → LoRA → 평가</td>
@@ -1034,7 +1030,7 @@ CLOiD는 몸체 20관절(허리 4 · 목 2 · 팔 7×2)과 손당 구동 10관�
 <td>GR00T N1.7 · 양팔 + 양손 손가락(34)</td>
 <td>LoRA r=16 + 행동 인코더·디코더, batch 4</td>
 <td>14.3 GB</td>
-<td>0.489 → 0.218(미수렴, 3,000 step 진행 중)</td>
+<td>0.489 → 0.218(1,000 step) → <strong>0.054</strong>(3,000 step)</td>
 <td>104 ms / 11.7 GB</td>
 </tr>
 <tr>
@@ -1047,7 +1043,7 @@ CLOiD는 몸체 20관절(허리 4 · 목 2 · 팔 7×2)과 손당 구동 10관�
 </tbody>
 </table>
 <ul>
-<li>GR00T는 34차원 상태·행동 인코더·디코더 전체(3.4억 파라미터)를 학습해 batch 8에서 16 GB를 넘었고, batch 4로 학습했습니다.</li>
+<li>GR00T는 34차원 상태·행동 인코더·디코더 전체(3.4억 파라미터)를 학습해 batch 8에서 16 GB를 넘었고, batch 4로 학습했습니다. batch를 줄인 만큼 step을 늘려 3,000 step(12분)에서 손실 0.10까지 내려갔습니다.</li>
 <li>
 <p>학습한 체크포인트를 시뮬레이션 정책 서버에 바로 붙일 수 있도록 카메라 이름·행동 실행 개수를 맞춰 내보내는 단계를 추가했습니다(원본과 출력 동일 확인).</p>
 </li>
@@ -1182,6 +1178,10 @@ CLOiD는 몸체 20관절(허리 4 · 목 2 · 팔 7×2)과 손당 구동 10관�
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026-12-10 20:00</td>
+<td>CLOiD 34차원 GR00T N1.7 3,000 step 완료(행동 오차 0.054)</td>
+</tr>
 <tr>
 <td>2026-12-10 18:55</td>
 <td>CLOiD 형상 데이터 fine-tune(GR00T N1.7 34차원·π0.5 16차원) 완료, 정책 서버용 체크포인트 내보내기 추가</td>
