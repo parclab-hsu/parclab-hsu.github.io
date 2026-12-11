@@ -7,7 +7,7 @@ noindex: true
 
 # RFM 실측 진행 현황
 
-**최종 갱신: 2026-12-10 23:40 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+**최종 갱신: 2026-12-11 12:11 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 [fine-tune 매뉴얼](finetune-manual.md)에 정리했습니다.
 
 !!! warning "읽는 법"
@@ -40,6 +40,33 @@ noindex: true
 | CLOiD 형상 합성 데이터(카메라 6대, 34·16차원) | **완료** | 17:08 |
 | LIBERO 재현 ① 체크포인트 기본 설정(행동 50개 실행 후 재예측) | **완료** — 평균 88.3 % | 16:52 |
 | π0-FAST 장기 학습(3,000 step) | **완료** — 아래 표 | 16:17 |
+
+## 종이컵 잡기 표준 시험 T0 { #cloid-t0 }
+
+CLOiD 표준 시험 규격 v1을 적용했습니다. 입력은 관절 상태 17차원과 머리 카메라 영상(96×160)입니다. 모델은 같은 시연 128개 에피소드로 20,000 step을 학습했습니다(batch 32). 행동 50개를 예측하고 50개를 실행한 뒤 다시 예측합니다. 시드 0·7·13에서 각각 64개 환경을 실행했고, 에피소드 끝까지 컵을 쥐고 있으면 성공으로 집계했습니다.
+
+스크립트 경로 주변의 제한된 보정 범위 안에서 정책이 동작하는 시험이며 정책 단독 성능이 아닙니다.
+
+| 모델 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 | 낙하 합계 |
+|---|---:|---:|---:|---:|---:|
+| ACT | 64/64 | 64/64 | 64/64 | **192/192** | 0 |
+| SmolVLA | 64/64 | 64/64 | 63/64 | **191/192** | 1 |
+
+### 시드별 비교 영상
+
+각 패널은 해당 정책의 대표 에피소드를 보여줍니다. 영상의 숫자는 해당 시드에서 실행한 64개 환경의 집계입니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s0.mp4"></video>
+
+**시드 7**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s7.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s7.mp4"></video>
+
+**시드 13**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.mp4"></video>
 
 ## LIBERO 시뮬레이터 재현
 

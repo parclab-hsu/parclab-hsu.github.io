@@ -991,6 +991,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cloid-t0" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        종이컵 잡기 표준 시험 T0
+
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="종이컵 잡기 표준 시험 T0">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        시드별 비교 영상
+
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#libero" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1014,7 +1042,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         재현 실행 영상
@@ -1091,7 +1119,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         변경 이력
@@ -1120,7 +1148,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-10 23:40 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+<p><strong>최종 갱신: 2026-12-11 12:11 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">읽는 법</p>
@@ -1218,6 +1246,50 @@
 </tr>
 </tbody>
 </table>
+<h2 id="cloid-t0">종이컵 잡기 표준 시험 T0<a class="headerlink" href="#cloid-t0" title="Permanent link">&para;</a></h2>
+<p>CLOiD 표준 시험 규격 v1을 적용했습니다. 입력은 관절 상태 17차원과 머리 카메라 영상(96×160)입니다. 모델은 같은 시연 128개 에피소드로 20,000 step을 학습했습니다(batch 32). 행동 50개를 예측하고 50개를 실행한 뒤 다시 예측합니다. 시드 0·7·13에서 각각 64개 환경을 실행했고, 에피소드 끝까지 컵을 쥐고 있으면 성공으로 집계했습니다.</p>
+<p>스크립트 경로 주변의 제한된 보정 범위 안에서 정책이 동작하는 시험이며 정책 단독 성능이 아닙니다.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align: right;">시드 0</th>
+<th style="text-align: right;">시드 7</th>
+<th style="text-align: right;">시드 13</th>
+<th style="text-align: right;">성공 합계</th>
+<th style="text-align: right;">낙하 합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACT</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;"><strong>192/192</strong></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>SmolVLA</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;">63/64</td>
+<td style="text-align: right;"><strong>191/192</strong></td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">시드별 비교 영상<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>각 패널은 해당 정책의 대표 에피소드를 보여줍니다. 영상의 숫자는 해당 시드에서 실행한 64개 환경의 집계입니다.</p>
+<p><strong>시드 0</strong></p>
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s0.mp4"></video>
+
+<p><strong>시드 7</strong></p>
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s7.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s7.mp4"></video>
+
+<p><strong>시드 13</strong></p>
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.mp4"></video>
+
 <h2 id="libero">LIBERO 시뮬레이터 재현<a class="headerlink" href="#libero" title="Permanent link">&para;</a></h2>
 <p>LeRobot 공개 체크포인트 <code>lerobot/pi05_libero_finetuned_v044</code>를 LIBERO 시뮬레이터(MuJoCo, 헤드리스 렌더링)에서 그대로 돌려 성공률을 잽니다. 제작사 보고값은 4개 suite 평균 96.85 %입니다.</p>
 <table>
@@ -1358,7 +1430,7 @@
 <li><strong>π0-FAST</strong>(<code>lerobot/pi0fast-libero-v044</code>, 모델 카드 보고 82.5 %)는 측정하지 못했습니다. 이전 LeRobot 버전으로 학습한 체크포인트가 현재 버전의 출력 형식(<code>Action:</code> 접두어)과 다른 형식으로 답해 행동을 복원하지 못합니다. 이전 버전 환경이나 재학습으로 다시 잽니다.</li>
 <li>공개 보고값은 대부분 다른 체크포인트·학습 조건의 값이라, 차이가 곧 재현 실패를 뜻하지는 않습니다.</li>
 </ul>
-<h3 id="_3">재현 실행 영상<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="_4">재현 실행 영상<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>아래 영상은 RTX 5080으로 진행한 재현 평가에서 녹화한 에피소드입니다(시뮬레이터 카메라 360×360, 20 fps).</p>
 <p><strong>② 공개 평가 설정 — suite별 성공 에피소드.</strong> 왼쪽 위부터 Spatial · Object · Goal · Long. 에피소드가 끝나면 마지막 장면에 결과를 표시합니다.</p>
 <video controls preload="metadata" muted playsinline loop width="100%" poster="../../../assets/hsu-rfm-hub/libero_pi05_4suites.jpg" src="../../../assets/hsu-rfm-hub/libero_pi05_4suites.mp4"></video>
@@ -1593,7 +1665,7 @@ CLOiD는 몸체 20관절(허리 4 · 목 2 · 팔 7×2)과 손당 구동 10관�
 <li><strong>π0-FAST</strong>: 상태 정규화를 [-1, 1] 범위로 바꾸고 fine-tune하자 행동 토큰 디코딩이 모든 프레임에서 성공했습니다. 3,000 step 학습에서 1k·2k·3k 체크포인트의 오차는 0.073·0.050·0.055로, 2,000 step 이후에는 줄지 않았습니다. 행동을 토큰으로 하나씩 생성해 추론이 가장 느립니다.</li>
 <li><strong>LoRA 병합</strong>: 어댑터를 병합하지 않으면 추론이 느려집니다(π0.5 122 → 167 ms). 병합 체크포인트로 저장하면 지연과 메모리가 base 모델과 같아집니다.</li>
 </ul>
-<h2 id="_4">변경 이력<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">변경 이력<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
