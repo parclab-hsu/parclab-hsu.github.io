@@ -56,13 +56,13 @@ Government-funded, industry-collaboration and in-house research projects at PARC
 
 -   <span class="parc-status on">In Development</span> <span class="parc-kind">Education infrastructure</span>
 
-    [__HSU Physical AI Education Cluster (HSU-PAC)__](../projects/hsu-pac.md)
+    [__HSU Physical AI Education & Research Testbed (HSU-PAC)__](../projects/hsu-pac.md)
 
     ---
 
-    A dedicated GPU cluster at Hansung University for Physical AI classes of 30 students. It consists of a shared RTX PRO 6000 Blackwell training server (MIG partitioned), five DGX Spark units for student teams, a 10G backbone and NAS. Students connect from their laptops through Isaac Sim WebRTC streaming and JupyterHub. Peak large-scale training bursts to AWS in a hybrid setup.
+    A Physical AI education and research testbed connecting the AI Big Data Lab and the Sangsang Park Plus space (build plan v6). GPU servers, a 100GbE network and HILS are combined with a reconfigurable validation space for home, manufacturing and autonomous-driving scenarios (S1–S9), so that training, simulation, physical validation and retraining run as one loop. It is the education base for the 2027 Ministry of Education talent-development bootcamp bid. (Details in Korean.)
 
-    `RTX PRO 6000` · `DGX Spark` · `Isaac Sim` · `JupyterHub` · `AWS Hybrid`
+    `Physical AI` · `Bootcamp` · `Isaac Sim` · `HILS` · `Reconfigurable Testbed`
 
     [:octicons-arrow-right-24: Details](../projects/hsu-pac.md)
 
