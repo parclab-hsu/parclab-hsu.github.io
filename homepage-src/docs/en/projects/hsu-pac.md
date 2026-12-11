@@ -323,13 +323,68 @@ flowchart LR
     F -->|"Updated materials · Missions"| B
 ```
 
-| What sets it apart | Details |
+### Why the Hansung University Bootcamp: Six Strengths {#bootcamp-strengths}
+
+<div class="grid cards" markdown>
+
+-   :material-sync:{ .lg .middle } __① A full loop within one semester__
+
+    ---
+
+    Students run simulation training → HILS validation → real robots → retraining on data **themselves, within one semester**.
+    Unlike courses that offer only simulation or only hardware kits, students experience the Sim-to-Real gap first-hand and learn to close it.
+
+-   :material-home-city-outline:{ .lg .middle } __② Three industry settings in one space__
+
+    ---
+
+    The track and infrastructure stay fixed while environment modules change to recreate **home, manufacturing and autonomous-driving** settings (S1–S9).
+    Each partner company can bring problems from its own field directly to student teams.
+
+-   :material-briefcase-check-outline:{ .lg .middle } __③ Course material from real industry projects__
+
+    ---
+
+    The Hyundai Motor Company rover HILS, the LG Electronics robot-hand motor driver, the Robot Data Factory and RFM project, and the contact and deformation engine (MDE):
+    **tools and problems the lab built in real projects** become teaching material.
+
+-   :material-human-handsup:{ .lg .middle } __④ A track that reaches humanoids__
+
+    ---
+
+    Beyond AMRs and mobile manipulators, we are pursuing an **LG Electronics CLOiD humanoid** track,
+    producing graduates who have worked with a current industrial platform from simulation to hardware.
+
+-   :material-check-decagram-outline:{ .lg .middle } __⑤ A design checked down to operations__
+
+    ---
+
+    The 30-student class structure was checked in advance with discrete-event simulation, and classes start only after a nine-stage pre-launch gate (P0–P8).
+    This reduces the risk of equipment that is in place but classes that do not run.
+
+-   :material-account-arrow-right-outline:{ .lg .middle } __⑥ One path from education to hiring__
+
+    ---
+
+    Intensive basics → 15-week credit course → industry projects → internships and hiring form one program,
+    and company engineers take part directly in curriculum design, lectures, mentoring and evaluation.
+
+</div>
+
+| Typical robotics education | Hansung University Physical AI Bootcamp |
 |---|---|
-| Loop-based education | Sim → HILS → hardware → retraining within one semester |
-| Real industry settings | Home, manufacturing and driving setups in one space, open to company-specific projects |
-| Humanoid training | A humanoid track based on LG Electronics CLOiD is in progress ([details](hsu-pac-lg-cloid.md)) |
-| Shared infrastructure | Existing GPU servers, lab network and test spaces are shared, so investment goes into teaching |
-| Industry track record | Projects with Hyundai Motor Company and LG Electronics; member of the LG Electronics-led Robot Data Factory and RFM national project consortium |
+| Either simulation exercises or teaching kits | The **whole cycle: simulation → HILS → hardware → retraining** |
+| Fixed examples in a classroom | **Company field problems** in home, manufacturing and driving test spaces |
+| Practice that depends on each student's laptop | **The same environment for all** on campus GPU servers and standard containers |
+| Example code written for teaching | **Tools and data from real industry and national projects** |
+| Job search on one's own after completion | Co-design and mentoring with partner companies → **internship and hiring links** |
+
+| What graduates gain | Details |
+|---|---|
+| Technical skills | ROS 2 · Isaac Sim · Isaac Lab reinforcement learning · imitation learning · VLA, sensor calibration, real-robot control |
+| Portfolio | Demo videos of simulation policies on real robots with performance comparisons, results from company projects |
+| Field experience | Company projects in home, manufacturing and driving test spaces, mentoring by engineers |
+| Career | Internships and hiring with partner companies, showcase events and portfolio demonstrations |
 
 | Course | Role |
 |---|---|

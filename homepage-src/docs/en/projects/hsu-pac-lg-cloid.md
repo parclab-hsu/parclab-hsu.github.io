@@ -161,6 +161,14 @@ flowchart LR
 | ③ Industry project | Student teams solve real appliance and household problems | Problem setting · mentoring · evaluation |
 | ④ Career links | Showcase event · portfolio demonstrations | Internships · hiring |
 
+!!! tip "Strengths of the Hansung University bootcamp, and what they mean for LG Electronics"
+    - **A Sim-to-Real loop within one semester**: graduates who have worked with CLOiD from simulation to hardware
+    - **A home test space**: LG Electronics appliance and household problems can be given directly to student teams
+    - **Course material from real projects**: experience with the robot-hand driver, the contact and deformation engine and the data factory goes straight into teaching
+    - **One path from education to hiring**: students taught, mentored and evaluated with LG Electronics engineers move on to internships and hiring
+
+    All six strengths are described on the [HSU-PAC bootcamp section](hsu-pac.md#bootcamp-strengths).
+
 ---
 
 ## 7. Expected Impact
