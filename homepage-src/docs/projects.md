@@ -44,6 +44,18 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
     [:octicons-arrow-right-24: 자세히 보기](projects/mde.md) · [:octicons-arrow-right-24: 실험 결과(영상·토크)](https://parclab-hsu.github.io/hsu-mde/)
 
+-   <span class="parc-status on">진행 중</span> <span class="parc-kind">자체 연구</span>
+
+    [__PARC RFM v0.1 · 변형 인지 로봇 파운데이션 모델__](projects/parc-rfm.md)
+
+    ---
+
+    오픈소스 로봇 파운데이션 모델(RFM)에 MDE를 결합해, 작업은 성공하면서 대상물을 망가뜨리지 않는 모델을 개발합니다. 첫 측정에서 기존 ACT·SmolVLA는 종이컵을 모두 들어 올렸지만(작업 성공 100 %), MDE 기준으로는 모두 찌그러뜨렸습니다(MDE 성공 0 %). 이 격차를 재는 평가 척도 MDE-Bench를 함께 세웁니다.
+
+    `RFM` · `VLA` · `MDE` · `Deformation-Aware` · `Benchmark`
+
+    [:octicons-arrow-right-24: 자세히 보기](projects/parc-rfm.md)
+
 -   <span class="parc-status on">개발 중</span> <span class="parc-kind">교육 인프라</span>
 
     [__한성대 Physical AI 교육 클러스터 (HSU-PAC)__](projects/hsu-pac.md)
