@@ -81,6 +81,17 @@
         var t = n.querySelector(":scope > .md-nav__title");
         if (t) { t.lastChild.textContent = "On this page"; }
       });
+      var tabs = {"홈": "Home", "연구분야": "Research", "프로젝트": "Projects", "구성원": "People",
+                  "논문·성과": "Publications", "강의": "Courses (KR)", "소식": "News", "연락처": "Contact"};
+      var enHref = {"홈": "", "연구분야": "research/", "프로젝트": "projects/", "구성원": "people/",
+                    "논문·성과": "publications/", "소식": "news/", "연락처": "contact/"};
+      document.querySelectorAll(".md-tabs__link, .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link").forEach(function (a) {
+        var k = a.textContent.trim();
+        if (tabs[k]) {
+          (a.querySelector(".md-ellipsis") || a).textContent = tabs[k];
+          if (a.tagName === "A" && k in enHref) { a.href = new URL("/en/" + enHref[k], location.origin).href; }
+        }
+      });
       var q = document.querySelector(".md-search__input");
       if (q) { q.placeholder = "Search"; }
     });
@@ -1156,10 +1167,10 @@
 <div class="grid cards">
 <ul>
 <li>
-<p><span class="parc-status on">Ongoing</span> <span class="parc-kind">National R&amp;D · 산업통상부</span></p>
+<p><span class="parc-status on">Ongoing</span> <span class="parc-kind">National R&amp;D · MOTIR</span></p>
 <p><a href="../../projects/hsu-rfm-hub/"><strong>HSU RFM HUB · Manufacturing Robot Data Factory</strong></a></p>
 <hr />
-<p><strong>Korean government national R&amp;D project (산업통상부): 「로봇 데이터팩토리 구축 및 로봇파운데이션모델(RFM) 개발」 — Building a Robot Data Factory and Developing Robot Foundation Models (RFM)</strong> (Announcement No. 2026-549). Following project selection, we are preparing the agreement while carrying out research on data augmentation that links real and virtual environments. We reproduce real failures in representative manufacturing tasks and augment recovery episodes to evaluate the performance of robot foundation models (RFM).</p>
+<p><strong>National R&amp;D project of the Ministry of Trade, Industry and Resources (MOTIR, 산업통상부): 「로봇 데이터팩토리 구축 및 로봇파운데이션모델(RFM) 개발」 — Building a Robot Data Factory and Developing Robot Foundation Models (RFM)</strong> (Announcement No. 2026-549). Following project selection, we are preparing the agreement while carrying out research on data augmentation that links real and virtual environments. We reproduce real failures in representative manufacturing tasks and augment recovery episodes to evaluate the performance of robot foundation models (RFM).</p>
 <p><code>RFM</code> · <code>VLA</code> · <code>MCAP</code> · <code>LeRobot</code> · <code>Data Augmentation</code></p>
 <p><a href="../../projects/hsu-rfm-hub/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> RFM Hub</a> · <a href="../../projects/robot-data-factory-development/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Development status</a> · <a href="../../projects/manufacturing-data-factory-rfm/roadmap/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Annual research plan</a> · <a href="../../projects/manufacturing-data-factory-rfm/technical/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Technical details</a></p>
 </li>
@@ -1304,7 +1315,7 @@
 <p><span class="parc-status done">Completed</span> <a href="../../projects/connecteve-shenzhen-partnership/">Medical &amp; surgical robot collaboration</a></p>
 </li>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 18v2h4v-2zm0-4v2h10v-2zm6 4v2h4v-2zm6-4v2h4v-2zm0 4v2h4v-2zM2 22V8l5 4V8l5 4V8l5 4 1-10h3l1 10v10z"/></svg></span> <strong>산업통상부 · National R&amp;D Project</strong></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 18v2h4v-2zm0-4v2h10v-2zm6 4v2h4v-2zm6-4v2h4v-2zm0 4v2h4v-2zM2 22V8l5 4V8l5 4V8l5 4 1-10h3l1 10v10z"/></svg></span> <strong>MOTIR (Ministry of Trade, Industry and Resources) · National R&amp;D Project</strong></p>
 <hr />
 <p>We take part in the consortium for 「로봇 데이터팩토리 구축 및 로봇파운데이션모델(RFM) 개발」 (Building a Robot Data Factory and Developing Robot Foundation Models, Announcement No. 2026-549), responsible for real–virtual data augmentation and RFM evaluation.</p>
 <p><span class="parc-status on">Ongoing</span> <a href="../../projects/hsu-rfm-hub/">HSU RFM HUB</a></p>

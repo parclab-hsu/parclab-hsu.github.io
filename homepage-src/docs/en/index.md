@@ -71,7 +71,7 @@ We verify in digital twins and build systems that run on real hardware.
 
     [__HSU RFM HUB · Manufacturing Robot Data Factory__](../projects/hsu-rfm-hub.md)
 
-    Korean government national R&D project (산업통상부) on building a robot data factory and developing Robot Foundation Models (RFM). We reproduce real robot failures and augment recovery behaviors to evaluate robot foundation models.
+    National R&D project of the Ministry of Trade, Industry and Resources (MOTIR) on building a robot data factory and developing Robot Foundation Models (RFM). We reproduce real robot failures and augment recovery behaviors to evaluate robot foundation models.
 
 -   <span class="parc-status on">Ongoing</span>
 

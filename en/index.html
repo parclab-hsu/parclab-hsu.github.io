@@ -78,6 +78,17 @@
         var t = n.querySelector(":scope > .md-nav__title");
         if (t) { t.lastChild.textContent = "On this page"; }
       });
+      var tabs = {"홈": "Home", "연구분야": "Research", "프로젝트": "Projects", "구성원": "People",
+                  "논문·성과": "Publications", "강의": "Courses (KR)", "소식": "News", "연락처": "Contact"};
+      var enHref = {"홈": "", "연구분야": "research/", "프로젝트": "projects/", "구성원": "people/",
+                    "논문·성과": "publications/", "소식": "news/", "연락처": "contact/"};
+      document.querySelectorAll(".md-tabs__link, .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link").forEach(function (a) {
+        var k = a.textContent.trim();
+        if (tabs[k]) {
+          (a.querySelector(".md-ellipsis") || a).textContent = tabs[k];
+          if (a.tagName === "A" && k in enHref) { a.href = new URL("/en/" + enHref[k], location.origin).href; }
+        }
+      });
       var q = document.querySelector(".md-search__input");
       if (q) { q.placeholder = "Search"; }
     });
@@ -1260,7 +1271,7 @@ We verify in digital twins and build systems that run on real hardware.
 <li>
 <p><span class="parc-status on">Ongoing</span></p>
 <p><a href="../projects/hsu-rfm-hub/"><strong>HSU RFM HUB · Manufacturing Robot Data Factory</strong></a></p>
-<p>Korean government national R&amp;D project (산업통상부) on building a robot data factory and developing Robot Foundation Models (RFM). We reproduce real robot failures and augment recovery behaviors to evaluate robot foundation models.</p>
+<p>National R&amp;D project of the Ministry of Trade, Industry and Resources (MOTIR) on building a robot data factory and developing Robot Foundation Models (RFM). We reproduce real robot failures and augment recovery behaviors to evaluate robot foundation models.</p>
 </li>
 <li>
 <p><span class="parc-status on">Ongoing</span></p>

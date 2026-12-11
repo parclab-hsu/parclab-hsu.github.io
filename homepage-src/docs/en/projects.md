@@ -18,13 +18,13 @@ Government-funded, industry-collaboration and in-house research projects at PARC
 
 <div class="grid cards" markdown>
 
--   <span class="parc-status on">Ongoing</span> <span class="parc-kind">National R&D · 산업통상부</span>
+-   <span class="parc-status on">Ongoing</span> <span class="parc-kind">National R&D · MOTIR</span>
 
     [__HSU RFM HUB · Manufacturing Robot Data Factory__](../projects/hsu-rfm-hub.md)
 
     ---
 
-    **Korean government national R&D project (산업통상부): 「로봇 데이터팩토리 구축 및 로봇파운데이션모델(RFM) 개발」 — Building a Robot Data Factory and Developing Robot Foundation Models (RFM)** (Announcement No. 2026-549). Following project selection, we are preparing the agreement while carrying out research on data augmentation that links real and virtual environments. We reproduce real failures in representative manufacturing tasks and augment recovery episodes to evaluate the performance of robot foundation models (RFM).
+    **National R&D project of the Ministry of Trade, Industry and Resources (MOTIR, 산업통상부): 「로봇 데이터팩토리 구축 및 로봇파운데이션모델(RFM) 개발」 — Building a Robot Data Factory and Developing Robot Foundation Models (RFM)** (Announcement No. 2026-549). Following project selection, we are preparing the agreement while carrying out research on data augmentation that links real and virtual environments. We reproduce real failures in representative manufacturing tasks and augment recovery episodes to evaluate the performance of robot foundation models (RFM).
 
     `RFM` · `VLA` · `MCAP` · `LeRobot` · `Data Augmentation`
 
@@ -230,7 +230,7 @@ Government-funded, industry-collaboration and in-house research projects at PARC
 
     <span class="parc-status done">Completed</span> [Medical & surgical robot collaboration](../projects/connecteve-shenzhen-partnership.md)
 
--   :material-factory:{ .lg .middle } __산업통상부 · National R&D Project__
+-   :material-factory:{ .lg .middle } __MOTIR (Ministry of Trade, Industry and Resources) · National R&D Project__
 
     ---
 

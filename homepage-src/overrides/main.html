@@ -24,6 +24,17 @@
         var t = n.querySelector(":scope > .md-nav__title");
         if (t) { t.lastChild.textContent = "On this page"; }
       });
+      var tabs = {"홈": "Home", "연구분야": "Research", "프로젝트": "Projects", "구성원": "People",
+                  "논문·성과": "Publications", "강의": "Courses (KR)", "소식": "News", "연락처": "Contact"};
+      var enHref = {"홈": "", "연구분야": "research/", "프로젝트": "projects/", "구성원": "people/",
+                    "논문·성과": "publications/", "소식": "news/", "연락처": "contact/"};
+      document.querySelectorAll(".md-tabs__link, .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link").forEach(function (a) {
+        var k = a.textContent.trim();
+        if (tabs[k]) {
+          (a.querySelector(".md-ellipsis") || a).textContent = tabs[k];
+          if (a.tagName === "A" && k in enHref) { a.href = new URL("/en/" + enHref[k], location.origin).href; }
+        }
+      });
       var q = document.querySelector(".md-search__input");
       if (q) { q.placeholder = "Search"; }
     });
