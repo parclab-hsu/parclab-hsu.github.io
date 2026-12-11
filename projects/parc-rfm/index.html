@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="작업은 성공하되 대상물을 망가뜨리지 않는 로봇 파운데이션 모델 — 오픈소스 RFM과 Manufacturing Deformation Engine(MDE)의 결합">
+        <meta name="description" content="작업은 성공하되 대상물을 망가뜨리지 않는 로봇 조작 모델 — 공개 RFM과 Manufacturing Deformation Engine(MDE)의 결합">
       
       
         <meta name="author" content="KyungBok Lee">
@@ -1052,8 +1052,8 @@
 <p class="parc-eyebrow">PARC Lab · Deformation-Aware Robot Foundation Model</p>
 <h1 id="parc-rfm-v01">PARC RFM v0.1<a class="headerlink" href="#parc-rfm-v01" title="Permanent link">&para;</a></h1>
 <p class="rfm-hub-lead">잡는 데 성공했는가가 아니라, 망가뜨리지 않고 잡았는가를 봅니다.</p>
-<p>PARC RFM은 검증된 오픈소스 로봇 파운데이션 모델(RFM)에 PARC Lab의 <a href="../mde/">Manufacturing Deformation Engine(MDE)</a>을 결합해, 종이컵·포장재·연질 부품처럼 쉽게 변형되는 대상물을 <strong>작업은 성공하면서 손상 없이</strong> 다루는 모델을 목표로 합니다. PARC 고유의 부분은 <strong>MDE 결합 코어</strong> 하나로 고정하고, 그 위에 올리는 로봇 모델은 교체 가능한 모듈로 둡니다. 새 모델이 나오면 같은 절차와 같은 척도로 바로 붙여 검증합니다. v0.1은 그 출발점으로, 기존 RFM이 「성공」으로 집계해 온 결과 가운데 대상물을 망가뜨린 경우를 따로 드러내는 평가 척도를 세웠습니다.</p>
-<p class="rfm-hub-status">v0.1 · 평가 척도 수립, 기존 모델 측정, 모듈형 구조 <small>2026년 12월 11일 기준</small></p>
+<p>PARC RFM은 공개된 로봇 파운데이션 모델(RFM)·VLA에 PARC Lab의 <a href="../mde/">Manufacturing Deformation Engine(MDE)</a>을 결합해, 종이컵·포장재·연질 부품처럼 쉽게 변형되는 대상물을 <strong>작업은 성공하면서 손상 없이</strong> 다루는 로봇 조작 모델을 목표로 합니다. PARC RFM은 프로젝트 이름입니다. 현재 산출물은 <strong>공개 RFM 기반 변형 인지 로봇 조작 모델</strong>이며, 여러 작업과 로봇에 두루 통하는 독자 파운데이션 모델인지는 별도로 검증할 장기 목표입니다. PARC 고유의 부분은 <strong>MDE 결합 코어</strong> 하나로 고정하고, 그 위에 올리는 로봇 모델은 교체 가능한 모듈로 둡니다. 새 모델이 나오면 같은 절차와 같은 척도로 바로 붙여 검증합니다. v0.1은 그 출발점으로, 기존 RFM이 「성공」으로 집계해 온 결과 가운데 대상물을 망가뜨린 경우를 따로 드러내는 평가 척도를 세웠습니다.</p>
+<p class="rfm-hub-status">v0.1 · 평가 척도 수립, 기존 모델 측정, 모듈형 구조, 주장 범위 정리 <small>2026년 12월 11일 기준</small></p>
 <p><a class="md-button md-button--primary" href="#gap">측정 결과</a>
 <a class="md-button" href="#structure">구조</a>
 <a class="md-button" href="#roadmap">로드맵</a></p>
@@ -1072,21 +1072,21 @@
 </thead>
 <tbody>
 <tr>
-<td>ACT</td>
+<td>ACT (행동 정책)</td>
 <td>시연 128개 · 20,000 step</td>
 <td>64 · 64 · 64 / 64</td>
 <td><strong>0 · 0 · 0 / 64</strong></td>
 <td>100 %p</td>
 </tr>
 <tr>
-<td>SmolVLA</td>
+<td>SmolVLA (VLA)</td>
 <td>시연 128개 · 20,000 step</td>
 <td>64 · 64 · 63 / 64</td>
 <td><strong>0 · 0 · 0 / 64</strong></td>
 <td>99.5 %p</td>
 </tr>
 <tr>
-<td>ACT (PARC, 학습 분할 109개)</td>
+<td>ACT (행동 정책, PARC 학습 분할 109개)</td>
 <td>시연 109개 · 50,000 step</td>
 <td>64 · 64 · 64 / 64</td>
 <td><strong>0 · 0 · 0 / 64</strong></td>
@@ -1101,7 +1101,7 @@
 </tr>
 </tbody>
 </table>
-<p>원인은 모델이 아니라 데이터에 있었습니다. 모델들이 따라 배운 시연 128개가 모두 컵을 찌그러뜨리며 들어 올렸고, 모방학습은 그 쥐는 방식을 그대로 재현했습니다. 작업 성공만 세는 기존 평가로는 이 차이가 보이지 않습니다. π0.5·EO-1·WALL-OSS는 T0 시험이 끝나는 대로 같은 기준으로 추가합니다.</p>
+<p>원인은 모델이 아니라 데이터에 있었습니다. 모델들이 따라 배운 시연 128개가 모두 컵을 찌그러뜨리며 들어 올렸고, 모방학습은 그 쥐는 방식을 그대로 재현했습니다. 작업 성공만 세는 기존 평가로는 이 차이가 보이지 않습니다. π0.5는 아래 절차로 추가하는 중입니다(모델 카드 작성 완료, 후학습 준비). EO-1·WALL-OSS 등도 같은 기준으로 추가합니다.</p>
 <div class="admonition note">
 <p class="admonition-title">측정 범위</p>
 <p>시뮬레이션 결과이며 대상물은 종이컵 한 종류입니다. MDE 판정은 컵의 변형 모델에 따른 판정이고 실물 측정이 아닙니다. 일괄 실행되는 환경 중 마지막 32개는 시뮬레이터 특성상 성공률이 체계적으로 높게 나와, 비교 판정은 나머지 32개 기준으로도 함께 확인했습니다(위 표의 모든 모델은 두 기준 모두 0입니다).</p>
@@ -1154,7 +1154,7 @@
 </tr>
 <tr>
 <td>로봇 모델(base)</td>
-<td>ACT, SmolVLA, π0.5 등 공개 RFM, 국내외 공개 모델, PARC 자체 행동 모델</td>
+<td>공개 RFM·VLA(SmolVLA, π0.5 등), 일반 행동 정책(ACT 등), 국내외 공개 모델, PARC 자체 행동 모델. 모델마다 RFM·VLA·행동 정책 중 어디에 속하는지 근거와 함께 기록</td>
 <td>교체 가능</td>
 </tr>
 <tr>
@@ -1167,17 +1167,49 @@
 <td>작업 분해, 행동 결과 예측</td>
 <td>교체 가능(후속)</td>
 </tr>
+<tr>
+<td>실행 검증 · 로봇 제어기</td>
+<td>모델이 낸 행동을 실행 전에 검사하고, 로봇별 제어기가 실행</td>
+<td>모델 밖의 구성. 모델 가중치의 일부로 표기하지 않음</td>
+</tr>
 </tbody>
 </table>
 <p><strong>새 모델을 붙이는 절차.</strong> 새 모델이 공개되면 다섯 단계를 순서대로 거칩니다. 각 단계는 기록이 있어야 다음으로 넘어가고, 중단한 모델도 사유와 함께 남깁니다.</p>
 <ol>
 <li>공개 가중치·라이선스·계산 자원 적합성을 확인합니다.</li>
-<li>모델 카드를 씁니다. 구성요소별 출처와 판, PARC가 학습한 범위, 배포 조건을 밝힙니다.</li>
+<li>모델 카드를 씁니다. 구성요소별 출처와 판, 모델 분류(RFM·VLA·행동 정책), PARC가 학습한 범위, 배포 조건을 밝힙니다.</li>
 <li>원래 가중치 그대로 MDE-Bench로 측정합니다.</li>
 <li>같은 시연으로 표준 후학습한 결과를 측정합니다.</li>
 <li>MDE 결합 코어를 붙인 결과를 4와 같은 조건에서 비교합니다.</li>
 </ol>
-<p><strong>독창성의 기준.</strong> 서로 다른 계열(예: flow 기반 VLA와 CVAE 기반 정책)의 모델 2종 이상에서 MDE 결합 효과가 같은 방향으로 나타날 때만 「모델에 의존하지 않는 MDE 효과」로 보고합니다. 한 모델에서만 나타난 개선은 그 모델에 한정해 적습니다.</p>
+<p><strong>무엇을 주장하는지 나눠서 적습니다.</strong> 결과마다 아래 세 수준 중 어디에 해당하는지 밝힙니다.</p>
+<table>
+<thead>
+<tr>
+<th>수준</th>
+<th>표기</th>
+<th>필요한 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>○○ 기반 변형 인지 모델</td>
+<td>한 모델에서 작업 성공을 유지하며 손상을 줄임</td>
+</tr>
+<tr>
+<td>2</td>
+<td>모델에 의존하지 않는 MDE 결합 방법</td>
+<td>서로 다른 계열(예: flow 기반 VLA와 CVAE 기반 정책)의 모델 2종 이상에서 같은 방향의 효과. 그중 1종 이상은 VLA 또는 RFM</td>
+</tr>
+<tr>
+<td>3</td>
+<td>독자 로봇 파운데이션 모델</td>
+<td>2에 더해, 학습하지 않은 작업·물체·환경·로봇으로의 전이. 판정 기준을 먼저 정해 두고 판정</td>
+</tr>
+</tbody>
+</table>
+<p>2는 <strong>결합 방법</strong>이 여러 모델에 통한다는 뜻이고, 3은 <strong>하나의 모델</strong>이 여러 작업과 로봇에 통한다는 뜻입니다. 둘은 다른 질문이므로 따로 평가하며, 2를 달성해도 3의 근거로 쓰지 않습니다. 현재 목표는 2입니다.</p>
 <ul>
 <li><strong>출처를 밝힙니다.</strong> 공개 모델을 바탕으로 한 결과는 「○○ 기반 변형 인지 후학습 모델」처럼 base 이름과 판을 함께 씁니다. 전체를 자체 사전학습한 것처럼 표기하지 않습니다.</li>
 <li><strong>변형 인지는 MDE에서 얻습니다.</strong> 구체적인 결합 방식은 검증과 권리화 절차를 거친 뒤 공개합니다.</li>
@@ -1199,7 +1231,7 @@
 </tr>
 <tr>
 <td>v0.2</td>
-<td>MDE 결합 모델 1차 결과(서로 다른 계열 base 모델 2종 이상), 반복 실행 기준 판정</td>
+<td>MDE 결합 모델 1차 결과(서로 다른 계열 base 모델 2종 이상, VLA 1종 이상 포함), 반복 실행 기준 판정</td>
 <td>진행 중(실험 수행)</td>
 </tr>
 <tr>
@@ -1215,7 +1247,12 @@
 <tr>
 <td>상시</td>
 <td>새로 공개되는 모델을 같은 절차로 추가하고 결과 표에 반영</td>
-<td>진행</td>
+<td>진행(π0.5 추가 중)</td>
+</tr>
+<tr>
+<td>별도</td>
+<td>독자 파운데이션 모델 주장(위 수준 3): 전이 판정 기준 수립 후 검증</td>
+<td>계획</td>
 </tr>
 </tbody>
 </table>

@@ -48,7 +48,7 @@ Government-funded, industry-collaboration and in-house research projects at PARC
 
     ---
 
-    We couple open-source robot foundation models (RFM) with MDE so that a robot completes the task without damaging the object. In our first measurement, ACT and SmolVLA lifted every paper cup (task success 100 %) but crushed all of them by the MDE criterion (MDE success 0 %). We are building MDE-Bench to measure this gap. The PARC-owned MDE coupling core stays fixed while the robot model is a swappable module, so newly released models are attached and checked with the same procedure. (Details page in Korean.)
+    We couple public robot foundation models (RFM) and VLAs with MDE to build a robot manipulation model that completes the task without damaging the object. In our first measurement, ACT and SmolVLA lifted every paper cup (task success 100 %) but crushed all of them by the MDE criterion (MDE success 0 %). We are building MDE-Bench to measure this gap. The PARC-owned MDE coupling core stays fixed while the robot model is a swappable module, so newly released models are attached and checked with the same procedure. A coupling method that works across models and a standalone foundation model are evaluated as separate claims. (Details page in Korean.)
 
     `RFM` · `VLA` · `MDE` · `Deformation-Aware` · `Benchmark`
 
