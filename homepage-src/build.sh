@@ -38,7 +38,7 @@ rm -f "$ROOT"/research.html "$ROOT"/projects.html "$ROOT"/people.html \
 # 홈페이지가 소유하는 빌드 산출물 정리 (courses/ 등은 보존)
 rm -rf "$ROOT"/assets "$ROOT"/stylesheets "$ROOT"/search \
        "$ROOT"/research "$ROOT"/projects "$ROOT"/people \
-       "$ROOT"/publications "$ROOT"/news "$ROOT"/contact
+       "$ROOT"/publications "$ROOT"/news "$ROOT"/contact "$ROOT"/en
 
 echo "▶ 루트로 복사..."
 cp -rT "$TMP" "$ROOT"

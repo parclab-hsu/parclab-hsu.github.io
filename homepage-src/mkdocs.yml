@@ -62,6 +62,13 @@ extra:
       link: https://hansung.ac.kr
       name: 한성대학교
   generator: false
+  alternate:
+    - name: 한국어
+      link: /
+      lang: ko
+    - name: English
+      link: /en/
+      lang: en
 
 extra_css:
   - stylesheets/extra.css
@@ -103,3 +110,11 @@ nav:
   - 강의: courses/index.md
   - 소식: news.md
   - 연락처: contact.md
+  - English:
+      - Home: en/index.md
+      - Research: en/research.md
+      - Projects: en/projects.md
+      - People: en/people.md
+      - Publications: en/publications.md
+      - News: en/news.md
+      - Contact: en/contact.md

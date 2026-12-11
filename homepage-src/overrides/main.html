@@ -15,4 +15,18 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="googlebot" content="noindex, nofollow">
   {% endif %}
+  {% if page and page.url and page.url.startswith("en/") %}
+  <script>
+    document.documentElement.lang = "en";
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".md-nav--secondary").forEach(function (n) {
+        n.setAttribute("aria-label", "On this page");
+        var t = n.querySelector(":scope > .md-nav__title");
+        if (t) { t.lastChild.textContent = "On this page"; }
+      });
+      var q = document.querySelector(".md-search__input");
+      if (q) { q.placeholder = "Search"; }
+    });
+  </script>
+  {% endif %}
 {% endblock %}

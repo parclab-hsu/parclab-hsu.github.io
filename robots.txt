@@ -7,6 +7,7 @@
 User-agent: *
 Disallow: /projects/
 Disallow: /courses/
+Disallow: /en/projects/
 
 # 사이트맵은 남긴다 — 색인 대상 페이지(홈·연구·구성원·논문·소식·연락처)를
 # 크롤러가 찾는 데 쓰인다.
