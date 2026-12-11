@@ -42,6 +42,18 @@ Government-funded, industry-collaboration and in-house research projects at PARC
 
     [:octicons-arrow-right-24: Details](../projects/mde.md) · [:octicons-arrow-right-24: Results (videos, torque)](https://parclab-hsu.github.io/hsu-mde/)
 
+-   <span class="parc-status on">Ongoing</span> <span class="parc-kind">In-house research</span>
+
+    [__PARC RFM v0.1 · Deformation-Aware Robot Foundation Model__](../projects/parc-rfm.md)
+
+    ---
+
+    We couple open-source robot foundation models (RFM) with MDE so that a robot completes the task without damaging the object. In our first measurement, ACT and SmolVLA lifted every paper cup (task success 100 %) but crushed all of them by the MDE criterion (MDE success 0 %). We are building MDE-Bench to measure this gap. The PARC-owned MDE coupling core stays fixed while the robot model is a swappable module, so newly released models are attached and checked with the same procedure. (Details page in Korean.)
+
+    `RFM` · `VLA` · `MDE` · `Deformation-Aware` · `Benchmark`
+
+    [:octicons-arrow-right-24: Details (Korean)](../projects/parc-rfm.md)
+
 -   <span class="parc-status on">In Development</span> <span class="parc-kind">Education infrastructure</span>
 
     [__HSU Physical AI Education Cluster (HSU-PAC)__](../projects/hsu-pac.md)

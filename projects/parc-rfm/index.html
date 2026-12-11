@@ -995,10 +995,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#approach" class="md-nav__link">
+  <a href="#structure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        접근
+        구조 — 고정된 MDE 코어, 교체 가능한 모델
       
     </span>
   </a>
@@ -1052,9 +1052,10 @@
 <p class="parc-eyebrow">PARC Lab · Deformation-Aware Robot Foundation Model</p>
 <h1 id="parc-rfm-v01">PARC RFM v0.1<a class="headerlink" href="#parc-rfm-v01" title="Permanent link">&para;</a></h1>
 <p class="rfm-hub-lead">잡는 데 성공했는가가 아니라, 망가뜨리지 않고 잡았는가를 봅니다.</p>
-<p>PARC RFM은 검증된 오픈소스 로봇 파운데이션 모델(RFM)에 PARC Lab의 <a href="../mde/">Manufacturing Deformation Engine(MDE)</a>을 결합해, 종이컵·포장재·연질 부품처럼 쉽게 변형되는 대상물을 <strong>작업은 성공하면서 손상 없이</strong> 다루는 모델을 목표로 합니다. v0.1은 그 출발점으로, 기존 RFM이 「성공」으로 집계해 온 결과 가운데 대상물을 망가뜨린 경우를 따로 드러내는 평가 척도를 세웠습니다.</p>
-<p class="rfm-hub-status">v0.1 · 평가 척도 수립과 기존 모델 측정 <small>2026년 12월 11일 기준</small></p>
+<p>PARC RFM은 검증된 오픈소스 로봇 파운데이션 모델(RFM)에 PARC Lab의 <a href="../mde/">Manufacturing Deformation Engine(MDE)</a>을 결합해, 종이컵·포장재·연질 부품처럼 쉽게 변형되는 대상물을 <strong>작업은 성공하면서 손상 없이</strong> 다루는 모델을 목표로 합니다. PARC 고유의 부분은 <strong>MDE 결합 코어</strong> 하나로 고정하고, 그 위에 올리는 로봇 모델은 교체 가능한 모듈로 둡니다. 새 모델이 나오면 같은 절차와 같은 척도로 바로 붙여 검증합니다. v0.1은 그 출발점으로, 기존 RFM이 「성공」으로 집계해 온 결과 가운데 대상물을 망가뜨린 경우를 따로 드러내는 평가 척도를 세웠습니다.</p>
+<p class="rfm-hub-status">v0.1 · 평가 척도 수립, 기존 모델 측정, 모듈형 구조 <small>2026년 12월 11일 기준</small></p>
 <p><a class="md-button md-button--primary" href="#gap">측정 결과</a>
+<a class="md-button" href="#structure">구조</a>
 <a class="md-button" href="#roadmap">로드맵</a></p>
 </section>
 <h2 id="gap">기존 RFM은 컵을 들었지만, 모두 찌그러뜨렸습니다<a class="headerlink" href="#gap" title="Permanent link">&para;</a></h2>
@@ -1133,12 +1134,53 @@
 </tr>
 </tbody>
 </table>
-<p>접촉을 피해 아예 잡지 않는 정책은 실패로 집계합니다. 시험 조건(시연 수, 학습 단계, 행동 묶음 길이, 시드)은 결과와 함께 기록하며, 규약 판이 다른 결과는 한 표에 섞지 않습니다.</p>
-<h2 id="approach">접근<a class="headerlink" href="#approach" title="Permanent link">&para;</a></h2>
+<p>접촉을 피해 아예 잡지 않는 정책, 위험하다고 판단해 실행을 멈춘 경우는 모두 실패로 집계합니다. 시험 조건(시연 수, 학습 단계, 행동 묶음 길이, 시드)은 결과와 함께 기록하며, 규약 판이 다른 결과는 한 표에 섞지 않습니다.</p>
+<p><strong>반복 실행으로 판정합니다.</strong> 같은 조건을 다시 실행해도 MDE 판정 결과가 달라질 수 있음을 확인했습니다. 그래서 결론을 내는 비교는 같은 조건을 두 번 이상 실행합니다. 개선은 에피소드 단위와 실행 단위 신뢰구간이 모두 0보다 클 때만 인정합니다. 비교 기준선도 공정하게 맞춥니다. 기준선 모델의 기존 기능을 끄지 않고, 학습 예산과 시험 조건을 같게 둡니다.</p>
+<h2 id="structure">구조 — 고정된 MDE 코어, 교체 가능한 모델<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h2>
+<p>로봇 파운데이션 모델은 몇 달 단위로 새로운 계열이 나옵니다. 특정 모델 하나에 결과를 묶으면, 그 모델이 밀려날 때 결과도 함께 낡습니다. PARC RFM은 그래서 두 부분을 나눕니다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+<th>바뀌는가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MDE 결합 코어</strong> (PARC 고유)</td>
+<td>MDE의 접촉·변형 판정을 학습과 평가에 연결하는 부분</td>
+<td>고정. 판이 바뀌면 이전 결과와 섞지 않음</td>
+</tr>
+<tr>
+<td>로봇 모델(base)</td>
+<td>ACT, SmolVLA, π0.5 등 공개 RFM, 국내외 공개 모델, PARC 자체 행동 모델</td>
+<td>교체 가능</td>
+</tr>
+<tr>
+<td>센서 입력</td>
+<td>카메라·관절 상태 외 추가 센서</td>
+<td>교체 가능</td>
+</tr>
+<tr>
+<td>상위 작업 계획 · 미래 예측 모델</td>
+<td>작업 분해, 행동 결과 예측</td>
+<td>교체 가능(후속)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>새 모델을 붙이는 절차.</strong> 새 모델이 공개되면 다섯 단계를 순서대로 거칩니다. 각 단계는 기록이 있어야 다음으로 넘어가고, 중단한 모델도 사유와 함께 남깁니다.</p>
+<ol>
+<li>공개 가중치·라이선스·계산 자원 적합성을 확인합니다.</li>
+<li>모델 카드를 씁니다. 구성요소별 출처와 판, PARC가 학습한 범위, 배포 조건을 밝힙니다.</li>
+<li>원래 가중치 그대로 MDE-Bench로 측정합니다.</li>
+<li>같은 시연으로 표준 후학습한 결과를 측정합니다.</li>
+<li>MDE 결합 코어를 붙인 결과를 4와 같은 조건에서 비교합니다.</li>
+</ol>
+<p><strong>독창성의 기준.</strong> 서로 다른 계열(예: flow 기반 VLA와 CVAE 기반 정책)의 모델 2종 이상에서 MDE 결합 효과가 같은 방향으로 나타날 때만 「모델에 의존하지 않는 MDE 효과」로 보고합니다. 한 모델에서만 나타난 개선은 그 모델에 한정해 적습니다.</p>
 <ul>
-<li><strong>오픈소스 RFM 위에서 시작합니다.</strong> 범용 조작 능력은 공개된 RFM(ACT, SmolVLA, π0.5 등)에서 가져오고, 모델과 판(revision)을 함께 밝힙니다.</li>
-<li><strong>변형 인지는 MDE에서 얻습니다.</strong> MDE가 계산하는 접촉·변형 결과를 학습과 평가에 사용합니다. 구체적인 결합 방식은 검증과 권리화 절차를 거친 뒤 공개합니다.</li>
-<li><strong>여러 base 모델에서 같은 효과를 확인합니다.</strong> 한 모델에서만 나타난 개선은 그 모델에 한정해 보고합니다.</li>
+<li><strong>출처를 밝힙니다.</strong> 공개 모델을 바탕으로 한 결과는 「○○ 기반 변형 인지 후학습 모델」처럼 base 이름과 판을 함께 씁니다. 전체를 자체 사전학습한 것처럼 표기하지 않습니다.</li>
+<li><strong>변형 인지는 MDE에서 얻습니다.</strong> 구체적인 결합 방식은 검증과 권리화 절차를 거친 뒤 공개합니다.</li>
 </ul>
 <h2 id="roadmap">로드맵<a class="headerlink" href="#roadmap" title="Permanent link">&para;</a></h2>
 <table>
@@ -1157,8 +1199,8 @@
 </tr>
 <tr>
 <td>v0.2</td>
-<td>MDE 결합 모델 1차 결과(base 모델 2종 이상)</td>
-<td>계획</td>
+<td>MDE 결합 모델 1차 결과(서로 다른 계열 base 모델 2종 이상), 반복 실행 기준 판정</td>
+<td>진행 중(실험 수행)</td>
 </tr>
 <tr>
 <td>v0.3</td>
@@ -1169,6 +1211,11 @@
 <td>v1.0</td>
 <td>실물 변형체 작업(종이컵·포장재·연질 부품) 검증, 실측 판정과 MDE 판정 대조</td>
 <td>계획</td>
+</tr>
+<tr>
+<td>상시</td>
+<td>새로 공개되는 모델을 같은 절차로 추가하고 결과 표에 반영</td>
+<td>진행</td>
 </tr>
 </tbody>
 </table>
