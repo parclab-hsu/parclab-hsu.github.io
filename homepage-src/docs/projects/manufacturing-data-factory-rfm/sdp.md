@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.6 검토안 |
+| 버전 | v0.9.7 검토안 |
 | 기준일 | 2026-12-11 |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -35,6 +35,7 @@ noindex: true
 | 0.9.4 | 2026-12-10 | 학생 6명 기준 파트 배치(5.3)·1차년도 파트별 일정(4.4)·수집 용량 산정과 위험(R-13) 추가 | 검토안 |
 | 0.9.5 | 2026-12-11 | 실로봇 연결 시험 준비 반영: 현장 수집 도구 순서(6.1), 현장 리허설 시험 계층(12.1), 실로봇 시험·업로드 후 정정 Runbook(16.2), 위험 R-14·R-15, 시험 현황 갱신 | 검토안 |
 | 0.9.6 | 2026-12-11 | 시스템 핵심인 CoC 구간과 PARC Judge 개발계획(6.4)과 구조도 추가, 판정 재현 시험 계층(12.1), 위험 R-16, 시험 현황 갱신 | 검토안 |
+| 0.9.7 | 2026-12-11 | AlpaSim closed loop 벤치마킹으로 PARC Loop(교체 모듈·교환 값·지문)와 판정 도구 1단계 구현을 6.4에 반영, 실제 시뮬레이션 결과 판정 사례, 시험 현황 갱신 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -302,7 +303,7 @@ flowchart TB
 | 변환·평가 | LeRobot Release에서 원본 ID를 역추적하고 원본·파생본의 Split 일치를 검사한다. 호환 모델 2개 이상을 대상으로 실측 학습군과 실측·증강 학습군을 동일한 실물 프로토콜에서 비교한다. |
 | 결과 환류 | 모델별 평가 조건·시도 수·성공 수·실패 이벤트를 기록하고, 실패 MCAP을 후속 재현·수집 대상으로 연결한다. |
 
-2026-12-11 기준 플랫폼 API 142건, 수집 QC 39건, 수집 Client(rdf-pack) 23건, LeRobot 변환 14건, 현장 도구 22건의 자동 시험을 통과했다. 통합시험에는 대용량 Checksum, QC Job 결과 저장, 기관별 조회, 운영 지표 API, Soft Delete, 업로드 재실행과 업로드 후 정정(이력 보존)이 포함된다. 같은 날 공유 개발 DB와 분리한 임시 스택에서 실로봇과 같은 형식(실제 시각, CLOiD Profile의 Topic 20개·카메라 6대)의 기록을 아래 현장 순서로 처리해 QC VALID와 Preview 6장을 확인했다. 실물 임계값 검증, Foxglove 동기 재생, 변환 왕복시험, 모델 비교와 안전 검토는 Pilot 인수 단계에서 별도 증거로 확인한다.
+2026-12-11 기준 플랫폼 API 142건, 수집 QC 39건, 수집 Client(rdf-pack) 23건, LeRobot 변환 14건, 현장 도구 22건, 판정 도구(rdf-judge) 6건의 자동 시험을 통과했다. 통합시험에는 대용량 Checksum, QC Job 결과 저장, 기관별 조회, 운영 지표 API, Soft Delete, 업로드 재실행과 업로드 후 정정(이력 보존)이 포함된다. 같은 날 공유 개발 DB와 분리한 임시 스택에서 실로봇과 같은 형식(실제 시각, CLOiD Profile의 Topic 20개·카메라 6대)의 기록을 아래 현장 순서로 처리해 QC VALID와 Preview 6장을 확인했다. 실물 임계값 검증, Foxglove 동기 재생, 변환 왕복시험, 모델 비교와 안전 검토는 Pilot 인수 단계에서 별도 증거로 확인한다.
 
 실측 수집 현장은 다음 순서로 운영하며(SRS AC-PIL-001), 각 단계는 실패하면 멈추고 고칠 방법을 보여 준다.
 
@@ -362,7 +363,15 @@ ADR에는 Context, Decision, Alternative, Consequence, Security/Data Impact, 승
 - 대시보드 디버깅·진행 현황
 - RFM 평가
 
-PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같은 Benchmark Card로 판정한다. 참고한 것은 NVIDIA Alpamayo의 dense CoC 라벨링과, 사람이 보정한 평가·보상 모델 AlpaJudge다. 판정식은 종이컵 파지·MDE 과제에 맞게 PARC가 새로 정했다 (SRS FR-ING-018, FR-REL-009, FR-RFM-004~010).
+PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같은 Benchmark Card로 판정한다. 참고한 것은 NVIDIA Alpamayo의 dense CoC 라벨링과, 사람이 보정한 평가·보상 모델 AlpaJudge다. 판정식은 종이컵 파지·MDE 과제에 맞게 PARC가 새로 정했다 (SRS FR-ING-018, FR-REL-009, FR-RFM-004~012).
+
+평가 Loop는 NVIDIA AlpaSim의 closed loop 구조를 벤치마킹해 **PARC Loop**로 정리했다.
+- 교체 모듈: 시나리오, 렌더러, 정책, 제어기, 물리(MDE), 외란, 기록기
+- 교환 값: 카메라·fps, 정책 지연, Action Chunk, 제어 주기 등
+- 정책만 바꿔 끼우면 Loop 지문이 같고, 다른 조건이 하나라도 바뀌면 다른 벤치마크가 된다.
+- 증거 수준(Open-loop, Sim, HILS, 실로봇)은 제어기·물리 모듈이 정한다.
+- 시뮬레이션 기록기가 Rollout마다 CoC 구간을 자동으로 만들어 판정이 바로 이어진다.
+- AlpaGym의 Reward 단계에 해당하는 CoC 보상은 계산·기록까지 한다. RL 학습은 학습 저장소에서 2차년도에 검토한다.
 
 ![CoC 구간과 PARC Judge — RFM 평가 구조](parc-judge-architecture.svg)
 
@@ -379,8 +388,9 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 | 단계 | 개발 내용 | 시기 | 상태 |
 |---|---|---|---|
 | P0 | CoC 구간 설명 저장(Migration 0016), 대시보드 CoC 타임라인(덮은 비율·빈 구간·결정 시점), LeRobot Frame별 `coc.index`·구간 표, 정정 | 2026-12 | 완료 |
-| P1 | Benchmark·Model Card 형식, 오프라인 판정 CLI의 J0·J1·J2 (Open-loop) | M2 Pilot 전 | 계획 |
-| P2 | J3 (Sim MDE-Bench 결과 연결), J5, Scorecard 비열등성 비교 | M2 Pilot | 계획 |
+| P1 | PARC Loop 구성·지문, Benchmark·Model Card, 판정 CLI의 J0·J1·J3·J5, 시뮬레이션 결과 → CoC 자동 구간, CoC 보상. 기존 Sim 평가 결과(ACT 기준선 192 Rollout)에서 변형이 난 구간 분포까지 산출 확인 | 2026-12 | 완료 |
+| P1b | J2 (Open-loop 행동 오차) | M2 Pilot 전 | 계획 |
+| P2 | 학습 저장소 평가 스크립트가 PARC Loop 구성을 읽고 지문을 결과에 남기기, Seed 묶음 bootstrap 신뢰구간 | M2 Pilot | 계획 |
 | P3 | 사람 보정(학생 검수 화면), J4 | 1차년도 하반기 | 계획 |
 | P4 | 실로봇 Rollout 수집, 판정 DB·API·대시보드 Judge 화면, 참여기업 모델 on-prem 평가 | 2차년도 | 계획 |
 

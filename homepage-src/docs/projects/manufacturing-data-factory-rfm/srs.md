@@ -18,7 +18,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SRS-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 시스템 요구사항 명세서 |
-| 버전 | v0.9.6 검토안 |
+| 버전 | v0.9.7 검토안 |
 | 기준일 | 2026-12-11 |
 | 작성 | 한성대학교 PARC Lab |
 | 검토 | 컨소시엄 PMO, 제조·로봇·RFM·Digital Twin 참여기관 |
@@ -36,6 +36,7 @@ noindex: true
 | 0.9.4 | 2026-12-10 | 학생 수집자(Student Operator) 역할 추가, 1차년도 학생 6명 운영 전제 명시 | 검토안 |
 | 0.9.5 | 2026-12-11 | 실로봇 연결 시험 준비 반영: 현장 기록 점검·원본 보관·업로드 재실행·업로드 후 정정 요구사항(FR-ING-014~017), Episode 상태 전이를 처리 상태와 품질 상태로 분리, 실로봇 첫 수집 인수 시나리오(AC-PIL-001) | 검토안 |
 | 0.9.6 | 2026-12-11 | 시스템 핵심으로 CoC 구간(결정 시점 → 구간)과 PARC Judge를 추가했다: 구간 설명·덮은 비율(FR-ING-018), LeRobot Frame별 CoC 라벨(FR-REL-009), PARC·참여기업·공개 RFM 공통 판정(FR-RFM-004~010), 인수 시나리오 AC-E2E-007, 용어, 미결항목 TBC-009~011 | 검토안 |
+| 0.9.7 | 2026-12-11 | NVIDIA AlpaSim closed loop 벤치마킹: 평가 Loop를 교체 가능한 모듈과 교환 값으로 구성하고 지문으로 고정(FR-RFM-011), CoC 보상(FR-RFM-012), 판정 대상 시뮬레이션 프로토콜 일치(FR-RFM-005 보강) | 검토안 |
 | 1.0 | TBC | 컨소시엄 Use Case, KPI, 보안등급 반영 | 기준선 예정 |
 
 ### 0.2 요구사항 표기 규칙
@@ -331,12 +332,14 @@ flowchart LR
 | FR-RFM-002 | 평가결과에서 실패 Episode와 신규 Edge Case 후보를 역추적해야 한다. | Must | 시연 |
 | FR-RFM-003 | Metric 정의·계산 Code·Threshold를 Version 관리해야 한다. | Must | 검사 |
 | FR-RFM-004 | PARC RFM, 참여기업 RFM, 공개 RFM은 같은 Benchmark Card와 같은 판정 절차로 평가해야 한다. 판정 결과는 Benchmark Card가 같은 것끼리만 비교해야 한다. 공개 RFM은 zero-shot과 미세조정을 구분해야 한다. | Must | 검사 |
-| FR-RFM-005 | 평가 대상 모델은 Model Card(체크포인트 SHA-256, 학습 Release와 Episode 목록, 관측·행동 Mapping, 제공기관, License)를 등록해야 한다. 학습 Episode와 시험 Episode가 겹치면(같은 원천·파생 포함) 판정하지 않아야 한다. | Must | 시험 |
+| FR-RFM-005 | 평가 대상 모델은 Model Card(체크포인트 SHA-256, 학습 Release와 Episode 목록, 관측·행동 Mapping, 제공기관, License)를 등록해야 한다. 학습 Episode와 시험 Episode가 겹치면(같은 원천·파생 포함) 판정하지 않아야 한다. 시뮬레이션 결과는 과제 환경·판정 규칙(시뮬레이션 프로토콜)이 Benchmark Card와 같아야 판정한다. | Must | 시험 |
 | FR-RFM-006 | 평가 증거는 Open-loop, Sim closed-loop, HILS, 실로봇 Rollout으로 구분해 기록해야 한다. 서로 다른 증거 수준의 결과를 합산하지 않아야 한다. 실로봇 Rollout은 데이터팩토리 Episode로 수집해 같은 QC를 적용해야 한다. | Must | 검사 |
 | FR-RFM-007 | 판정은 CoC 구간 단위로 해야 한다. 내용은 단계 도달, 첫 실패 구간과 유형, 회복 성공, 유형별 행동 오차, 물리 결과(변형 없는 성공·접촉력) 위반 구간이다. CoC 덮은 비율이 기준 미만인 Rollout은 판정하지 않아야 한다. | Must | 시험 |
 | FR-RFM-008 | 안전 구간(비상정지·충돌·개입)이 있는 모델은 다른 점수와 관계없이 합격으로 판정하지 않아야 한다. | Must | 시험 |
 | FR-RFM-009 | 자동 판정은 학생·전문가의 구간 단위 검수와 일치도를 측정해 기준 이상일 때만 단독으로 사용해야 한다. 언어 출력 모델의 추론·행동 일치를 VLM 등 모델로 채점하면 모델 ID·버전·Prompt·Schema를 기록하고 보조 지표로만 써야 한다. | Should | 분석 |
 | FR-RFM-010 | 판정 결과(Scorecard)는 PASS·FAIL·INCONCLUSIVE와 신뢰구간, Judge·Rubric 버전, 재현 명령을 포함해야 한다. 실패 구간은 Episode·구간 번호·시각으로 재생과 Edge Case 후보 등록에 연결해야 한다. 참여기업 모델의 결과는 기관 격리 범위에서만 조회해야 한다. | Must | 시연 |
+| FR-RFM-011 | Closed-loop 평가는 교체 가능한 모듈(시나리오, 렌더러, 정책, 제어기, 물리·MDE, 외란, 기록기)과 모듈 사이 교환 값(카메라·해상도·fps, 정책 지연, Action Chunk·실행 Step, 제어 주기, Episode 길이, Seed·환경 수)을 구성 파일로 정의해야 한다. 정책을 뺀 구성의 지문을 Benchmark Card에 고정해야 한다. 증거 수준은 제어기·물리 모듈로 정한다. 새 모듈은 등록 후 구성에서 선택한다. 시뮬레이션 기록기는 Rollout마다 CoC 구간을 남겨야 한다. | Must | 시험 |
+| FR-RFM-012 | 판정 결과는 CoC 항목별 보상(단계 진행, 과제 성공, 변형 없음, 회복, 실패, 안전)으로도 제공해야 한다. 가중치와 보상 버전은 Benchmark Card에 기록한다. 학습(RL 미세조정·데이터 선별)에 쓰는 것은 학습 저장소의 결정이다. | Could | 검사 |
 
 ### 4.8 관리·감사
 
@@ -645,7 +648,7 @@ POST   /api/v1/dataset-releases/{id}/publish
 | AC-E2E-004 | 조건 변형 생성 | Parameter 범위와 Seed를 기록한 다수 파생 Episode 생성 | FR-MDE-006~008 |
 | AC-E2E-005 | Dataset Release | QC·권한·Split 검사 후 불변 Manifest와 LeRobot Export 생성 | FR-REL |
 | AC-E2E-006 | RFM Feedback | 평가 실패 Episode가 신규 후보로 환류되고 Model·Dataset Version 추적 | FR-RFM |
-| AC-E2E-007 | CoC 기반 RFM 판정 | 같은 Benchmark Card로 PARC RFM과 비교 모델(공개 또는 참여기업) 1개 이상을 판정한다. Scorecard에 계약·안전 Gate, CoC 유형별 결과와 신뢰구간이 기록된다. 실패 구간을 대시보드 타임라인에서 재생하고 Edge Case 후보로 등록한다. 제3자가 재현 명령으로 같은 판정을 낸다 | FR-ING-018, FR-REL-009, FR-RFM-004~010 |
+| AC-E2E-007 | CoC 기반 RFM 판정 | 같은 Benchmark Card로 PARC RFM과 비교 모델(공개 또는 참여기업) 1개 이상을 판정한다. Scorecard에 계약·안전 Gate, CoC 유형별 결과와 신뢰구간이 기록된다. 실패 구간을 대시보드 타임라인에서 재생하고 Edge Case 후보로 등록한다. 제3자가 재현 명령으로 같은 판정을 낸다 | FR-ING-018, FR-REL-009, FR-RFM-004~012 |
 | AC-SEC-001 | 기관 격리 | 타 기관 Restricted Episode 검색·재생·URL 발급 차단 | FR-CAT-003, FR-ADM |
 | AC-REC-001 | Backup 복원 | 격리환경에서 DB와 Release Manifest 복원 성공 | NFR-AVL |
 | AC-REC-002 | Migration 업그레이드 리허설 | 운영 DB 덤프를 격리환경에 복원해 신규 Migration 적용, 행 수 보존, Index 무결성(amcheck) 통과, 기존 Episode를 신규 API로 조회 | NFR-MNT-006, NFR-MNT-008 |
