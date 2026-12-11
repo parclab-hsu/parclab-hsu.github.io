@@ -81,9 +81,9 @@ hide:
 
 -   <span class="parc-status on">개발 중</span>
 
-    [__한성대 Physical AI 교육·연구 테스트베드 (HSU-PAC)__](projects/hsu-pac.md)
+    [__한성대 Physical AI 교육 클러스터 (HSU-PAC)__](projects/hsu-pac.md)
 
-    학습–시뮬레이션–실물 검증–재학습을 잇는 교육·연구 테스트베드, 2027 인재양성 부트캠프의 교육 기반.
+    GPU 서버·DGX Spark·클라우드를 연결한 30명 규모 Physical AI 실습 플랫폼.
 
 -   <span class="parc-status done">완료</span>
 

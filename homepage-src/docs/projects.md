@@ -58,15 +58,15 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
 -   <span class="parc-status on">개발 중</span> <span class="parc-kind">교육 인프라</span>
 
-    [__한성대 Physical AI 교육·연구 테스트베드 (HSU-PAC)__](projects/hsu-pac.md)
+    [__한성대 Physical AI 교육 클러스터 (HSU-PAC)__](projects/hsu-pac.md)
 
     ---
 
-    AI 빅데이터 실습실과 상상파크플러스를 잇는 Physical AI 교육·연구 테스트베드(구축계획 v6). GPU 서버·100GbE 망·HILS와 가정·제조·자율주행 가변형 실증 공간(S1~S9)으로 학습–시뮬레이션–실물 검증–재학습을 순환시키며, 2027 교육부 인재양성 부트캠프 지원의 교육 기반입니다.
+    30명 규모 Physical AI 실습을 위한 한성대 전용 GPU 클러스터. RTX PRO 6000 Blackwell 공유 학습 서버(MIG 분할), 조별 DGX Spark 5대, 10G 백본·NAS로 구성하고, Isaac Sim WebRTC 스트리밍과 JupyterHub로 학생 노트북에서 접속합니다. 대규모 학습 피크는 AWS로 확장하는 하이브리드 운영입니다. 2026-12 구축계획 v6, 2027 인재양성 부트캠프 수주 전략, LG전자 CLOiD 교육·실습 거점 협력안을 보강했습니다.
 
-    `Physical AI` · `인재양성 부트캠프` · `Isaac Sim` · `HILS` · `가변형 실증 공간`
+    `RTX PRO 6000` · `DGX Spark` · `Isaac Sim` · `JupyterHub` · `AWS Hybrid` · `인재양성 부트캠프`
 
-    [:octicons-arrow-right-24: 자세히 보기](projects/hsu-pac.md) · [:octicons-arrow-right-24: LG전자 협력 논의](projects/hsu-pac-lg-cloid.md)
+    [:octicons-arrow-right-24: 자세히 보기](projects/hsu-pac.md) · [:octicons-arrow-right-24: LG전자 CLOiD 거점·부트캠프 협의](projects/hsu-pac-lg-cloid.md)
 
 -   <span class="parc-status on">진행 중</span> <span class="parc-kind">자체 연구</span>
 

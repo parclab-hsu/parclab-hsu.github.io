@@ -81,9 +81,9 @@ We verify in digital twins and build systems that run on real hardware.
 
 -   <span class="parc-status on">In Development</span>
 
-    [__HSU Physical AI Education & Research Testbed (HSU-PAC)__](../projects/hsu-pac.md)
+    [__HSU Physical AI Education Cluster (HSU-PAC)__](../projects/hsu-pac.md)
 
-    A testbed that links training, simulation, physical validation and retraining; the education base for the 2027 talent-development bootcamp bid.
+    A Physical AI hands-on platform for 30 students, linking GPU servers, DGX Spark and the cloud.
 
 -   <span class="parc-status done">Completed</span>
 
