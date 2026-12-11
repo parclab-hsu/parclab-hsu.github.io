@@ -1006,6 +1006,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실행 시스템 — 모델 밖에서 감시하고, 단계별로 검증합니다
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#roadmap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1053,9 +1064,10 @@
 <h1 id="parc-rfm-v01">PARC RFM v0.1<a class="headerlink" href="#parc-rfm-v01" title="Permanent link">&para;</a></h1>
 <p class="rfm-hub-lead">잡는 데 성공했는가가 아니라, 망가뜨리지 않고 잡았는가를 봅니다.</p>
 <p>PARC RFM은 공개된 로봇 파운데이션 모델(RFM)·VLA에 PARC Lab의 <a href="../mde/">Manufacturing Deformation Engine(MDE)</a>을 결합해, 종이컵·포장재·연질 부품처럼 쉽게 변형되는 대상물을 <strong>작업은 성공하면서 손상 없이</strong> 다루는 로봇 조작 모델을 목표로 합니다. PARC RFM은 프로젝트 이름입니다. 현재 산출물은 <strong>공개 RFM 기반 변형 인지 로봇 조작 모델</strong>이며, 여러 작업과 로봇에 두루 통하는 독자 파운데이션 모델인지는 별도로 검증할 장기 목표입니다. PARC 고유의 부분은 <strong>MDE 결합 코어</strong> 하나로 고정하고, 그 위에 올리는 로봇 모델은 교체 가능한 모듈로 둡니다. 새 모델이 나오면 같은 절차와 같은 척도로 바로 붙여 검증합니다. v0.1은 그 출발점으로, 기존 RFM이 「성공」으로 집계해 온 결과 가운데 대상물을 망가뜨린 경우를 따로 드러내는 평가 척도를 세웠습니다.</p>
-<p class="rfm-hub-status">v0.1 · 평가 척도 수립, 기존 모델 측정, 모듈형 구조, 주장 범위 정리 <small>2026년 12월 11일 기준</small></p>
+<p class="rfm-hub-status">v0.1 · 평가 척도 수립, 기존 모델 측정, 모듈형 구조, 실행 시스템 설계, 주장 범위 정리 <small>2026년 12월 11일 기준</small></p>
 <p><a class="md-button md-button--primary" href="#gap">측정 결과</a>
 <a class="md-button" href="#structure">구조</a>
+<a class="md-button" href="#system">실행 시스템</a>
 <a class="md-button" href="#roadmap">로드맵</a></p>
 </section>
 <h2 id="gap">기존 RFM은 컵을 들었지만, 모두 찌그러뜨렸습니다<a class="headerlink" href="#gap" title="Permanent link">&para;</a></h2>
@@ -1214,6 +1226,52 @@
 <li><strong>출처를 밝힙니다.</strong> 공개 모델을 바탕으로 한 결과는 「○○ 기반 변형 인지 후학습 모델」처럼 base 이름과 판을 함께 씁니다. 전체를 자체 사전학습한 것처럼 표기하지 않습니다.</li>
 <li><strong>변형 인지는 MDE에서 얻습니다.</strong> 구체적인 결합 방식은 검증과 권리화 절차를 거친 뒤 공개합니다.</li>
 </ul>
+<h2 id="system">실행 시스템 — 모델 밖에서 감시하고, 단계별로 검증합니다<a class="headerlink" href="#system" title="Permanent link">&para;</a></h2>
+<p>PARC RFM은 학습 모델만이 아니라 그 모델이 로봇에서 돌아가는 실행 시스템까지 함께 설계합니다. 학습 모델이 낸 행동은 모델 밖의 구성 요소를 거쳐야 로봇에 전달됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>구성</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>데이터 관리</td>
+<td>운용 범위(ODD: 로봇·작업·모델·환경·센서 조건과 그 경계·유효 기간)를 정의하고, 원본·동결 데이터와 조건별 평가 시나리오를 버전과 해시로 고정</td>
+</tr>
+<tr>
+<td>상위 작업 계획(선택)</td>
+<td>사용자 지시를 작업 목표·제약으로 정리. 구동 명령이나 실행 승인은 만들지 않음</td>
+</tr>
+<tr>
+<td>학습 모델</td>
+<td>교체 가능한 base + MDE 결합 코어. 연속 행동 묶음을 출력</td>
+</tr>
+<tr>
+<td>로컬 운용 범위 감시</td>
+<td>승인된 운용 범위와 실제 관측을 대조해 IN · OUT · UNKNOWN으로 판정. 관측 누락·만료·경계의 불확실은 UNKNOWN</td>
+</tr>
+<tr>
+<td>독립 실행 감독</td>
+<td>행동 한계·관측 최신성·실행 허가를 확인. OUT·UNKNOWN이면 새 자율 행동을 막고 로봇별 절차로 멈추거나 사람에게 넘긴 뒤, 재확인과 명시적 승인이 있어야 재개</td>
+</tr>
+<tr>
+<td>로봇 어댑터·제어기</td>
+<td>LeRobot·OpenArm 등 로봇별 제어기가 실행. 휴머노이드는 인터페이스와 실물 확인을 거친 뒤 연계</td>
+</tr>
+<tr>
+<td>구조화 보고</td>
+<td>성공·중단·위반·지연과 근거 ID를 기록해 데이터 관리로 되돌림. 보고는 구동 명령으로 쓰지 않음</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>IN 판정은 실행의 필요 조건 중 하나일 뿐 안전을 보증하지 않습니다. 운용 범위 판정과 학습 분포 이탈(OOD) 판정은 따로 합니다.</li>
+<li>기능 한계·유발 조건 분석은 자율주행 분야의 SOTIF 개념을 참고합니다. 인증이나 표준 적합성을 주장하지 않습니다.</li>
+<li>로봇 옆의 실행 경로는 원격 데이터베이스나 상위 언어 모델의 응답을 기다리지 않습니다.</li>
+</ul>
+<p><strong>검증 단계.</strong> 기록 재생(인지·인터페이스 확인) → SIL(행동에 반응하는 모의 환경) → HIL(승인된 장치 연계) → 제한된 실물 시험 순으로 진행합니다. 기록된 영상만으로는 로봇이 다르게 행동했을 때의 결과를 알 수 없으므로, 행동 간 비교는 SIL 이후 단계에서 합니다. 현재는 판정 규칙의 오프라인 시험까지 수행했고, SIL·실물 시험은 아직 수행하지 않았습니다.</p>
 <h2 id="roadmap">로드맵<a class="headerlink" href="#roadmap" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
