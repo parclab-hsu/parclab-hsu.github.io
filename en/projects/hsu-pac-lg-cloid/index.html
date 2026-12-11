@@ -1059,10 +1059,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-expected-impact" class="md-nav__link">
+  <a href="#cloid-training" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Expected Impact
+        7. CLOiD Adoption Training: Practical Training for Adopting Institutions
       
     </span>
   </a>
@@ -1070,10 +1070,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-proposed-next-steps" class="md-nav__link">
+  <a href="#8-expected-impact" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Proposed Next Steps
+        8. Expected Impact
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-proposed-next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Proposed Next Steps
       
     </span>
   </a>
@@ -1110,6 +1121,8 @@
    teleoperation data, and Sim-to-Real household manipulation.</li>
 <li><strong>Co-running the bootcamp</strong>: a <strong>CLOiD humanoid track</strong> in the 2027 Physical AI Talent Bootcamp,
    designed and run with LG Electronics, with graduates linked to internships and hiring.</li>
+<li><strong>CLOiD adoption training</strong>: Hansung University provides <strong>practical courses, learning materials
+   and train-the-trainer programs</strong> for universities and research institutes adopting CLOiD, helping it take root quickly.</li>
 </ol>
 </div>
 <blockquote>
@@ -1123,13 +1136,18 @@
     RES["Research&lt;br/&gt;Contact-aware grasping · teleoperation data · Sim-to-Real"]
     BC["Physical AI Bootcamp&lt;br/&gt;CLOiD humanoid track · field-problem projects"]
     TAL["Physical AI talent"]
+    EXP["CLOiD adoption training&lt;br/&gt;Practical courses · train-the-trainer · onboarding"]
+    ORG["Universities and institutes adopting CLOiD"]
     LG --&gt;|"Platform · technical support"| HUB
     HUB --&gt; RES
     HUB --&gt;|"Training environment · curriculum"| BC
     LG --&gt;|"Co-developed curriculum · lectures · mentoring"| BC
     RES --&gt;|"Research results · usage data · feedback"| LG
     BC --&gt; TAL
-    TAL --&gt;|"Internships · hiring"| LG</code></pre>
+    TAL --&gt;|"Internships · hiring"| LG
+    HUB --&gt;|"Courses · learning materials"| EXP
+    LG --&gt;|"Connects adopting institutions"| EXP
+    EXP --&gt; ORG</code></pre>
 <table>
 <thead>
 <tr>
@@ -1153,6 +1171,11 @@
 <td><strong>Co-running the bootcamp</strong></td>
 <td>Leads the bootcamp program; academic and teaching operations</td>
 <td>Co-designed curriculum, lectures and mentoring by engineers, field problems, hiring links</td>
+</tr>
+<tr>
+<td><strong>CLOiD adoption training</strong></td>
+<td>Practical courses, learning materials, train-the-trainer and onboarding for adopting institutions</td>
+<td>Agreeing content and scope of materials, connecting adopting institutions, technical documentation</td>
 </tr>
 </tbody>
 </table>
@@ -1258,7 +1281,7 @@
 </tr>
 <tr>
 <td>Instructor training</td>
-<td>Short courses for faculty, teaching assistants and industry staff</td>
+<td>For faculty, teaching assistants and industry staff at adopting institutions: see <a href="#cloid-training">CLOiD adoption training</a></td>
 <td>Lab + S3</td>
 </tr>
 <tr>
@@ -1386,7 +1409,47 @@
 <p>All six strengths are described on the <a href="../hsu-pac/#bootcamp-strengths">HSU-PAC bootcamp section</a>.</p>
 </div>
 <hr />
-<h2 id="7-expected-impact">7. Expected Impact<a class="headerlink" href="#7-expected-impact" title="Permanent link">&para;</a></h2>
+<h2 id="cloid-training">7. CLOiD Adoption Training: Practical Training for Adopting Institutions<a class="headerlink" href="#cloid-training" title="Permanent link">&para;</a></h2>
+<p><strong>Hansung University will take on practical training and learning methods so that universities and research institutes adopting CLOiD can put it to use quickly.</strong>
+A lab that has operated a real CLOiD, and knows where first-time users get stuck, turns that experience into courses and learning materials.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Introductory&lt;br/&gt;Structure · safety · basic operation"] --&gt; B["Practical&lt;br/&gt;ROS 2 · simulation · teleoperation · data"]
+    B --&gt; C["Advanced&lt;br/&gt;Learning · Sim-to-Real · research use"]
+    C --&gt; D["Train-the-trainer&lt;br/&gt;So institutions can teach on their own"]
+    D --&gt; E["Wider adoption"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard courses</strong></td>
+<td>Introductory (1 day): structure, safety, basic operation / Practical (3 days): ROS 2 interfaces, simulation, teleoperation, data collection / Advanced: learning, Sim-to-Real, research use</td>
+</tr>
+<tr>
+<td><strong>Learning materials</strong></td>
+<td>Step-by-step textbooks and tutorials, a simulation practice kit, a troubleshooting guide for common sticking points</td>
+</tr>
+<tr>
+<td><strong>Train-the-trainer</strong></td>
+<td>Courses that prepare faculty and teaching assistants at adopting institutions to teach CLOiD themselves</td>
+</tr>
+<tr>
+<td><strong>Adoption support</strong></td>
+<td>Onboarding for newly adopting institutions: initial setup, networking and operation</td>
+</tr>
+<tr>
+<td><strong>Pilot</strong></td>
+<td>Pilot training with one or two adopting institutions in the first half of 2027, then expansion based on the results</td>
+</tr>
+</tbody>
+</table>
+<p>Training takes place in the HSU-PAC lab (simulation) and the home test space (hardware), and the content and scope of materials are agreed with LG Electronics.</p>
+<hr />
+<h2 id="8-expected-impact">8. Expected Impact<a class="headerlink" href="#8-expected-impact" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1411,10 +1474,15 @@
 <td>A hub for education, research and demonstrations</td>
 <td>A larger robot data ecosystem</td>
 </tr>
+<tr>
+<td>—</td>
+<td><strong>Faster adoption and wider use</strong> at adopting institutions, with less training burden</td>
+<td>A pool of instructors who can teach humanoids</td>
+</tr>
 </tbody>
 </table>
 <hr />
-<h2 id="8-proposed-next-steps">8. Proposed Next Steps<a class="headerlink" href="#8-proposed-next-steps" title="Permanent link">&para;</a></h2>
+<h2 id="9-proposed-next-steps">9. Proposed Next Steps<a class="headerlink" href="#9-proposed-next-steps" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1425,7 +1493,7 @@
 <tbody>
 <tr>
 <td>① Agree on scope</td>
-<td>Scope of the three pillars (education, research, bootcamp) and working contacts</td>
+<td>Scope of the four pillars (education, research, bootcamp, adoption training) and working contacts</td>
 </tr>
 <tr>
 <td>② Bootcamp participation</td>
@@ -1438,6 +1506,10 @@
 <tr>
 <td>④ Pilot</td>
 <td>Pilot CLOiD practice in the manipulation module (weeks 11–13) of the spring 2027 course</td>
+</tr>
+<tr>
+<td>⑤ Adoption-training pilot</td>
+<td>Draft standard courses and materials; pilot training with one or two adopting institutions in the first half of 2027</td>
 </tr>
 </tbody>
 </table>

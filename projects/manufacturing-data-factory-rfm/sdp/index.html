@@ -1319,6 +1319,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#65-xr-fr-ing-020" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 실로봇 없는 시뮬레이션 XR 원격조작 (FR-ING-020)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2029,11 +2040,11 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.7 검토안</td>
+<td>v0.9.8 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
-<td>2026-12-11</td>
+<td>2026-12-12</td>
 </tr>
 <tr>
 <td>상위 요구사항</td>
@@ -2110,6 +2121,12 @@
 <td>0.9.7</td>
 <td>2026-12-11</td>
 <td>AlpaSim closed loop 벤치마킹으로 PARC Loop(교체 모듈·교환 값·지문)와 판정 도구 1단계 구현을 6.4에 반영, 실제 시뮬레이션 결과 판정 사례, 시험 현황 갱신</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.8</td>
+<td>2026-12-12</td>
+<td>실로봇 없는 시뮬레이션 XR(Meta Quest) 원격조작 개발계획(6.5)과 구조도, 실시간 제어 루프·안전 규칙, 같은 데이터 경로, 위험 R-17</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -3080,6 +3097,76 @@ Architect–Backend, MDE–Ontology, DevOps–Data 간 교차 검토자를 지�
 </table>
 <p>판정 결과는 실패 구간을 Edge Case 후보로 넘긴다. 후보는 MDE 재현과 새 수집을 거쳐 다음 Release와 재학습으로 돌아간다. 과제 KPI(실성공률 향상, 실패 재현, 회복·Edge 커버리지, 제3자 재현)의 근거도 같은 Scorecard에서 낸다. 상세 설계는 저장소 <code>docs/21-coc-and-parc-judge.md</code>에 있다.</p>
 <hr />
+<h3 id="65-xr-fr-ing-020">6.5 실로봇 없는 시뮬레이션 XR 원격조작 (FR-ING-020)<a class="headerlink" href="#65-xr-fr-ing-020" title="Permanent link">&para;</a></h3>
+<p>실로봇이 없거나 로봇 시간을 얻지 못할 때도 조작 데이터를 모을 수 있게 한다. 조작자는 Meta Quest로 시뮬레이션 로봇을 실시간 조작하고, 기록은 <strong>실로봇과 같은 데이터 경로</strong>로 들어간다. 같은 수집 Profile Topic을 쓰고, 같은 접수·보관·QC·LeRobot 변환을 거친다. 구분은 source_type ISAAC_SIM, 시뮬레이션 시계, 시나리오, 세션 파일로 한다.</p>
+<p><img alt="시뮬레이션 XR 원격조작 — 실시간 제어 루프와 같은 데이터 경로" src="../sim-xr-teleop-architecture.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>구성</th>
+<th>내용</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>조작 화면</td>
+<td>Quest 브라우저 WebXR 페이지. 컨트롤러 자세·버튼을 72~90 Hz로 보내고, 로봇 팔 골격을 1인칭으로 그린다. USB <code>adb reverse</code>로 localhost에 접속한다(보안 컨텍스트, 다른 PC에는 열지 않음)</td>
+<td>구현 (헤드셋 첫 시험 전)</td>
+</tr>
+<tr>
+<td>제어 코어</td>
+<td>100 Hz 루프다. Grip을 누르는 동안만 움직인다(deadman·clutch). URDF 사슬 감쇠 최소제곱 IK, 관절 한계·속도 제한을 적용한다. 입력 150 ms 끊김 시 명령을 유지하고, 정지 버튼과 로봇 E-STOP은 잠근다. 두 모드가 같은 코드를 쓴다</td>
+<td>구현·시험 12개</td>
+</tr>
+<tr>
+<td>키트 모드</td>
+<td>GPU·ROS 없이 운동학 시뮬레이터를 돌리며 Profile Topic MCAP을 직접 기록한다(경로 연습, 실습 Project 전용)</td>
+<td>분리 스택에서 QC VALID, LeRobot 변환 확인</td>
+</tr>
+<tr>
+<td>트윈 모드</td>
+<td>ROS 2 노드가 실로봇과 같은 명령 Topic을 내고, Isaac Sim CLOiD 트윈을 rosbag2로 기록한다. 시뮬레이션 시계가 없으면 시작하지 않는다</td>
+<td>Humble 가짜 시뮬레이터로 확인, 트윈은 GPU 시간 확보 후</td>
+</tr>
+<tr>
+<td>접수·모니터링</td>
+<td>에피소드 접수 도구의 시뮬레이션 모드(시작 시각·시나리오 필수), 대시보드 Live에 조작 상태(조작 중인 팔, 입력 지연, 왕복 지연, IK 오차) 표시</td>
+<td>구현</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>내용</th>
+<th>시기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td>키트 모드, 제어 코어, 접수, Live 표시</td>
+<td>완료 (2026-12-12)</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>실제 Quest 첫 시험: 왕복 지연(NFR-PERF-008), 버튼 배치, 학생 실습 순서</td>
+<td>헤드셋 확보 시</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>공급사 URDF 기반 트윈 설정, Isaac Sim 트윈 Controller 연결, 시나리오별 반복 수집</td>
+<td>GPU 시간 확보 후</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>트윈 카메라를 헤드셋으로 스트리밍, 시뮬레이션·실측 데이터 비교(#27 실측–가상 차이)</td>
+<td>2차년도</td>
+</tr>
+</tbody>
+</table>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>robot-data-factory/
@@ -4018,6 +4105,14 @@ Seed, Metric, 결과 Artifact를 기록합니다.</p>
 <td>모델 비교 결론 오류, KPI 근거 신뢰 저하</td>
 <td>같은 Benchmark Card끼리만 비교, 계약·안전 Gate, 사람 보정 일치도 기준, VLM 채점은 보조, Judge 버전 고정 (FR-RFM-004~010)</td>
 <td>ML·Data</td>
+</tr>
+<tr>
+<td>R-17</td>
+<td>시뮬레이션 원격조작 데이터를 실측으로 오인하거나, 원격조작 도구가 실로봇에 연결됨</td>
+<td>저/상</td>
+<td>학습 Dataset에 시뮬레이션이 섞여 성능 해석 오류, 실로봇 오동작</td>
+<td>source_type·시뮬레이션 시계·시나리오로 구분하고 Release에서 source_type으로 거름. 원격조작 다리는 시뮬레이션 시계가 없으면 시작하지 않고(끄는 옵션 없음) 로봇과 다른 ROS Domain에서 실행. 키트 데이터는 실습 Project에만</td>
+<td></td>
 </tr>
 </tbody>
 </table>

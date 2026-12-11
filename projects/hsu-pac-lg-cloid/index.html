@@ -1035,10 +1035,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7" class="md-nav__link">
+  <a href="#cloid-training" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. 기대 효과
+        7. CLOiD 확산 교육 — 도입 기관을 위한 실무 교육
       
     </span>
   </a>
@@ -1049,7 +1049,18 @@
   <a href="#8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. 제안하는 다음 단계
+        8. 기대 효과
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 제안하는 다음 단계
       
     </span>
   </a>
@@ -1085,6 +1096,8 @@
 <li><strong>연구 플랫폼</strong> — 접촉·변형 쥐기, 원격조작 데이터, Sim-to-Real 가사 조작 연구에 CLOiD를 씁니다.</li>
 <li><strong>부트캠프 공동 운영</strong> — 2027 Physical AI 인재양성 부트캠프의 <strong>CLOiD 휴머노이드 트랙</strong>을
    LG전자와 함께 설계·운영하고, 수료생을 인턴십·채용으로 연결합니다.</li>
+<li><strong>CLOiD 확산 교육</strong> — CLOiD를 도입하는 대학·연구기관을 위한 <strong>실무 교육과정 · 학습 자료 ·
+   교강사 양성</strong>을 한성대가 맡아, CLOiD가 현장에 빠르게 자리 잡도록 돕습니다.</li>
 </ol>
 </div>
 <blockquote>
@@ -1098,13 +1111,18 @@
     RES["연구&lt;br/&gt;접촉·변형 쥐기 · 원격조작 데이터 · Sim-to-Real"]
     BC["Physical AI 부트캠프&lt;br/&gt;CLOiD 휴머노이드 트랙 · 현장 문제 프로젝트"]
     TAL["Physical AI 인재"]
+    EXP["CLOiD 확산 교육&lt;br/&gt;도입 기관 실무 교육 · 교강사 양성 · 온보딩"]
+    ORG["CLOiD 도입 대학·연구기관"]
     LG --&gt;|"플랫폼 · 기술지원"| HUB
     HUB --&gt; RES
     HUB --&gt;|"실습 환경 · 교육과정"| BC
     LG --&gt;|"교육과정 공동 개발 · 강의 · 멘토링"| BC
     RES --&gt;|"연구 결과 · 사용 데이터 · 개선 의견"| LG
     BC --&gt; TAL
-    TAL --&gt;|"인턴십 · 채용"| LG</code></pre>
+    TAL --&gt;|"인턴십 · 채용"| LG
+    HUB --&gt;|"교육과정 · 학습 자료"| EXP
+    LG --&gt;|"도입 기관 연결"| EXP
+    EXP --&gt; ORG</code></pre>
 <table>
 <thead>
 <tr>
@@ -1128,6 +1146,11 @@
 <td><strong>부트캠프 공동 운영</strong></td>
 <td>사업단 주관, 학사 · 교육 운영</td>
 <td>교육과정 공동 설계, 현직자 강의 · 멘토링, 현장 문제 출제, 채용연계</td>
+</tr>
+<tr>
+<td><strong>CLOiD 확산 교육</strong></td>
+<td>도입 기관 실무 교육과정 · 학습 자료 · 교강사 양성 · 온보딩</td>
+<td>교육 내용 · 자료 범위 협의, 도입 기관 연결, 기술 자료</td>
 </tr>
 </tbody>
 </table>
@@ -1233,7 +1256,7 @@
 </tr>
 <tr>
 <td>교강사 연수</td>
-<td>교원 · 조교 · 산업 인력 대상 단기 연수</td>
+<td>도입 기관 교원 · 조교 · 산업 인력 대상 — <a href="#cloid-training">CLOiD 확산 교육</a></td>
 <td>실습실 + S3</td>
 </tr>
 <tr>
@@ -1361,7 +1384,47 @@
 <p>여섯 가지 강점 전체는 <a href="../hsu-pac/#bootcamp-strengths">HSU-PAC 부트캠프</a>에 정리했습니다.</p>
 </div>
 <hr />
-<h2 id="7">7. 기대 효과<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<h2 id="cloid-training">7. CLOiD 확산 교육 — 도입 기관을 위한 실무 교육<a class="headerlink" href="#cloid-training" title="Permanent link">&para;</a></h2>
+<p><strong>CLOiD를 새로 도입하는 대학·연구기관이 빠르게 쓸 수 있도록, 실무 교육과 학습 방법을 한성대가 맡겠습니다.</strong>
+실물 CLOiD를 직접 운용하며 처음 쓰는 기관이 어디서 막히는지 겪어 본 연구실이, 그 경험을 교육과정과 학습 자료로 만듭니다.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["입문&lt;br/&gt;구조 · 안전 · 기본 조작"] --&gt; B["실무&lt;br/&gt;ROS 2 · 시뮬레이션 · 원격조작 · 데이터"]
+    B --&gt; C["심화&lt;br/&gt;학습 · Sim-to-Real · 연구 활용"]
+    C --&gt; D["교강사 양성&lt;br/&gt;도입 기관이 스스로 가르치도록"]
+    D --&gt; E["도입 기관 확산"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>구성</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>표준 교육과정</strong></td>
+<td>입문(1일) — 구조 · 안전 · 기본 조작 / 실무(3일) — ROS 2 인터페이스 · 시뮬레이션 · 원격조작 · 데이터 수집 / 심화 — 학습 · Sim-to-Real · 연구 활용</td>
+</tr>
+<tr>
+<td><strong>학습 자료</strong></td>
+<td>단계별 교재 · 튜토리얼, 시뮬레이션 실습 키트, 자주 막히는 문제의 해결 가이드</td>
+</tr>
+<tr>
+<td><strong>교강사 양성</strong></td>
+<td>도입 기관 교원 · 조교가 자기 기관에서 직접 가르칠 수 있도록 하는 연수(train-the-trainer)</td>
+</tr>
+<tr>
+<td><strong>도입 지원</strong></td>
+<td>새로 도입한 기관의 초기 설치 · 네트워크 · 운용 온보딩</td>
+</tr>
+<tr>
+<td><strong>시범 운영</strong></td>
+<td>2027년 상반기 도입 기관 1~2곳 시범 → 결과를 반영해 확대</td>
+</tr>
+</tbody>
+</table>
+<p>교육은 HSU-PAC 실습실(시뮬레이션)과 가정 실증 공간(실물)에서 진행하며, 교육 내용과 자료 범위는 LG전자와 함께 정합니다.</p>
+<hr />
+<h2 id="8">8. 기대 효과<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1386,10 +1449,15 @@
 <td>교육 · 연구 · 시연 거점 확보</td>
 <td>로봇 데이터 생태계 확장</td>
 </tr>
+<tr>
+<td>—</td>
+<td><strong>도입 기관의 빠른 정착과 확산</strong>, 교육 부담 경감</td>
+<td>휴머노이드를 가르칠 수 있는 교강사 풀</td>
+</tr>
 </tbody>
 </table>
 <hr />
-<h2 id="8">8. 제안하는 다음 단계<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<h2 id="9">9. 제안하는 다음 단계<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1400,7 +1468,7 @@
 <tbody>
 <tr>
 <td>① 협력 범위 합의</td>
-<td>교육 · 연구 · 부트캠프 세 축의 범위와 실무 창구</td>
+<td>교육 · 연구 · 부트캠프 · 확산 교육 네 축의 범위와 실무 창구</td>
 </tr>
 <tr>
 <td>② 부트캠프 참여</td>
@@ -1413,6 +1481,10 @@
 <tr>
 <td>④ 시범 운영</td>
 <td>2027-1학기 정규 수업 조작 모듈(11~13주)에 CLOiD 실습 시범 도입</td>
+</tr>
+<tr>
+<td>⑤ 확산 교육 시범</td>
+<td>표준 교육과정 · 교재 초안, 2027년 상반기 도입 기관 1~2곳 시범 교육</td>
 </tr>
 </tbody>
 </table>

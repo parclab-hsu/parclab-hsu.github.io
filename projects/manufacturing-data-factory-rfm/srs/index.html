@@ -1617,7 +1617,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.8 검토안</td>
+<td>v0.9.9 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -1704,6 +1704,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>0.9.8</td>
 <td>2026-12-11</td>
 <td>녹화 중 실시간 모니터링(FR-ING-019): 로봇 Topic 주기·지연·끊김·안전 신호·기록 용량을 대시보드 Live 화면에 표시. Episode 목록에 CoC 라벨 진행 표시(FR-ING-018 보강)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.9</td>
+<td>2026-12-12</td>
+<td>실로봇 없이 시뮬레이션에서 XR(Meta Quest) 원격조작하고 실로봇과 같은 데이터 경로로 저장(FR-ING-020), 원격조작 제어 지연(NFR-PERF-008), 미결항목 TBC-012</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -2207,6 +2213,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <tr>
 <td>FR-ING-019</td>
 <td>시스템은 녹화 중인 로봇의 수집 Profile Topic별 수신 주기(기대 대비), header.stamp 지연 p95, 마지막 수신 시각, E-STOP·모터 상태, 기록 폴더 크기·증가 속도·남은 공간을 2초 간격으로 대시보드에 표시해야 한다. 10초 넘게 상태가 오지 않으면 끊김으로 표시한다. 로봇 쪽 점검은 Topic 구독만 하고(읽기 전용), 로봇에 네트워크·계정 설정을 추가하지 않는다. 상태는 프로젝트의 수집 역할만 보내고 구성원만 본다.</td>
+<td style="text-align: right;">Should</td>
+<td>시연</td>
+</tr>
+<tr>
+<td>FR-ING-020</td>
+<td>실로봇이 없을 때 조작자는 XR 기기(Meta Quest)로 시뮬레이션 로봇을 실시간 원격조작할 수 있어야 한다. 시스템은 그 기록을 실로봇과 같은 수집 Profile의 관측·명령 Topic(같은 타입·주기)으로 저장하고, 실로봇과 같은 접수·보관·QC·Release 경로로 처리해야 한다. 시뮬레이션 기록은 source_type ISAAC_SIM, 시뮬레이션 시계, 시나리오 Version으로 구분하고 원격조작 세션 정보(기기, 지연, 설정 Hash)를 함께 보관한다. 원격조작은 deadman(누르는 동안만 동작), 입력 끊김 시 정지 유지, 정지 버튼 잠금, 관절 한계·속도 제한을 지켜야 하고, 시뮬레이션 시계가 없는 환경(실로봇)에서는 시작하지 않아야 한다.</td>
 <td style="text-align: right;">Should</td>
 <td>시연</td>
 </tr>
@@ -3156,6 +3168,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>API·Worker는 Stateless 확장 가능해야 함</td>
 <td>설계검사</td>
 </tr>
+<tr>
+<td>NFR-PERF-008</td>
+<td>원격조작 제어 지연</td>
+<td>시뮬레이션 XR 원격조작의 제어 주기는 100 Hz, 조작 입력 왕복 지연은 p95 50 ms 이하, 입력이 150 ms 넘게 끊기면 명령을 유지해야 함</td>
+<td>측정</td>
+</tr>
 </tbody>
 </table>
 <h3 id="72">7.2 데이터 무결성·재현성<a class="headerlink" href="#72" title="Permanent link">&para;</a></h3>
@@ -3559,6 +3577,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>참여기업 RFM 평가 방식(on-prem 실행, 결과 공개범위)</td>
 <td>참여기업·PMO</td>
 <td>비교 평가 전</td>
+</tr>
+<tr>
+<td>TBC-012</td>
+<td>원격조작 기기·방식을 Episode Manifest 필드로 둘지 (현재는 세션 파일 Stream으로 보관), 시뮬레이션 원격조작 시간을 KPI에 따로 셀지</td>
+<td>데이터 담당·PMO</td>
+<td>Pilot 전</td>
 </tr>
 </tbody>
 </table>
