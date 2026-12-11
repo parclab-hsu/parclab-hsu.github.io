@@ -1617,7 +1617,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.7 검토안</td>
+<td>v0.9.8 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -1698,6 +1698,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>0.9.7</td>
 <td>2026-12-11</td>
 <td>NVIDIA AlpaSim closed loop 벤치마킹: 평가 Loop를 교체 가능한 모듈과 교환 값으로 구성하고 지문으로 고정(FR-RFM-011), CoC 보상(FR-RFM-012), 판정 대상 시뮬레이션 프로토콜 일치(FR-RFM-005 보강)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.8</td>
+<td>2026-12-11</td>
+<td>녹화 중 실시간 모니터링(FR-ING-019): 로봇 Topic 주기·지연·끊김·안전 신호·기록 용량을 대시보드 Live 화면에 표시. Episode 목록에 CoC 라벨 진행 표시(FR-ING-018 보강)</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -2196,6 +2202,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>FR-ING-018</td>
 <td>Event는 시작·끝 시각과 설명(최대 2000자)을 가진 CoC 구간으로 저장해야 한다. 시스템은 Episode마다 구간이 기록을 덮은 비율, 빈 구간, 결정 시점, 실패·안전·데이터 이상 구간을 시간축에 표시해야 한다. 데이터 이상 구간은 덮은 비율 계산에서 뺀다. 설명도 정정(FR-ING-017) 대상이다.</td>
 <td style="text-align: right;">Must</td>
+<td>시연</td>
+</tr>
+<tr>
+<td>FR-ING-019</td>
+<td>시스템은 녹화 중인 로봇의 수집 Profile Topic별 수신 주기(기대 대비), header.stamp 지연 p95, 마지막 수신 시각, E-STOP·모터 상태, 기록 폴더 크기·증가 속도·남은 공간을 2초 간격으로 대시보드에 표시해야 한다. 10초 넘게 상태가 오지 않으면 끊김으로 표시한다. 로봇 쪽 점검은 Topic 구독만 하고(읽기 전용), 로봇에 네트워크·계정 설정을 추가하지 않는다. 상태는 프로젝트의 수집 역할만 보내고 구성원만 본다.</td>
+<td style="text-align: right;">Should</td>
 <td>시연</td>
 </tr>
 </tbody>
