@@ -56,15 +56,15 @@ Government-funded, industry-collaboration and in-house research projects at PARC
 
 -   <span class="parc-status on">In Development</span> <span class="parc-kind">Education infrastructure</span>
 
-    [__HSU Physical AI Education Cluster (HSU-PAC)__](../projects/hsu-pac.md)
+    [__HSU Physical AI Education Cluster (HSU-PAC)__](projects/hsu-pac.md)
 
     ---
 
-    A dedicated GPU cluster at Hansung University for Physical AI classes of 30 students. It consists of a shared RTX PRO 6000 Blackwell training server (MIG partitioned), five DGX Spark units for student teams, a 10G backbone and NAS. Students connect from their laptops through Isaac Sim WebRTC streaming and JupyterHub. Peak large-scale training bursts to AWS in a hybrid setup. A reconfigurable home, manufacturing and driving testbed with 100GbE and HILS links simulation to real robots; an LG CLOiD education hub and a 2027 Physical AI bootcamp are in progress. (Details in Korean.)
+    A Physical AI education and research platform for 30 students that runs training, simulation, real-robot validation and retraining as one loop. RTX PRO 6000 Blackwell GPU servers, a 100GbE core network, shared NAS and HILS connect to a reconfigurable test space for home, manufacturing and autonomous-driving scenarios (S1–S9). An LG Electronics CLOiD education hub and a 2027 Physical AI bootcamp are in progress.
 
-    `RTX PRO 6000` · `DGX Spark` · `Isaac Sim` · `JupyterHub` · `AWS Hybrid` · `Bootcamp`
+    `RTX PRO 6000` · `Isaac Sim` · `HILS` · `Reconfigurable Testbed` · `Bootcamp` · `LG CLOiD`
 
-    [:octicons-arrow-right-24: Details](../projects/hsu-pac.md)
+    [:octicons-arrow-right-24: Details](projects/hsu-pac.md) · [:octicons-arrow-right-24: LG Electronics CLOiD Education Hub](projects/hsu-pac-lg-cloid.md)
 
 -   <span class="parc-status on">Ongoing</span> <span class="parc-kind">In-house research</span>
 

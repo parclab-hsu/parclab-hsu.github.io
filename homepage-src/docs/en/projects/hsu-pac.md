@@ -1,0 +1,416 @@
+---
+noindex: true
+---
+
+# Hansung University Physical AI Education & Research Platform (HSU-PAC)
+
+<span class="parc-status on">In development</span> · Hansung University Physical AI Computing Platform
+
+!!! abstract "HSU-PAC — a Physical AI campus where students learn, simulate and prove it on real robots"
+    HSU-PAC is Hansung University's Physical AI education and research platform. It runs
+    **AI training → simulation → real-robot validation → retraining on new data** as one loop,
+    in one space and on one network.
+    Students connect from a laptop to the campus GPU servers, train robots in Isaac Sim, and check
+    the results on real robots in home, manufacturing and autonomous-driving test spaces within the
+    same semester.
+
+> **Within one semester, a robot trained in simulation moves in a real space.**
+
+<figure markdown>
+  ![HSU-PAC hybrid on-premises + cloud system plan](../../assets/hsu-pac-system-plan.png){ loading=lazy }
+  <figcaption>HSU-PAC system plan at a glance (Korean, click to enlarge)</figcaption>
+</figure>
+
+---
+
+## Key Strengths
+
+<div class="grid cards" markdown>
+
+-   :material-sync:{ .lg .middle } __Education where data flows in a loop__
+
+    ---
+
+    Train → simulate → validate on hardware → retrain. Students run the whole Physical AI development cycle themselves.
+
+-   :material-home-city-outline:{ .lg .middle } __Three industries in one space__
+
+    ---
+
+    A **reconfigurable test space** that switches between home, manufacturing and autonomous-driving modules: nine operating scenarios (S1–S9).
+
+-   :material-server-network:{ .lg .middle } __GPU infrastructure built for teaching__
+
+    ---
+
+    RTX PRO 6000 Blackwell servers (96 GB per GPU), a **100GbE** core network and shared NAS. Thirty students connect from their laptops.
+
+-   :material-robot-industrial:{ .lg .middle } __Connected all the way to real control__
+
+    ---
+
+    Jetson Orin · STM32H723 HILS board · 12-axis EPOS4. The same controller switches between simulation and hardware.
+
+-   :material-account-group:{ .lg .middle } __Designed for 30 students at once__
+
+    ---
+
+    Five teams of six, Mission zones 1–5, isolated GPU sessions per team. The operating model was checked with discrete-event simulation.
+
+-   :material-handshake-outline:{ .lg .middle } __Built with industry__
+
+    ---
+
+    Industry projects with Hyundai Motor Company and LG Electronics, a national Robot Data Factory and RFM project, and an **LG Electronics CLOiD education hub in progress**.
+
+</div>
+
+| 30 | 5 teams · 5 Missions | 9 test scenarios | 3 industry settings | 100GbE | 15-week curriculum |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Students per class | Six per team | S1–S9 | Home · Manufacturing · Driving | Server and NAS core | Basics → Simulation → Hardware → Capstone |
+
+---
+
+## Why It Is Needed
+
+**Physical AI cannot be learned on a laptop alone.** Isaac Sim needs 16 GB of VRAM or more, while a
+typical student laptop (RTX 4060 class) has 8 GB. HSU-PAC moves heavy computing to the campus platform
+and uses student laptops as development and access terminals, so **every student works in the same
+environment**.
+
+| | Student laptop | HSU-PAC platform |
+|---|---|---|
+| Role | Coding · ROS 2 · remote access | Simulation · training · inference · rendering |
+| GPU memory | About 8 GB | RTX PRO 6000 Blackwell **96 GB** · DGX Spark 128 GB unified memory |
+| Multiple users | Personal device | 30 students share it through accounts, containers and reservations |
+| Link to hardware | None | Test spaces · HILS · sensor studio |
+
+---
+
+## System Architecture
+
+**Student laptops, GPU servers, storage and real robots on one high-speed network.**
+
+<figure markdown>
+  ![HSU-PAC system block diagram](../../assets/hsu-pac-blockdiagram.png){ loading=lazy }
+  <figcaption>System block diagram: 30 students connect to the servers (ROS 2 · WebRTC); large models run on DGX Spark nodes</figcaption>
+</figure>
+
+```mermaid
+flowchart TB
+    subgraph STUDENT["Student layer · 30 students"]
+        NB["Student laptops ×30<br/>VS Code · JupyterLab · ROS 2 · browser"]
+    end
+    NB -->|"Wired lab network · wireless expansion"| AGG["Aggregation switch"]
+    AGG -->|"40/100G"| CORE["Core switch"]
+    subgraph PLATFORM["Education platform"]
+        HUB["JupyterHub · accounts · containers · reservations"]
+        MON["DCGM · Prometheus · Grafana"]
+    end
+    CORE --> HUB
+    subgraph COMPUTE["Compute layer"]
+        RTX["GPU servers<br/>RTX PRO 6000 Blackwell 96GB"]
+        SPARK["DGX Spark<br/>Large-model experiments"]
+    end
+    HUB --> RTX
+    HUB --> SPARK
+    CORE -->|"100GbE"| RTX
+    CORE -->|"100GbE"| NAS["Shared NAS<br/>Datasets · checkpoints · test logs"]
+    NAS -.->|"At peak load"| AWS["AWS GPU burst"]
+    subgraph ROBOT["Hardware layer"]
+        HILS["HILS control network<br/>Jetson Orin · HILS board · EPOS4"]
+        BOT["AMR · mobile manipulator · humanoid"]
+    end
+    RTX -->|"Policy deployment · digital twin"| ROBOT
+    ROBOT -->|"Test data"| NAS
+```
+
+| Layer | Components | Role |
+|---|---|---|
+| Compute | RTX PRO 6000 Blackwell GPU servers, DGX Spark | Isaac Sim · Isaac Lab reinforcement learning · synthetic data / VLM, VLA and large models |
+| Network | 40/100G core and aggregation, 100GbE to servers and NAS, VLAN separation | Bulk data on the core; 1/2.5GbE for student devices |
+| Data | Shared NAS plus separate backup | Datasets, checkpoints and test logs in one place |
+| Hardware | HILS control network, robots, sensors | Policy deployment and collection of test data |
+| Cloud | AWS GPU burst | Temporary scale-out for end-of-semester training only |
+
+> **Operating principle**: regular classes run on premises, large-model experiments on DGX Spark, and only temporary peak loads on AWS.
+
+---
+
+## Spaces: Where Robots Think and Where They Move
+
+**The AI Big Data Lab (training, Engineering Building B1) and Sangsang Park Plus (hardware validation) are linked by circulation, communications and data.**
+
+<figure markdown>
+  ![Overall space and system layout](../../assets/hsu-pac-v6/s-03.jpg){ loading=lazy }
+  <figcaption>AI Big Data Lab · five Mission zones · reconfigurable test space · sensor studio · server room (Korean)</figcaption>
+</figure>
+
+| Area | Setup | Role |
+|---|---|---|
+| AI Big Data Lab | 30 students, five teams of six, interactive whiteboard | Model development and training |
+| Five Mission zones | M1 locomotion and driving · M2 vision and perception · M3 sensor calibration · M4 manipulation · M5 integration and collaboration | Team missions and projects |
+| Reconfigurable test space | Shared driving track plus switchable home, manufacturing and driving setups | Real-robot validation |
+| Sensor studio | Camera and LiDAR calibration, data collection | Data collection |
+| Server room | GPU servers · NAS · equipment storage | Analysis and retraining |
+
+---
+
+## Reconfigurable Test Space: One Space, Nine Scenarios
+
+**The track and infrastructure stay fixed; only the environment modules change to recreate home, factory and road settings.**
+
+<figure markdown>
+  ![Reconfigurable test space, scenarios S1–S9](../../assets/hsu-pac-v6/s-06.jpg){ loading=lazy }
+  <figcaption>Operating scenarios S1–S9: everyday use · testing · classes · presentations and visits (Korean)</figcaption>
+</figure>
+
+| Testing | Classes | Sharing |
+|---|---|---|
+| S2 manufacturing · S3 home · S4 autonomous driving · S5 combined manufacturing and home | S6 autonomous-driving class · S7 lecture | S1 everyday use · S8 presentations · S9 exhibitions and visits |
+
+=== "Home: household manipulation · HRI"
+
+    <figure markdown>
+      ![Home test environment](../../assets/hsu-pac-v6/s-08.jpg){ loading=lazy }
+    </figure>
+
+    Opening a refrigerator door and taking items out, picking and moving everyday objects, operating a
+    washing machine and other appliances, and human–robot interaction. Demonstration data is collected
+    through XR and glove teleoperation. This is the stage for humanoid training.
+
+=== "Manufacturing: mobile manipulator"
+
+    <figure markdown>
+      ![Manufacturing test environment](../../assets/hsu-pac-v6/s-09.jpg){ loading=lazy }
+    </figure>
+
+    A mobile dual-arm robot recognizes, picks, hangs and stacks panels, repeats tasks at workbenches and
+    conveyors, and compares a manufacturing digital twin against the real process.
+
+=== "Autonomous driving: shared track · HILS"
+
+    <figure markdown>
+      ![Autonomous-driving test environment](../../assets/hsu-pac-v6/s-10.jpg){ loading=lazy }
+    </figure>
+
+    SLAM mapping and path following, lane, stop-line and sign recognition, obstacle avoidance, docking
+    and return, and Sim-to-Real performance comparison. Linked to the Department of Future Mobility curriculum.
+
+---
+
+## Network and HILS: Simulation and Hardware on the Same Controller
+
+<figure markdown>
+  ![Network infrastructure and HILS integration](../../assets/hsu-pac-v6/s-05.jpg){ loading=lazy }
+  <figcaption>Lab network (40/100G core and aggregation) and HILS control network (Korean)</figcaption>
+</figure>
+
+| Lab network | HILS control network |
+|---|---|
+| Nexus N9K core · C9300X aggregation, 40/100G core–aggregation link | Isaac Sim digital twin ↔ Jetson Orin (ROS 2) high-level control |
+| GPU servers and shared NAS on 100GbE each | STM32H723 HILS board: **switches output between simulation and hardware** and stops automatically if commands are lost |
+| Wireless controller and access points (year 2) | CANopen · EPOS4 × 12 axes for drive, steering and suspension |
+
+The rover HILS developed in Hyundai Motor Company's L-Project has been adapted for teaching, so students
+use the same control code in simulation and on hardware.
+
+---
+
+## Operating Model for 30 Students at Once
+
+**Personal, team and shared resources are separated so that not everyone runs heavy simulations at the same time.**
+
+| Practice | Unit | How it runs |
+|---|---|---|
+| Python · ROS 2 · Git | 30 individuals | Laptop or lightweight container |
+| Isaac Sim | Per team | Isolated GPU `+gfx` MIG sessions with reservations |
+| Isaac Lab reinforcement learning | Five team jobs | GPU job queue |
+| GR00T · VLA | Rotating by team | DGX Spark reservations |
+| Large-scale fine-tuning | Per project | AWS burst |
+
+```mermaid
+sequenceDiagram
+    participant S as Student laptop
+    participant H as JupyterHub
+    participant Q as GPU scheduler
+    participant R as GPU server
+    participant N as NAS
+    S->>H: Log in with university account
+    H->>S: Personal and team environment
+    S->>Q: Submit simulation or training job
+    Q->>R: Assign team session
+    R->>N: Save logs, data and checkpoints
+```
+
+!!! success "Operating model checked in advance: discrete-event simulation (3-hour class × 30 runs)"
+    | Question | Result |
+    |---|---|
+    | 30 concurrent users | Feasible; 48 or more server CPU cores recommended |
+    | Isaac Sim sessions per team | Feasible; P95 wait under 30 minutes with reservations |
+    | Network load | Peak about 1.2 Gbps, 12% of a 10G link (more headroom on the 100G core) |
+
+    <figure markdown>
+      ![Large-model job wait time by number of DGX Spark units](../../assets/hsupac_sim_spark_wait.png){ loading=lazy }
+    </figure>
+
+---
+
+## Software Platform
+
+`JupyterHub` · `VS Code Remote` · `Docker` · `NVIDIA Container Toolkit` · `Slurm/Kubernetes` ·
+`Isaac Sim` · `Isaac Lab` · `LeRobot` · `ROS 2` · `MLflow/W&B` · `DCGM · Prometheus · Grafana` · `AWS S3·EC2`
+
+Container images are fixed for each semester so that **every student starts in the same environment**,
+and students do not get administrator rights. Server, student, robot and storage networks are separated
+by VLAN, and industry project data stays on campus.
+
+---
+
+## Hybrid Operation: Low Cost, Ample Compute
+
+=== "Regular classes: on premises"
+
+    Weekly classes run on the campus GPU servers. Pay-per-use cloud charges do not pile up, and
+    resources are always available during class.
+
+=== "Large models: DGX Spark"
+
+    VLM, VLA and GR00T models that exceed GPU memory are loaded, quantized and fine-tuned with LoRA on
+    the 128 GB unified-memory node.
+
+=== "End-of-semester peak: AWS"
+
+    Only large capstone training runs go to AWS with the same Docker image; results are retrieved and
+    instances shut down when the run ends.
+
+---
+
+## 15-Week Curriculum
+
+**Basics → simulation → reinforcement learning → hardware → capstone.** Every stage is linked to a Mission zone and a test space.
+
+| Week | Content | Resources and space | Mission |
+|---|---|---|---|
+| 1–3 | Linux · Git · Docker · ROS 2 basics | Student laptops · JupyterHub | — |
+| 4–5 | USD/URDF, Isaac Sim, digital twin | GPU servers | M1 |
+| 6–8 | Isaac Lab reinforcement learning, parallel environments | GPU servers | — |
+| 9–10 | Sensor perception and calibration, imitation-learning data collection | Sensor studio | M2 · M3 |
+| 11–13 | VLM/VLA, hardware manipulation · Sim-to-Real | Home and manufacturing setups, HILS, DGX Spark | M4 · M1 |
+| 14–15 | Team capstone · demonstration | Whole platform, LCD wall | M5 |
+
+---
+
+## 2027 Physical AI Talent Bootcamp {#bootcamp}
+
+**Building on HSU-PAC, we are preparing a Physical AI bootcamp designed together with industry.**
+
+> **Students train policies in simulation, validate them on real robots in three test settings (home,
+> manufacturing and autonomous driving), and retrain with the data they collect.**
+
+```mermaid
+flowchart LR
+    A["① Intensive basics<br/>ROS 2 · Python · Linux"] --> B["② 15-week course<br/>Digital twin → RL → hardware Missions"]
+    B --> C["③ Industry projects<br/>Solving real-world problems"]
+    C --> D["④ Career links<br/>Internships · portfolio demos"]
+    E["Partner companies"] -->|"Co-developed curriculum · industry lectures"| B
+    E -->|"Problem setting · mentoring"| C
+    D -->|"Graduates"| E
+    C -->|"Field data"| F["HSU-PAC data · retraining"]
+    F -->|"Updated materials · Missions"| B
+```
+
+| What sets it apart | Details |
+|---|---|
+| Loop-based education | Sim → HILS → hardware → retraining within one semester |
+| Real industry settings | Home, manufacturing and driving setups in one space, open to company-specific projects |
+| Humanoid training | A humanoid track based on LG Electronics CLOiD is in progress ([details](hsu-pac-lg-cloid.md)) |
+| Shared infrastructure | Existing GPU servers, lab network and test spaces are shared, so investment goes into teaching |
+| Industry track record | Projects with Hyundai Motor Company and LG Electronics; member of the Robot Data Factory and RFM national project consortium |
+
+| Course | Role |
+|---|---|
+| Skills training (intensive course + 15-week course) | **Teaches** core Physical AI skills |
+| Problem-solving projects | **Applies** those skills to real problems set by companies and institutions |
+| Data loop | **Updates** materials and Missions with field data from the projects |
+
+---
+
+## Industry Partnership: LG Electronics CLOiD Education Hub {#lg-cloid}
+
+**We are working to make HSU-PAC the core education and training hub for LG Electronics' humanoid CLOiD.**
+
+<div class="grid cards" markdown>
+
+-   :material-school-outline:{ .lg .middle } __Education and training hub__
+
+    ---
+
+    Students practice household tasks with CLOiD in the home test setup (S3), and 30 students simulate it at once with its digital twin.
+
+-   :material-rocket-launch-outline:{ .lg .middle } __Co-running the bootcamp__
+
+    ---
+
+    Together we are pursuing a co-designed CLOiD humanoid track, industry lectures and mentoring, and internships and hiring for graduates.
+
+</div>
+
+[:octicons-arrow-right-24: More on the LG Electronics CLOiD education hub](hsu-pac-lg-cloid.md)
+
+---
+
+## Roadmap
+
+<figure markdown>
+  ![Build-out stages and future use plan](../../assets/hsu-pac-v6/s-11.jpg){ loading=lazy }
+</figure>
+
+| Stage | Build-out | Goal |
+|---|---|---|
+| Year 1 | GPU servers · shared NAS · 100GbE wired network · XR · sensors, education platform | **Regular classes from spring 2027** |
+| Year 2 | Wireless access network, DGX Spark, backup storage | Expanded compute and storage |
+| Year 3 | Wiring, installation and testing of the test area | Stable test operations |
+| 2027 onward | Robots and environment modules, humanoid training | Growth together with the bootcamp and industry partners |
+
+---
+
+## Expected Impact
+
+- **Equal access**: 30 students practice in the same standard environment regardless of laptop performance
+- **The full cycle**: students run the whole Physical AI pipeline of simulation, training, hardware deployment and retraining
+- **Industry-ready graduates**: projects from home, manufacturing and driving settings and company mentoring lead to hiring
+- **A research platform**: accumulated test data is reused in capstones, graduate research and industry projects
+- **Efficient investment**: regular classes use campus resources and only peaks go to the cloud, avoiding over-investment
+
+---
+
+## Frequently Asked Questions
+
+??? question "Do students need to prepare anything?"
+    No. A browser and access to the campus network are enough. The development environment is provided
+    as containers on the servers, and students can start working as soon as they receive an account in
+    the first class.
+
+??? question "Why not run everything in the cloud?"
+    Weekly classes are a poor fit for pay-per-use cloud. Sending only end-of-semester large training to
+    the cloud makes the hybrid approach better for both cost and reliability.
+
+??? question "Can other courses and research use it?"
+    Yes. Outside class hours (nights, weekends and breaks), the platform switches to a research training
+    queue and test space shared by capstones, graduate research and industry projects.
+
+---
+
+## References
+
+- [NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/)
+- [NVIDIA DGX Spark Hardware Overview](https://docs.nvidia.com/dgx/dgx-spark/hardware.html)
+- [NVIDIA Isaac Sim Requirements](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html)
+- [AWS EC2 G6e Instances](https://aws.amazon.com/ec2/instance-types/g6e/)
+
+---
+
+`Physical AI` · `Isaac Sim` · `Isaac Lab` · `HILS` · `RTX PRO 6000 Blackwell` · `Reconfigurable Testbed` · `Sim-to-Real` · `ROS 2` · `Bootcamp` · `LG CLOiD`
+
+[:octicons-arrow-right-24: LG Electronics CLOiD Education Hub](hsu-pac-lg-cloid.md) · [:octicons-arrow-left-24: Back to Projects](../projects.md) · [한국어](../../projects/hsu-pac.md)
