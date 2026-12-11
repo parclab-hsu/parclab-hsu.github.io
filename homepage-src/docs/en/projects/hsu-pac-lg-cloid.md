@@ -16,6 +16,8 @@ noindex: true
        teleoperation data, and Sim-to-Real household manipulation.
     3. **Co-running the bootcamp**: a **CLOiD humanoid track** in the 2027 Physical AI Talent Bootcamp,
        designed and run with LG Electronics, with graduates linked to internships and hiring.
+    4. **CLOiD adoption training**: Hansung University provides **practical courses, learning materials
+       and train-the-trainer programs** for universities and research institutes adopting CLOiD, helping it take root quickly.
 
 > **Learn in simulation, prove it on a real CLOiD, carry it into industry: in education and in research.**
 
@@ -30,6 +32,8 @@ flowchart TB
     RES["Research<br/>Contact-aware grasping · teleoperation data · Sim-to-Real"]
     BC["Physical AI Bootcamp<br/>CLOiD humanoid track · field-problem projects"]
     TAL["Physical AI talent"]
+    EXP["CLOiD adoption training<br/>Practical courses · train-the-trainer · onboarding"]
+    ORG["Universities and institutes adopting CLOiD"]
     LG -->|"Platform · technical support"| HUB
     HUB --> RES
     HUB -->|"Training environment · curriculum"| BC
@@ -37,6 +41,9 @@ flowchart TB
     RES -->|"Research results · usage data · feedback"| LG
     BC --> TAL
     TAL -->|"Internships · hiring"| LG
+    HUB -->|"Courses · learning materials"| EXP
+    LG -->|"Connects adopting institutions"| EXP
+    EXP --> ORG
 ```
 
 | Pillar | Hansung University | Together with LG Electronics |
@@ -44,6 +51,7 @@ flowchart TB
 | **Education and training hub** | Space, safety and operations; CLOiD curriculum; management of training data | CLOiD placement, SDK and simulation models for teaching, technical support |
 | **Research platform** | Contact and deformation engine (MDE), data collection and training, papers and projects | Joint research topics, shared results |
 | **Co-running the bootcamp** | Leads the bootcamp program; academic and teaching operations | Co-designed curriculum, lectures and mentoring by engineers, field problems, hiring links |
+| **CLOiD adoption training** | Practical courses, learning materials, train-the-trainer and onboarding for adopting institutions | Agreeing content and scope of materials, connecting adopting institutions, technical documentation |
 
 ---
 
@@ -119,7 +127,7 @@ flowchart TB
 | Simulation practice | Isaac Sim and Isaac Lab training with a CLOiD digital twin within the scope agreed with LG Electronics, 30 students at once | AI Big Data Lab · GPU servers |
 | Hardware practice | Household tasks such as opening a refrigerator, taking items out and clearing a table, with safety zones and speed limits | Home test space S3 · Mission M4 |
 | Data practice | XR and glove teleoperation demonstrations, tactile and camera data collection and analysis | Sensor studio · NAS |
-| Instructor training | Short courses for faculty, teaching assistants and industry staff | Lab + S3 |
+| Instructor training | For faculty, teaching assistants and industry staff at adopting institutions: see [CLOiD adoption training](#cloid-training) | Lab + S3 |
 | Demonstrations and exhibitions | Company and admissions visits, showcase events | S8 presentations · S9 exhibitions |
 
 ---
@@ -171,24 +179,51 @@ flowchart LR
 
 ---
 
-## 7. Expected Impact
+## 7. CLOiD Adoption Training: Practical Training for Adopting Institutions {#cloid-training}
+
+**Hansung University will take on practical training and learning methods so that universities and research institutes adopting CLOiD can put it to use quickly.**
+A lab that has operated a real CLOiD, and knows where first-time users get stuck, turns that experience into courses and learning materials.
+
+```mermaid
+flowchart LR
+    A["Introductory<br/>Structure · safety · basic operation"] --> B["Practical<br/>ROS 2 · simulation · teleoperation · data"]
+    B --> C["Advanced<br/>Learning · Sim-to-Real · research use"]
+    C --> D["Train-the-trainer<br/>So institutions can teach on their own"]
+    D --> E["Wider adoption"]
+```
+
+| Component | Content |
+|---|---|
+| **Standard courses** | Introductory (1 day): structure, safety, basic operation / Practical (3 days): ROS 2 interfaces, simulation, teleoperation, data collection / Advanced: learning, Sim-to-Real, research use |
+| **Learning materials** | Step-by-step textbooks and tutorials, a simulation practice kit, a troubleshooting guide for common sticking points |
+| **Train-the-trainer** | Courses that prepare faculty and teaching assistants at adopting institutions to teach CLOiD themselves |
+| **Adoption support** | Onboarding for newly adopting institutions: initial setup, networking and operation |
+| **Pilot** | Pilot training with one or two adopting institutions in the first half of 2027, then expansion based on the results |
+
+Training takes place in the HSU-PAC lab (simulation) and the home test space (hardware), and the content and scope of materials are agreed with LG Electronics.
+
+---
+
+## 8. Expected Impact
 
 | Students | LG Electronics | Industry |
 |---|---|---|
 | A portfolio of humanoid work from simulation to hardware | A talent pool and hiring candidates who can work with CLOiD | Practical talent for home and service humanoids |
 | Mentoring by engineers and experience with real field problems | Usage data, research results and feedback from a university setting | A joint university–industry education model |
 | Internship and hiring links | A hub for education, research and demonstrations | A larger robot data ecosystem |
+| — | **Faster adoption and wider use** at adopting institutions, with less training burden | A pool of instructors who can teach humanoids |
 
 ---
 
-## 8. Proposed Next Steps
+## 9. Proposed Next Steps
 
 | Step | Content |
 |---|---|
-| ① Agree on scope | Scope of the three pillars (education, research, bootcamp) and working contacts |
+| ① Agree on scope | Scope of the four pillars (education, research, bootcamp, adoption training) and working contacts |
 | ② Bootcamp participation | Apply together as a partner company for the 2027 talent bootcamp (applications in January 2027) |
 | ③ Hub preparation | CLOiD placement form and timing, simulation models and SDK for teaching, safety rules |
 | ④ Pilot | Pilot CLOiD practice in the manipulation module (weeks 11–13) of the spring 2027 course |
+| ⑤ Adoption-training pilot | Draft standard courses and materials; pilot training with one or two adopting institutions in the first half of 2027 |
 
 ---
 

@@ -412,6 +412,12 @@ flowchart LR
 
     Together we are pursuing a co-designed CLOiD humanoid track, industry lectures and mentoring, and internships and hiring for graduates.
 
+-   :material-account-school-outline:{ .lg .middle } __CLOiD adoption training__
+
+    ---
+
+    Hansung University provides practical courses, learning materials and train-the-trainer programs for universities and research institutes adopting CLOiD.
+
 </div>
 
 [:octicons-arrow-right-24: More on the LG Electronics CLOiD education and research hub](hsu-pac-lg-cloid.md)

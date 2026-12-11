@@ -405,6 +405,12 @@ flowchart LR
 
     CLOiD 휴머노이드 트랙 공동 설계, 현직자 강의·멘토링, 수료생 인턴십·채용 연계를 함께 추진합니다.
 
+-   :material-account-school-outline:{ .lg .middle } __CLOiD 확산 교육__
+
+    ---
+
+    CLOiD를 도입하는 대학·연구기관을 위한 실무 교육과정 · 학습 자료 · 교강사 양성을 한성대가 맡습니다.
+
 </div>
 
 [:octicons-arrow-right-24: LG전자 CLOiD 교육·연구 거점 자세히 보기](hsu-pac-lg-cloid.md)
