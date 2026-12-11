@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.8 검토안 |
+| 버전 | v0.9.9 검토안 |
 | 기준일 | 2026-12-12 |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -37,6 +37,7 @@ noindex: true
 | 0.9.6 | 2026-12-11 | 시스템 핵심인 CoC 구간과 PARC Judge 개발계획(6.4)과 구조도 추가, 판정 재현 시험 계층(12.1), 위험 R-16, 시험 현황 갱신 | 검토안 |
 | 0.9.7 | 2026-12-11 | AlpaSim closed loop 벤치마킹으로 PARC Loop(교체 모듈·교환 값·지문)와 판정 도구 1단계 구현을 6.4에 반영, 실제 시뮬레이션 결과 판정 사례, 시험 현황 갱신 | 검토안 |
 | 0.9.8 | 2026-12-12 | 실로봇 없는 시뮬레이션 XR(Meta Quest) 원격조작 개발계획(6.5)과 구조도, 실시간 제어 루프·안전 규칙, 같은 데이터 경로, 위험 R-17 | 검토안 |
+| 0.9.9 | 2026-12-12 | 화면 Release 현황(11.1): Episode Viewer의 신호·CoC 동기화(FR-ING-021), Dashboard Live Topic 주기 추이 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -633,9 +634,9 @@ edge_score_vN
 
 | Release | 화면 | 핵심 기능 |
 |---|---|---|
-| UI-1 | Login·Dashboard | 인증, Project 선택, 수집·Job 상태 |
+| UI-1 | Login·Dashboard | 인증, Project 선택, 수집·Job 상태. 2026-12 구현: 녹화 중 Live(2초 갱신, Topic 주기 3분 추이, XR 원격조작 상태) |
 | UI-2 | Episode Explorer | Filter, 권한 적용, Saved Query |
-| UI-3 | Episode Viewer | 다중 영상, Signal, Event/Edge Marker |
+| UI-3 | Episode Viewer | 다중 영상, Signal, Event/Edge Marker. 2026-12 구현: CoC 타임라인과 같은 시간축의 Topic 주기·지연·안전 신호 띠, 관절 상태/명령·추종 오차 그래프, 처리 중 자동 갱신 (FR-ING-021) |
 | UI-4 | Edge Review Queue | 할당, 1차 검수, 전문가 승인, 감사이력 |
 | UI-5 | Scenario/MDE Job | Replay, Parameter Range, 실행상태, 결과 비교 |
 | UI-6 | Dataset Release | 후보집합, QC, Split, Manifest, Export |
