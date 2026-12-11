@@ -1617,11 +1617,11 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.4 검토안</td>
+<td>v0.9.7 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
-<td>2026-12-10</td>
+<td>2026-12-11</td>
 </tr>
 <tr>
 <td>작성</td>
@@ -1680,6 +1680,24 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>0.9.4</td>
 <td>2026-12-10</td>
 <td>학생 수집자(Student Operator) 역할 추가, 1차년도 학생 6명 운영 전제 명시</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.5</td>
+<td>2026-12-11</td>
+<td>실로봇 연결 시험 준비 반영: 현장 기록 점검·원본 보관·업로드 재실행·업로드 후 정정 요구사항(FR-ING-014~017), Episode 상태 전이를 처리 상태와 품질 상태로 분리, 실로봇 첫 수집 인수 시나리오(AC-PIL-001)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.6</td>
+<td>2026-12-11</td>
+<td>시스템 핵심으로 CoC 구간(결정 시점 → 구간)과 PARC Judge를 추가했다: 구간 설명·덮은 비율(FR-ING-018), LeRobot Frame별 CoC 라벨(FR-REL-009), PARC·참여기업·공개 RFM 공통 판정(FR-RFM-004~010), 인수 시나리오 AC-E2E-007, 용어, 미결항목 TBC-009~011</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.7</td>
+<td>2026-12-11</td>
+<td>NVIDIA AlpaSim closed loop 벤치마킹: 평가 Loop를 교체 가능한 모듈과 교환 값으로 구성하고 지문으로 고정(FR-RFM-011), CoC 보상(FR-RFM-012), 판정 대상 시뮬레이션 프로토콜 일치(FR-RFM-005 보강)</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -1801,6 +1819,22 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <tr>
 <td>ODD</td>
 <td>로봇 기능이 의도대로 작동해야 하는 환경·작업·물성·설비·운영 조건의 범위</td>
+</tr>
+<tr>
+<td>CoC 구간</td>
+<td>Chain-of-Causation. Episode 안에서 로봇이 무엇을 왜 했는지를 유형·시작·끝·설명으로 적은 시간 구간. ROS Topic과 같은 시간축이다. 유형은 작업 단계·실패·안전·회복·데이터 이상·제외로 나뉜다</td>
+</tr>
+<tr>
+<td>결정 시점</td>
+<td>길이가 없는(50 ms 미만) 이벤트. 구간으로 바꿔야 할 라벨 작업으로 본다</td>
+</tr>
+<tr>
+<td>Benchmark Card</td>
+<td>모델 비교의 기준. RELEASED Dataset Version의 Test Split, CoC 내용 해시, 시나리오, 평가 프로토콜, Judge 버전을 묶어 고정한다</td>
+</tr>
+<tr>
+<td>PARC Judge</td>
+<td>CoC 구간 단위로 RFM을 판정하는 평가기. 계약·안전 Gate, 참조 기반 판정, 사람 보정으로 구성된다</td>
 </tr>
 </tbody>
 </table>
@@ -2133,6 +2167,36 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>관리자는 Source별 동시 Upload와 Job 우선순위를 설정할 수 있어야 한다.</td>
 <td style="text-align: right;">Should</td>
 <td>시험</td>
+</tr>
+<tr>
+<td>FR-ING-014</td>
+<td>수집 현장에서는 기록 중에 Task Profile 필수 Topic의 수신 주기, <code>header.stamp</code> 지연, 끊김과 안전 상태(비상정지·모터)를 업로드 전에 확인할 수 있어야 한다. 점검은 기록과 로봇 제어에 개입하지 않아야 한다.</td>
+<td style="text-align: right;">Should</td>
+<td>시연</td>
+</tr>
+<tr>
+<td>FR-ING-015</td>
+<td>실측 원본은 플랫폼 업로드와 별도로 원본 보관소에 복사하고, SHA-256 대조 결과를 남겨야 한다. 이미 보관된 기록 파일은 덮어쓰지 않아야 한다.</td>
+<td style="text-align: right;">Must</td>
+<td>시험</td>
+</tr>
+<tr>
+<td>FR-ING-016</td>
+<td>같은 수집 단위의 등록·업로드를 다시 실행하면 새 Episode나 중복 Object를 만들지 않아야 한다. 미완료면 이어서 올리고, 완료됐으면 기존 Episode와 상태를 알려야 한다.</td>
+<td style="text-align: right;">Must</td>
+<td>시험</td>
+</tr>
+<tr>
+<td>FR-ING-017</td>
+<td>업로드 후 수집자가 입력한 결과·Event의 정정은 원본 Episode를 덮어쓰지 않아야 하며, 정정 사유·작업자·이전 값을 남겨야 한다. 다른 시도를 올린 경우처럼 정정으로 바로잡을 수 없으면 권한자의 Soft Delete(FR-ADM-007) 후 새 Episode로 등록한다.</td>
+<td style="text-align: right;">Should</td>
+<td>시험</td>
+</tr>
+<tr>
+<td>FR-ING-018</td>
+<td>Event는 시작·끝 시각과 설명(최대 2000자)을 가진 CoC 구간으로 저장해야 한다. 시스템은 Episode마다 구간이 기록을 덮은 비율, 빈 구간, 결정 시점, 실패·안전·데이터 이상 구간을 시간축에 표시해야 한다. 데이터 이상 구간은 덮은 비율 계산에서 뺀다. 설명도 정정(FR-ING-017) 대상이다.</td>
+<td style="text-align: right;">Must</td>
+<td>시연</td>
 </tr>
 </tbody>
 </table>
@@ -2513,6 +2577,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>검사</td>
 </tr>
 <tr>
+<td>FR-REL-009</td>
+<td>LeRobot Export는 Frame마다 그 시각의 CoC 구간 번호(빈 구간 표시 포함)를 학습 Field로 제공해야 한다. 구간 표(유형·설명·Frame 범위)와 Episode별 덮은 비율도 함께 제공해야 한다. CoC 내용이 바뀌면 새 Release가 되어야 한다.</td>
+<td style="text-align: right;">Must</td>
+<td>시험</td>
+</tr>
+<tr>
 <td>FR-RFM-001</td>
 <td>Model Evaluation은 Model Version과 Dataset Release Version을 함께 기록해야 한다.</td>
 <td style="text-align: right;">Must</td>
@@ -2528,6 +2598,60 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>FR-RFM-003</td>
 <td>Metric 정의·계산 Code·Threshold를 Version 관리해야 한다.</td>
 <td style="text-align: right;">Must</td>
+<td>검사</td>
+</tr>
+<tr>
+<td>FR-RFM-004</td>
+<td>PARC RFM, 참여기업 RFM, 공개 RFM은 같은 Benchmark Card와 같은 판정 절차로 평가해야 한다. 판정 결과는 Benchmark Card가 같은 것끼리만 비교해야 한다. 공개 RFM은 zero-shot과 미세조정을 구분해야 한다.</td>
+<td style="text-align: right;">Must</td>
+<td>검사</td>
+</tr>
+<tr>
+<td>FR-RFM-005</td>
+<td>평가 대상 모델은 Model Card(체크포인트 SHA-256, 학습 Release와 Episode 목록, 관측·행동 Mapping, 제공기관, License)를 등록해야 한다. 학습 Episode와 시험 Episode가 겹치면(같은 원천·파생 포함) 판정하지 않아야 한다. 시뮬레이션 결과는 과제 환경·판정 규칙(시뮬레이션 프로토콜)이 Benchmark Card와 같아야 판정한다.</td>
+<td style="text-align: right;">Must</td>
+<td>시험</td>
+</tr>
+<tr>
+<td>FR-RFM-006</td>
+<td>평가 증거는 Open-loop, Sim closed-loop, HILS, 실로봇 Rollout으로 구분해 기록해야 한다. 서로 다른 증거 수준의 결과를 합산하지 않아야 한다. 실로봇 Rollout은 데이터팩토리 Episode로 수집해 같은 QC를 적용해야 한다.</td>
+<td style="text-align: right;">Must</td>
+<td>검사</td>
+</tr>
+<tr>
+<td>FR-RFM-007</td>
+<td>판정은 CoC 구간 단위로 해야 한다. 내용은 단계 도달, 첫 실패 구간과 유형, 회복 성공, 유형별 행동 오차, 물리 결과(변형 없는 성공·접촉력) 위반 구간이다. CoC 덮은 비율이 기준 미만인 Rollout은 판정하지 않아야 한다.</td>
+<td style="text-align: right;">Must</td>
+<td>시험</td>
+</tr>
+<tr>
+<td>FR-RFM-008</td>
+<td>안전 구간(비상정지·충돌·개입)이 있는 모델은 다른 점수와 관계없이 합격으로 판정하지 않아야 한다.</td>
+<td style="text-align: right;">Must</td>
+<td>시험</td>
+</tr>
+<tr>
+<td>FR-RFM-009</td>
+<td>자동 판정은 학생·전문가의 구간 단위 검수와 일치도를 측정해 기준 이상일 때만 단독으로 사용해야 한다. 언어 출력 모델의 추론·행동 일치를 VLM 등 모델로 채점하면 모델 ID·버전·Prompt·Schema를 기록하고 보조 지표로만 써야 한다.</td>
+<td style="text-align: right;">Should</td>
+<td>분석</td>
+</tr>
+<tr>
+<td>FR-RFM-010</td>
+<td>판정 결과(Scorecard)는 PASS·FAIL·INCONCLUSIVE와 신뢰구간, Judge·Rubric 버전, 재현 명령을 포함해야 한다. 실패 구간은 Episode·구간 번호·시각으로 재생과 Edge Case 후보 등록에 연결해야 한다. 참여기업 모델의 결과는 기관 격리 범위에서만 조회해야 한다.</td>
+<td style="text-align: right;">Must</td>
+<td>시연</td>
+</tr>
+<tr>
+<td>FR-RFM-011</td>
+<td>Closed-loop 평가는 교체 가능한 모듈(시나리오, 렌더러, 정책, 제어기, 물리·MDE, 외란, 기록기)과 모듈 사이 교환 값(카메라·해상도·fps, 정책 지연, Action Chunk·실행 Step, 제어 주기, Episode 길이, Seed·환경 수)을 구성 파일로 정의해야 한다. 정책을 뺀 구성의 지문을 Benchmark Card에 고정해야 한다. 증거 수준은 제어기·물리 모듈로 정한다. 새 모듈은 등록 후 구성에서 선택한다. 시뮬레이션 기록기는 Rollout마다 CoC 구간을 남겨야 한다.</td>
+<td style="text-align: right;">Must</td>
+<td>시험</td>
+</tr>
+<tr>
+<td>FR-RFM-012</td>
+<td>판정 결과는 CoC 항목별 보상(단계 진행, 과제 성공, 변형 없음, 회복, 실패, 안전)으로도 제공해야 한다. 가중치와 보상 버전은 Benchmark Card에 기록한다. 학습(RL 미세조정·데이터 선별)에 쓰는 것은 학습 저장소의 결정이다.</td>
+<td style="text-align: right;">Could</td>
 <td>검사</td>
 </tr>
 </tbody>
@@ -2822,13 +2946,11 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
     UPLOADING --&gt; UPLOAD_FAILED
     UPLOAD_FAILED --&gt; UPLOADING
     UPLOADED --&gt; QC_RUNNING
-    QC_RUNNING --&gt; VALID
-    QC_RUNNING --&gt; WARNING
-    QC_RUNNING --&gt; REJECTED
-    WARNING --&gt; VALID: 승인
-    REJECTED --&gt; UPLOADING: 보완 수집
-    VALID --&gt; REVIEW_READY
+    QC_RUNNING --&gt; UPLOADED: Job 중단 후 재시도
+    QC_RUNNING --&gt; QC_DONE
+    QC_DONE --&gt; REVIEW_READY: VALID 또는 승인된 WARNING
     REVIEW_READY --&gt; RELEASED: Dataset 승인</code></pre>
+<p>처리 상태(위)와 품질 상태(FR-QC-006 <code>PENDING/VALID/WARNING/REJECTED</code>)는 별개의 값이다. <code>QC_DONE</code>에 도달하면 품질 상태가 정해진다. WARNING은 사유를 남겨 승인할 수 있고 REJECTED는 직접 VALID로 바꿀 수 없다(FR-QC-008). REJECTED나 결과·Event가 틀린 Episode는 다시 올리지 않고 새 Episode로 보완 수집한다(FR-ING-016·017). Soft Delete는 상태가 아니라 삭제 표시(사유·작업자·시각)이며, 표시된 Episode는 검색·재생·지표에서 빠지고 원본은 복원할 수 있게 남는다(FR-ADM-007).</p>
 <pre class="mermaid"><code>stateDiagram-v2
     [*] --&gt; CANDIDATE
     CANDIDATE --&gt; STUDENT_CONFIRMED
@@ -3270,6 +3392,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>FR-ING, FR-QC, FR-CAT</td>
 </tr>
 <tr>
+<td>AC-PIL-001</td>
+<td>실로봇 첫 수집 세션</td>
+<td>시작 전 점검(스택 버전·계정·원본 보관소·시간 동기) 통과, 기록 중 점검 통과, 원본 보관·SHA-256 대조, 등록·업로드·QC·Preview 완료, 세션 정리표에서 모든 Episode의 처리 완료 확인. REJECTED는 Rule별 측정값을 기록하고 임계값은 현장에서 바꾸지 않음</td>
+<td>FR-ING-005·014~017, FR-QC, FR-ADM-007</td>
+</tr>
+<tr>
 <td>AC-E2E-002</td>
 <td>Edge Case 후보 검수</td>
 <td>자동 후보가 Timeline에 표시되고 학생·전문가 이력이 남음</td>
@@ -3298,6 +3426,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>RFM Feedback</td>
 <td>평가 실패 Episode가 신규 후보로 환류되고 Model·Dataset Version 추적</td>
 <td>FR-RFM</td>
+</tr>
+<tr>
+<td>AC-E2E-007</td>
+<td>CoC 기반 RFM 판정</td>
+<td>같은 Benchmark Card로 PARC RFM과 비교 모델(공개 또는 참여기업) 1개 이상을 판정한다. Scorecard에 계약·안전 Gate, CoC 유형별 결과와 신뢰구간이 기록된다. 실패 구간을 대시보드 타임라인에서 재생하고 Edge Case 후보로 등록한다. 제3자가 재현 명령으로 같은 판정을 낸다</td>
+<td>FR-ING-018, FR-REL-009, FR-RFM-004~012</td>
 </tr>
 <tr>
 <td>AC-SEC-001</td>
@@ -3395,6 +3529,24 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>개인정보·연구윤리 검토 필요 범위</td>
 <td>한성대 담당부서</td>
 <td>학생 수집 전</td>
+</tr>
+<tr>
+<td>TBC-009</td>
+<td>PARC Judge 비열등성 여유(초안 0.05)와 판정 최소 CoC 덮은 비율(초안 95%)</td>
+<td>한성대·RFM 참여기관</td>
+<td>M2 Pilot 후</td>
+</tr>
+<tr>
+<td>TBC-010</td>
+<td>사람 보정 일치도 기준(κ)과 검수 표본 비율</td>
+<td>한성대</td>
+<td>첫 Rollout 검수 후</td>
+</tr>
+<tr>
+<td>TBC-011</td>
+<td>참여기업 RFM 평가 방식(on-prem 실행, 결과 공개범위)</td>
+<td>참여기업·PMO</td>
+<td>비교 평가 전</td>
 </tr>
 </tbody>
 </table>
