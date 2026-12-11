@@ -7,7 +7,7 @@ noindex: true
 
 # RFM 실측 진행 현황
 
-**최종 갱신: 2026-12-11 19:15 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+**최종 갱신: 2026-12-12 06:51 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 [fine-tune 매뉴얼](finetune-manual.md)에 정리했습니다.
 
 !!! warning "읽는 법"
@@ -68,6 +68,30 @@ CLOiD 표준 시험 규격 v1을 적용했습니다. 입력은 관절 상태 17�
 **시드 13**
 
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.mp4"></video>
+
+## 상자에서 종이컵 꺼내 놓기 P05 { #cloid-p05 }
+
+컵 하나를 상자에서 꺼내 지정 구역에 똑바로 놓는 시뮬레이션 시험입니다. 시드 0·7·13에서 각각 64개 환경을 실행했습니다. 종료 시 컵이 목표 지점에서 4 cm 이내, 컵 바닥이 테이블 높이에서 1.5 cm 이내, 기울기가 15° 이하이고, 잡기 실패·낙하·다른 물체 동시 집기·상자 벽 접촉이 없으면 성공입니다. 정책은 스크립트 경로 주변의 제한된 보정 범위에서 동작합니다. ACT와 SmolVLA는 성공 시연 127개로 20,000 step을 학습했습니다(batch 32). 두 정책 모두 행동 50개를 예측하고 실행한 뒤 다시 예측합니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 63/64 | 64/64 | 63/64 | **190/192** |
+| ACT | 64/64 | 63/64 | 63/64 | **190/192** |
+| SmolVLA | 63/64 | 59/64 | 60/64 | **182/192** |
+
+각 영상은 같은 시드의 환경 0을 보여줍니다. 영상 상단의 성공 횟수는 해당 시드에서 실행한 64개 환경의 집계입니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p05_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p05_compare_s0.mp4"></video>
+
+**시드 7**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p05_compare_s7.jpg" src="../../../assets/hsu-rfm-hub/cloid_p05_compare_s7.mp4"></video>
+
+**시드 13**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p05_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p05_compare_s13.mp4"></video>
 
 ## LIBERO 시뮬레이터 재현
 
