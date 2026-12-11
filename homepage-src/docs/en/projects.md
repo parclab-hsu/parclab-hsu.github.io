@@ -60,7 +60,7 @@ Government-funded, industry-collaboration and in-house research projects at PARC
 
     ---
 
-    A dedicated GPU cluster at Hansung University for Physical AI classes of 30 students. It consists of a shared RTX PRO 6000 Blackwell training server (MIG partitioned), five DGX Spark units for student teams, a 10G backbone and NAS. Students connect from their laptops through Isaac Sim WebRTC streaming and JupyterHub. Peak large-scale training bursts to AWS in a hybrid setup. Updated in 2026-12 with build plan v6, the 2027 bootcamp bid strategy and a proposal to make it an LG CLOiD education hub. (Details in Korean.)
+    A dedicated GPU cluster at Hansung University for Physical AI classes of 30 students. It consists of a shared RTX PRO 6000 Blackwell training server (MIG partitioned), five DGX Spark units for student teams, a 10G backbone and NAS. Students connect from their laptops through Isaac Sim WebRTC streaming and JupyterHub. Peak large-scale training bursts to AWS in a hybrid setup. A reconfigurable home, manufacturing and driving testbed with 100GbE and HILS links simulation to real robots; an LG CLOiD education hub and a 2027 Physical AI bootcamp are in progress. (Details in Korean.)
 
     `RTX PRO 6000` · `DGX Spark` · `Isaac Sim` · `JupyterHub` · `AWS Hybrid` · `Bootcamp`
 
