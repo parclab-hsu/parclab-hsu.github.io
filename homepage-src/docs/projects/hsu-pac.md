@@ -11,6 +11,7 @@ noindex: true
     순환시키는 한성대학교의 Physical AI 교육·연구 플랫폼입니다.
     학생은 노트북 하나로 교내 GPU 서버에 접속해 Isaac Sim에서 로봇을 학습시키고, 같은 학기 안에
     가정·제조·자율주행 실증 공간에서 실물 로봇으로 결과를 확인합니다.
+    공학관 B1 AI 빅데이터 실습실과 상상파크플러스를 연결해 **2027-1학기 정규 운영을 목표로 구축하고 있습니다.**
 
 > **한 학기 안에, 시뮬레이션에서 학습한 로봇이 실제 공간에서 움직인다.**
 
@@ -41,7 +42,7 @@ noindex: true
 
     ---
 
-    RTX PRO 6000 Blackwell(GPU당 96GB) 서버와 **100GbE** 코어망, 공용 NAS. 30명이 노트북으로 접속합니다.
+    RTX PRO 6000 Blackwell(GPU당 96GB) 서버, **100GbE** 코어망, 공용 NAS를 구축 — 30명이 노트북으로 접속합니다.
 
 -   :material-robot-industrial:{ .lg .middle } __실물 제어까지 연결__
 
@@ -59,13 +60,15 @@ noindex: true
 
     ---
 
-    현대자동차 · LG전자 산학 과제 수행, 로봇 데이터팩토리·RFM 국책과제 참여, **LG전자 CLOiD 교육·실습 거점 추진**.
+    현대자동차 · LG전자 산학 과제 수행, LG전자 주관 로봇 데이터팩토리·RFM 국책과제 참여, **LG전자 CLOiD 교육·연구 거점 추진**.
 
 </div>
 
 | 30명 | 5개 조 · 5개 Mission | 9개 실증 시나리오 | 3개 산업 환경 | 100GbE | 15주 커리큘럼 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | 정규 실습 정원 | 6인 1조 | S1~S9 | 가정·제조·자율주행 | 서버·NAS 코어망 | 기초 → 시뮬레이션 → 실물 → 캡스톤 |
+
+구축계획 기준 수치이며, 2027-1학기 정규 운영을 목표로 합니다.
 
 ---
 
@@ -319,7 +322,7 @@ flowchart LR
 | 산업 현장 재현 | 가정 · 제조 · 자율주행 환경을 한 공간에서 전환, 기업별 현장 과제 수용 |
 | 휴머노이드 실습 | LG전자 CLOiD 기반 휴머노이드 트랙 추진 ([자세히](hsu-pac-lg-cloid.md)) |
 | 공동 인프라 | 기존 GPU 서버 · 실습망 · 실증 공간을 공동 활용 — 교육에 투자를 집중 |
-| 산학 이력 | 현대자동차 · LG전자 과제 수행, 로봇 데이터팩토리 · RFM 국책과제 컨소시엄 |
+| 산학 이력 | 현대자동차 · LG전자 과제 수행, LG전자 주관 로봇 데이터팩토리 · RFM 국책과제 컨소시엄 참여 |
 
 | 과정 | 역할 |
 |---|---|
@@ -329,9 +332,9 @@ flowchart LR
 
 ---
 
-## 산학 협력 — LG전자 CLOiD 교육·실습 거점 {#lg-cloid}
+## 산학 협력 — LG전자 CLOiD 교육·연구 거점 {#lg-cloid}
 
-**HSU-PAC를 LG전자 휴머노이드 CLOiD의 교육·실습 핵심 거점으로 만드는 협력을 추진하고 있습니다.**
+**HSU-PAC를 LG전자 휴머노이드 CLOiD의 교육·연구 핵심 거점으로 만드는 협력을 추진하고 있습니다.**
 
 <div class="grid cards" markdown>
 
@@ -339,7 +342,7 @@ flowchart LR
 
     ---
 
-    가정 실증 환경(S3)에서 CLOiD로 가사 조작을 실습하고, Digital Twin으로 30명이 동시에 시뮬레이션합니다.
+    가정 실증 환경(S3)에서 CLOiD로 가사 조작을 실습하고, Digital Twin으로 30명이 동시에 시뮬레이션합니다. 접촉·변형 쥐기와 원격조작 데이터 연구에도 씁니다.
 
 -   :material-rocket-launch-outline:{ .lg .middle } __부트캠프 공동 운영__
 
@@ -349,7 +352,7 @@ flowchart LR
 
 </div>
 
-[:octicons-arrow-right-24: LG전자 CLOiD 교육·실습 거점 자세히 보기](hsu-pac-lg-cloid.md)
+[:octicons-arrow-right-24: LG전자 CLOiD 교육·연구 거점 자세히 보기](hsu-pac-lg-cloid.md)
 
 ---
 
@@ -405,4 +408,4 @@ flowchart LR
 
 `Physical AI` · `Isaac Sim` · `Isaac Lab` · `HILS` · `RTX PRO 6000 Blackwell` · `가변형 실증 공간` · `Sim-to-Real` · `ROS 2` · `인재양성 부트캠프` · `LG CLOiD`
 
-[:octicons-arrow-right-24: LG전자 CLOiD 교육·실습 거점](hsu-pac-lg-cloid.md) · [:octicons-arrow-left-24: 프로젝트 목록으로](https://parclab-hsu.github.io/projects/)
+[:octicons-arrow-right-24: LG전자 CLOiD 교육·연구 거점](hsu-pac-lg-cloid.md) · [:octicons-arrow-left-24: 프로젝트 목록으로](https://parclab-hsu.github.io/projects/)

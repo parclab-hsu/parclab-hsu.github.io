@@ -60,11 +60,11 @@ Government-funded, industry-collaboration and in-house research projects at PARC
 
     ---
 
-    A Physical AI education and research platform for 30 students that runs training, simulation, real-robot validation and retraining as one loop. RTX PRO 6000 Blackwell GPU servers, a 100GbE core network, shared NAS and HILS connect to a reconfigurable test space for home, manufacturing and autonomous-driving scenarios (S1–S9). An LG Electronics CLOiD education hub and a 2027 Physical AI bootcamp are in progress.
+    A Physical AI education and research platform for 30 students that runs training, simulation, real-robot validation and retraining as one loop. RTX PRO 6000 Blackwell GPU servers, a 100GbE core network, shared NAS and HILS connect to a reconfigurable test space for home, manufacturing and autonomous-driving scenarios (S1–S9). An LG Electronics CLOiD education and research hub and a 2027 Physical AI bootcamp are in progress.
 
     `RTX PRO 6000` · `Isaac Sim` · `HILS` · `Reconfigurable Testbed` · `Bootcamp` · `LG CLOiD`
 
-    [:octicons-arrow-right-24: Details](projects/hsu-pac.md) · [:octicons-arrow-right-24: LG Electronics CLOiD Education Hub](projects/hsu-pac-lg-cloid.md)
+    [:octicons-arrow-right-24: Details](projects/hsu-pac.md) · [:octicons-arrow-right-24: LG Electronics CLOiD Education & Research Hub](projects/hsu-pac-lg-cloid.md)
 
 -   <span class="parc-status on">Ongoing</span> <span class="parc-kind">In-house research</span>
 

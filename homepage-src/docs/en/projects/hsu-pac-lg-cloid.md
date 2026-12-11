@@ -2,100 +2,150 @@
 noindex: true
 ---
 
-# LG Electronics CLOiD Education & Training Hub
+# LG Electronics CLOiD Education & Research Hub
 
 <span class="parc-status plan">In progress</span> · Hansung University HSU-PAC × LG Electronics CLOiD
 
-!!! abstract "Training people who can work with humanoids, at Hansung University"
-    Hansung University is working to make its Physical AI education and research platform
-    [HSU-PAC](hsu-pac.md) the **core education and training hub for LG Electronics' humanoid CLOiD**.
-    Students train in simulation with the CLOiD digital twin, validate on a real CLOiD in the home test
-    space, and retrain with the data they collect. The goal is to run this as the humanoid track of the
-    **2027 Physical AI Talent Bootcamp**, together with LG Electronics.
+!!! abstract "Proposal: Hansung University as the university hub for CLOiD education and research"
+    Hansung University proposes to make its Physical AI education and research platform
+    [HSU-PAC](hsu-pac.md) the **core education and research hub for LG Electronics' humanoid CLOiD**.
 
-> **Learn in simulation, prove it on a real CLOiD, carry it into industry.**
+    1. **Education and training hub**: regular classes in which students train in simulation, validate
+       on a real CLOiD in the home test space, and retrain with the data they collect.
+    2. **Research platform**: CLOiD used for research on contact and deformation in grasping,
+       teleoperation data, and Sim-to-Real household manipulation.
+    3. **Co-running the bootcamp**: a **CLOiD humanoid track** in the 2027 Physical AI Talent Bootcamp,
+       designed and run with LG Electronics, with graduates linked to internships and hiring.
+
+> **Learn in simulation, prove it on a real CLOiD, carry it into industry: in education and in research.**
 
 ---
 
-## Partnership Structure
+## 1. Partnership Structure
 
 ```mermaid
 flowchart TB
     LG["LG Electronics<br/>CLOiD platform · technology · field problems · hiring"]
-    HUB["Hansung University HSU-PAC<br/>CLOiD education and training hub<br/>Simulation → hardware (S3) → data → retraining"]
+    HUB["Hansung University HSU-PAC<br/>CLOiD education and research hub<br/>Simulation → hardware (home setup) → data → retraining"]
+    RES["Research<br/>Contact-aware grasping · teleoperation data · Sim-to-Real"]
     BC["Physical AI Bootcamp<br/>CLOiD humanoid track · field-problem projects"]
     TAL["Physical AI talent"]
     LG -->|"Platform · technical support"| HUB
-    LG -->|"Co-developed curriculum · lectures · mentoring"| BC
+    HUB --> RES
     HUB -->|"Training environment · curriculum"| BC
+    LG -->|"Co-developed curriculum · lectures · mentoring"| BC
+    RES -->|"Research results · usage data · feedback"| LG
     BC --> TAL
     TAL -->|"Internships · hiring"| LG
 ```
 
-| Two pillars | Details |
-|---|---|
-| **① Education and training hub** | Regular classes in CLOiD simulation, hardware and data practice, using the HSU-PAC home test space and GPU infrastructure |
-| **② Co-running the bootcamp** | LG Electronics, as a core partner company, helps design and teach the CLOiD humanoid track, mentors students and links graduates to hiring |
+| Pillar | Hansung University | Together with LG Electronics |
+|---|---|---|
+| **Education and training hub** | Space, safety and operations; CLOiD curriculum; management of training data | CLOiD placement, SDK and simulation models for teaching, technical support |
+| **Research platform** | Contact and deformation engine (MDE), data collection and training, papers and projects | Joint research topics, shared results |
+| **Co-running the bootcamp** | Leads the bootcamp program; academic and teaching operations | Co-designed curriculum, lectures and mentoring by engineers, field problems, hiring links |
 
 ---
 
-## Why Hansung University
+## 2. Why Hansung University
 
 <div class="grid cards" markdown>
 
--   :material-home-outline:{ .lg .middle } __Home test space__
+-   :material-hand-back-right-outline:{ .lg .middle } __A lab that already works with CLOiD__
 
     ---
 
-    A home setup (S3) with refrigerator, sink, washing machine and dining table: ready for CLOiD household tasks.
-
--   :material-chip:{ .lg .middle } __Sim-to-Real infrastructure__
-
-    ---
-
-    RTX PRO 6000 Blackwell GPU servers, Isaac Sim, 100GbE, NAS and HILS on one network.
-
--   :material-hand-back-right-outline:{ .lg .middle } __CLOiD research experience__
-
-    ---
-
-    The lab has grasping research based on the CLOiD hand model and hands-on experience operating the robot.
+    Grasping research based on the CLOiD hand model and hands-on experience operating a real CLOiD: we do not start from zero.
 
 -   :material-cube-scan:{ .lg .middle } __Contact and deformation simulation (MDE)__
 
     ---
 
-    An in-house engine that judges how objects are pressed and deformed when a robot hand grasps them, a distinctive element for teaching household manipulation.
+    An in-house engine that judges how objects are pressed and deformed when a robot hand grasps them, a distinctive element for household manipulation.
 
--   :material-database-outline:{ .lg .middle } __Robot data capability__
-
-    ---
-
-    Member, together with LG Electronics, of the national Robot Data Factory and Robot Foundation Model (RFM) project consortium.
-
--   :material-handshake-outline:{ .lg .middle } __Proven industry collaboration__
+-   :material-database-outline:{ .lg .middle } __The same national project as LG Electronics__
 
     ---
 
-    LG Electronics–Hansung University industry–academia agreement (March 2026), completed LG Electronics Hand Project and Hyundai Motor Company L-Project.
+    Member of the LG Electronics-led "Robot Data Factory and Robot Foundation Model (RFM)" consortium, responsible for real-to-virtual data augmentation.
+
+-   :material-chip:{ .lg .middle } __Robot-hand hardware know-how__
+
+    ---
+
+    LG Electronics Hand Project: a 10-axis robot-hand motor driver (driver board, control firmware, fault protection), completed.
+
+-   :material-home-outline:{ .lg .middle } __Home test space__
+
+    ---
+
+    A home setup (S3) with refrigerator, sink, washing machine and dining table, being built in Sangsang Park Plus: the stage for CLOiD household tasks.
+
+-   :material-server-network:{ .lg .middle } __Sim-to-Real infrastructure__
+
+    ---
+
+    GPU servers, Isaac Sim, 100GbE, NAS and HILS on one network, linking simulation and hardware in one flow.
 
 </div>
 
+| What we can show today | What we are building for regular classes from spring 2027 |
+|---|---|
+| CLOiD grasping research and real-robot experience, MDE engine and demo videos | Reconfigurable home, manufacturing and driving test space (Sangsang Park Plus) |
+| HILS control network (Isaac Sim ↔ Jetson Orin ↔ HILS board, measured in simulation mode) | RTX PRO 6000 Blackwell GPU servers, shared NAS, 100GbE core network |
+| Existing AI Big Data Lab and Sangsang Park Plus spaces, campus GPU servers | JupyterHub education platform, XR and sensors, five Mission zones |
+| Completed LG Electronics Hand Project and Hyundai Motor Company L-Project | CLOiD placement (pursued through this partnership) |
+
 ---
 
-## CLOiD Education and Training Programs
+## 3. Hub Spaces
+
+<figure markdown>
+  ![HSU-PAC overall space and system layout](../../assets/hsu-pac-v6/s-03.jpg){ loading=lazy }
+  <figcaption>AI Big Data Lab (training) and Sangsang Park Plus (hardware validation): Mission zones · reconfigurable test space · sensor studio · server room (Korean)</figcaption>
+</figure>
+
+<figure markdown>
+  ![Home test environment](../../assets/hsu-pac-v6/s-08.jpg){ loading=lazy }
+  <figcaption>Home test setup (S3), the candidate location for CLOiD: kitchen · everyday objects · laundry and appliances · indoor navigation · HRI (Korean)</figcaption>
+</figure>
+
+---
+
+## 4. CLOiD Education and Training Programs
 
 | Program | Content | HSU-PAC space |
 |---|---|---|
-| Simulation practice | Isaac Sim and Isaac Lab training with the CLOiD digital twin, 30 students at once | AI Big Data Lab · GPU servers |
-| Hardware practice | Household tasks such as opening a refrigerator, taking items out and clearing a table, in a safe teaching mode | Home test space S3 · Mission M4 |
+| Simulation practice | Isaac Sim and Isaac Lab training with a CLOiD digital twin within the scope agreed with LG Electronics, 30 students at once | AI Big Data Lab · GPU servers |
+| Hardware practice | Household tasks such as opening a refrigerator, taking items out and clearing a table, with safety zones and speed limits | Home test space S3 · Mission M4 |
 | Data practice | XR and glove teleoperation demonstrations, tactile and camera data collection and analysis | Sensor studio · NAS |
 | Instructor training | Short courses for faculty, teaching assistants and industry staff | Lab + S3 |
 | Demonstrations and exhibitions | Company and admissions visits, showcase events | S8 presentations · S9 exhibitions |
 
 ---
 
-## Bootcamp CLOiD Humanoid Track
+## 5. CLOiD as a Research Platform
+
+| Research direction | Content | Hansung University basis |
+|---|---|---|
+| Contact-aware grasping | Grasping easily crushed objects such as paper cups and packaging without damage; judging pressing and damage risk | MDE engine, CLOiD hand grasping research |
+| Teleoperation data | Collecting household demonstrations through XR and glove teleoperation as robot learning data | Robot Data Factory and RFM project |
+| Sim-to-Real household manipulation | Transferring policies trained in simulation to a real CLOiD in the home setup and analyzing the gap | Isaac Sim · HILS · home test space |
+| Perception and manipulation | Estimating object positions with cameras and grasping relative to the estimate | Analysis of CLOiD camera placement |
+
+**What would help CLOiD become a research platform**: needs from research and teaching sites, to decide together.
+
+| Area | To decide together | Why |
+|---|---|---|
+| Open interfaces | ROS 2 topic, message and control-mode documentation, version-pinning policy | Course and research code keeps working after updates |
+| Simulation models | Official URDF/USD, scope of use for teaching and research | Starting point for 30-student classes and Sim-to-Real research |
+| Hand and tactile data | Hand joint control API, access to raw tactile data | Core data for manipulation and contact research |
+| Data and results | Scope of data use and publication, handling of papers and joint results | Student portfolios, papers and datasets |
+| Safety and operations | Emergency stop, speed and force limits for teaching, technical contact and maintenance | Stable student practice through the semester |
+
+---
+
+## 6. Bootcamp CLOiD Humanoid Track
 
 ```mermaid
 flowchart LR
@@ -107,19 +157,30 @@ flowchart LR
 | Stage | Content | With LG Electronics |
 |---|---|---|
 | ① Intensive basics | Linux · ROS 2 · Python, CLOiD interface basics | Review of course materials |
-| ② 15-week course | Isaac Sim CLOiD digital twin → reinforcement and imitation learning → hardware manipulation in S3 → team capstone | Co-designed curriculum · guest lectures by engineers |
+| ② 15-week course | CLOiD digital twin → reinforcement and imitation learning → hardware manipulation in S3 → team capstone | Co-designed curriculum · guest lectures by engineers |
 | ③ Industry project | Student teams solve real appliance and household problems | Problem setting · mentoring · evaluation |
 | ④ Career links | Showcase event · portfolio demonstrations | Internships · hiring |
 
 ---
 
-## Expected Impact
+## 7. Expected Impact
 
 | Students | LG Electronics | Industry |
 |---|---|---|
 | A portfolio of humanoid work from simulation to hardware | A talent pool and hiring candidates who can work with CLOiD | Practical talent for home and service humanoids |
-| Mentoring by engineers and experience with real field problems | Usage data and improvement feedback from a university setting | A joint university–industry education model |
-| Internship and hiring links | A hub for education and demonstrations | A larger robot data ecosystem |
+| Mentoring by engineers and experience with real field problems | Usage data, research results and feedback from a university setting | A joint university–industry education model |
+| Internship and hiring links | A hub for education, research and demonstrations | A larger robot data ecosystem |
+
+---
+
+## 8. Proposed Next Steps
+
+| Step | Content |
+|---|---|
+| ① Agree on scope | Scope of the three pillars (education, research, bootcamp) and working contacts |
+| ② Bootcamp participation | Apply together as a partner company for the 2027 talent bootcamp (applications in January 2027) |
+| ③ Hub preparation | CLOiD placement form and timing, simulation models and SDK for teaching, safety rules |
+| ④ Pilot | Pilot CLOiD practice in the manipulation module (weeks 11–13) of the spring 2027 course |
 
 ---
 

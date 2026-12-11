@@ -12,7 +12,8 @@ noindex: true
     in one space and on one network.
     Students connect from a laptop to the campus GPU servers, train robots in Isaac Sim, and check
     the results on real robots in home, manufacturing and autonomous-driving test spaces within the
-    same semester.
+    same semester. Linking the AI Big Data Lab (Engineering Building B1) and Sangsang Park Plus, it is
+    **being built for regular classes from spring 2027**.
 
 > **Within one semester, a robot trained in simulation moves in a real space.**
 
@@ -43,7 +44,7 @@ noindex: true
 
     ---
 
-    RTX PRO 6000 Blackwell servers (96 GB per GPU), a **100GbE** core network and shared NAS. Thirty students connect from their laptops.
+    RTX PRO 6000 Blackwell servers (96 GB per GPU), a **100GbE** core network and shared NAS, being built so that thirty students can connect from their laptops.
 
 -   :material-robot-industrial:{ .lg .middle } __Connected all the way to real control__
 
@@ -61,13 +62,15 @@ noindex: true
 
     ---
 
-    Industry projects with Hyundai Motor Company and LG Electronics, a national Robot Data Factory and RFM project, and an **LG Electronics CLOiD education hub in progress**.
+    Industry projects with Hyundai Motor Company and LG Electronics, the LG Electronics-led national Robot Data Factory and RFM project, and an **LG Electronics CLOiD education and research hub in progress**.
 
 </div>
 
 | 30 | 5 teams · 5 Missions | 9 test scenarios | 3 industry settings | 100GbE | 15-week curriculum |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | Students per class | Six per team | S1–S9 | Home · Manufacturing · Driving | Server and NAS core | Basics → Simulation → Hardware → Capstone |
+
+Figures follow the build plan; regular classes are planned from spring 2027.
 
 ---
 
@@ -326,7 +329,7 @@ flowchart LR
 | Real industry settings | Home, manufacturing and driving setups in one space, open to company-specific projects |
 | Humanoid training | A humanoid track based on LG Electronics CLOiD is in progress ([details](hsu-pac-lg-cloid.md)) |
 | Shared infrastructure | Existing GPU servers, lab network and test spaces are shared, so investment goes into teaching |
-| Industry track record | Projects with Hyundai Motor Company and LG Electronics; member of the Robot Data Factory and RFM national project consortium |
+| Industry track record | Projects with Hyundai Motor Company and LG Electronics; member of the LG Electronics-led Robot Data Factory and RFM national project consortium |
 
 | Course | Role |
 |---|---|
@@ -336,9 +339,9 @@ flowchart LR
 
 ---
 
-## Industry Partnership: LG Electronics CLOiD Education Hub {#lg-cloid}
+## Industry Partnership: LG Electronics CLOiD Education & Research Hub {#lg-cloid}
 
-**We are working to make HSU-PAC the core education and training hub for LG Electronics' humanoid CLOiD.**
+**We are working to make HSU-PAC the core education and research hub for LG Electronics' humanoid CLOiD.**
 
 <div class="grid cards" markdown>
 
@@ -346,7 +349,7 @@ flowchart LR
 
     ---
 
-    Students practice household tasks with CLOiD in the home test setup (S3), and 30 students simulate it at once with its digital twin.
+    Students practice household tasks with CLOiD in the home test setup (S3), and 30 students simulate it at once with its digital twin. It also serves research on contact-aware grasping and teleoperation data.
 
 -   :material-rocket-launch-outline:{ .lg .middle } __Co-running the bootcamp__
 
@@ -356,7 +359,7 @@ flowchart LR
 
 </div>
 
-[:octicons-arrow-right-24: More on the LG Electronics CLOiD education hub](hsu-pac-lg-cloid.md)
+[:octicons-arrow-right-24: More on the LG Electronics CLOiD education and research hub](hsu-pac-lg-cloid.md)
 
 ---
 
@@ -413,4 +416,4 @@ flowchart LR
 
 `Physical AI` · `Isaac Sim` · `Isaac Lab` · `HILS` · `RTX PRO 6000 Blackwell` · `Reconfigurable Testbed` · `Sim-to-Real` · `ROS 2` · `Bootcamp` · `LG CLOiD`
 
-[:octicons-arrow-right-24: LG Electronics CLOiD Education Hub](hsu-pac-lg-cloid.md) · [:octicons-arrow-left-24: Back to Projects](../projects.md) · [한국어](../../projects/hsu-pac.md)
+[:octicons-arrow-right-24: LG Electronics CLOiD Education & Research Hub](hsu-pac-lg-cloid.md) · [:octicons-arrow-left-24: Back to Projects](../projects.md) · [한국어](../../projects/hsu-pac.md)
