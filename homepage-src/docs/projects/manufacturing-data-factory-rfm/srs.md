@@ -18,8 +18,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SRS-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 시스템 요구사항 명세서 |
-| 버전 | v0.9.4 검토안 |
-| 기준일 | 2026-12-10 |
+| 버전 | v0.9.5 검토안 |
+| 기준일 | 2026-12-11 |
 | 작성 | 한성대학교 PARC Lab |
 | 검토 | 컨소시엄 PMO, 제조·로봇·RFM·Digital Twin 참여기관 |
 | 승인 | 컨소시엄 기술책임자 및 데이터 거버넌스 책임자(TBC) |
@@ -34,6 +34,7 @@ noindex: true
 | 0.9.2 | 2026-12-09 | 6대 공정, ODD·온톨로지 범위 및 KPI 성과 증거 정합화 | 검토안 |
 | 0.9.3 | 2026-12-10 | 장시간 연속처리·DB 관측 요구사항, Aging·Migration 리허설 인수 시나리오 추가 (플랫폼 구현 검증 반영) | 검토안 |
 | 0.9.4 | 2026-12-10 | 학생 수집자(Student Operator) 역할 추가, 1차년도 학생 6명 운영 전제 명시 | 검토안 |
+| 0.9.5 | 2026-12-11 | 실로봇 연결 시험 준비 반영: 현장 기록 점검·원본 보관·업로드 재실행·업로드 후 정정 요구사항(FR-ING-014~017), Episode 상태 전이를 처리 상태와 품질 상태로 분리, 실로봇 첫 수집 인수 시나리오(AC-PIL-001) | 검토안 |
 | 1.0 | TBC | 컨소시엄 Use Case, KPI, 보안등급 반영 | 기준선 예정 |
 
 ### 0.2 요구사항 표기 규칙
@@ -235,6 +236,10 @@ flowchart LR
 | FR-ING-010 | 수집 완료 후 QC·Thumbnail·Preview·Parquet 변환 Job을 비동기로 실행해야 한다. | Must | 시연 |
 | FR-ING-011 | 실패한 Job은 원인·재시도 횟수·최종 상태를 기록해야 한다. | Must | 검사 |
 | FR-ING-012 | 관리자는 Source별 동시 Upload와 Job 우선순위를 설정할 수 있어야 한다. | Should | 시험 |
+| FR-ING-014 | 수집 현장에서는 기록 중에 Task Profile 필수 Topic의 수신 주기, `header.stamp` 지연, 끊김과 안전 상태(비상정지·모터)를 업로드 전에 확인할 수 있어야 한다. 점검은 기록과 로봇 제어에 개입하지 않아야 한다. | Should | 시연 |
+| FR-ING-015 | 실측 원본은 플랫폼 업로드와 별도로 원본 보관소에 복사하고, SHA-256 대조 결과를 남겨야 한다. 이미 보관된 기록 파일은 덮어쓰지 않아야 한다. | Must | 시험 |
+| FR-ING-016 | 같은 수집 단위의 등록·업로드를 다시 실행하면 새 Episode나 중복 Object를 만들지 않아야 한다. 미완료면 이어서 올리고, 완료됐으면 기존 Episode와 상태를 알려야 한다. | Must | 시험 |
+| FR-ING-017 | 업로드 후 수집자가 입력한 결과·Event의 정정은 원본 Episode를 덮어쓰지 않아야 하며, 정정 사유·작업자·이전 값을 남겨야 한다. 다른 시도를 올린 경우처럼 정정으로 바로잡을 수 없으면 권한자의 Soft Delete(FR-ADM-007) 후 새 Episode로 등록한다. | Should | 시험 |
 
 ### 4.2 품질검사·시간 동기화
 
@@ -411,14 +416,13 @@ stateDiagram-v2
     UPLOADING --> UPLOAD_FAILED
     UPLOAD_FAILED --> UPLOADING
     UPLOADED --> QC_RUNNING
-    QC_RUNNING --> VALID
-    QC_RUNNING --> WARNING
-    QC_RUNNING --> REJECTED
-    WARNING --> VALID: 승인
-    REJECTED --> UPLOADING: 보완 수집
-    VALID --> REVIEW_READY
+    QC_RUNNING --> UPLOADED: Job 중단 후 재시도
+    QC_RUNNING --> QC_DONE
+    QC_DONE --> REVIEW_READY: VALID 또는 승인된 WARNING
     REVIEW_READY --> RELEASED: Dataset 승인
 ```
+
+처리 상태(위)와 품질 상태(FR-QC-006 `PENDING/VALID/WARNING/REJECTED`)는 별개의 값이다. `QC_DONE`에 도달하면 품질 상태가 정해진다. WARNING은 사유를 남겨 승인할 수 있고 REJECTED는 직접 VALID로 바꿀 수 없다(FR-QC-008). REJECTED나 결과·Event가 틀린 Episode는 다시 올리지 않고 새 Episode로 보완 수집한다(FR-ING-016·017). Soft Delete는 상태가 아니라 삭제 표시(사유·작업자·시각)이며, 표시된 Episode는 검색·재생·지표에서 빠지고 원본은 복원할 수 있게 남는다(FR-ADM-007).
 
 ```mermaid
 stateDiagram-v2
@@ -621,6 +625,7 @@ POST   /api/v1/dataset-releases/{id}/publish
 | ID | 인수 시나리오 | 성공 기준 | 연결 요구사항 |
 |---|---|---|---|
 | AC-E2E-001 | 실물/Teleoperation Episode 등록 | Manifest·Payload 등록, Checksum·QC 완료, Portal 재생 | FR-ING, FR-QC, FR-CAT |
+| AC-PIL-001 | 실로봇 첫 수집 세션 | 시작 전 점검(스택 버전·계정·원본 보관소·시간 동기) 통과, 기록 중 점검 통과, 원본 보관·SHA-256 대조, 등록·업로드·QC·Preview 완료, 세션 정리표에서 모든 Episode의 처리 완료 확인. REJECTED는 Rule별 측정값을 기록하고 임계값은 현장에서 바꾸지 않음 | FR-ING-005·014~017, FR-QC, FR-ADM-007 |
 | AC-E2E-002 | Edge Case 후보 검수 | 자동 후보가 Timeline에 표시되고 학생·전문가 이력이 남음 | FR-EDGE, FR-ADM |
 | AC-E2E-003 | MDE 재현 | 승인 Edge Case에서 Scenario Package 생성 후 결과 Episode 계보 연결 | FR-MDE |
 | AC-E2E-004 | 조건 변형 생성 | Parameter 범위와 Seed를 기록한 다수 파생 Episode 생성 | FR-MDE-006~008 |
