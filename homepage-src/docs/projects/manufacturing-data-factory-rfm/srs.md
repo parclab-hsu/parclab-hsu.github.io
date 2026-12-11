@@ -18,7 +18,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SRS-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 시스템 요구사항 명세서 |
-| 버전 | v0.9.5 검토안 |
+| 버전 | v0.9.6 검토안 |
 | 기준일 | 2026-12-11 |
 | 작성 | 한성대학교 PARC Lab |
 | 검토 | 컨소시엄 PMO, 제조·로봇·RFM·Digital Twin 참여기관 |
@@ -35,6 +35,7 @@ noindex: true
 | 0.9.3 | 2026-12-10 | 장시간 연속처리·DB 관측 요구사항, Aging·Migration 리허설 인수 시나리오 추가 (플랫폼 구현 검증 반영) | 검토안 |
 | 0.9.4 | 2026-12-10 | 학생 수집자(Student Operator) 역할 추가, 1차년도 학생 6명 운영 전제 명시 | 검토안 |
 | 0.9.5 | 2026-12-11 | 실로봇 연결 시험 준비 반영: 현장 기록 점검·원본 보관·업로드 재실행·업로드 후 정정 요구사항(FR-ING-014~017), Episode 상태 전이를 처리 상태와 품질 상태로 분리, 실로봇 첫 수집 인수 시나리오(AC-PIL-001) | 검토안 |
+| 0.9.6 | 2026-12-11 | 시스템 핵심으로 CoC 구간(결정 시점 → 구간)과 PARC Judge를 추가했다: 구간 설명·덮은 비율(FR-ING-018), LeRobot Frame별 CoC 라벨(FR-REL-009), PARC·참여기업·공개 RFM 공통 판정(FR-RFM-004~010), 인수 시나리오 AC-E2E-007, 용어, 미결항목 TBC-009~011 | 검토안 |
 | 1.0 | TBC | 컨소시엄 Use Case, KPI, 보안등급 반영 | 기준선 예정 |
 
 ### 0.2 요구사항 표기 규칙
@@ -95,6 +96,10 @@ noindex: true
 | Ground Truth | Simulation 또는 실측·검수로 확정한 상태, 접촉, 변형, 성공·실패 등의 기준값 |
 | Provenance | 데이터의 원천, 변환, 승인, 생성, 학습 사용 이력을 추적하는 계보 정보 |
 | ODD | 로봇 기능이 의도대로 작동해야 하는 환경·작업·물성·설비·운영 조건의 범위 |
+| CoC 구간 | Chain-of-Causation. Episode 안에서 로봇이 무엇을 왜 했는지를 유형·시작·끝·설명으로 적은 시간 구간. ROS Topic과 같은 시간축이다. 유형은 작업 단계·실패·안전·회복·데이터 이상·제외로 나뉜다 |
+| 결정 시점 | 길이가 없는(50 ms 미만) 이벤트. 구간으로 바꿔야 할 라벨 작업으로 본다 |
+| Benchmark Card | 모델 비교의 기준. RELEASED Dataset Version의 Test Split, CoC 내용 해시, 시나리오, 평가 프로토콜, Judge 버전을 묶어 고정한다 |
+| PARC Judge | CoC 구간 단위로 RFM을 판정하는 평가기. 계약·안전 Gate, 참조 기반 판정, 사람 보정으로 구성된다 |
 
 ### 1.4 참조 기준
 
@@ -240,6 +245,7 @@ flowchart LR
 | FR-ING-015 | 실측 원본은 플랫폼 업로드와 별도로 원본 보관소에 복사하고, SHA-256 대조 결과를 남겨야 한다. 이미 보관된 기록 파일은 덮어쓰지 않아야 한다. | Must | 시험 |
 | FR-ING-016 | 같은 수집 단위의 등록·업로드를 다시 실행하면 새 Episode나 중복 Object를 만들지 않아야 한다. 미완료면 이어서 올리고, 완료됐으면 기존 Episode와 상태를 알려야 한다. | Must | 시험 |
 | FR-ING-017 | 업로드 후 수집자가 입력한 결과·Event의 정정은 원본 Episode를 덮어쓰지 않아야 하며, 정정 사유·작업자·이전 값을 남겨야 한다. 다른 시도를 올린 경우처럼 정정으로 바로잡을 수 없으면 권한자의 Soft Delete(FR-ADM-007) 후 새 Episode로 등록한다. | Should | 시험 |
+| FR-ING-018 | Event는 시작·끝 시각과 설명(최대 2000자)을 가진 CoC 구간으로 저장해야 한다. 시스템은 Episode마다 구간이 기록을 덮은 비율, 빈 구간, 결정 시점, 실패·안전·데이터 이상 구간을 시간축에 표시해야 한다. 데이터 이상 구간은 덮은 비율 계산에서 뺀다. 설명도 정정(FR-ING-017) 대상이다. | Must | 시연 |
 
 ### 4.2 품질검사·시간 동기화
 
@@ -320,9 +326,17 @@ flowchart LR
 | FR-REL-006 | Release 후 내용 변경을 금지하고 변경 시 새 Version을 생성해야 한다. | Must | 시험 |
 | FR-REL-007 | 표준 Field를 보존한 LeRobotDataset 계열 Export를 지원해야 한다. | Must | 시험 |
 | FR-REL-008 | 접촉력·변형·물성·Edge Case ID는 확장 Field로 제공해야 한다. | Must | 검사 |
+| FR-REL-009 | LeRobot Export는 Frame마다 그 시각의 CoC 구간 번호(빈 구간 표시 포함)를 학습 Field로 제공해야 한다. 구간 표(유형·설명·Frame 범위)와 Episode별 덮은 비율도 함께 제공해야 한다. CoC 내용이 바뀌면 새 Release가 되어야 한다. | Must | 시험 |
 | FR-RFM-001 | Model Evaluation은 Model Version과 Dataset Release Version을 함께 기록해야 한다. | Must | 검사 |
 | FR-RFM-002 | 평가결과에서 실패 Episode와 신규 Edge Case 후보를 역추적해야 한다. | Must | 시연 |
 | FR-RFM-003 | Metric 정의·계산 Code·Threshold를 Version 관리해야 한다. | Must | 검사 |
+| FR-RFM-004 | PARC RFM, 참여기업 RFM, 공개 RFM은 같은 Benchmark Card와 같은 판정 절차로 평가해야 한다. 판정 결과는 Benchmark Card가 같은 것끼리만 비교해야 한다. 공개 RFM은 zero-shot과 미세조정을 구분해야 한다. | Must | 검사 |
+| FR-RFM-005 | 평가 대상 모델은 Model Card(체크포인트 SHA-256, 학습 Release와 Episode 목록, 관측·행동 Mapping, 제공기관, License)를 등록해야 한다. 학습 Episode와 시험 Episode가 겹치면(같은 원천·파생 포함) 판정하지 않아야 한다. | Must | 시험 |
+| FR-RFM-006 | 평가 증거는 Open-loop, Sim closed-loop, HILS, 실로봇 Rollout으로 구분해 기록해야 한다. 서로 다른 증거 수준의 결과를 합산하지 않아야 한다. 실로봇 Rollout은 데이터팩토리 Episode로 수집해 같은 QC를 적용해야 한다. | Must | 검사 |
+| FR-RFM-007 | 판정은 CoC 구간 단위로 해야 한다. 내용은 단계 도달, 첫 실패 구간과 유형, 회복 성공, 유형별 행동 오차, 물리 결과(변형 없는 성공·접촉력) 위반 구간이다. CoC 덮은 비율이 기준 미만인 Rollout은 판정하지 않아야 한다. | Must | 시험 |
+| FR-RFM-008 | 안전 구간(비상정지·충돌·개입)이 있는 모델은 다른 점수와 관계없이 합격으로 판정하지 않아야 한다. | Must | 시험 |
+| FR-RFM-009 | 자동 판정은 학생·전문가의 구간 단위 검수와 일치도를 측정해 기준 이상일 때만 단독으로 사용해야 한다. 언어 출력 모델의 추론·행동 일치를 VLM 등 모델로 채점하면 모델 ID·버전·Prompt·Schema를 기록하고 보조 지표로만 써야 한다. | Should | 분석 |
+| FR-RFM-010 | 판정 결과(Scorecard)는 PASS·FAIL·INCONCLUSIVE와 신뢰구간, Judge·Rubric 버전, 재현 명령을 포함해야 한다. 실패 구간은 Episode·구간 번호·시각으로 재생과 Edge Case 후보 등록에 연결해야 한다. 참여기업 모델의 결과는 기관 격리 범위에서만 조회해야 한다. | Must | 시연 |
 
 ### 4.8 관리·감사
 
@@ -631,6 +645,7 @@ POST   /api/v1/dataset-releases/{id}/publish
 | AC-E2E-004 | 조건 변형 생성 | Parameter 범위와 Seed를 기록한 다수 파생 Episode 생성 | FR-MDE-006~008 |
 | AC-E2E-005 | Dataset Release | QC·권한·Split 검사 후 불변 Manifest와 LeRobot Export 생성 | FR-REL |
 | AC-E2E-006 | RFM Feedback | 평가 실패 Episode가 신규 후보로 환류되고 Model·Dataset Version 추적 | FR-RFM |
+| AC-E2E-007 | CoC 기반 RFM 판정 | 같은 Benchmark Card로 PARC RFM과 비교 모델(공개 또는 참여기업) 1개 이상을 판정한다. Scorecard에 계약·안전 Gate, CoC 유형별 결과와 신뢰구간이 기록된다. 실패 구간을 대시보드 타임라인에서 재생하고 Edge Case 후보로 등록한다. 제3자가 재현 명령으로 같은 판정을 낸다 | FR-ING-018, FR-REL-009, FR-RFM-004~010 |
 | AC-SEC-001 | 기관 격리 | 타 기관 Restricted Episode 검색·재생·URL 발급 차단 | FR-CAT-003, FR-ADM |
 | AC-REC-001 | Backup 복원 | 격리환경에서 DB와 Release Manifest 복원 성공 | NFR-AVL |
 | AC-REC-002 | Migration 업그레이드 리허설 | 운영 DB 덤프를 격리환경에 복원해 신규 Migration 적용, 행 수 보존, Index 무결성(amcheck) 통과, 기존 Episode를 신규 API로 조회 | NFR-MNT-006, NFR-MNT-008 |
@@ -662,6 +677,9 @@ POST   /api/v1/dataset-releases/{id}/publish
 | TBC-006 | MDE 지표별 재현 허용오차 | 한성대·실증기관 | Calibration Baseline 후 |
 | TBC-007 | Dataset License와 외부 공개범위 | 컨소시엄/IP 담당 | Release 전 |
 | TBC-008 | 개인정보·연구윤리 검토 필요 범위 | 한성대 담당부서 | 학생 수집 전 |
+| TBC-009 | PARC Judge 비열등성 여유(초안 0.05)와 판정 최소 CoC 덮은 비율(초안 95%) | 한성대·RFM 참여기관 | M2 Pilot 후 |
+| TBC-010 | 사람 보정 일치도 기준(κ)과 검수 표본 비율 | 한성대 | 첫 Rollout 검수 후 |
+| TBC-011 | 참여기업 RFM 평가 방식(on-prem 실행, 결과 공개범위) | 참여기업·PMO | 비교 평가 전 |
 
 ---
 

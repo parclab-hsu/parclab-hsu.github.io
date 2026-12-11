@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.5 검토안 |
+| 버전 | v0.9.6 검토안 |
 | 기준일 | 2026-12-11 |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -34,6 +34,7 @@ noindex: true
 | 0.9.3 | 2026-12-10 | Aging 시험·Migration 리허설 시험 계층, DB 관측 SLI, 복원 리허설 절차 추가 (플랫폼 구현 검증 반영) | 검토안 |
 | 0.9.4 | 2026-12-10 | 학생 6명 기준 파트 배치(5.3)·1차년도 파트별 일정(4.4)·수집 용량 산정과 위험(R-13) 추가 | 검토안 |
 | 0.9.5 | 2026-12-11 | 실로봇 연결 시험 준비 반영: 현장 수집 도구 순서(6.1), 현장 리허설 시험 계층(12.1), 실로봇 시험·업로드 후 정정 Runbook(16.2), 위험 R-14·R-15, 시험 현황 갱신 | 검토안 |
+| 0.9.6 | 2026-12-11 | 시스템 핵심인 CoC 구간과 PARC Judge 개발계획(6.4)과 구조도 추가, 판정 재현 시험 계층(12.1), 위험 R-16, 시험 현황 갱신 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -301,7 +302,7 @@ flowchart TB
 | 변환·평가 | LeRobot Release에서 원본 ID를 역추적하고 원본·파생본의 Split 일치를 검사한다. 호환 모델 2개 이상을 대상으로 실측 학습군과 실측·증강 학습군을 동일한 실물 프로토콜에서 비교한다. |
 | 결과 환류 | 모델별 평가 조건·시도 수·성공 수·실패 이벤트를 기록하고, 실패 MCAP을 후속 재현·수집 대상으로 연결한다. |
 
-2026-12-11 기준 플랫폼 API 141건, 수집 QC 39건, 수집 Client(rdf-pack) 20건, LeRobot 변환 13건, 현장 도구 22건의 자동 시험을 통과했다. 통합시험에는 대용량 Checksum, QC Job 결과 저장, 기관별 조회, 운영 지표 API, Soft Delete, 업로드 재실행과 업로드 후 정정(이력 보존)이 포함된다. 같은 날 공유 개발 DB와 분리한 임시 스택에서 실로봇과 같은 형식(실제 시각, CLOiD Profile의 Topic 20개·카메라 6대)의 기록을 아래 현장 순서로 처리해 QC VALID와 Preview 6장을 확인했다. 실물 임계값 검증, Foxglove 동기 재생, 변환 왕복시험, 모델 비교와 안전 검토는 Pilot 인수 단계에서 별도 증거로 확인한다.
+2026-12-11 기준 플랫폼 API 142건, 수집 QC 39건, 수집 Client(rdf-pack) 23건, LeRobot 변환 14건, 현장 도구 22건의 자동 시험을 통과했다. 통합시험에는 대용량 Checksum, QC Job 결과 저장, 기관별 조회, 운영 지표 API, Soft Delete, 업로드 재실행과 업로드 후 정정(이력 보존)이 포함된다. 같은 날 공유 개발 DB와 분리한 임시 스택에서 실로봇과 같은 형식(실제 시각, CLOiD Profile의 Topic 20개·카메라 6대)의 기록을 아래 현장 순서로 처리해 QC VALID와 Preview 6장을 확인했다. 실물 임계값 검증, Foxglove 동기 재생, 변환 왕복시험, 모델 비교와 안전 검토는 Pilot 인수 단계에서 별도 증거로 확인한다.
 
 실측 수집 현장은 다음 순서로 운영하며(SRS AC-PIL-001), 각 단계는 실패하면 멈추고 고칠 방법을 보여 준다.
 
@@ -352,6 +353,38 @@ flowchart TB
 - MDE 실행 Resource Scheduler
 
 ADR에는 Context, Decision, Alternative, Consequence, Security/Data Impact, 승인자를 포함합니다.
+
+### 6.4 CoC 구간과 PARC Judge (시스템 핵심)
+
+데이터팩토리의 핵심 산출물은 **CoC 구간**이다. CoC 구간은 결정 시점을 구간으로 바꿔, Episode의 모든 순간에 "무엇을 왜 했는지"를 붙인 라벨이다. 이 구간 하나가 네 곳에 같이 쓰인다.
+- ROS Topic 시간축 (관절·명령·카메라)
+- LeRobot 학습 Frame 라벨
+- 대시보드 디버깅·진행 현황
+- RFM 평가
+
+PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같은 Benchmark Card로 판정한다. 참고한 것은 NVIDIA Alpamayo의 dense CoC 라벨링과, 사람이 보정한 평가·보상 모델 AlpaJudge다. 판정식은 종이컵 파지·MDE 과제에 맞게 PARC가 새로 정했다 (SRS FR-ING-018, FR-REL-009, FR-RFM-004~010).
+
+![CoC 구간과 PARC Judge — RFM 평가 구조](parc-judge-architecture.svg)
+
+| 판정 단계 | 내용 |
+|---|---|
+| J0 계약 Gate | Benchmark Card 일치, 학습∩시험 Episode 없음, 관측·행동 Mapping. 어긋나면 INVALID |
+| J1 CoC 정렬 | 기준 단계 순서 대비 도달 깊이, 첫 실패 구간·유형, 회복 성공. 덮은 비율 기준 미만이면 판정하지 않음 |
+| J2 구간 행동 충실도 | Open-loop에서 CoC 유형별 행동 오차와 결정 경계 오차 |
+| J3 물리 결과 | Sim·실로봇에서 변형 없는 성공, 접촉력, 미끄러짐 (MDE-Bench 지표). 위반이 난 구간에 붙인다 |
+| J4 추론·행동 일치 | 언어·Subtask 출력 모델만. 예측 순서 vs 실제 CoC 사슬, 주장 검증. VLM 채점은 보조 |
+| J5 안전 Gate | 비상정지·충돌·개입 구간이 있으면 합격 불가 |
+| H 사람 보정 | 학생·전문가 구간 Rubric 검수. 일치도 기준 이상일 때만 자동 판정을 단독으로 사용 |
+
+| 단계 | 개발 내용 | 시기 | 상태 |
+|---|---|---|---|
+| P0 | CoC 구간 설명 저장(Migration 0016), 대시보드 CoC 타임라인(덮은 비율·빈 구간·결정 시점), LeRobot Frame별 `coc.index`·구간 표, 정정 | 2026-12 | 완료 |
+| P1 | Benchmark·Model Card 형식, 오프라인 판정 CLI의 J0·J1·J2 (Open-loop) | M2 Pilot 전 | 계획 |
+| P2 | J3 (Sim MDE-Bench 결과 연결), J5, Scorecard 비열등성 비교 | M2 Pilot | 계획 |
+| P3 | 사람 보정(학생 검수 화면), J4 | 1차년도 하반기 | 계획 |
+| P4 | 실로봇 Rollout 수집, 판정 DB·API·대시보드 Judge 화면, 참여기업 모델 on-prem 평가 | 2차년도 | 계획 |
+
+판정 결과는 실패 구간을 Edge Case 후보로 넘긴다. 후보는 MDE 재현과 새 수집을 거쳐 다음 Release와 재학습으로 돌아간다. 과제 KPI(실성공률 향상, 실패 재현, 회복·Edge 커버리지, 제3자 재현)의 근거도 같은 Scorecard에서 낸다. 상세 설계는 저장소 `docs/21-coc-and-parc-judge.md`에 있다.
 
 ---
 
@@ -606,6 +639,7 @@ edge_score_vN
 | Migration 리허설 | Data·DevOps | 운영 DB Migration마다 | 덤프 복원 사본에 순방향 적용, amcheck, 기존 데이터 조회 (SRS AC-REC-002) |
 | 현장 리허설 | Data·운영 | 실로봇 시험·Profile 변경 전마다 | 분리된 임시 스택에서 실로봇 형식 기록 → 접수 → QC·Preview → 세션 정리표, 업로드 재실행과 Soft Delete 정정 경로 (SRS AC-PIL-001) |
 | Scientific Validation | MDE/ML | 주요 모델별 | 실측 대조, 재현성, Detector 평가 |
+| 판정 재현 (PARC Judge) | ML·Data | Judge 버전·Benchmark Card 변경마다 | 같은 카드·재현 명령으로 같은 Scorecard, 학습∩시험 누설 차단, 안전 Gate, 사람 검수 일치도 (SRS AC-E2E-007) |
 
 ### 12.2 Release 품질 Gate
 
@@ -789,6 +823,7 @@ Release에는 다음 승인자가 필요합니다.
 | R-13 | 학생 6명 수집 용량 여유 부족(+3.5 %) | 중/상 | 월말 누적이 관리선의 90 % 미만, 학기 중 참여 감소 | 방학 선행 수집, 방학 주 14시간, 보조 수집, 2교대 | PO |
 | R-14 | 수집 환경과 플랫폼 버전 불일치 | 중/상 | 이전 QC Rule Version으로 판정, Preview 미생성 | 시작 전 점검에서 Migration·QC 버전 FAIL이면 수집 보류, 현장 리허설 | DevOps |
 | R-15 | 업로드 후 결과·Event 오기록 | 중/중 | 정정 요청 증가, 같은 시도의 Episode 중복 | 업로드 전 확인, 정정 담당 지정, 정정 이력 기능(FR-ING-017, 2026-12-11 구현)으로 원본 보존 정정 | Data |
+| R-16 | 평가 판정의 편향·불일치 (모델별 다른 조건, 자동 채점 과신) | 중/상 | 모델 비교 결론 오류, KPI 근거 신뢰 저하 | 같은 Benchmark Card끼리만 비교, 계약·안전 Gate, 사람 보정 일치도 기준, VLM 채점은 보조, Judge 버전 고정 (FR-RFM-004~010) | ML·Data |
 
 위험은 매 Sprint 검토하고, 가능성·영향·완화상태가 바뀌면 Risk Register와 관련 Issue를 갱신합니다.
 
