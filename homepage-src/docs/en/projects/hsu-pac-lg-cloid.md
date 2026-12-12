@@ -19,6 +19,9 @@ noindex: true
     4. **CLOiD adoption training**: Hansung University provides **practical courses, learning materials
        and train-the-trainer programs** for universities and research institutes adopting CLOiD, helping it take root quickly.
 
+    **Hansung University's strengths**: hands-on experience operating a real CLOiD, a track record of building and
+    running regular courses, a training space that runs from simulation to hardware, and joint project experience with LG Electronics.
+
 > **Learn in simulation, prove it on a real CLOiD, carry it into industry: in education and in research.**
 
 ---
@@ -95,14 +98,27 @@ flowchart TB
 
     GPU servers, Isaac Sim, 100GbE, NAS and HILS on one network, linking simulation and hardware in one flow.
 
+-   :material-book-open-page-variant-outline:{ .lg .middle } __A lab that teaches__
+
+    ---
+
+    Regular courses in Physical AI, mobility electronic control and C programming, with lecture materials and lab projects built in-house: we know how to build curricula.
+
+-   :material-school-outline:{ .lg .middle } __Connected to the university's education system__
+
+    ---
+
+    The lab's faculty member is Deputy Director of Education Innovation, so courses, credits, extracurricular programs and instructor training can be designed within the university system.
+
 </div>
 
 | What we can show today | What we are building for regular classes from spring 2027 |
 |---|---|
-| CLOiD grasping research and real-robot experience, MDE engine and demo videos | Reconfigurable home, manufacturing and driving test space (Sangsang Park Plus) |
+| CLOiD grasping research and real-robot experience (operating GUI, manual, demo mode), MDE engine and demo videos | Reconfigurable home, manufacturing and driving test space (Sangsang Park Plus) |
 | HILS control network (Isaac Sim ↔ Jetson Orin ↔ HILS board, measured in simulation mode) | RTX PRO 6000 Blackwell GPU servers, shared NAS, 100GbE core network |
 | Existing AI Big Data Lab and Sangsang Park Plus spaces, campus GPU servers | JupyterHub education platform, XR and sensors, five Mission zones |
 | Completed LG Electronics Hand Project and Hyundai Motor Company L-Project | CLOiD placement (pursued through this partnership) |
+| Regular courses and lecture materials in Physical AI, mobility electronic control and C programming | Standard CLOiD courses and textbooks (adoption training) |
 
 ---
 
@@ -182,7 +198,53 @@ flowchart LR
 ## 7. CLOiD Adoption Training: Practical Training for Adopting Institutions {#cloid-training}
 
 **Hansung University will take on practical training and learning methods so that universities and research institutes adopting CLOiD can put it to use quickly.**
-A lab that has operated a real CLOiD, and knows where first-time users get stuck, turns that experience into courses and learning materials.
+
+### Why Hansung University can do this well
+
+<div class="grid cards" markdown>
+
+-   :material-robot-outline:{ .lg .middle } __Hands-on experience with a real CLOiD__
+
+    ---
+
+    We completed an object-grasping task on a real CLOiD and built and used our own operating GUI, operating manual and a demo mode for practicing without the robot.
+    **We already know where first-time users get stuck.**
+
+-   :material-book-open-page-variant-outline:{ .lg .middle } __A lab that builds and runs courses__
+
+    ---
+
+    We run regular courses such as Physical AI (ROS 2 and simulation, 15 weeks), Mobility ECU Lab and C Programming (robot capstone),
+    **creating the weekly lecture materials and lab projects ourselves**.
+
+-   :material-monitor-dashboard:{ .lg .middle } __Simulation first, hardware safely__
+
+    ---
+
+    Trainees first learn on CLOiD hand and arm simulation models in the GPU lab, then move to hardware,
+    reducing both the number of people on expensive equipment and the risk of accidents.
+
+-   :material-home-outline:{ .lg .middle } __A dedicated training space__
+
+    ---
+
+    A simulation lab and a home test space (S3) linked in one flow: a place where trainees from adopting institutions can come and practice.
+
+-   :material-school-outline:{ .lg .middle } __Connected to the university's education system__
+
+    ---
+
+    The lab's faculty member serves as Deputy Director of Education Innovation, so courses, credits, extracurricular programs and instructor training can be designed directly within the university system.
+
+-   :material-sync:{ .lg .middle } __Training that improves as we teach__
+
+    ---
+
+    Questions and sticking points from training are fed back into the materials and troubleshooting guide, and returned to LG Electronics as user feedback.
+
+</div>
+
+### Training Program
 
 ```mermaid
 flowchart LR
