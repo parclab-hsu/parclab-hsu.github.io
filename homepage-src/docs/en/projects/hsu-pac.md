@@ -323,7 +323,7 @@ flowchart LR
     F -->|"Updated materials · Missions"| B
 ```
 
-### Why the Hansung University Bootcamp: Six Strengths {#bootcamp-strengths}
+### Why the Hansung University Bootcamp: Eight Strengths {#bootcamp-strengths}
 
 <div class="grid cards" markdown>
 
@@ -369,6 +369,20 @@ flowchart LR
     Intensive basics → 15-week credit course → industry projects → internships and hiring form one program,
     and company engineers take part directly in curriculum design, lectures, mentoring and evaluation.
 
+-   :material-book-open-page-variant-outline:{ .lg .middle } __⑦ A lab that builds and runs courses__
+
+    ---
+
+    We run regular courses such as Physical AI (ROS 2 and simulation, 15 weeks), Mobility ECU Lab and C Programming (robot capstone),
+    **creating the weekly lecture materials and lab projects ourselves**. The bootcamp curriculum is built the same way.
+
+-   :material-school-outline:{ .lg .middle } __⑧ Connected to the university's education system__
+
+    ---
+
+    The lab's faculty member serves as Deputy Director of Education Innovation, so new courses, credit recognition, seasonal terms and extracurricular programs
+    can be **designed directly within the university system**.
+
 </div>
 
 | Typical robotics education | Hansung University Physical AI Bootcamp |
@@ -377,6 +391,7 @@ flowchart LR
 | Fixed examples in a classroom | **Company field problems** in home, manufacturing and driving test spaces |
 | Practice that depends on each student's laptop | **The same environment for all** on campus GPU servers and standard containers |
 | Example code written for teaching | **Tools and data from real industry and national projects** |
+| One-off lectures or outsourced courses | **Designed within the credit and academic system by a lab that runs regular courses** |
 | Job search on one's own after completion | Co-design and mentoring with partner companies → **internship and hiring links** |
 
 | What graduates gain | Details |

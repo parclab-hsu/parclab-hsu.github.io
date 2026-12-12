@@ -191,7 +191,7 @@ flowchart LR
     - **Course material from real projects**: experience with the robot-hand driver, the contact and deformation engine and the data factory goes straight into teaching
     - **One path from education to hiring**: students taught, mentored and evaluated with LG Electronics engineers move on to internships and hiring
 
-    All six strengths are described on the [HSU-PAC bootcamp section](hsu-pac.md#bootcamp-strengths).
+    All eight strengths are described on the [HSU-PAC bootcamp section](hsu-pac.md#bootcamp-strengths).
 
 ---
 
