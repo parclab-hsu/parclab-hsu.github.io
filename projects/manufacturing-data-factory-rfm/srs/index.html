@@ -1617,11 +1617,11 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.9 검토안</td>
+<td>v0.9.10 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
-<td>2026-12-11</td>
+<td>2026-12-12</td>
 </tr>
 <tr>
 <td>작성</td>
@@ -1710,6 +1710,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>0.9.9</td>
 <td>2026-12-12</td>
 <td>실로봇 없이 시뮬레이션에서 XR(Meta Quest) 원격조작하고 실로봇과 같은 데이터 경로로 저장(FR-ING-020), 원격조작 제어 지연(NFR-PERF-008), 미결항목 TBC-012</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.10</td>
+<td>2026-12-12</td>
+<td>Episode 신호 요약으로 업로드한 기록의 Topic 주기·시각 지연·관절 추종·안전 신호를 CoC 구간과 같은 시간축에서 확인(FR-ING-021), 녹화 중 Topic 주기 추이(FR-ING-019 보완)</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -2219,6 +2225,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <tr>
 <td>FR-ING-020</td>
 <td>실로봇이 없을 때 조작자는 XR 기기(Meta Quest)로 시뮬레이션 로봇을 실시간 원격조작할 수 있어야 한다. 시스템은 그 기록을 실로봇과 같은 수집 Profile의 관측·명령 Topic(같은 타입·주기)으로 저장하고, 실로봇과 같은 접수·보관·QC·Release 경로로 처리해야 한다. 시뮬레이션 기록은 source_type ISAAC_SIM, 시뮬레이션 시계, 시나리오 Version으로 구분하고 원격조작 세션 정보(기기, 지연, 설정 Hash)를 함께 보관한다. 원격조작은 deadman(누르는 동안만 동작), 입력 끊김 시 정지 유지, 정지 버튼 잠금, 관절 한계·속도 제한을 지켜야 하고, 시뮬레이션 시계가 없는 환경(실로봇)에서는 시작하지 않아야 한다.</td>
+<td style="text-align: right;">Should</td>
+<td>시연</td>
+</tr>
+<tr>
+<td>FR-ING-021</td>
+<td>시스템은 업로드·검증된 ROS 기록마다 Topic별 주기와 시각 지연, 관절 상태와 명령, 안전 신호를 기록 시작 기준 시간 구간으로 요약해야 한다. 사용자는 Episode 상세에서 이를 CoC 구간과 같은 시간축으로 보고, 주기 저하·끊김·시각 지연·E-STOP 구간과 관절 추종 오차가 큰 시각으로 이동할 수 있어야 한다. 요약의 열람 권한은 원본 Stream·Preview와 같고, 기존 Episode는 다시 만들 수 있어야 한다.</td>
 <td style="text-align: right;">Should</td>
 <td>시연</td>
 </tr>
