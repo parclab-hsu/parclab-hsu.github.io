@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.9 검토안 |
+| 버전 | v0.9.10 검토안 |
 | 기준일 | 2026-12-12 |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -38,6 +38,7 @@ noindex: true
 | 0.9.7 | 2026-12-11 | AlpaSim closed loop 벤치마킹으로 PARC Loop(교체 모듈·교환 값·지문)와 판정 도구 1단계 구현을 6.4에 반영, 실제 시뮬레이션 결과 판정 사례, 시험 현황 갱신 | 검토안 |
 | 0.9.8 | 2026-12-12 | 실로봇 없는 시뮬레이션 XR(Meta Quest) 원격조작 개발계획(6.5)과 구조도, 실시간 제어 루프·안전 규칙, 같은 데이터 경로, 위험 R-17 | 검토안 |
 | 0.9.9 | 2026-12-12 | 화면 Release 현황(11.1): Episode Viewer의 신호·CoC 동기화(FR-ING-021), Dashboard Live Topic 주기 추이 | 검토안 |
+| 0.9.10 | 2026-12-12 | PARC Judge P1b(J2 구간 행동 충실도, E0 open-loop) 완료 반영(6.4) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -391,7 +392,7 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 |---|---|---|---|
 | P0 | CoC 구간 설명 저장(Migration 0016), 대시보드 CoC 타임라인(덮은 비율·빈 구간·결정 시점), LeRobot Frame별 `coc.index`·구간 표, 정정 | 2026-12 | 완료 |
 | P1 | PARC Loop 구성·지문, Benchmark·Model Card, 판정 CLI의 J0·J1·J3·J5, 시뮬레이션 결과 → CoC 자동 구간, CoC 보상. 기존 Sim 평가 결과(ACT 기준선 192 Rollout)에서 변형이 난 구간 분포까지 산출 확인 | 2026-12 | 완료 |
-| P1b | J2 (Open-loop 행동 오차) | M2 Pilot 전 | 계획 |
+| P1b | J2 (Open-loop 행동 오차): CoC 유형별 오차표, 결정 경계 지연, 계약 Gate (`rdf-judge openloop`) | 2026-12 | 완료 |
 | P2 | 학습 저장소 평가 스크립트가 PARC Loop 구성을 읽고 지문을 결과에 남기기, Seed 묶음 bootstrap 신뢰구간 | M2 Pilot | 계획 |
 | P3 | 사람 보정(학생 검수 화면), J4 | 1차년도 하반기 | 계획 |
 | P4 | 실로봇 Rollout 수집, 판정 DB·API·대시보드 Judge 화면, 참여기업 모델 on-prem 평가 | 2차년도 | 계획 |
