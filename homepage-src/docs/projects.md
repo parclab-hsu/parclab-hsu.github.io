@@ -62,9 +62,9 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
     ---
 
-    30명 규모 Physical AI 실습을 위한 한성대 전용 GPU 클러스터. RTX PRO 6000 Blackwell 공유 학습 서버(MIG 분할), 조별 DGX Spark 5대, 10G 백본·NAS로 구성하고, Isaac Sim WebRTC 스트리밍과 JupyterHub로 학생 노트북에서 접속합니다. 대규모 학습 피크는 AWS로 확장하는 하이브리드 운영입니다. 가정·제조·자율주행 가변형 실증 공간과 100GbE·HILS로 시뮬레이션에서 실물까지 잇고, LG전자 CLOiD 교육·연구 거점과 2027 Physical AI 부트캠프를 추진합니다.
+    학습 → 시뮬레이션 → 실물 검증 → 재학습을 한 흐름으로 돌리는 30명 규모 Physical AI 교육·연구 플랫폼. RTX PRO 6000 Blackwell GPU 서버 2대와 공용 NAS를 100GbE 코어망으로 묶고, 학생은 JupyterHub로 노트북에서 접속합니다. HILS와 가정·제조·자율주행 가변형 실증 공간(S1~S9)으로 시뮬레이션에서 실물까지 잇고, 학기말 피크만 AWS로 확장합니다. LG전자 CLOiD 교육·연구 거점과 2027 Physical AI 부트캠프를 추진합니다.
 
-    `RTX PRO 6000` · `DGX Spark` · `Isaac Sim` · `JupyterHub` · `AWS Hybrid` · `인재양성 부트캠프`
+    `RTX PRO 6000` · `Isaac Sim` · `HILS` · `가변형 실증 공간` · `인재양성 부트캠프` · `LG CLOiD`
 
     [:octicons-arrow-right-24: 자세히 보기](projects/hsu-pac.md) · [:octicons-arrow-right-24: LG전자 CLOiD 교육·연구 거점](projects/hsu-pac-lg-cloid.md)
 

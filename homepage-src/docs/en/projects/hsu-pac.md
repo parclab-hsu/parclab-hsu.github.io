@@ -17,11 +17,6 @@ noindex: true
 
 > **Within one semester, a robot trained in simulation moves in a real space.**
 
-<figure markdown>
-  ![HSU-PAC hybrid on-premises + cloud system plan](../../assets/hsu-pac-system-plan.png){ loading=lazy }
-  <figcaption>HSU-PAC system plan at a glance (Korean, click to enlarge)</figcaption>
-</figure>
-
 ---
 
 ## Key Strengths
@@ -44,13 +39,13 @@ noindex: true
 
     ---
 
-    RTX PRO 6000 Blackwell servers (96 GB per GPU), a **100GbE** core network and shared NAS, being built so that thirty students can connect from their laptops.
+    Two RTX PRO 6000 Blackwell servers (96 GB per GPU) and a shared NAS on a **100GbE** core network, with 30 students connecting from their laptops.
 
 -   :material-robot-industrial:{ .lg .middle } __Connected all the way to real control__
 
     ---
 
-    Jetson Orin · STM32H723 HILS board · 12-axis EPOS4. The same controller switches between simulation and hardware.
+    Jetson Orin · STM32H723 HILS board · 12-axis EPOS4. The same control code runs in simulation and on hardware.
 
 -   :material-account-group:{ .lg .middle } __Designed for 30 students at once__
 
@@ -76,15 +71,15 @@ Figures follow the build plan; regular classes are planned from spring 2027.
 
 ## Why It Is Needed
 
-**Physical AI cannot be learned on a laptop alone.** Isaac Sim needs 16 GB of VRAM or more, while a
-typical student laptop (RTX 4060 class) has 8 GB. HSU-PAC moves heavy computing to the campus platform
+**Physical AI cannot be learned on a laptop alone.** Isaac Sim 5.0 needs a GPU with 16 GB of memory or more,
+while a typical student laptop (RTX 4060 class) has 8 GB. HSU-PAC moves heavy computing to the campus platform
 and uses student laptops as development and access terminals, so **every student works in the same
 environment**.
 
 | | Student laptop | HSU-PAC platform |
 |---|---|---|
 | Role | Coding · ROS 2 · remote access | Simulation · training · inference · rendering |
-| GPU memory | About 8 GB | RTX PRO 6000 Blackwell **96 GB** · DGX Spark 128 GB unified memory |
+| GPU memory | About 8 GB | RTX PRO 6000 Blackwell **96 GB** · DGX Spark 128 GB unified memory (year 2) |
 | Multiple users | Personal device | 30 students share it through accounts, containers and reservations |
 | Link to hardware | None | Test spaces · HILS · sensor studio |
 
@@ -95,44 +90,15 @@ environment**.
 **Student laptops, GPU servers, storage and real robots on one high-speed network.**
 
 <figure markdown>
-  ![HSU-PAC system block diagram](../../assets/hsu-pac-blockdiagram.png){ loading=lazy }
-  <figcaption>System block diagram: 30 students connect to the servers (ROS 2 · WebRTC); large models run on DGX Spark nodes</figcaption>
+  ![HSU-PAC system architecture (v6 build plan)](../../assets/hsu-pac-architecture-v6-en.png){ loading=lazy }
+  <figcaption>System architecture: 30 students reach the GPU servers through the aggregation and core switches, and trained policies go to robots in the test space through the HILS control network. Dashed items are year-2 and year-3 expansions.</figcaption>
 </figure>
-
-```mermaid
-flowchart TB
-    subgraph STUDENT["Student layer · 30 students"]
-        NB["Student laptops ×30<br/>VS Code · JupyterLab · ROS 2 · browser"]
-    end
-    NB -->|"Wired lab network · wireless expansion"| AGG["Aggregation switch"]
-    AGG -->|"40/100G"| CORE["Core switch"]
-    subgraph PLATFORM["Education platform"]
-        HUB["JupyterHub · accounts · containers · reservations"]
-        MON["DCGM · Prometheus · Grafana"]
-    end
-    CORE --> HUB
-    subgraph COMPUTE["Compute layer"]
-        RTX["GPU servers<br/>RTX PRO 6000 Blackwell 96GB"]
-        SPARK["DGX Spark<br/>Large-model experiments"]
-    end
-    HUB --> RTX
-    HUB --> SPARK
-    CORE -->|"100GbE"| RTX
-    CORE -->|"100GbE"| NAS["Shared NAS<br/>Datasets · checkpoints · test logs"]
-    NAS -.->|"At peak load"| AWS["AWS GPU burst"]
-    subgraph ROBOT["Hardware layer"]
-        HILS["HILS control network<br/>Jetson Orin · HILS board · EPOS4"]
-        BOT["AMR · mobile manipulator · humanoid"]
-    end
-    RTX -->|"Policy deployment · digital twin"| ROBOT
-    ROBOT -->|"Test data"| NAS
-```
 
 | Layer | Components | Role |
 |---|---|---|
-| Compute | RTX PRO 6000 Blackwell GPU servers, DGX Spark | Isaac Sim · Isaac Lab reinforcement learning · synthetic data / VLM, VLA and large models |
-| Network | 40/100G core and aggregation, 100GbE to servers and NAS, VLAN separation | Bulk data on the core; 1/2.5GbE for student devices |
-| Data | Shared NAS plus separate backup | Datasets, checkpoints and test logs in one place |
+| Compute | Two RTX PRO 6000 Blackwell GPU servers, DGX Spark (year 2) | Isaac Sim · Isaac Lab reinforcement learning · synthetic data / VLM, VLA and large models |
+| Network | Nexus core and C9300X aggregation (40/100G), 100GbE to each server and the NAS, VLAN separation | Bulk data on the core; six wireless APs added in year 2 |
+| Data | Shared NAS plus backup storage (year 2) | Datasets, checkpoints and test logs in one place |
 | Hardware | HILS control network, robots, sensors | Policy deployment and collection of test data |
 | Cloud | AWS GPU burst | Temporary scale-out for end-of-semester training only |
 
@@ -212,11 +178,11 @@ flowchart TB
 | Lab network | HILS control network |
 |---|---|
 | Nexus N9K core · C9300X aggregation, 40/100G core–aggregation link | Isaac Sim digital twin ↔ Jetson Orin (ROS 2) high-level control |
-| GPU servers and shared NAS on 100GbE each | STM32H723 HILS board: **switches output between simulation and hardware** and stops automatically if commands are lost |
+| GPU servers and shared NAS on 100GbE each | STM32H723 HILS board: **switches output between simulation and hardware** and stops automatically when commands are lost |
 | Wireless controller and access points (year 2) | CANopen · EPOS4 × 12 axes for drive, steering and suspension |
 
 The rover HILS developed in Hyundai Motor Company's L-Project has been adapted for teaching, so students
-use the same control code in simulation and on hardware.
+use the same control code in simulation and on hardware. (It has been verified in simulation mode; hardware operation follows with the test-space build-out.)
 
 ---
 
@@ -227,8 +193,8 @@ use the same control code in simulation and on hardware.
 | Practice | Unit | How it runs |
 |---|---|---|
 | Python · ROS 2 · Git | 30 individuals | Laptop or lightweight container |
-| Isaac Sim | Per team | Isolated GPU `+gfx` MIG sessions with reservations |
-| Isaac Lab reinforcement learning | Five team jobs | GPU job queue |
+| Isaac Sim | Per team | Isolated GPU partitions (MIG) with reservations |
+| Isaac Lab reinforcement learning | Per team | GPU job queue |
 | GR00T · VLA | Rotating by team | DGX Spark reservations |
 | Large-scale fine-tuning | Per project | AWS burst |
 
@@ -251,10 +217,11 @@ sequenceDiagram
     |---|---|
     | 30 concurrent users | Feasible; 48 or more server CPU cores recommended |
     | Isaac Sim sessions per team | Feasible; P95 wait under 30 minutes with reservations |
-    | Network load | Peak about 1.2 Gbps, 12% of a 10G link (more headroom on the 100G core) |
+    | Network load | Peak about 1.2 Gbps, 12% of a 10G link, with ample headroom on the 40/100G core |
 
     <figure markdown>
       ![Large-model job wait time by number of DGX Spark units](../../assets/hsupac_sim_spark_wait.png){ loading=lazy }
+      <figcaption>Large-model job wait time by number of DGX Spark units: 30 simulated runs, used to size the purchase (Korean)</figcaption>
     </figure>
 
 ---
@@ -280,7 +247,7 @@ by VLAN, and industry project data stays on campus.
 === "Large models: DGX Spark"
 
     VLM, VLA and GR00T models that exceed GPU memory are loaded, quantized and fine-tuned with LoRA on
-    the 128 GB unified-memory node.
+    the 128 GB unified-memory node (added in year 2).
 
 === "End-of-semester peak: AWS"
 
@@ -299,8 +266,8 @@ by VLAN, and industry project data stays on campus.
 | 4–5 | USD/URDF, Isaac Sim, digital twin | GPU servers | M1 |
 | 6–8 | Isaac Lab reinforcement learning, parallel environments | GPU servers | — |
 | 9–10 | Sensor perception and calibration, imitation-learning data collection | Sensor studio | M2 · M3 |
-| 11–13 | VLM/VLA, hardware manipulation · Sim-to-Real | Home and manufacturing setups, HILS, DGX Spark | M4 · M1 |
-| 14–15 | Team capstone · demonstration | Whole platform, LCD wall | M5 |
+| 11–13 | VLM/VLA, hardware manipulation · Sim-to-Real | Home and manufacturing setups, HILS | M4 · M1 |
+| 14–15 | Team capstone · demonstration | Whole platform, LCD wall demo | M5 |
 
 ---
 
@@ -443,12 +410,13 @@ flowchart LR
 
 <figure markdown>
   ![Build-out stages and future use plan](../../assets/hsu-pac-v6/s-11.jpg){ loading=lazy }
+  <figcaption>Yearly build-out scope and completion criteria per phase; year 1 runs October 2026 to June 2027 (Korean)</figcaption>
 </figure>
 
 | Stage | Build-out | Goal |
 |---|---|---|
-| Year 1 | GPU servers · shared NAS · 100GbE wired network · XR · sensors, education platform | **Regular classes from spring 2027** |
-| Year 2 | Wireless access network, DGX Spark, backup storage | Expanded compute and storage |
+| Year 1 | Two GPU servers · shared NAS · 100GbE wired network · XR · sensors, education platform | **Regular classes from spring 2027** |
+| Year 2 | Wireless access network (six APs), DGX Spark, backup storage | Expanded compute and storage |
 | Year 3 | Wiring, installation and testing of the test area | Stable test operations |
 | 2027 onward | Robots and environment modules, humanoid training | Growth together with the bootcamp and industry partners |
 

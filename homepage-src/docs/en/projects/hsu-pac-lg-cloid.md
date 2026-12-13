@@ -66,7 +66,7 @@ flowchart TB
 
     ---
 
-    Grasping research based on the CLOiD hand model and hands-on experience operating a real CLOiD: we do not start from zero.
+    Grasping research based on the CLOiD hand model and hands-on experience operating a real CLOiD, so the partnership can start right away.
 
 -   :material-cube-scan:{ .lg .middle } __Contact and deformation simulation (MDE)__
 
@@ -90,7 +90,7 @@ flowchart TB
 
     ---
 
-    A home setup (S3) with refrigerator, sink, washing machine and dining table, being built in Sangsang Park Plus: the stage for CLOiD household tasks.
+    A home setup (S3) with a refrigerator, sink, washing machine and dining table, being built in Sangsang Park Plus as the stage for CLOiD household tasks.
 
 -   :material-server-network:{ .lg .middle } __Sim-to-Real infrastructure__
 
@@ -115,7 +115,7 @@ flowchart TB
 | What we can show today | What we are building for regular classes from spring 2027 |
 |---|---|
 | CLOiD grasping research and real-robot experience (operating GUI, manual, demo mode), MDE engine and demo videos | Reconfigurable home, manufacturing and driving test space (Sangsang Park Plus) |
-| HILS control network (Isaac Sim ↔ Jetson Orin ↔ HILS board, measured in simulation mode) | RTX PRO 6000 Blackwell GPU servers, shared NAS, 100GbE core network |
+| HILS control network (Isaac Sim ↔ Jetson Orin ↔ HILS board, verified in simulation mode) | RTX PRO 6000 Blackwell GPU servers, shared NAS, 100GbE core network |
 | Existing AI Big Data Lab and Sangsang Park Plus spaces, campus GPU servers | JupyterHub education platform, XR and sensors, five Mission zones |
 | Completed LG Electronics Hand Project and Hyundai Motor Company L-Project | CLOiD placement (pursued through this partnership) |
 | Regular courses and lecture materials in Physical AI, mobility electronic control and C programming | Standard CLOiD courses and textbooks (adoption training) |
@@ -157,7 +157,7 @@ flowchart TB
 | Sim-to-Real household manipulation | Transferring policies trained in simulation to a real CLOiD in the home setup and analyzing the gap | Isaac Sim · HILS · home test space |
 | Perception and manipulation | Estimating object positions with cameras and grasping relative to the estimate | Analysis of CLOiD camera placement |
 
-**What would help CLOiD become a research platform**: needs from research and teaching sites, to decide together.
+**What to decide together so CLOiD can become a research platform**: needs from teaching and research sites.
 
 | Area | To decide together | Why |
 |---|---|---|
@@ -222,7 +222,7 @@ flowchart LR
     ---
 
     Trainees first learn on CLOiD hand and arm simulation models in the GPU lab, then move to hardware,
-    reducing both the number of people on expensive equipment and the risk of accidents.
+    reducing both time on the real robot and the risk of accidents.
 
 -   :material-home-outline:{ .lg .middle } __A dedicated training space__
 
@@ -236,11 +236,11 @@ flowchart LR
 
     The lab's faculty member serves as Deputy Director of Education Innovation, so courses, credits, extracurricular programs and instructor training can be designed directly within the university system.
 
--   :material-sync:{ .lg .middle } __Training that improves as we teach__
+-   :material-sync:{ .lg .middle } __Training that gets better the more we teach__
 
     ---
 
-    Questions and sticking points from training are fed back into the materials and troubleshooting guide, and returned to LG Electronics as user feedback.
+    Questions and sticking points from training are fed back into the materials and troubleshooting guide, and shared with LG Electronics as user feedback.
 
 </div>
 

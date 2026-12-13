@@ -15,11 +15,6 @@ noindex: true
 
 > **한 학기 안에, 시뮬레이션에서 학습한 로봇이 실제 공간에서 움직인다.**
 
-<figure markdown>
-  ![Physical AI 교육을 위한 온프레미스 + 클라우드 하이브리드 시스템 구축 방안](../assets/hsu-pac-system-plan.png){ loading=lazy }
-  <figcaption>HSU-PAC 시스템 구축 방안 한눈에 보기 (클릭하여 확대)</figcaption>
-</figure>
-
 ---
 
 ## 핵심 강점
@@ -42,13 +37,13 @@ noindex: true
 
     ---
 
-    RTX PRO 6000 Blackwell(GPU당 96GB) 서버, **100GbE** 코어망, 공용 NAS를 구축 — 30명이 노트북으로 접속합니다.
+    RTX PRO 6000 Blackwell(GPU당 96GB) 서버 2대와 공용 NAS를 **100GbE** 코어망으로 묶고, 30명이 노트북으로 접속합니다.
 
 -   :material-robot-industrial:{ .lg .middle } __실물 제어까지 연결__
 
     ---
 
-    Jetson Orin · STM32H723 HILS 보드 · EPOS4 12축 — 시뮬레이션과 실물을 같은 제어기로 전환합니다.
+    Jetson Orin · STM32H723 HILS 보드 · EPOS4 12축 — 같은 제어 코드로 시뮬레이션과 실물을 오갑니다.
 
 -   :material-account-group:{ .lg .middle } __30명 동시 교육 설계__
 
@@ -74,14 +69,14 @@ noindex: true
 
 ## 왜 필요한가
 
-**Physical AI는 노트북만으로 배울 수 없습니다.** Isaac Sim은 VRAM 16GB 이상을 요구하지만 학생
-노트북(RTX 4060급)은 8GB입니다. HSU-PAC는 무거운 연산을 교내 플랫폼이 맡고, 학생 노트북은 개발·접속
-단말로 쓰게 해 **모든 학생이 같은 환경에서** 실습하도록 합니다.
+**Physical AI는 노트북만으로 배울 수 없습니다.** Isaac Sim 5.0은 GPU 메모리 16GB 이상을 요구하지만,
+일반적인 학생 노트북(RTX 4060급)은 8GB입니다. HSU-PAC에서는 무거운 연산을 교내 플랫폼이 맡고 학생 노트북은
+개발·접속 단말로 써서, **모든 학생이 같은 환경에서** 실습합니다.
 
 | 구분 | 학생 노트북 | HSU-PAC 플랫폼 |
 |---|---|---|
 | 역할 | 코드 작성 · ROS 2 · 원격 접속 | 시뮬레이션 · 학습 · 추론 · 렌더링 |
-| GPU 메모리 | 약 8GB | RTX PRO 6000 Blackwell **96GB** · DGX Spark 128GB 통합 메모리 |
+| GPU 메모리 | 약 8GB | RTX PRO 6000 Blackwell **96GB** · DGX Spark 128GB 통합 메모리(2차년도) |
 | 다중 사용자 | 개인 단말 | 계정 · 컨테이너 · 예약제로 30명 공유 |
 | 실물 연계 | 없음 | 실증 공간 · HILS · 센서 스튜디오 |
 
@@ -92,44 +87,15 @@ noindex: true
 **학생 노트북 – GPU 서버 – 스토리지 – 실물 로봇을 하나의 고속망으로.**
 
 <figure markdown>
-  ![HSU-PAC 시스템 블록도](../assets/hsu-pac-blockdiagram.png){ loading=lazy }
-  <figcaption>시스템 블록도 — 학생 30명은 서버로 접속(ROS 2·WebRTC), 대형 모델은 DGX Spark 노드가 담당</figcaption>
+  ![HSU-PAC 시스템 구성도 (v6 구축계획 기준)](../assets/hsu-pac-architecture-v6-ko.png){ loading=lazy }
+  <figcaption>시스템 구성도 — 학생 30명은 집선·코어 스위치를 거쳐 GPU 서버에 접속하고, 학습한 정책은 HILS 제어망을 거쳐 실증 공간의 로봇으로 갑니다. 점선은 2·3차년도 확장 항목입니다.</figcaption>
 </figure>
-
-```mermaid
-flowchart TB
-    subgraph STUDENT["학생 실습 계층 · 30명"]
-        NB["학생 노트북 ×30<br/>VS Code · JupyterLab · ROS 2 · 브라우저"]
-    end
-    NB -->|"유선 실습망 · 무선 확장"| AGG["집선 스위치"]
-    AGG -->|"40/100G"| CORE["코어 스위치"]
-    subgraph PLATFORM["교육 플랫폼"]
-        HUB["JupyterHub · 계정 · 컨테이너 · 예약제"]
-        MON["DCGM · Prometheus · Grafana"]
-    end
-    CORE --> HUB
-    subgraph COMPUTE["연산 계층"]
-        RTX["GPU 서버<br/>RTX PRO 6000 Blackwell 96GB"]
-        SPARK["DGX Spark<br/>대형 모델 실험"]
-    end
-    HUB --> RTX
-    HUB --> SPARK
-    CORE -->|"100GbE"| RTX
-    CORE -->|"100GbE"| NAS["공용 NAS<br/>Dataset · Checkpoint · 실증 로그"]
-    NAS -.->|"피크 시"| AWS["AWS GPU 버스트"]
-    subgraph ROBOT["실물 계층"]
-        HILS["HILS 제어망<br/>Jetson Orin · HILS 보드 · EPOS4"]
-        BOT["AMR · 이동형 매니퓰레이터 · 휴머노이드"]
-    end
-    RTX -->|"정책 배포 · Digital Twin"| ROBOT
-    ROBOT -->|"실증 데이터"| NAS
-```
 
 | 계층 | 구성 | 역할 |
 |---|---|---|
-| 연산 | RTX PRO 6000 Blackwell GPU 서버, DGX Spark | Isaac Sim · Isaac Lab 강화학습 · 합성데이터 / VLM·VLA·대형 모델 |
-| 네트워크 | 40/100G 코어 · 집선, 서버·NAS 100GbE, VLAN 분리 | 대용량 데이터는 코어망, 학생 단말은 1/2.5GbE |
-| 데이터 | 공용 NAS + 별도 백업 | 데이터셋 · 체크포인트 · 실증 로그를 한곳에 |
+| 연산 | RTX PRO 6000 Blackwell GPU 서버 2대, DGX Spark(2차년도) | Isaac Sim · Isaac Lab 강화학습 · 합성데이터 / VLM·VLA·대형 모델 |
+| 네트워크 | Nexus 코어 · C9300X 집선(40/100G), 서버·NAS 각 100GbE, VLAN 분리 | 대용량 데이터는 코어망으로, 무선 AP 6대는 2차년도 확장 |
+| 데이터 | 공용 NAS + 백업 스토리지(2차년도) | 데이터셋 · 체크포인트 · 실증 로그를 한곳에 |
 | 실물 | HILS 제어망, 로봇, 센서 | 정책 배포와 실증 데이터 회수 |
 | 클라우드 | AWS GPU 버스트 | 학기말 대형 학습만 일시 확장 |
 
@@ -202,17 +168,17 @@ flowchart TB
 
 <figure markdown>
   ![네트워크 인프라 및 HILS 시스템 연계](../assets/hsu-pac-v6/s-05.jpg){ loading=lazy }
-  <figcaption>전체 실습망(40/100G 코어 · 집선) 과 HILS 제어망</figcaption>
+  <figcaption>전체 실습망(40/100G 코어 · 집선)과 HILS 제어망</figcaption>
 </figure>
 
 | 실습망 | HILS 제어망 |
 |---|---|
 | Nexus N9K 코어 · C9300X 집선, 코어–집선 40/100G | Isaac Sim Digital Twin ↔ Jetson Orin(ROS 2) 상위 제어 |
-| GPU 서버 · 공용 NAS 각 100GbE | STM32H723 HILS 보드 — **SIM / 실물 출력 전환**, 명령 끊김 시 자동 정지 |
+| GPU 서버 · 공용 NAS 각 100GbE | STM32H723 HILS 보드 — **SIM / 실물 출력 전환**, 명령이 끊기면 자동 정지 |
 | 무선 컨트롤러 · AP 확장(2차년도) | CANopen · EPOS4 × 12축 구동·조향·서스펜션 |
 
-현대자동차 L-Project에서 개발한 로버 HILS를 교육용으로 옮겨, 학생이 같은 제어 코드로
-시뮬레이션과 실물을 오가게 합니다.
+현대자동차 L-Project에서 개발한 로버 HILS를 교육용으로 재구성해, 학생이 같은 제어 코드로
+시뮬레이션과 실물을 오갑니다. (현재 시뮬레이션 모드로 동작을 확인했고, 실물 구동은 실증 공간 구축과 함께 진행합니다.)
 
 ---
 
@@ -223,8 +189,8 @@ flowchart TB
 | 실습 | 단위 | 운영 |
 |---|---|---|
 | Python · ROS 2 · Git | 개인 30명 | 노트북 · 경량 컨테이너 |
-| Isaac Sim | 조별 | GPU `+gfx` MIG 격리 세션 · 예약제 |
-| Isaac Lab 강화학습 | 조별 5개 작업 | GPU 작업 큐 |
+| Isaac Sim | 조별 | GPU 분할(MIG) 격리 세션 · 예약제 |
+| Isaac Lab 강화학습 | 조별 | GPU 작업 큐 |
 | GR00T · VLA | 조별 순환 | DGX Spark 예약 |
 | 대규모 파인튜닝 | 프로젝트 | AWS 버스트 |
 
@@ -247,10 +213,11 @@ sequenceDiagram
     |---|---|
     | 30명 동시 접속 | 가능 — 서버 CPU 48코어 이상 권장 |
     | 조별 Isaac Sim 세션 | 가능 — 예약제 기준 P95 대기 30분 미만 |
-    | 네트워크 부하 | 피크 약 1.2 Gbps — 10G 기준으로도 12% (100G 코어에서는 여유가 더 큼) |
+    | 네트워크 부하 | 피크 약 1.2 Gbps — 10G 링크의 12% 수준, 40/100G 코어에서는 충분한 여유 |
 
     <figure markdown>
-      ![DGX Spark 대수별 대형 모델 잡 대기시간](../assets/hsupac_sim_spark_wait.png){ loading=lazy }
+      ![DGX Spark 대수별 대형 모델 작업 대기시간](../assets/hsupac_sim_spark_wait.png){ loading=lazy }
+      <figcaption>DGX Spark 대수별 대형 모델 작업 대기시간 — 30회 반복 시뮬레이션, 도입 대수 결정의 근거</figcaption>
     </figure>
 
 ---
@@ -270,11 +237,11 @@ sequenceDiagram
 === "상시 수업 — 온프레미스"
 
     매주 반복되는 수업은 교내 GPU 서버가 맡습니다. 클라우드 종량 과금이 쌓이지 않고,
-    수업 시간에 자원이 반드시 확보됩니다.
+    수업 시간의 자원이 항상 확보됩니다.
 
 === "대형 모델 — DGX Spark"
 
-    GPU 메모리를 넘는 VLM·VLA·GR00T 모델은 128GB 통합 메모리 노드에서 적재·양자화·LoRA 실습을 합니다.
+    GPU 메모리를 넘는 VLM·VLA·GR00T 모델은 128GB 통합 메모리 노드(2차년도 도입)에서 적재·양자화·LoRA 실습을 합니다.
 
 === "학기말 피크 — AWS"
 
@@ -292,8 +259,8 @@ sequenceDiagram
 | 4~5주 | USD/URDF, Isaac Sim, Digital Twin | GPU 서버 | M1 |
 | 6~8주 | Isaac Lab 강화학습, 병렬 환경 | GPU 서버 | — |
 | 9~10주 | 센서 인식·캘리브레이션, 모방학습 데이터 수집 | 센서 스튜디오 | M2 · M3 |
-| 11~13주 | VLM/VLA, 실물 조작 · Sim-to-Real | 가정 · 제조 환경, HILS, DGX Spark | M4 · M1 |
-| 14~15주 | 조별 캡스톤 · 시연 | 전체 플랫폼, LCD 시연 | M5 |
+| 11~13주 | VLM/VLA, 실물 조작 · Sim-to-Real | 가정 · 제조 환경, HILS | M4 · M1 |
+| 14~15주 | 조별 캡스톤 · 시연 | 전체 플랫폼, 대형 LCD 벽 시연 | M5 |
 
 ---
 
@@ -436,12 +403,13 @@ flowchart LR
 
 <figure markdown>
   ![단계별 구축 및 향후 활용계획](../assets/hsu-pac-v6/s-11.jpg){ loading=lazy }
+  <figcaption>연차별 구축 범위와 Phase별 완료 기준 — 1차년도 2026.10 ~ 2027.06</figcaption>
 </figure>
 
 | 단계 | 구축 | 목표 |
 |---|---|---|
-| 1차년도 | GPU 서버 · 공용 NAS · 100GbE 유선망 · XR · 센서, 교육 플랫폼 | **2027-1학기 정규 운영** |
-| 2차년도 | 무선 접속망, DGX Spark, 백업 스토리지 | 연산 · 저장 확장 |
+| 1차년도 | GPU 서버 2대 · 공용 NAS · 100GbE 유선망 · XR · 센서, 교육 플랫폼 | **2027-1학기 정규 운영** |
+| 2차년도 | 무선 접속망(AP 6대), DGX Spark, 백업 스토리지 | 연산 · 저장 확장 |
 | 3차년도 | 실증 구역 배선 · 설치 · 시험 | 실증 운영 안정화 |
 | 2027~ | 로봇 · 환경 모듈, 휴머노이드 실습 | 부트캠프 · 산학 협력과 함께 확장 |
 
