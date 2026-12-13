@@ -260,7 +260,7 @@ flowchart LR
 | **Learning materials** | Step-by-step textbooks and tutorials, a simulation practice kit, a troubleshooting guide for common sticking points |
 | **Train-the-trainer** | Courses that prepare faculty and teaching assistants at adopting institutions to teach CLOiD themselves |
 | **Adoption support** | Onboarding for newly adopting institutions: initial setup, networking and operation |
-| **Pilot** | Pilot training with one or two adopting institutions in the first half of 2027, then expansion based on the results |
+| **Pilot** | Once CLOiD is in place, pilot training with one or two adopting institutions (target: during 2027), then expansion based on the results |
 
 Training takes place in the HSU-PAC lab (simulation) and the home test space (hardware), and the content and scope of materials are agreed with LG Electronics.
 
@@ -284,8 +284,8 @@ Training takes place in the HSU-PAC lab (simulation) and the home test space (ha
 | ① Agree on scope | Scope of the four pillars (education, research, bootcamp, adoption training) and working contacts |
 | ② Bootcamp participation | Apply together as a partner company for the 2027 talent bootcamp (applications in January 2027) |
 | ③ Hub preparation | CLOiD placement form and timing, simulation models and SDK for teaching, safety rules |
-| ④ Pilot | Pilot CLOiD practice in the manipulation module (weeks 11–13) of the spring 2027 course |
-| ⑤ Adoption-training pilot | Draft standard courses and materials; pilot training with one or two adopting institutions in the first half of 2027 |
+| ④ Pilot | Once CLOiD is in place, pilot CLOiD practice in the manipulation module (weeks 11–13) of the regular course (target: spring 2027) |
+| ⑤ Adoption-training pilot | Draft standard courses and materials; once CLOiD is in place, pilot training with one or two adopting institutions (target: during 2027) |
 
 ---
 
