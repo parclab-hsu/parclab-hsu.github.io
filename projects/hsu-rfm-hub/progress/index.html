@@ -1030,6 +1030,17 @@
 </li>
 
         <li class="md-nav__item">
+  <a href="#cloid-p06" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        두 칸 트레이의 빈 칸에 종이컵 넣기 P06
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#libero" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1159,7 +1170,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-12 17:14 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+<p><strong>최종 갱신: 2026-12-13 20:54 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">읽는 법</p>
@@ -1312,6 +1323,14 @@
 <td style="text-align: right;"><strong>190/192</strong></td>
 <td style="text-align: right;">2</td>
 </tr>
+<tr>
+<td>π0.5</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;"><strong>192/192</strong></td>
+<td style="text-align: right;">0</td>
+</tr>
 </tbody>
 </table>
 <p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05에서 시드 0을 반복 평가했을 때 스크립트 기준선은 59~62/64, ACT는 62~64/64였습니다. 192회 합계 기준 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다.</p>
@@ -1367,10 +1386,17 @@
 <td style="text-align: right;">59/64</td>
 <td style="text-align: right;"><strong>169/192</strong></td>
 </tr>
+<tr>
+<td>GR00T N1.7</td>
+<td style="text-align: right;">47/64</td>
+<td style="text-align: right;">49/64</td>
+<td style="text-align: right;">50/64</td>
+<td style="text-align: right;"><strong>146/192</strong></td>
+</tr>
 </tbody>
 </table>
 <p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05에서 시드 0을 반복 평가했을 때 스크립트 기준선은 59~62/64, ACT는 62~64/64였습니다. 192회 합계 기준 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다.</p>
-<p>EO-1의 실패 23건은 배치 실패 19건과 잡기 실패 4건이었습니다.</p>
+<p>EO-1의 실패 23건은 배치 실패 19건과 잡기 실패 4건이었습니다. GR00T N1.7의 실패 46건은 모두 배치 실패였습니다.</p>
 <p>각 영상은 같은 시드의 환경 0을 보여줍니다. 영상 상단의 성공 횟수는 해당 시드에서 실행한 64개 환경의 집계입니다.</p>
 <p><strong>시드 0</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p05_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p05_compare_s0.mp4"></video>
@@ -1380,6 +1406,53 @@
 
 <p><strong>시드 13</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p05_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p05_compare_s13.mp4"></video>
+
+<h2 id="cloid-p06">두 칸 트레이의 빈 칸에 종이컵 넣기 P06<a class="headerlink" href="#cloid-p06" title="Permanent link">&para;</a></h2>
+<p>종이컵을 두 칸 트레이의 빈 칸에 넣는 시뮬레이션 시험입니다. 빈 칸은 에피소드마다 무작위로 정해지며 카메라 영상으로 구분합니다. 컵을 목표 위치에서 3.5 cm 이내에 기울기 15° 이하로 세워 놓으면 성공입니다. 잡기 실패, 낙하, 다른 칸 배치, 기존 부품 이동, 트레이 접촉은 실패로 집계했습니다. 정책은 스크립트 경로 주변의 제한된 보정 범위에서 동작합니다.</p>
+<table>
+<thead>
+<tr>
+<th>방식</th>
+<th style="text-align: right;">시드 0</th>
+<th style="text-align: right;">시드 7</th>
+<th style="text-align: right;">시드 13</th>
+<th style="text-align: right;">성공 합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>스크립트 기준선</td>
+<td style="text-align: right;">61/64</td>
+<td style="text-align: right;">61/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;"><strong>186/192</strong></td>
+</tr>
+<tr>
+<td>ACT</td>
+<td style="text-align: right;">62/64</td>
+<td style="text-align: right;">63/64</td>
+<td style="text-align: right;">59/64</td>
+<td style="text-align: right;"><strong>184/192</strong></td>
+</tr>
+<tr>
+<td>SmolVLA</td>
+<td style="text-align: right;">56/64</td>
+<td style="text-align: right;">47/64</td>
+<td style="text-align: right;">51/64</td>
+<td style="text-align: right;"><strong>154/192</strong></td>
+</tr>
+</tbody>
+</table>
+<p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05 반복 평가를 참고해 192회 합계 기준 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. P06에서 SmolVLA의 실패 38건 중 34건은 기존 부품 이동이었습니다.</p>
+<p>각 영상은 같은 시드의 환경 0을 보여줍니다. 영상 상단의 수치는 해당 시드에서 실행한 64개 환경의 집계입니다.</p>
+<p><strong>시드 0</strong></p>
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p06_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p06_compare_s0.mp4"></video>
+
+<p><strong>시드 7</strong></p>
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p06_compare_s7.jpg" src="../../../assets/hsu-rfm-hub/cloid_p06_compare_s7.mp4"></video>
+
+<p><strong>시드 13</strong></p>
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p06_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p06_compare_s13.mp4"></video>
 
 <h2 id="libero">LIBERO 시뮬레이터 재현<a class="headerlink" href="#libero" title="Permanent link">&para;</a></h2>
 <p>LeRobot 공개 체크포인트 <code>lerobot/pi05_libero_finetuned_v044</code>를 LIBERO 시뮬레이터(MuJoCo, 헤드리스 렌더링)에서 그대로 돌려 성공률을 잽니다. 제작사 보고값은 4개 suite 평균 96.85 %입니다.</p>
