@@ -17,8 +17,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.11 검토안 |
-| 기준일 | 2026-12-13 |
+| 버전 | v0.9.12 검토안 |
+| 기준일 | 2026-12-14 |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
 | 적용 기간 | 착수일부터 사업 종료 및 기술이전·운영이관까지 |
@@ -40,6 +40,7 @@ noindex: true
 | 0.9.9 | 2026-12-12 | 화면 Release 현황(11.1): Episode Viewer의 신호·CoC 동기화(FR-ING-021), Dashboard Live Topic 주기 추이 | 검토안 |
 | 0.9.10 | 2026-12-12 | PARC Judge P1b(J2 구간 행동 충실도, E0 open-loop) 완료 반영(6.4) | 검토안 |
 | 0.9.11 | 2026-12-13 | 판정 신뢰성 우선 개발(6.6): 잘못된 PASS 제거 → 실측 Episode 1건 전 과정 → 반복·복구 재현의 검증 Gate V1~V3, 신뢰 경계 아키텍처, Judge 0.3 계약(6.4), Release 품질 Gate에 반례 회귀·상태 분리(12.2) | 검토안 |
+| 0.9.12 | 2026-12-14 | 6.6 Gate 상태 갱신: V1에 기존 Dataset Version 읽기 전용 진단(약화 정책·Split 누설·Manifest 키 충돌)과 QC 표 실제 브라우저 시험, V2에 승인 Release → LeRobot CLI 통합시험(합성 MCAP) 통과 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -431,8 +432,8 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 
 | Gate | 내용 | 종료 조건 | 상태 (2026-12-13) |
 |---|---|---|---|
-| V1 잘못된 PASS 제거 | 안전 Gate(coverage 무관), 결측 결과(미측정), 명령 값 내용, Split·계보(작업자·원천 필수, 원천 뿌리 누설), 시간축 원점, 권한 응답 | 정밀 검토의 반례가 모두 기대값 회귀로 바뀌고 기본 시험 진입점(`make test`·`test-it`)에 포함 | 소프트웨어 반례 해소. 기존 약화 정책 Release 진단 남음 |
-| V2 실측 Episode 1건 전 과정 | ROS 2 → MCAP → QC → 승인 Release → LeRobot → 실제 모델 평가(외부 Runner) → 실패 CoC 구간 재생 | 같은 Episode ID·hash로 전 단계가 이어지고, 실패 구간에서 원본 Topic으로 이동 | 계획 (실로봇·모델 실행 필요) |
+| V1 잘못된 PASS 제거 | 안전 Gate(coverage 무관), 결측 결과(미측정), 명령 값 내용, Split·계보(작업자·원천 필수, 원천 뿌리 누설), 시간축 원점, 권한 응답 | 정밀 검토의 반례가 모두 기대값 회귀로 바뀌고 기본 시험 진입점(`make test`·`test-it`)에 포함. 수정 이전 Dataset Version은 읽기 전용 진단(`make diagnose-release`)으로 약화 정책·Split 누설·Manifest 키 충돌 0건 확인, RELEASED는 철회·새 Version | 소프트웨어 반례 해소, 진단 도구 구현(개발 DB 0건). 운영·공유 DB 진단은 사용자 |
+| V2 실측 Episode 1건 전 과정 | ROS 2 → MCAP → QC → 승인 Release → LeRobot → 실제 모델 평가(외부 Runner) → 실패 CoC 구간 재생 | 같은 Episode ID·hash로 전 단계가 이어지고, 실패 구간에서 원본 Topic으로 이동 | 일부: 승인 Release → LeRobot CLI → trace 대조 통합시험 통과(합성 MCAP, `make test-lerobot-it`). 실측 Episode·실제 모델 실행은 계획 |
 | V3 반복·복구 재현 | 같은 입력의 재실행, Job 재시도, 백업 복원 후 재실행 | 시간축, Manifest·Scorecard hash, 권한 결과가 동일 | 계획 (Scorecard 결정성 시험만 있음) |
 
 신뢰 경계는 다음과 같다. 판정에 쓰는 값은 모두 **고정된 입력**(hash로 확인한 Manifest·Release, 버전이 붙은 규칙)에서 나오고, 사용자가 적은 값(뿌리 ID, 성공 여부 기본값)은 판정 근거가 되지 않는다.
