@@ -7,7 +7,7 @@ noindex: true
 
 # RFM 실측 진행 현황
 
-**최종 갱신: 2026-12-13 23:43 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+**최종 갱신: 2026-12-14 07:08 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 [fine-tune 매뉴얼](finetune-manual.md)에 정리했습니다.
 
 !!! warning "읽는 법"
@@ -73,6 +73,78 @@ CLOiD 표준 시험 규격 v1을 적용했습니다. 입력은 관절 상태 17�
 **시드 13**
 
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.mp4"></video>
+
+### 보조 시험 트랙 A { #cloid-t0-track-a }
+
+트랙 A는 스크립트 경로 없이 정책이 팔·손 목표를 직접 내는 시험입니다. 각 시드 64회씩 평가했습니다. 스크립트 기준선은 같은 과제 조건에서 참고값으로 제시했습니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 64/64 | 64/64 | 64/64 | **192/192** |
+| ACT | 64/64 | 64/64 | 64/64 | **192/192** |
+| SmolVLA | 63/64 | 62/64 | 62/64 | **187/192** |
+| π0.5 | 64/64 | 64/64 | 64/64 | **192/192** |
+| GR00T N1.7 | 63/64 | 63/64 | 61/64 | **187/192** |
+| WALL-OSS 0.5 | 64/64 | 64/64 | 64/64 | **192/192** |
+| EO-1 (연구 비교용) | 58/64 | 58/64 | 57/64 | **173/192** |
+
+영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_trackA_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_trackA_compare_s0.mp4"></video>
+
+[시드 7 영상](../../../assets/hsu-rfm-hub/cloid_t0_trackA_compare_s7.mp4)
+
+[시드 13 영상](../../../assets/hsu-rfm-hub/cloid_t0_trackA_compare_s13.mp4)
+
+## 토트 이송 P01 { #cloid-p01 }
+
+양팔로 토트를 목표 위치에 옮깁니다. 잡기 실패, 낙하, 배치 실패, 기울기 초과, 테이블 접촉을 실패로 집계했습니다. 정책은 스크립트 경로 주변의 제한된 보정 범위에서 동작했습니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 64/64 | 64/64 | 64/64 | **192/192** |
+| ACT | 64/64 | 64/64 | 63/64 | **191/192** |
+| SmolVLA | 0/64 | 0/64 | 0/64 | **0/192** |
+
+P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p01_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p01_compare_s0.mp4"></video>
+
+**시드 7**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p01_compare_s7.jpg" src="../../../assets/hsu-rfm-hub/cloid_p01_compare_s7.mp4"></video>
+
+**시드 13**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p01_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p01_compare_s13.mp4"></video>
+
+## 토트 적재 P02 { #cloid-p02 }
+
+양팔로 토트를 목표 토트 위에 쌓습니다. 잡기 실패, 낙하, 배치 실패, 기울기 초과, 테이블 접촉을 실패로 집계했습니다. 정책은 스크립트 경로 주변의 제한된 보정 범위에서 동작했습니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 64/64 | 64/64 | 64/64 | **192/192** |
+| ACT | 62/64 | 63/64 | 63/64 | **188/192** |
+| SmolVLA | 11/64 | 4/64 | 18/64 | **33/192** |
+
+P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p02_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p02_compare_s0.mp4"></video>
+
+**시드 7**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p02_compare_s7.jpg" src="../../../assets/hsu-rfm-hub/cloid_p02_compare_s7.mp4"></video>
+
+**시드 13**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p02_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p02_compare_s13.mp4"></video>
 
 ## 종이컵 분류 P03 { #cloid-p03 }
 
@@ -153,6 +225,29 @@ EO-1의 실패 23건은 배치 실패 19건과 잡기 실패 4건이었습니다
 
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p05_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p05_compare_s13.mp4"></video>
 
+### 보조 시험 트랙 A { #cloid-p05-track-a }
+
+트랙 A는 스크립트 경로 없이 정책이 팔·손 목표를 직접 내는 시험입니다. 각 시드 64회씩 평가했습니다. 스크립트 기준선은 같은 과제 조건에서 참고값으로 제시했습니다. P05에서 ACT는 거의 모두 성공했고, SmolVLA와 EO-1은 대부분 잡기 단계에서 실패했습니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 60/64 | 63/64 | 64/64 | **187/192** |
+| ACT | 63/64 | 62/64 | 63/64 | **188/192** |
+| SmolVLA | 13/64 | 11/64 | 7/64 | **31/192** |
+| GR00T N1.7 | 4/64 | 5/64 | 1/64 | **10/192** |
+| WALL-OSS 0.5 | 60/64 | 58/64 | 58/64 | **176/192** |
+| EO-1 (연구 비교용) | 10/64 | 15/64 | 8/64 | **33/192** |
+
+영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p05_trackA_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p05_trackA_compare_s0.mp4"></video>
+
+[시드 7 영상](../../../assets/hsu-rfm-hub/cloid_p05_trackA_compare_s7.mp4)
+
+[시드 13 영상](../../../assets/hsu-rfm-hub/cloid_p05_trackA_compare_s13.mp4)
+
 ## 두 칸 트레이의 빈 칸에 종이컵 넣기 P06 { #cloid-p06 }
 
 종이컵을 두 칸 트레이의 빈 칸에 넣는 시뮬레이션 시험입니다. 빈 칸은 에피소드마다 무작위로 정해지며 카메라 영상으로 구분합니다. 컵을 목표 위치에서 3.5 cm 이내에 기울기 15° 이하로 세워 놓으면 성공입니다. 잡기 실패, 낙하, 다른 칸 배치, 기존 부품 이동, 트레이 접촉은 실패로 집계했습니다. 정책은 스크립트 경로 주변의 제한된 보정 범위에서 동작합니다.
@@ -162,6 +257,7 @@ EO-1의 실패 23건은 배치 실패 19건과 잡기 실패 4건이었습니다
 | 스크립트 기준선 | 61/64 | 61/64 | 64/64 | **186/192** |
 | ACT | 62/64 | 63/64 | 59/64 | **184/192** |
 | SmolVLA | 56/64 | 47/64 | 51/64 | **154/192** |
+| GR00T N1.7 | 50/64 | 40/64 | 41/64 | **131/192** |
 
 같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05 반복 평가를 참고해 192회 합계 기준 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. P06에서 SmolVLA의 실패 38건 중 34건은 기존 부품 이동이었습니다.
 
@@ -178,6 +274,26 @@ EO-1의 실패 23건은 배치 실패 19건과 잡기 실패 4건이었습니다
 **시드 13**
 
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p06_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p06_compare_s13.mp4"></video>
+
+### 보조 시험 트랙 A { #cloid-p06-track-a }
+
+트랙 A는 스크립트 경로 없이 정책이 팔·손 목표를 직접 내는 시험입니다. 각 시드 64회씩 평가했습니다. 스크립트 기준선은 같은 과제 조건에서 참고값으로 제시했습니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 64/64 | 63/64 | 64/64 | **191/192** |
+| ACT | 59/64 | 61/64 | 60/64 | **180/192** |
+| SmolVLA | 25/64 | 24/64 | 34/64 | **83/192** |
+
+영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p06_trackA_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p06_trackA_compare_s0.mp4"></video>
+
+[시드 7 영상](../../../assets/hsu-rfm-hub/cloid_p06_trackA_compare_s7.mp4)
+
+[시드 13 영상](../../../assets/hsu-rfm-hub/cloid_p06_trackA_compare_s13.mp4)
 
 ## LIBERO 시뮬레이터 재현
 
