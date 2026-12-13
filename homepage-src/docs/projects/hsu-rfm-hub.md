@@ -29,7 +29,10 @@ hide:
 
 ## RFM 평가 진행 현황 { #rfm-progress }
 
-[T0 종이컵 잡기 결과·영상](hsu-rfm-hub/progress.md#cloid-t0) · [P05 상자에서 종이컵 꺼내 놓기 결과·영상](hsu-rfm-hub/progress.md#cloid-p05) · [P06 트레이 빈 칸에 종이컵 넣기 결과·영상](hsu-rfm-hub/progress.md#cloid-p06)
+- [T0 종이컵 잡기](hsu-rfm-hub/progress.md#cloid-t0)
+- [P01 토트 이송](hsu-rfm-hub/progress.md#cloid-p01) · [P02 토트 적재](hsu-rfm-hub/progress.md#cloid-p02) · [P03 종이컵 분류](hsu-rfm-hub/progress.md#cloid-p03) · [P04 상자 포장](hsu-rfm-hub/progress.md#cloid-p04)
+- [P05 Bin Picking](hsu-rfm-hub/progress.md#cloid-p05) · [P06 Kitting](hsu-rfm-hub/progress.md#cloid-p06)
+- 보조 트랙 A · [T0](hsu-rfm-hub/progress.md#cloid-t0-track-a) · [P05](hsu-rfm-hub/progress.md#cloid-p05-track-a) · [P06](hsu-rfm-hub/progress.md#cloid-p06-track-a)
 
 - **데이터 파이프라인 검증** — 2026년 12월 10일 개발 환경에서 합성 MCAP으로 통합시험 62건을 통과했습니다. 등록·품질 검수, 대표 카메라 프레임 미리보기, 원본·증강 에피소드의 동일 데이터 분할 배정, LeRobot 변환 후 원본 해시·부모 에피소드 ID 보존을 확인했습니다. 변환기와 품질 검수 시험 51건도 통과했습니다. [합성 데이터 검증 결과](robot-data-factory-development/validation.md#synthetic-check)
 - **16 GB GPU 모델 실측** — 공개 RFM 61종을 확보·무결성 검증하고, RTX 5080 16 GB에서 π0.5·GR00T N1.7·SmolVLA·X-VLA·π0-FAST의 추론과 fine-tune 경로를 시험했습니다. 합성 데이터 결과라 학습·평가 경로와 자원 사용의 검증이며 모델 성능 비교는 아닙니다. π0.5의 LIBERO 재현은 공개 평가 설정에서 평균 성공률 96.75%를 기록했습니다. [실측 진행 현황](hsu-rfm-hub/progress.md) · [모델별 fine-tune 매뉴얼](hsu-rfm-hub/finetune-manual.md)
