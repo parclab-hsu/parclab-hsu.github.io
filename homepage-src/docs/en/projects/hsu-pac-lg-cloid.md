@@ -28,33 +28,21 @@ noindex: true
 
 ## 1. Partnership Structure
 
-```mermaid
-flowchart TB
-    LG["LG Electronics<br/>CLOiD platform · technology · field problems · hiring"]
-    HUB["Hansung University HSU-PAC<br/>CLOiD education and research hub<br/>Simulation → hardware (home setup) → data → retraining"]
-    RES["Research<br/>Contact-aware grasping · teleoperation data · Sim-to-Real"]
-    BC["Physical AI Bootcamp<br/>CLOiD humanoid track · field-problem projects"]
-    TAL["Physical AI talent"]
-    EXP["CLOiD adoption training<br/>Practical courses · train-the-trainer · onboarding"]
-    ORG["Universities and institutes adopting CLOiD"]
-    LG -->|"Platform · technical support"| HUB
-    HUB --> RES
-    HUB -->|"Training environment · curriculum"| BC
-    LG -->|"Co-developed curriculum · lectures · mentoring"| BC
-    RES -->|"Research results · usage data · feedback"| LG
-    BC --> TAL
-    TAL -->|"Internships · hiring"| LG
-    HUB -->|"Courses · learning materials"| EXP
-    LG -->|"Connects adopting institutions"| EXP
-    EXP --> ORG
-```
+<figure markdown>
+  [![Partnership structure — LG Electronics CLOiD platform, Hansung HSU-PAC hub and four cooperation pillars](../../assets/hsu-pac-lg-cloid-coop-en.webp){ loading=lazy }](../../assets/hsu-pac-lg-cloid-coop-en.webp){ target=_blank title="Open full size" }
+  <figcaption>LG Electronics brings the CLOiD platform and technical support; Hansung's HSU-PAC runs the hub that links simulation, the real CLOiD, data and retraining; four pillars turn this into talent and field outcomes. Click the figure to open it full size.</figcaption>
+</figure>
 
-| Pillar | Hansung University | Together with LG Electronics |
-|---|---|---|
-| **Education and training hub** | Space, safety and operations; CLOiD curriculum; management of training data | CLOiD placement, SDK and simulation models for teaching, technical support |
-| **Research platform** | Contact and deformation engine (MDE), data collection and training, papers and projects | Joint research topics, shared results |
-| **Co-running the bootcamp** | Leads the bootcamp program; academic and teaching operations | Co-designed curriculum, lectures and mentoring by engineers, field problems, hiring links |
-| **CLOiD adoption training** | Practical courses, learning materials, train-the-trainer and onboarding for adopting institutions | Agreeing content and scope of materials, connecting adopting institutions, technical documentation |
+[:material-download: Partnership slide (PPTX)](../../assets/hsu-pac-lg-cloid-coop-en.pptx){ .md-button } [:material-download: Korean slide (PPTX)](../../assets/hsu-pac-lg-cloid-coop-ko.pptx){ .md-button }
+
+??? note "View as a table"
+
+    | Pillar | Hansung University | Together with LG Electronics |
+    |---|---|---|
+    | **Education and training hub** | Space, safety and operations; CLOiD curriculum; management of training data | CLOiD placement, SDK and simulation models for teaching, technical support |
+    | **Research platform** | Contact and deformation engine (MDE), data collection and training, papers and projects | Joint research topics, shared results |
+    | **Co-running the bootcamp** | Leads the bootcamp program; academic and teaching operations | Co-designed curriculum, lectures and mentoring by engineers, field problems, hiring links |
+    | **CLOiD adoption training** | Practical courses, learning materials, train-the-trainer and onboarding for adopting institutions | Agreeing content and scope of materials, connecting adopting institutions, technical documentation |
 
 ---
 

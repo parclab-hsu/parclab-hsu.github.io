@@ -27,33 +27,21 @@ noindex: true
 
 ## 1. 협력 구도
 
-```mermaid
-flowchart TB
-    LG["LG전자<br/>CLOiD 플랫폼 · 기술 · 현장 과제 · 채용"]
-    HUB["한성대 HSU-PAC<br/>CLOiD 교육·연구 거점<br/>시뮬레이션 → 실물(가정 환경) → 데이터 → 재학습"]
-    RES["연구<br/>접촉·변형 쥐기 · 원격조작 데이터 · Sim-to-Real"]
-    BC["Physical AI 부트캠프<br/>CLOiD 휴머노이드 트랙 · 현장 문제 프로젝트"]
-    TAL["Physical AI 인재"]
-    EXP["CLOiD 확산 교육<br/>도입 기관 실무 교육 · 교강사 양성 · 온보딩"]
-    ORG["CLOiD 도입 대학·연구기관"]
-    LG -->|"플랫폼 · 기술지원"| HUB
-    HUB --> RES
-    HUB -->|"실습 환경 · 교육과정"| BC
-    LG -->|"교육과정 공동 개발 · 강의 · 멘토링"| BC
-    RES -->|"연구 결과 · 사용 데이터 · 개선 의견"| LG
-    BC --> TAL
-    TAL -->|"인턴십 · 채용"| LG
-    HUB -->|"교육과정 · 학습 자료"| EXP
-    LG -->|"도입 기관 연결"| EXP
-    EXP --> ORG
-```
+<figure markdown>
+  [![협력 구도 — LG전자 CLOiD 플랫폼, 한성대 HSU-PAC 거점, 네 가지 협력 축](../assets/hsu-pac-lg-cloid-coop-ko.webp){ loading=lazy }](../assets/hsu-pac-lg-cloid-coop-ko.webp){ target=_blank title="원본 크기로 보기" }
+  <figcaption>LG전자는 CLOiD 플랫폼과 기술지원을, 한성대 HSU-PAC는 시뮬레이션 → 실물 CLOiD → 데이터 → 재학습으로 이어지는 거점을 맡고, 네 가지 협력 축으로 인재와 현장 성과를 만듭니다. 그림을 누르면 원본 크기로 열립니다.</figcaption>
+</figure>
 
-| 협력 축 | 한성대 | LG전자와 함께 |
-|---|---|---|
-| **교육·실습 거점** | 공간 · 안전 · 운영, CLOiD 교육과정 개발, 실습 데이터 관리 | CLOiD 배치, 교육용 SDK · 시뮬레이션 모델, 기술지원 |
-| **연구 플랫폼** | 접촉·변형 엔진(MDE), 데이터 수집 · 학습, 논문 · 과제 | 연구 주제 공동 발굴, 결과 공유 |
-| **부트캠프 공동 운영** | 사업단 주관, 학사 · 교육 운영 | 교육과정 공동 설계, 현직자 강의 · 멘토링, 현장 문제 출제, 채용연계 |
-| **CLOiD 확산 교육** | 도입 기관 실무 교육과정 · 학습 자료 · 교강사 양성 · 온보딩 | 교육 내용 · 자료 범위 협의, 도입 기관 연결, 기술 자료 |
+[:material-download: 협력 구도 슬라이드 (PPTX)](../assets/hsu-pac-lg-cloid-coop-ko.pptx){ .md-button } [:material-download: English slide (PPTX)](../assets/hsu-pac-lg-cloid-coop-en.pptx){ .md-button }
+
+??? note "표로 보기"
+
+    | 협력 축 | 한성대 | LG전자와 함께 |
+    |---|---|---|
+    | **교육·실습 거점** | 공간 · 안전 · 운영, CLOiD 교육과정 개발, 실습 데이터 관리 | CLOiD 배치, 교육용 SDK · 시뮬레이션 모델, 기술지원 |
+    | **연구 플랫폼** | 접촉·변형 엔진(MDE), 데이터 수집 · 학습, 논문 · 과제 | 연구 주제 공동 발굴, 결과 공유 |
+    | **부트캠프 공동 운영** | 사업단 주관, 학사 · 교육 운영 | 교육과정 공동 설계, 현직자 강의 · 멘토링, 현장 문제 출제, 채용연계 |
+    | **CLOiD 확산 교육** | 도입 기관 실무 교육과정 · 학습 자료 · 교강사 양성 · 온보딩 | 교육 내용 · 자료 범위 협의, 도입 기관 연결, 기술 자료 |
 
 ---
 
