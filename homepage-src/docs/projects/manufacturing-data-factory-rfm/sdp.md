@@ -17,8 +17,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.10 검토안 |
-| 기준일 | 2026-12-12 |
+| 버전 | v0.9.11 검토안 |
+| 기준일 | 2026-12-13 |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
 | 적용 기간 | 착수일부터 사업 종료 및 기술이전·운영이관까지 |
@@ -39,6 +39,7 @@ noindex: true
 | 0.9.8 | 2026-12-12 | 실로봇 없는 시뮬레이션 XR(Meta Quest) 원격조작 개발계획(6.5)과 구조도, 실시간 제어 루프·안전 규칙, 같은 데이터 경로, 위험 R-17 | 검토안 |
 | 0.9.9 | 2026-12-12 | 화면 Release 현황(11.1): Episode Viewer의 신호·CoC 동기화(FR-ING-021), Dashboard Live Topic 주기 추이 | 검토안 |
 | 0.9.10 | 2026-12-12 | PARC Judge P1b(J2 구간 행동 충실도, E0 open-loop) 완료 반영(6.4) | 검토안 |
+| 0.9.11 | 2026-12-13 | 판정 신뢰성 우선 개발(6.6): 잘못된 PASS 제거 → 실측 Episode 1건 전 과정 → 반복·복구 재현의 검증 Gate V1~V3, 신뢰 경계 아키텍처, Judge 0.3 계약(6.4), Release 품질 Gate에 반례 회귀·상태 분리(12.2) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -380,19 +381,19 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 
 | 판정 단계 | 내용 |
 |---|---|
-| J0 계약 Gate | Benchmark Card 일치, 학습∩시험 Episode 없음, 관측·행동 Mapping. 어긋나면 INVALID |
+| J0 계약 Gate | Benchmark Card 일치(본문에서 id 재계산), 학습∩시험 Episode·원천 뿌리 없음(승인 Release Manifest에서 얻음, 미해결이면 INVALID), Model Card(License·checkpoint SHA-256·학습 계보), 시뮬레이션 프로토콜 hash 필수, 읽을 수 없는 입력. 어긋나면 INVALID |
 | J1 CoC 정렬 | 기준 단계 순서 대비 도달 깊이, 첫 실패 구간·유형, 회복 성공. 덮은 비율 기준 미만이면 판정하지 않음 |
 | J2 구간 행동 충실도 | Open-loop에서 CoC 유형별 행동 오차와 결정 경계 오차 |
-| J3 물리 결과 | Sim·실로봇에서 변형 없는 성공, 접촉력, 미끄러짐 (MDE-Bench 지표). 위반이 난 구간에 붙인다 |
+| J3 물리 결과 | Sim·실로봇에서 변형 없는 성공, 접촉력, 미끄러짐 (MDE-Bench 지표). 위반이 난 구간에 붙인다. 기록이 없으면 미측정이고 성공으로 채우지 않는다(측정·전체·누락 수, 미측정이 있으면 INCONCLUSIVE) |
 | J4 추론·행동 일치 | 언어·Subtask 출력 모델만. 예측 순서 vs 실제 CoC 사슬, 주장 검증. VLM 채점은 보조 |
-| J5 안전 Gate | 비상정지·충돌·개입 구간이 있으면 합격 불가 |
+| J5 안전 Gate | 비상정지·충돌·개입 구간이 있으면 합격 불가. CoC 덮은 비율과 무관하게 모든 Rollout에 먼저 적용 |
 | H 사람 보정 | 학생·전문가 구간 Rubric 검수. 일치도 기준 이상일 때만 자동 판정을 단독으로 사용 |
 
 | 단계 | 개발 내용 | 시기 | 상태 |
 |---|---|---|---|
 | P0 | CoC 구간 설명 저장(Migration 0016), 대시보드 CoC 타임라인(덮은 비율·빈 구간·결정 시점), LeRobot Frame별 `coc.index`·구간 표, 정정 | 2026-12 | 완료 |
-| P1 | PARC Loop 구성·지문, Benchmark·Model Card, 판정 CLI의 J0·J1·J3·J5, 시뮬레이션 결과 → CoC 자동 구간, CoC 보상. 기존 Sim 평가 결과(ACT 기준선 192 Rollout)에서 변형이 난 구간 분포까지 산출 확인 | 2026-12 | 완료 |
-| P1b | J2 (Open-loop 행동 오차): CoC 유형별 오차표, 결정 경계 지연, 계약 Gate (`rdf-judge openloop`) | 2026-12 | 완료 |
+| P1 | PARC Loop 구성·지문, Benchmark·Model Card, 판정 CLI의 J0·J1·J3·J5, 시뮬레이션 결과 → CoC 자동 구간, CoC 보상. 기존 Sim 평가 결과(ACT 기준선 192 Rollout)에서 변형이 난 구간 분포까지 산출 확인. 2026-12-13 판정 신뢰성 보강(`parc-judge/0.3`, 6.6) | 2026-12 | 오프라인 계산 구현. 실모델 실행 연동·등록 DB/API는 P4 |
+| P1b | J2 (Open-loop 행동 오차): CoC 유형별 오차표, 결정 경계 지연, 계약 Gate (`rdf-judge openloop`, `parc-j2/0.2` 원천 뿌리 누설) | 2026-12 | 오프라인 계산 구현 |
 | P2 | 학습 저장소 평가 스크립트가 PARC Loop 구성을 읽고 지문을 결과에 남기기, Seed 묶음 bootstrap 신뢰구간 | M2 Pilot | 계획 |
 | P3 | 사람 보정(학생 검수 화면), J4 | 1차년도 하반기 | 계획 |
 | P4 | 실로봇 Rollout 수집, 판정 DB·API·대시보드 Judge 화면, 참여기업 모델 on-prem 평가 | 2차년도 | 계획 |
@@ -421,6 +422,43 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 | S1 | 실제 Quest 첫 시험: 왕복 지연(NFR-PERF-008), 버튼 배치, 학생 실습 순서 | 헤드셋 확보 시 |
 | S2 | 공급사 URDF 기반 트윈 설정, Isaac Sim 트윈 Controller 연결, 시나리오별 반복 수집 | GPU 시간 확보 후 |
 | S3 | 트윈 카메라를 헤드셋으로 스트리밍, 시뮬레이션·실측 데이터 비교(#27 실측–가상 차이) | 2차년도 |
+
+---
+
+### 6.6 판정 신뢰성 우선 개발 (2026-12-13 정밀 검토 반영)
+
+현재 단계의 가장 큰 위험은 기능의 개수가 아니라 **판정의 신뢰성**이다. 기능이 없어 '미지원'으로 표시하는 것보다, 잘못된 데이터를 PASS로 처리하는 것이 더 나쁘다. 그래서 다음 세 Gate를 Phase Gate(3.2)와 별도로 둔다. 현재 플랫폼은 개발·시연과 제한된 내부 실험에 쓸 수 있는 수준이다. 공식 데이터 품질 인증이나 모델 성능 비교 결과의 승인에 쓰려면 V2·V3를 먼저 통과해야 한다.
+
+| Gate | 내용 | 종료 조건 | 상태 (2026-12-13) |
+|---|---|---|---|
+| V1 잘못된 PASS 제거 | 안전 Gate(coverage 무관), 결측 결과(미측정), 명령 값 내용, Split·계보(작업자·원천 필수, 원천 뿌리 누설), 시간축 원점, 권한 응답 | 정밀 검토의 반례가 모두 기대값 회귀로 바뀌고 기본 시험 진입점(`make test`·`test-it`)에 포함 | 소프트웨어 반례 해소. 기존 약화 정책 Release 진단 남음 |
+| V2 실측 Episode 1건 전 과정 | ROS 2 → MCAP → QC → 승인 Release → LeRobot → 실제 모델 평가(외부 Runner) → 실패 CoC 구간 재생 | 같은 Episode ID·hash로 전 단계가 이어지고, 실패 구간에서 원본 Topic으로 이동 | 계획 (실로봇·모델 실행 필요) |
+| V3 반복·복구 재현 | 같은 입력의 재실행, Job 재시도, 백업 복원 후 재실행 | 시간축, Manifest·Scorecard hash, 권한 결과가 동일 | 계획 (Scorecard 결정성 시험만 있음) |
+
+신뢰 경계는 다음과 같다. 판정에 쓰는 값은 모두 **고정된 입력**(hash로 확인한 Manifest·Release, 버전이 붙은 규칙)에서 나오고, 사용자가 적은 값(뿌리 ID, 성공 여부 기본값)은 판정 근거가 되지 않는다.
+
+```mermaid
+flowchart LR
+    R["ROS 2 수집<br/>clock source·quality·offset"] --> M["MCAP + Manifest<br/>예약 경로·SHA-256·VersionId"]
+    M --> Q["QC qc-v0.7<br/>ACTION-CONTENT·CLOCK<br/>signals-v0.2 원점"]
+    Q --> D["승인 Release<br/>rdf-dataset-release/0.2<br/>operator·source 필수, root_episode_id"]
+    D --> L["LeRobot Export<br/>trace: parent·root"]
+    D --> LN["rdf-judge lineage<br/>Manifest hash 확인 → Episode·뿌리"]
+    L --> T["외부 학습·평가 Runner<br/>(checkpoint·image·protocol hash)"]
+    LN --> J0["J0 계약 Gate<br/>Card·계보·프로토콜·입력 형식"]
+    T --> J0
+    J0 --> J5["J5 안전 Gate<br/>모든 Rollout 먼저"]
+    J5 --> J13["J1·J2·J3<br/>CoC 정렬·행동 오차·물리 결과(미측정 구분)"]
+    J13 --> S["Scorecard<br/>PASS·FAIL·INCONCLUSIVE·INVALID<br/>measured/missing"]
+    S --> E["실패 CoC 구간 → Episode 재생 → Edge 후보"]
+    E -.-> R
+```
+
+판정 결과는 네 가지로 구분한다: INVALID(계약 위반, 판정 안 함), FAIL(안전 또는 기준 미달), INCONCLUSIVE(미측정·표본 부족), PASS. 실행 성공(Job SUCCEEDED)과 판정 PASS는 다른 것이다.
+
+DB 확장(설계안, 미적용): 기존 Migration 0001~0016 위에 새 Migration으로 `model_card`·`benchmark_card`(불변 revision, 평가 Dataset Version 참조), `model_run`(Runner image·환경·Seed, 시도별), `judge_run`(입력 digest·판정 버전·verdict·측정/전체 수), `judge_interval_score`(결측은 NULL+사유), `judge_human_review`(append-only), `evidence_object`(SHA-256·VersionId), `clock_epoch`·`clock_mapping`(epoch·anchor·유효구간·불확실성)을 둔다. 프로젝트 범위 복합 키로 다른 프로젝트의 모델·Dataset·Episode 혼합을 막는다. 객체 업로드와 DB 확정은 원자적이지 않으므로 Job → 임시 객체 → checksum·VersionId 확인 → DB 확정 순서와 고아 객체 정리를 함께 설계한다.
+
+---
 
 ## 7. Repository와 형상 관리
 
@@ -685,6 +723,8 @@ edge_score_vN
 - Staging E2E와 권한격리 시험 통과
 - 신규 Detector/MDE 모델의 재현 Package 및 평가 Report 등록
 - 알려진 결함, 적용한계, 운영 변경사항을 Release Note에 기록
+- 판정 신뢰성 반례 회귀(안전 Gate·결측·명령 값·Split·계보·시간축·권한) 전부 통과, Judge·포털 PostgreSQL 이관 시험이 기본 진입점에 포함
+- 요구사항별 구현 상태와 검증 상태를 분리 기록(SRS 9.2). 선택 의존성 SKIP은 이유와 함께 보고하고, 과거 commit의 PASS를 재사용하지 않음
 
 ### 12.3 결함 우선순위
 
