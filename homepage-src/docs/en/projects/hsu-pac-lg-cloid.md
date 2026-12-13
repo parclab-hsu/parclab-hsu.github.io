@@ -135,7 +135,7 @@ flowchart TB
 </figure>
 
 <figure markdown>
-  ![HSU-PAC concept diagram: a Physical AI loop verified on LG Electronics CLOiD](../../assets/hsu-pac-concept-en.webp){ loading=lazy }
+  [![HSU-PAC concept diagram: a Physical AI loop verified on LG Electronics CLOiD](../../assets/hsu-pac-concept-en.webp){ loading=lazy }](../../assets/hsu-pac-concept-en.webp){ target=_blank title="Open full size" }
   <figcaption>Concept diagram: policies trained in simulation are verified on LG Electronics CLOiD with the same control code, and real data flows back into training (once CLOiD is in place)</figcaption>
 </figure>
 

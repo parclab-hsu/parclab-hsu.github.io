@@ -134,7 +134,7 @@ flowchart TB
 </figure>
 
 <figure markdown>
-  ![HSU-PAC 대표 개념도 — LG전자 CLOiD로 실물 검증하는 Physical AI 루프](../assets/hsu-pac-concept-ko.webp){ loading=lazy }
+  [![HSU-PAC 대표 개념도 — LG전자 CLOiD로 실물 검증하는 Physical AI 루프](../assets/hsu-pac-concept-ko.webp){ loading=lazy }](../assets/hsu-pac-concept-ko.webp){ target=_blank title="원본 크기로 보기" }
   <figcaption>대표 개념도 — 시뮬레이션에서 학습한 정책을 같은 제어 코드로 LG전자 CLOiD에서 검증하고, 실물 데이터로 다시 학습합니다(CLOiD 배치 후)</figcaption>
 </figure>
 
