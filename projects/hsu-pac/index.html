@@ -1191,11 +1191,6 @@
 <blockquote>
 <p><strong>한 학기 안에, 시뮬레이션에서 학습한 로봇이 실제 공간에서 움직인다.</strong></p>
 </blockquote>
-<figure>
-<p><img alt="Physical AI 교육을 위한 온프레미스 + 클라우드 하이브리드 시스템 구축 방안" loading="lazy" src="../../assets/hsu-pac-system-plan.png" />
-  </p>
-<figcaption>HSU-PAC 시스템 구축 방안 한눈에 보기 (클릭하여 확대)</figcaption>
-</figure>
 <hr />
 <h2 id="_1">핵심 강점<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
@@ -1213,12 +1208,12 @@
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7zM4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9zm0 8h1v-2H9zM5 5v2h2V5zm0 8v2h2v-2z"/></svg></span> <strong>교육용 GPU 인프라</strong></p>
 <hr />
-<p>RTX PRO 6000 Blackwell(GPU당 96GB) 서버, <strong>100GbE</strong> 코어망, 공용 NAS를 구축 — 30명이 노트북으로 접속합니다.</p>
+<p>RTX PRO 6000 Blackwell(GPU당 96GB) 서버 2대와 공용 NAS를 <strong>100GbE</strong> 코어망으로 묶고, 30명이 노트북으로 접속합니다.</p>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.41 4 16 6.41v.18L18.41 9H22v2h-4.41L16 9.41V12h-1a2 2 0 0 1-2-2V7.5H9.86c-.09.37-.24.72-.44 1.05L15.18 19H20a2 2 0 0 1 2 2v1H2v-1a2 2 0 0 1 2-2h6.61l-4.69-8.5a4.006 4.006 0 0 1-3.81-3A4 4 0 0 1 5 2.63c2.13-.55 4.31.73 4.86 2.87H13V3a2 2 0 0 1 2-2h1v2.59L17.59 2H22v2zM6 4.5a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2"/></svg></span> <strong>실물 제어까지 연결</strong></p>
 <hr />
-<p>Jetson Orin · STM32H723 HILS 보드 · EPOS4 12축 — 시뮬레이션과 실물을 같은 제어기로 전환합니다.</p>
+<p>Jetson Orin · STM32H723 HILS 보드 · EPOS4 12축 — 같은 제어 코드로 시뮬레이션과 실물을 오갑니다.</p>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg></span> <strong>30명 동시 교육 설계</strong></p>
@@ -1257,9 +1252,9 @@
 <p>구축계획 기준 수치이며, 2027-1학기 정규 운영을 목표로 합니다.</p>
 <hr />
 <h2 id="_2">왜 필요한가<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p><strong>Physical AI는 노트북만으로 배울 수 없습니다.</strong> Isaac Sim은 VRAM 16GB 이상을 요구하지만 학생
-노트북(RTX 4060급)은 8GB입니다. HSU-PAC는 무거운 연산을 교내 플랫폼이 맡고, 학생 노트북은 개발·접속
-단말로 쓰게 해 <strong>모든 학생이 같은 환경에서</strong> 실습하도록 합니다.</p>
+<p><strong>Physical AI는 노트북만으로 배울 수 없습니다.</strong> Isaac Sim 5.0은 GPU 메모리 16GB 이상을 요구하지만,
+일반적인 학생 노트북(RTX 4060급)은 8GB입니다. HSU-PAC에서는 무거운 연산을 교내 플랫폼이 맡고 학생 노트북은
+개발·접속 단말로 써서, <strong>모든 학생이 같은 환경에서</strong> 실습합니다.</p>
 <table>
 <thead>
 <tr>
@@ -1277,7 +1272,7 @@
 <tr>
 <td>GPU 메모리</td>
 <td>약 8GB</td>
-<td>RTX PRO 6000 Blackwell <strong>96GB</strong> · DGX Spark 128GB 통합 메모리</td>
+<td>RTX PRO 6000 Blackwell <strong>96GB</strong> · DGX Spark 128GB 통합 메모리(2차년도)</td>
 </tr>
 <tr>
 <td>다중 사용자</td>
@@ -1295,36 +1290,10 @@
 <h2 id="_3">시스템 아키텍처<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><strong>학생 노트북 – GPU 서버 – 스토리지 – 실물 로봇을 하나의 고속망으로.</strong></p>
 <figure>
-<p><img alt="HSU-PAC 시스템 블록도" loading="lazy" src="../../assets/hsu-pac-blockdiagram.png" />
+<p><img alt="HSU-PAC 시스템 구성도 (v6 구축계획 기준)" loading="lazy" src="../../assets/hsu-pac-architecture-v6-ko.png" />
   </p>
-<figcaption>시스템 블록도 — 학생 30명은 서버로 접속(ROS 2·WebRTC), 대형 모델은 DGX Spark 노드가 담당</figcaption>
+<figcaption>시스템 구성도 — 학생 30명은 집선·코어 스위치를 거쳐 GPU 서버에 접속하고, 학습한 정책은 HILS 제어망을 거쳐 실증 공간의 로봇으로 갑니다. 점선은 2·3차년도 확장 항목입니다.</figcaption>
 </figure>
-<pre class="mermaid"><code>flowchart TB
-    subgraph STUDENT["학생 실습 계층 · 30명"]
-        NB["학생 노트북 ×30&lt;br/&gt;VS Code · JupyterLab · ROS 2 · 브라우저"]
-    end
-    NB --&gt;|"유선 실습망 · 무선 확장"| AGG["집선 스위치"]
-    AGG --&gt;|"40/100G"| CORE["코어 스위치"]
-    subgraph PLATFORM["교육 플랫폼"]
-        HUB["JupyterHub · 계정 · 컨테이너 · 예약제"]
-        MON["DCGM · Prometheus · Grafana"]
-    end
-    CORE --&gt; HUB
-    subgraph COMPUTE["연산 계층"]
-        RTX["GPU 서버&lt;br/&gt;RTX PRO 6000 Blackwell 96GB"]
-        SPARK["DGX Spark&lt;br/&gt;대형 모델 실험"]
-    end
-    HUB --&gt; RTX
-    HUB --&gt; SPARK
-    CORE --&gt;|"100GbE"| RTX
-    CORE --&gt;|"100GbE"| NAS["공용 NAS&lt;br/&gt;Dataset · Checkpoint · 실증 로그"]
-    NAS -.-&gt;|"피크 시"| AWS["AWS GPU 버스트"]
-    subgraph ROBOT["실물 계층"]
-        HILS["HILS 제어망&lt;br/&gt;Jetson Orin · HILS 보드 · EPOS4"]
-        BOT["AMR · 이동형 매니퓰레이터 · 휴머노이드"]
-    end
-    RTX --&gt;|"정책 배포 · Digital Twin"| ROBOT
-    ROBOT --&gt;|"실증 데이터"| NAS</code></pre>
 <table>
 <thead>
 <tr>
@@ -1336,17 +1305,17 @@
 <tbody>
 <tr>
 <td>연산</td>
-<td>RTX PRO 6000 Blackwell GPU 서버, DGX Spark</td>
+<td>RTX PRO 6000 Blackwell GPU 서버 2대, DGX Spark(2차년도)</td>
 <td>Isaac Sim · Isaac Lab 강화학습 · 합성데이터 / VLM·VLA·대형 모델</td>
 </tr>
 <tr>
 <td>네트워크</td>
-<td>40/100G 코어 · 집선, 서버·NAS 100GbE, VLAN 분리</td>
-<td>대용량 데이터는 코어망, 학생 단말은 1/2.5GbE</td>
+<td>Nexus 코어 · C9300X 집선(40/100G), 서버·NAS 각 100GbE, VLAN 분리</td>
+<td>대용량 데이터는 코어망으로, 무선 AP 6대는 2차년도 확장</td>
 </tr>
 <tr>
 <td>데이터</td>
-<td>공용 NAS + 별도 백업</td>
+<td>공용 NAS + 백업 스토리지(2차년도)</td>
 <td>데이터셋 · 체크포인트 · 실증 로그를 한곳에</td>
 </tr>
 <tr>
@@ -1462,7 +1431,7 @@ Sim-to-Real 성능 비교. 미래모빌리티학과 교육과정과 연계합니
 <figure>
 <p><img alt="네트워크 인프라 및 HILS 시스템 연계" loading="lazy" src="../../assets/hsu-pac-v6/s-05.jpg" />
   </p>
-<figcaption>전체 실습망(40/100G 코어 · 집선) 과 HILS 제어망</figcaption>
+<figcaption>전체 실습망(40/100G 코어 · 집선)과 HILS 제어망</figcaption>
 </figure>
 <table>
 <thead>
@@ -1478,7 +1447,7 @@ Sim-to-Real 성능 비교. 미래모빌리티학과 교육과정과 연계합니
 </tr>
 <tr>
 <td>GPU 서버 · 공용 NAS 각 100GbE</td>
-<td>STM32H723 HILS 보드 — <strong>SIM / 실물 출력 전환</strong>, 명령 끊김 시 자동 정지</td>
+<td>STM32H723 HILS 보드 — <strong>SIM / 실물 출력 전환</strong>, 명령이 끊기면 자동 정지</td>
 </tr>
 <tr>
 <td>무선 컨트롤러 · AP 확장(2차년도)</td>
@@ -1486,8 +1455,8 @@ Sim-to-Real 성능 비교. 미래모빌리티학과 교육과정과 연계합니
 </tr>
 </tbody>
 </table>
-<p>현대자동차 L-Project에서 개발한 로버 HILS를 교육용으로 옮겨, 학생이 같은 제어 코드로
-시뮬레이션과 실물을 오가게 합니다.</p>
+<p>현대자동차 L-Project에서 개발한 로버 HILS를 교육용으로 재구성해, 학생이 같은 제어 코드로
+시뮬레이션과 실물을 오갑니다. (현재 시뮬레이션 모드로 동작을 확인했고, 실물 구동은 실증 공간 구축과 함께 진행합니다.)</p>
 <hr />
 <h2 id="30">30명 동시 교육 운영 모델<a class="headerlink" href="#30" title="Permanent link">&para;</a></h2>
 <p><strong>모두가 동시에 무거운 시뮬레이션을 돌리지 않도록, 개인·조·공용 자원을 나눕니다.</strong></p>
@@ -1508,11 +1477,11 @@ Sim-to-Real 성능 비교. 미래모빌리티학과 교육과정과 연계합니
 <tr>
 <td>Isaac Sim</td>
 <td>조별</td>
-<td>GPU <code>+gfx</code> MIG 격리 세션 · 예약제</td>
+<td>GPU 분할(MIG) 격리 세션 · 예약제</td>
 </tr>
 <tr>
 <td>Isaac Lab 강화학습</td>
-<td>조별 5개 작업</td>
+<td>조별</td>
 <td>GPU 작업 큐</td>
 </tr>
 <tr>
@@ -1558,12 +1527,13 @@ Sim-to-Real 성능 비교. 미래모빌리티학과 교육과정과 연계합니
 </tr>
 <tr>
 <td>네트워크 부하</td>
-<td>피크 약 1.2 Gbps — 10G 기준으로도 12% (100G 코어에서는 여유가 더 큼)</td>
+<td>피크 약 1.2 Gbps — 10G 링크의 12% 수준, 40/100G 코어에서는 충분한 여유</td>
 </tr>
 </tbody>
 </table>
 <p><figure markdown>
-  <img alt="DGX Spark 대수별 대형 모델 잡 대기시간" loading="lazy" src="../../assets/hsupac_sim_spark_wait.png" />
+  <img alt="DGX Spark 대수별 대형 모델 작업 대기시간" loading="lazy" src="../../assets/hsupac_sim_spark_wait.png" />
+  <figcaption>DGX Spark 대수별 대형 모델 작업 대기시간 — 30회 반복 시뮬레이션, 도입 대수 결정의 근거</figcaption>
 </figure></p>
 </div>
 <hr />
@@ -1578,10 +1548,10 @@ Sim-to-Real 성능 비교. 미래모빌리티학과 교육과정과 연계합니
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>매주 반복되는 수업은 교내 GPU 서버가 맡습니다. 클라우드 종량 과금이 쌓이지 않고,
-수업 시간에 자원이 반드시 확보됩니다.</p>
+수업 시간의 자원이 항상 확보됩니다.</p>
 </div>
 <div class="tabbed-block">
-<p>GPU 메모리를 넘는 VLM·VLA·GR00T 모델은 128GB 통합 메모리 노드에서 적재·양자화·LoRA 실습을 합니다.</p>
+<p>GPU 메모리를 넘는 VLM·VLA·GR00T 모델은 128GB 통합 메모리 노드(2차년도 도입)에서 적재·양자화·LoRA 실습을 합니다.</p>
 </div>
 <div class="tabbed-block">
 <p>캡스톤 대형 학습만 같은 Docker 이미지로 AWS에 올렸다가, 끝나면 결과를 회수하고 인스턴스를 종료합니다.</p>
@@ -1628,13 +1598,13 @@ Sim-to-Real 성능 비교. 미래모빌리티학과 교육과정과 연계합니
 <tr>
 <td>11~13주</td>
 <td>VLM/VLA, 실물 조작 · Sim-to-Real</td>
-<td>가정 · 제조 환경, HILS, DGX Spark</td>
+<td>가정 · 제조 환경, HILS</td>
 <td>M4 · M1</td>
 </tr>
 <tr>
 <td>14~15주</td>
 <td>조별 캡스톤 · 시연</td>
-<td>전체 플랫폼, LCD 시연</td>
+<td>전체 플랫폼, 대형 LCD 벽 시연</td>
 <td>M5</td>
 </tr>
 </tbody>
@@ -1816,7 +1786,9 @@ Sim-to-Real 성능 비교. 미래모빌리티학과 교육과정과 연계합니
 <hr />
 <h2 id="_8">구축 로드맵<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <figure>
-<p><img alt="단계별 구축 및 향후 활용계획" loading="lazy" src="../../assets/hsu-pac-v6/s-11.jpg" /></p>
+<p><img alt="단계별 구축 및 향후 활용계획" loading="lazy" src="../../assets/hsu-pac-v6/s-11.jpg" />
+  </p>
+<figcaption>연차별 구축 범위와 Phase별 완료 기준 — 1차년도 2026.10 ~ 2027.06</figcaption>
 </figure>
 <table>
 <thead>
@@ -1829,12 +1801,12 @@ Sim-to-Real 성능 비교. 미래모빌리티학과 교육과정과 연계합니
 <tbody>
 <tr>
 <td>1차년도</td>
-<td>GPU 서버 · 공용 NAS · 100GbE 유선망 · XR · 센서, 교육 플랫폼</td>
+<td>GPU 서버 2대 · 공용 NAS · 100GbE 유선망 · XR · 센서, 교육 플랫폼</td>
 <td><strong>2027-1학기 정규 운영</strong></td>
 </tr>
 <tr>
 <td>2차년도</td>
-<td>무선 접속망, DGX Spark, 백업 스토리지</td>
+<td>무선 접속망(AP 6대), DGX Spark, 백업 스토리지</td>
 <td>연산 · 저장 확장</td>
 </tr>
 <tr>
