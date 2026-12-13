@@ -7,7 +7,7 @@ noindex: true
 
 # RFM 실측 진행 현황
 
-**최종 갱신: 2026-12-13 21:26 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
+**최종 갱신: 2026-12-13 23:43 KST** · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
 작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 [fine-tune 매뉴얼](finetune-manual.md)에 정리했습니다.
 
 !!! warning "읽는 법"
@@ -73,6 +73,54 @@ CLOiD 표준 시험 규격 v1을 적용했습니다. 입력은 관절 상태 17�
 **시드 13**
 
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s13.mp4"></video>
+
+## 종이컵 분류 P03 { #cloid-p03 }
+
+종이컵을 지정된 분류함에 넣는 시험입니다. 잡기 실패, 낙하, 잘못된 분류함에 넣기, 배치 실패와 트레이 접촉을 실패로 집계했습니다. 시드 0·7·13에서 각각 64개 환경을 평가했습니다. 정책은 스크립트 경로 주변의 제한된 보정 범위에서 동작했습니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 64/64 | 64/64 | 64/64 | **192/192** |
+| ACT | 64/64 | 64/64 | 64/64 | **192/192** |
+| SmolVLA | 61/64 | 61/64 | 61/64 | **183/192** |
+
+P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 각 영상은 해당 시드의 환경 0을 보여주며, 상단 수치는 64개 환경의 집계입니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p03_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p03_compare_s0.mp4"></video>
+
+**시드 7**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p03_compare_s7.jpg" src="../../../assets/hsu-rfm-hub/cloid_p03_compare_s7.mp4"></video>
+
+**시드 13**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p03_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p03_compare_s13.mp4"></video>
+
+## 상자 포장 P04 { #cloid-p04 }
+
+종이컵을 상자에 넣고 덮개를 닫는 시험입니다. 종료 시 덮개 각도가 8° 이하여야 하며, 잡기 실패, 낙하, 배치 실패, 덮개 열림과 트레이 접촉을 실패로 집계했습니다. 시드 0·7·13에서 각각 64개 환경을 평가했습니다. 정책은 스크립트 경로 주변의 제한된 보정 범위에서 동작했습니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 64/64 | 64/64 | 64/64 | **192/192** |
+| ACT | 64/64 | 64/64 | 63/64 | **191/192** |
+| SmolVLA | 37/64 | 44/64 | 44/64 | **125/192** |
+
+P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 각 영상은 해당 시드의 환경 0을 보여주며, 상단 수치는 64개 환경의 집계입니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p04_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p04_compare_s0.mp4"></video>
+
+**시드 7**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p04_compare_s7.jpg" src="../../../assets/hsu-rfm-hub/cloid_p04_compare_s7.mp4"></video>
+
+**시드 13**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p04_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p04_compare_s13.mp4"></video>
 
 ## 상자에서 종이컵 꺼내 놓기 P05 { #cloid-p05 }
 
