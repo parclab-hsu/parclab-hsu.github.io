@@ -19,7 +19,7 @@ noindex: true
 
 <figure markdown>
   [![HSU-PAC concept diagram: one Physical AI loop between a space to think and a space to move](../../assets/hsu-pac-concept-en.webp){ loading=lazy }](../../assets/hsu-pac-concept-en.webp){ target=_blank title="Open full size" }
-  <figcaption>Concept diagram: train in the AI lab, verify on real robots such as LG Electronics CLOiD, and retrain on real data. Solid lines show the year-1 build scope; dashed lines show year-2+ expansion and items that follow CLOiD's arrival.</figcaption>
+  <figcaption>Concept diagram: train in the AI lab, verify on real robots such as LG Electronics CLOiD, and retrain on real data. Solid lines show the year-1 build scope; dashed lines show year-2+ expansion and items planned once CLOiD is in place.</figcaption>
 </figure>
 
 [:material-cube-outline: Explore the 3D space model](../../assets/hsu-pac-3d/index.html?lang=en){ .md-button .md-button--primary target=_blank } [:material-robot-outline: LG Electronics CLOiD home scene (3D)](../../assets/hsu-pac-3d/index.html?lang=en&scen=S3&view=cloid){ .md-button target=_blank }

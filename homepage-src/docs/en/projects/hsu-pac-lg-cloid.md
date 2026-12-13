@@ -30,7 +30,7 @@ noindex: true
 
 <figure markdown>
   [![Partnership structure — LG Electronics CLOiD platform, Hansung HSU-PAC hub and four cooperation pillars](../../assets/hsu-pac-lg-cloid-coop-en.webp){ loading=lazy }](../../assets/hsu-pac-lg-cloid-coop-en.webp){ target=_blank title="Open full size" }
-  <figcaption>LG Electronics brings the CLOiD platform and technical support; Hansung's HSU-PAC runs the hub that links simulation, the real CLOiD, data and retraining; four pillars turn this into talent and field outcomes. Click the figure to open it full size.</figcaption>
+  <figcaption>LG Electronics provides the CLOiD platform and technical support. Hansung's HSU-PAC runs the hub that links simulation, the real CLOiD, data and retraining. Through four pillars, the two partners develop talent and deliver results in the field. Click the figure to open it full size.</figcaption>
 </figure>
 
 [:material-download: Partnership slide (PPTX)](../../assets/hsu-pac-lg-cloid-coop-en.pptx){ .md-button } [:material-download: Korean slide (PPTX)](../../assets/hsu-pac-lg-cloid-coop-ko.pptx){ .md-button }
@@ -124,7 +124,7 @@ noindex: true
 
 <figure markdown>
   [![HSU-PAC concept diagram: a Physical AI loop verified on LG Electronics CLOiD](../../assets/hsu-pac-concept-en.webp){ loading=lazy }](../../assets/hsu-pac-concept-en.webp){ target=_blank title="Open full size" }
-  <figcaption>Concept diagram: policies trained in simulation are verified on LG Electronics CLOiD with the same control code, and real data flows back into training (once CLOiD is in place)</figcaption>
+  <figcaption>Concept diagram: policies trained in simulation are verified on LG Electronics CLOiD with the same control code, and real data flows back into training (once CLOiD is in place).</figcaption>
 </figure>
 
 [:material-robot-outline: See the CLOiD home scene in 3D](../../assets/hsu-pac-3d/index.html?lang=en&scen=S3&view=cloid){ .md-button .md-button--primary target=_blank } [:material-cube-outline: Full 3D space model](../../assets/hsu-pac-3d/index.html?lang=en){ .md-button target=_blank }
