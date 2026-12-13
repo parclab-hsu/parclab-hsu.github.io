@@ -133,6 +133,15 @@ flowchart TB
   <figcaption>가정 실증 환경(S3) — CLOiD 배치 후보: 주방 · 생활물품 · 세탁·가전 · 실내 이동 · HRI</figcaption>
 </figure>
 
+<figure markdown>
+  ![HSU-PAC 대표 개념도 — LG전자 CLOiD로 실물 검증하는 Physical AI 루프](../assets/hsu-pac-concept-ko.webp){ loading=lazy }
+  <figcaption>대표 개념도 — 시뮬레이션에서 학습한 정책을 같은 제어 코드로 LG전자 CLOiD에서 검증하고, 실물 데이터로 다시 학습합니다(CLOiD 배치 후)</figcaption>
+</figure>
+
+[:material-robot-outline: CLOiD 가정 실증 장면 3D로 보기](../assets/hsu-pac-3d/index.html?scen=S3&view=cloid){ .md-button .md-button--primary target=_blank } [:material-cube-outline: 3D 공간 모델 전체](../assets/hsu-pac-3d/index.html){ .md-button target=_blank }
+
+<small>3D 개념 모델은 도면 기준 근사 치수이고, CLOiD는 일반 형상으로 표현했습니다(실제 제품 외형이 아닙니다).</small>
+
 ---
 
 ## 4. CLOiD 교육·실습 프로그램

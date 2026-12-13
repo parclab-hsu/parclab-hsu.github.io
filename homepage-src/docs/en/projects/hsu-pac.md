@@ -17,6 +17,13 @@ noindex: true
 
 > **Within one semester, a robot trained in simulation moves in a real space.**
 
+<figure markdown>
+  ![HSU-PAC concept diagram: one Physical AI loop between a space to think and a space to move](../../assets/hsu-pac-concept-en.webp){ loading=lazy }
+  <figcaption>Concept diagram: train in the AI lab, verify on real robots such as LG Electronics CLOiD, and retrain on real data. Solid lines show the year-1 build scope; dashed lines show year-2+ expansion and items that follow CLOiD's arrival.</figcaption>
+</figure>
+
+[:material-cube-outline: Explore the 3D space model](../../assets/hsu-pac-3d/index.html?lang=en){ .md-button .md-button--primary target=_blank } [:material-robot-outline: LG Electronics CLOiD home scene (3D)](../../assets/hsu-pac-3d/index.html?lang=en&scen=S3&view=cloid){ .md-button target=_blank }
+
 ---
 
 ## Key Strengths
@@ -122,6 +129,14 @@ environment**.
 | Reconfigurable test space | Shared driving track plus switchable home, manufacturing and driving setups | Real-robot validation |
 | Sensor studio | Camera and LiDAR calibration, data collection | Data collection |
 | Server room | GPU servers · NAS · equipment storage | Analysis and retraining |
+
+
+!!! tip "Explore in 3D"
+    A 3D concept model built from the floor plan lets you switch between operating scenarios S1–S9.
+    LG Electronics CLOiD appears in the home (S3), talks (S8) and exhibition (S9) scenes.
+    Dimensions are approximate from the plan, and robots are generic shapes (not the actual product design).
+
+    [:material-cube-outline: Open the 3D space model](../../assets/hsu-pac-3d/index.html?lang=en){ .md-button target=_blank }
 
 ---
 
@@ -402,7 +417,7 @@ flowchart LR
 
 </div>
 
-[:octicons-arrow-right-24: More on the LG Electronics CLOiD education and research hub](hsu-pac-lg-cloid.md)
+[:octicons-arrow-right-24: More on the LG Electronics CLOiD education and research hub](hsu-pac-lg-cloid.md) · [:material-cube-outline: See the CLOiD home scene in 3D](../../assets/hsu-pac-3d/index.html?lang=en&scen=S3&view=cloid){ target=_blank }
 
 ---
 

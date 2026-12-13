@@ -134,6 +134,15 @@ flowchart TB
   <figcaption>Home test setup (S3), the candidate location for CLOiD: kitchen · everyday objects · laundry and appliances · indoor navigation · HRI (Korean)</figcaption>
 </figure>
 
+<figure markdown>
+  ![HSU-PAC concept diagram: a Physical AI loop verified on LG Electronics CLOiD](../../assets/hsu-pac-concept-en.webp){ loading=lazy }
+  <figcaption>Concept diagram: policies trained in simulation are verified on LG Electronics CLOiD with the same control code, and real data flows back into training (once CLOiD is in place)</figcaption>
+</figure>
+
+[:material-robot-outline: See the CLOiD home scene in 3D](../../assets/hsu-pac-3d/index.html?lang=en&scen=S3&view=cloid){ .md-button .md-button--primary target=_blank } [:material-cube-outline: Full 3D space model](../../assets/hsu-pac-3d/index.html?lang=en){ .md-button target=_blank }
+
+<small>The 3D concept model uses approximate dimensions from the floor plan, and CLOiD is drawn with generic shapes (not the actual product design).</small>
+
 ---
 
 ## 4. CLOiD Education and Training Programs

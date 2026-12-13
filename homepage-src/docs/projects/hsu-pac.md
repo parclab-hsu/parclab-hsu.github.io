@@ -15,6 +15,13 @@ noindex: true
 
 > **한 학기 안에, 시뮬레이션에서 학습한 로봇이 실제 공간에서 움직인다.**
 
+<figure markdown>
+  ![HSU-PAC 대표 개념도 — 생각하는 공간과 움직이는 공간을 잇는 Physical AI 루프](../assets/hsu-pac-concept-ko.webp){ loading=lazy }
+  <figcaption>대표 개념도 — AI 실습실에서 학습하고, LG전자 CLOiD 등 실물 로봇으로 검증하고, 실물 데이터로 다시 학습합니다. 실선은 1차년도 구축 범위, 점선은 2차년도 이후 확장과 CLOiD 배치 후 항목입니다.</figcaption>
+</figure>
+
+[:material-cube-outline: 3D 공간 모델 둘러보기](../assets/hsu-pac-3d/index.html){ .md-button .md-button--primary target=_blank } [:material-robot-outline: LG전자 CLOiD 가정 실증 장면 (3D)](../assets/hsu-pac-3d/index.html?scen=S3&view=cloid){ .md-button target=_blank }
+
 ---
 
 ## 핵심 강점
@@ -119,6 +126,13 @@ noindex: true
 | 가변형 실증 공간 | 공통 주행 트랙 + 가정·제조·자율주행 환경 전환 | 실물 로봇 검증 |
 | 센서 스튜디오 | 카메라·LiDAR 캘리브레이션, 데이터 수집 | 데이터 수집 |
 | 서버실 | GPU 서버 · NAS · 기자재실 | 분석 · 재학습 |
+
+!!! tip "3D로 둘러보기"
+    도면을 바탕으로 만든 3D 개념 모델에서 운영 시나리오 S1–S9를 바꿔 가며 공간을 둘러볼 수 있습니다.
+    LG전자 CLOiD는 가정 실증(S3), 발표(S8), 전시·관람(S9) 장면에 들어 있습니다.
+    치수는 도면 기준 근사값이고, 로봇은 일반 형상으로 표현했습니다(실제 제품 외형이 아닙니다).
+
+    [:material-cube-outline: 3D 공간 모델 열기](../assets/hsu-pac-3d/index.html){ .md-button target=_blank }
 
 ---
 
@@ -395,7 +409,7 @@ flowchart LR
 
 </div>
 
-[:octicons-arrow-right-24: LG전자 CLOiD 교육·연구 거점 자세히 보기](hsu-pac-lg-cloid.md)
+[:octicons-arrow-right-24: LG전자 CLOiD 교육·연구 거점 자세히 보기](hsu-pac-lg-cloid.md) · [:material-cube-outline: CLOiD 가정 실증 장면 3D로 보기](../assets/hsu-pac-3d/index.html?scen=S3&view=cloid){ target=_blank }
 
 ---
 
