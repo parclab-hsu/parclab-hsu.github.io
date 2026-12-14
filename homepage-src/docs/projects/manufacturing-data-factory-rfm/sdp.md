@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.15 검토안 |
+| 버전 | v0.9.16 검토안 |
 | 기준일 | 2026-12-14 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -44,6 +44,7 @@ noindex: true
 | 0.9.13 | 2026-12-14 | 추가 개선 검토 반영: 6.6 V1 상태(계보 해석기 `rdf-lineage/1`, Judge 입력 계약 `parc-judge/0.4`·`parc-j2/0.3`, QC `qc-v0.10`·신호 `signals-v0.4`, Release `rdf-dataset-release/0.3`)와 신뢰 경계 그림, DB 확장 기준 Migration 0017, 개발 스택 업그레이드 Runbook(16.2), 규칙 버전 변경 시 재처리 범위 기록(12.2) | 검토안 |
 | 0.9.14 | 2026-12-14 | DB 계보 제약: Migration 0018(같은 Project parent 복합 FK, 적용 전 기존 행 확인)을 6.6 V1 상태와 DB 확장 기준에 반영 | 검토안 |
 | 0.9.15 | 2026-12-14 | 화면 Release 현황(11.1): 로봇 UI 벤치마킹(NVIDIA Isaac Sim·Formant·InOrbit·Foxglove) 반영 — 여러 Task·로봇 범위 선택과 수집 셀·검토 대기(UI-1), Episode 분석 작업대(UI-3). 예약·제어권·평가 화면은 서버 기능 후 | 검토안 |
+| 0.9.16 | 2026-12-14 | Git·SRS·SDP 추가점검 반영: 6.1 CLOiD 실로봇 데이터 경로 구조도(MDE mediator R10 → Profile 0.3 → 수집 PC → 플랫폼), 6.6 V1 상태(QC `qc-v0.11` float32 넘침, 손상 원본 격리 유지·복사 전 예약 공간 — 단일 셀 MVP v0.8.14), 통합 상태와 남은 과제(6.7: 수정 브랜치 기준 브랜치 병합, 다중 사용자·예약/제어권, 시간축 seek) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -311,6 +312,21 @@ flowchart TB
 | 변환·평가 | LeRobot Release에서 원본 ID를 역추적하고 원본·파생본의 Split 일치를 검사한다. 호환 모델 2개 이상을 대상으로 실측 학습군과 실측·증강 학습군을 동일한 실물 프로토콜에서 비교한다. |
 | 결과 환류 | 모델별 평가 조건·시도 수·성공 수·실패 이벤트를 기록하고, 실패 MCAP을 후속 재현·수집 대상으로 연결한다. |
 
+실로봇 데이터 경로(2026-12-14 점검, Profile `cloid-v1-papercup-0.3`): 로봇 명령은 MDE의 CLOiD mediator만 보내고, 데이터팩토리는 **구독·기록만** 한다. MDE 시연 화면은 대시보드와 같은 화면 규칙을 쓰고, 대시보드로 가는 링크만 둔다(제어 경로는 공유하지 않는다).
+
+```mermaid
+flowchart LR
+    OP["작업자<br/>MDE 시연 화면·XR"] --> MED["MDE CLOiD mediator (R10)<br/>안전 규칙·모드 전환"]
+    MED -->|"/motion_bridge/command"| ROB["CLOiD 로봇 컨테이너<br/>허리·목·팔·손"]
+    ROB -->|"joint_states·카메라·/motion_bridge/status"| REC["수집 PC<br/>ros2 bag(MCAP) · 기록 점검(구독만)"]
+    MED -->|"/mde/mode · /mde/state"| REC
+    REC --> INT["접수 도구<br/>원본 보관·SHA-256 → 등록·업로드"]
+    INT --> PLT["플랫폼<br/>QC qc-v0.11 · CoC · 검토 · Release"]
+    PLT -.->|"링크만"| OP
+```
+
+첫 실기 기록 전 확인할 것: 로봇 컨테이너 안에서 `/mde/*`·`/motion_bridge/*` Topic이 보이는지, 개발 스택 Migration 0010~0018 적용과 QC Worker 재빌드(`qc-v0.11`), Data Steward 계정. 로봇 주소·계정은 저장소 문서에 적지 않는다.
+
 2026-12-11 기준 플랫폼 API 142건, 수집 QC 39건, 수집 Client(rdf-pack) 23건, LeRobot 변환 14건, 현장 도구 22건, 판정 도구(rdf-judge) 6건의 자동 시험을 통과했다. 통합시험에는 대용량 Checksum, QC Job 결과 저장, 기관별 조회, 운영 지표 API, Soft Delete, 업로드 재실행과 업로드 후 정정(이력 보존)이 포함된다. 같은 날 공유 개발 DB와 분리한 임시 스택에서 실로봇과 같은 형식(실제 시각, CLOiD Profile의 Topic 20개·카메라 6대)의 기록을 아래 현장 순서로 처리해 QC VALID와 Preview 6장을 확인했다. 실물 임계값 검증, Foxglove 동기 재생, 변환 왕복시험, 모델 비교와 안전 검토는 Pilot 인수 단계에서 별도 증거로 확인한다.
 
 실측 수집 현장은 다음 순서로 운영하며(SRS AC-PIL-001), 각 단계는 실패하면 멈추고 고칠 방법을 보여 준다.
@@ -435,7 +451,7 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 
 | Gate | 내용 | 종료 조건 | 상태 (2026-12-14 KST) |
 |---|---|---|---|
-| V1 잘못된 PASS 제거 | 안전 Gate(coverage 무관), 결측 결과(미측정), 명령 값 내용, Split·계보(작업자·원천 필수, 원천 뿌리 누설), 시간축 원점, 권한 응답 | 정밀 검토의 반례가 모두 기대값 회귀로 바뀌고 기본 시험 진입점(`make test`·`test-it`)에 포함. 수정 이전 Dataset Version은 읽기 전용 진단(`make diagnose-release`)으로 약화 정책·Split 누설·Manifest 키 충돌 0건 확인, RELEASED는 철회·새 Version | 소프트웨어 반례 해소, 진단 도구 구현(개발 DB 0건). 2026-12-14 추가 검토 반례(MDE 입력 형 변환, 계보 순환·33단계, 다른 Project 조상 노출, float32 넘침, 채널 타입 혼재, 10 ms E-STOP, 표본 검사, SIM 시계 면제·기록 시각 역행, 재생 원점)도 회귀 시험으로 해소. DB 복합 FK로 다른 Project parent 거부(Migration 0018, 개발 DB 사본 리허설 통과). 운영·공유 DB 진단과 Migration 0010~0018 적용은 사용자 |
+| V1 잘못된 PASS 제거 | 안전 Gate(coverage 무관), 결측 결과(미측정), 명령 값 내용, Split·계보(작업자·원천 필수, 원천 뿌리 누설), 시간축 원점, 권한 응답 | 정밀 검토의 반례가 모두 기대값 회귀로 바뀌고 기본 시험 진입점(`make test`·`test-it`)에 포함. 수정 이전 Dataset Version은 읽기 전용 진단(`make diagnose-release`)으로 약화 정책·Split 누설·Manifest 키 충돌 0건 확인, RELEASED는 철회·새 Version | 소프트웨어 반례 해소, 진단 도구 구현(개발 DB 0건). 2026-12-14 추가 검토 반례(MDE 입력 형 변환, 계보 순환·33단계, 다른 Project 조상 노출, float32 넘침, 채널 타입 혼재, 10 ms E-STOP, 표본 검사, SIM 시계 면제·기록 시각 역행, 재생 원점)도 회귀 시험으로 해소. 2026-12-14 Git·SRS·SDP 추가점검: float32 범위 밖 값은 QC에서 non-finite로 거부(`qc-v0.11`), 단일 셀 MVP(v0.8.14)는 손상 원본의 격리를 수리·새 검사 없이 재시도로 풀지 않고(최신 검사 FAIL이면 학습 판정 FAIL), 원본 복사 전에 예약 공간을 확인한다. DB 복합 FK로 다른 Project parent 거부(Migration 0018, 개발 DB 사본 리허설 통과). 운영·공유 DB 진단과 Migration 0010~0018 적용은 사용자 |
 | V2 실측 Episode 1건 전 과정 | ROS 2 → MCAP → QC → 승인 Release → LeRobot → 실제 모델 평가(외부 Runner) → 실패 CoC 구간 재생 | 같은 Episode ID·hash로 전 단계가 이어지고, 실패 구간에서 원본 Topic으로 이동 | 일부: 승인 Release → LeRobot CLI → trace 대조 통합시험 통과(합성 MCAP, `make test-lerobot-it`). 실측 Episode·실제 모델 실행은 계획 |
 | V3 반복·복구 재현 | 같은 입력의 재실행, Job 재시도, 백업 복원 후 재실행 | 시간축, Manifest·Scorecard hash, 권한 결과가 동일 | 계획 (Scorecard 결정성 시험만 있음) |
 
@@ -444,7 +460,7 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 ```mermaid
 flowchart LR
     R["ROS 2 수집<br/>clock source·quality·offset"] --> M["MCAP + Manifest<br/>예약 경로·SHA-256·VersionId"]
-    M --> Q["QC qc-v0.10<br/>ACTION-CONTENT 전수·CLOCK·LOG-TIME<br/>signals-v0.4 원점·추종 오차"]
+    M --> Q["QC qc-v0.11<br/>ACTION-CONTENT 전수·CLOCK·LOG-TIME<br/>signals-v0.4 원점·추종 오차"]
     Q --> D["승인 Release<br/>rdf-dataset-release/0.3<br/>operator·source 필수, rdf-lineage/1 뿌리"]
     D --> L["LeRobot Export<br/>trace: parent·root"]
     D --> LN["rdf-judge lineage<br/>Manifest hash 확인 → Episode·뿌리"]
@@ -461,6 +477,18 @@ flowchart LR
 판정 결과는 네 가지로 구분한다: INVALID(계약 위반, 판정 안 함), FAIL(안전 또는 기준 미달), INCONCLUSIVE(미측정·표본 부족), PASS. 실행 성공(Job SUCCEEDED)과 판정 PASS는 다른 것이다.
 
 DB 확장(설계안, 미적용): 기존 Migration 0001~0018 위에 새 Migration으로 `model_card`·`benchmark_card`(불변 revision, 평가 Dataset Version 참조), `model_run`(Runner image·환경·Seed, 시도별), `judge_run`(입력 digest·판정 버전·verdict·측정/전체 수), `judge_interval_score`(결측은 NULL+사유), `judge_human_review`(append-only), `evidence_object`(SHA-256·VersionId), `clock_epoch`·`clock_mapping`(epoch·anchor·유효구간·불확실성)을 둔다. 프로젝트 범위 복합 키로 다른 프로젝트의 모델·Dataset·Episode 혼합을 막는다. 객체 업로드와 DB 확정은 원자적이지 않으므로 Job → 임시 객체 → checksum·VersionId 확인 → DB 확정 순서와 고아 객체 정리를 함께 설계한다.
+
+### 6.7 통합 상태와 남은 과제 (2026-12-14 추가점검)
+
+| 항목 | 상태 | 다음 |
+|---|---|---|
+| 수정의 기준 브랜치 반영(A-01) | 수정 브랜치(PR #2)에 기준 브랜치 최신(학생 포털 이관)을 병합하고 전체 시험 통과(API 171, 통합 79, QC 70, 수집 Client 23, 판정 70, 도구 48, LeRobot 26, 실사용자 권한 화면 점검) | 기준 브랜치 병합은 검토자 결정 |
+| 판정 반례(F-01~F-06) | 저협·결측·같은 뿌리·빈 group_by·빈/NaN 명령·float32 넘침 모두 거부 또는 미측정으로 회귀 | — |
+| 단일 셀 MVP 저장 무결성(M-01·M-02) | v0.8.14 수정, 시험 4건 추가(수정 전 실패) | 복구 actor·사유 기록, 복구와 검수 경합 |
+| 요구 추적(T-01) | 추출기가 목표·성공 기준을 본문에 보존, 정본 대비 본문 불일치 0 | 297개 중 근거 행 16개 — 1차년도 일괄 평가 필요 |
+| 다중 사용자·예약/제어권(C-01) | 미구현 (화면은 읽기 범위 선택만) | 서버 lease·감사 후 화면 |
+| 시간축 seek·모델 실행 → Episode(C-02) | 미구현 | Judge 결과의 Episode 구간 링크 |
+
 
 ---
 
