@@ -19,6 +19,11 @@ Assistant Professor in the Department of Future Mobility at Hansung University a
 </div>
 </div>
 
+<figure markdown>
+  [![Paper-cup grasping demo with MDE on LG Electronics' CLOiD at the opening of LG Electronics' Win-win Robot Data Factory](../assets/news/lg-datafactory-opening-20261203.webp){ loading=lazy }](../assets/news/lg-datafactory-opening-20261203.webp){ target=_blank title="View larger" }
+  <figcaption>3 December 2026, opening of LG Electronics' Win-win Robot Data Factory (Umyeon-dong, Seoul): Prof. Lee's team demonstrates paper-cup grasping with MDE on LG Electronics' CLOiD. Minister of Trade and Industry Kim Jung-kwan, LG Electronics CEO Lyu Jae-cheol and Hansung University President Lee Chang-won were among those watching the demo. <a href="https://www.veritas-a.com/news/articleView.html?idxno=641284" target="_blank" rel="noopener">News article (Korean)</a></figcaption>
+</figure>
+
 ---
 
 ## Join Us

@@ -8,6 +8,12 @@
 
 <div class="item" markdown>
 <span class="date">2026 · DEC</span>
+#### :material-newspaper-variant: LG전자 상생형 로봇 데이터팩토리 개소식 — 종이컵 쥐기 MDE 시연
+12월 3일 서울 우면동 LG 데이터팩토리에서 열린 「상생형 로봇 데이터팩토리 개소식」에서 이경복 교수 연구팀이 LG전자 CLOiD로 종이컵 쥐기 MDE를 시연하였습니다. 김정관 산업통상부 장관, 류재철 LG전자 대표이사, 이창원 한성대학교 총장 등이 참석하였습니다. 한성대는 LG전자가 주관하는 「로봇 데이터팩토리 구축 및 로봇파운데이션모델(RFM) 개발」 과제에 공동연구개발기관으로 참여하고 있습니다. [베리타스알파 기사](https://www.veritas-a.com/news/articleView.html?idxno=641284){ target=_blank } · [MDE 시연 영상](projects/mde.md#cloid-papercup)
+</div>
+
+<div class="item" markdown>
+<span class="date">2026 · DEC</span>
 #### :material-hand-back-right: LG전자 Hand Project 완료
 LG전자와 산학연구로 수행한 10축 로봇 손(Hand) 모터 드라이버 과제를 완료하였습니다. 드라이버 보드와 CiA 402 기반 제어 펌웨어를 개발하였습니다.
 </div>

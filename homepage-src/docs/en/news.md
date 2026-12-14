@@ -8,6 +8,12 @@
 
 <div class="item" markdown>
 <span class="date">2026 · DEC</span>
+#### :material-newspaper-variant: Paper-cup grasping demo with MDE at the opening of LG Electronics' Robot Data Factory
+On 3 December, Prof. KyungBok Lee's team demonstrated paper-cup grasping with MDE on LG Electronics' CLOiD at the opening of the Win-win Robot Data Factory at LG's data factory in Umyeon-dong, Seoul. Minister of Trade and Industry Kim Jung-kwan, LG Electronics CEO Lyu Jae-cheol and Hansung University President Lee Chang-won attended. Hansung University is a co-developer in the LG Electronics–led national project "Building a Robot Data Factory and Developing a Robot Foundation Model (RFM)". [News article (Korean)](https://www.veritas-a.com/news/articleView.html?idxno=641284){ target=_blank } · [MDE demo video](../projects/mde.md#cloid-papercup)
+</div>
+
+<div class="item" markdown>
+<span class="date">2026 · DEC</span>
 #### :material-hand-back-right: LG Electronics Hand Project completed
 We completed the 10-axis robot hand motor driver project carried out in joint research with LG Electronics, including the driver board and CiA 402–based control firmware.
 </div>

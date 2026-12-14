@@ -30,6 +30,16 @@ noindex: true
 
 ---
 
+## 실물 CLOiD와 디지털 트윈으로 보는 종이컵 쥐기 { #cloid-papercup }
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../assets/mde-cloid/mde-lge-papercup-poster.webp" src="../../assets/mde-cloid/mde-lge-papercup.mp4"></video>
+
+왼쪽 **Real**은 실물 LG전자 CLOiD 손, 오른쪽 **Sim**은 Isaac Sim 디지털 트윈입니다. 같은 쥐기 동작에서 Sim의 색은
+MDE가 계산한 종이컵 벽의 변형 분포를 나타냅니다. 2026-12-03 LG전자 「상생형 로봇 데이터팩토리 개소식」에서
+종이컵 쥐기 MDE를 시연했습니다([베리타스알파 기사](https://www.veritas-a.com/news/articleView.html?idxno=641284){ target=_blank }). 3분, 소리 없음.
+
+---
+
 ## 1. 왜 필요한가
 
 로봇이 부품을 누르고, 끼우고, 집을 때 대상물은 변형됩니다. 가스켓은 눌린 만큼 복원되지 않고, 포장재는 접힌 자국이

@@ -296,7 +296,7 @@ by VLAN, and industry project data stays on campus.
 ```mermaid
 flowchart LR
     A["① Intensive basics<br/>ROS 2 · Python · Linux"] --> B["② 15-week course<br/>Digital twin → RL → hardware Missions"]
-    B --> C["③ Industry projects<br/>Solving real-world problems"]
+    B --> C["③ Company collaboration projects<br/>Problem-solving track · many fields"]
     C --> D["④ Career links<br/>Internships · portfolio demos"]
     E["Partner companies"] -->|"Co-developed curriculum · industry lectures"| B
     E -->|"Problem setting · mentoring"| C
@@ -386,8 +386,32 @@ flowchart LR
 | Course | Role |
 |---|---|
 | Skills training (intensive course + 15-week course) | **Teaches** core Physical AI skills |
-| Problem-solving projects | **Applies** those skills to real problems set by companies and institutions |
+| Company collaboration projects (problem-solving track) | **Applies** those skills to real problems from companies and institutions **across many fields** |
 | Data loop | **Updates** materials and Missions with field data from the projects |
+
+### Company Collaboration Projects: a Problem-Solving Track Open to Many Fields {#bootcamp-company-projects}
+
+**The 2027 Advanced Industry Talent Bootcamp program has added a new "company collaboration project, problem-solving" track.**
+HSU-PAC will not limit this track to robot training. It takes in **real problems from companies and institutions across the
+whole Physical AI lifecycle, from drivers and control to AI models**, and turns them into student team projects.
+
+| Problem area | Problems we take on | HSU-PAC resources |
+|---|---|---|
+| Home appliances · service robots | Operating appliances, handing over items, robots working alongside people | Home test setting (S3), humanoid and mobile manipulators |
+| Manufacturing automation | Picking, hanging and carrying parts, handling deformable materials, process inspection | Manufacturing test setting (S2), contact and deformation simulation (MDE) |
+| Autonomous driving · mobility | Indoor autonomous driving, sensor fusion and calibration, driving scenario validation | Shared driving track (S4), HILS |
+| Vision · AI data | Data collection, labeling and quality control, training and evaluating perception models | GPU servers, data storage |
+| Embedded · real-time control | Motor drivers, control firmware, EtherCAT and CAN communication | Driver and HILS boards |
+| Digital twin · simulation | Digital twins of spaces and processes, pre-validating robot policies | Isaac Sim · Isaac Lab, standard containers |
+
+- **First semester, university-led**: teams form around field problems the university has identified.
+- **Second semester, company- and institution-led**: teams solve problems set by companies and institutions as a regular, credit-bearing course.
+- **Teams open to many departments**: students outside robotics can join with software, data or design skills.
+- **One flow with skills training**: graduates of the skills courses lead the teams, and project data feeds back into materials and Missions.
+
+!!! tip "Looking for companies and institutions with real problems to solve"
+    Whatever the field or scale, bring us a problem and a student team will work on it at HSU-PAC, from simulation to real-world validation.
+    [Contact us](../contact.md)
 
 ---
 

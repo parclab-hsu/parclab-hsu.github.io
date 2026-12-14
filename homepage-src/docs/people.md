@@ -19,6 +19,11 @@
 </div>
 </div>
 
+<figure markdown>
+  [![LG전자 상생형 로봇 데이터팩토리 개소식에서 LG전자 CLOiD로 종이컵 쥐기 MDE를 시연하는 모습](assets/news/lg-datafactory-opening-20261203.webp){ loading=lazy }](assets/news/lg-datafactory-opening-20261203.webp){ target=_blank title="크게 보기" }
+  <figcaption>2026년 12월 3일 서울 우면동 LG전자 「상생형 로봇 데이터팩토리 개소식」에서 이경복 교수 연구팀이 LG전자 CLOiD로 종이컵 쥐기 MDE를 시연하고 있습니다. 김정관 산업통상부 장관, 류재철 LG전자 대표이사, 이창원 한성대학교 총장 등이 시연을 참관했습니다. <a href="https://www.veritas-a.com/news/articleView.html?idxno=641284" target="_blank" rel="noopener">관련 기사</a></figcaption>
+</figure>
+
 ---
 
 ## 연구원 모집 (Join Us)
