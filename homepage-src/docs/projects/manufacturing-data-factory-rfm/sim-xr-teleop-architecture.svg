@@ -13,261 +13,261 @@
 <text text-anchor="start" x="8" y="-1294.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">실선: 구현·시험 · 점선: Isaac Sim 트윈(GPU 시간 확보 후) · 굵은 선: 100 Hz 제어 루프</text>
 <g id="clust1" class="cluster">
 <title>cluster_op</title>
-<path fill="#f1ecfc" stroke="#8a6bd1" d="M299,-1174C299,-1174 633,-1174 633,-1174 639,-1174 645,-1180 645,-1186 645,-1186 645,-1267 645,-1267 645,-1273 639,-1279 633,-1279 633,-1279 299,-1279 299,-1279 293,-1279 287,-1273 287,-1267 287,-1267 287,-1186 287,-1186 287,-1180 293,-1174 299,-1174"/>
-<text text-anchor="middle" x="314.5" y="-1263.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">조작자</text>
+<path fill="#f1ecfc" stroke="#8a6bd1" d="M293,-1174C293,-1174 627,-1174 627,-1174 633,-1174 639,-1180 639,-1186 639,-1186 639,-1267 639,-1267 639,-1273 633,-1279 627,-1279 627,-1279 293,-1279 293,-1279 287,-1279 281,-1273 281,-1267 281,-1267 281,-1186 281,-1186 281,-1180 287,-1174 293,-1174"/>
+<text text-anchor="middle" x="308.5" y="-1263.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">조작자</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_loop</title>
-<path fill="#dfeafc" stroke="#6088c1" d="M375,-763C375,-763 715,-763 715,-763 721,-763 727,-769 727,-775 727,-775 727,-1124 727,-1124 727,-1130 721,-1136 715,-1136 715,-1136 375,-1136 375,-1136 369,-1136 363,-1130 363,-1124 363,-1124 363,-775 363,-775 363,-769 369,-763 375,-763"/>
-<text text-anchor="middle" x="545" y="-1120.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">제어 코어 tools/xr&#45;teleop/xr_core.py (두 모드가 같은 코드)</text>
+<path fill="#dfeafc" stroke="#6088c1" d="M369,-763C369,-763 709,-763 709,-763 715,-763 721,-769 721,-775 721,-775 721,-1124 721,-1124 721,-1130 715,-1136 709,-1136 709,-1136 369,-1136 369,-1136 363,-1136 357,-1130 357,-1124 357,-1124 357,-775 357,-775 357,-769 363,-763 369,-763"/>
+<text text-anchor="middle" x="539" y="-1120.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">제어 코어 tools/xr&#45;teleop/xr_core.py (두 모드가 같은 코드)</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_sim</title>
-<path fill="#e2f4ef" stroke="#7eb5a4" d="M185,-524C185,-524 648,-524 648,-524 654,-524 660,-530 660,-536 660,-536 660,-724 660,-724 660,-730 654,-736 648,-736 648,-736 185,-736 185,-736 179,-736 173,-730 173,-724 173,-724 173,-536 173,-536 173,-530 179,-524 185,-524"/>
-<text text-anchor="middle" x="252.5" y="-720.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">시뮬레이터 (실로봇 아님)</text>
+<path fill="#e2f4ef" stroke="#7eb5a4" d="M179,-524C179,-524 642,-524 642,-524 648,-524 654,-530 654,-536 654,-536 654,-724 654,-724 654,-730 648,-736 642,-736 642,-736 179,-736 179,-736 173,-736 167,-730 167,-724 167,-724 167,-536 167,-536 167,-530 173,-524 179,-524"/>
+<text text-anchor="middle" x="246.5" y="-720.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">시뮬레이터 (실로봇 아님)</text>
 </g>
 <g id="clust4" class="cluster">
 <title>cluster_rec</title>
-<path fill="#fff7e8" stroke="#c59850" d="M173,-319C173,-319 467,-319 467,-319 473,-319 479,-325 479,-331 479,-331 479,-485 479,-485 479,-491 473,-497 467,-497 467,-497 173,-497 173,-497 167,-497 161,-491 161,-485 161,-485 161,-331 161,-331 161,-325 167,-319 173,-319"/>
-<text text-anchor="middle" x="243" y="-481.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">기록 = 실로봇과 같은 형식</text>
+<path fill="#fff7e8" stroke="#c59850" d="M185,-319C185,-319 479,-319 479,-319 485,-319 491,-325 491,-331 491,-331 491,-485 491,-485 491,-491 485,-497 479,-497 479,-497 185,-497 185,-497 179,-497 173,-491 173,-485 173,-485 173,-331 173,-331 173,-325 179,-319 185,-319"/>
+<text text-anchor="middle" x="255" y="-481.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">기록 = 실로봇과 같은 형식</text>
 </g>
 <g id="clust5" class="cluster">
 <title>cluster_platform</title>
-<path fill="#ffffff" stroke="#bccbe0" d="M190,-8C190,-8 633,-8 633,-8 639,-8 645,-14 645,-20 645,-20 645,-280 645,-280 645,-286 639,-292 633,-292 633,-292 190,-292 190,-292 184,-292 178,-286 178,-280 178,-280 178,-20 178,-20 178,-14 184,-8 190,-8"/>
-<text text-anchor="middle" x="257.5" y="-276.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">데이터팩토리 (변경 없음)</text>
+<path fill="#ffffff" stroke="#bccbe0" d="M183,-8C183,-8 626,-8 626,-8 632,-8 638,-14 638,-20 638,-20 638,-280 638,-280 638,-286 632,-292 626,-292 626,-292 183,-292 183,-292 177,-292 171,-286 171,-280 171,-280 171,-20 171,-20 171,-14 177,-8 183,-8"/>
+<text text-anchor="middle" x="250.5" y="-276.8" font-family="Noto Sans CJK KR" font-size="14.00" fill="#142742">데이터팩토리 (변경 없음)</text>
 </g>
 <!-- quest -->
 <g id="node1" class="node">
 <title>quest</title>
-<path fill="#ffffff" stroke="#6088c1" d="M625,-1248C625,-1248 307,-1248 307,-1248 301,-1248 295,-1242 295,-1236 295,-1236 295,-1194 295,-1194 295,-1188 301,-1182 307,-1182 307,-1182 625,-1182 625,-1182 631,-1182 637,-1188 637,-1194 637,-1194 637,-1236 637,-1236 637,-1242 631,-1248 625,-1248"/>
-<text text-anchor="middle" x="466" y="-1231.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Meta Quest 브라우저 (web/index.html)</text>
-<text text-anchor="middle" x="466" y="-1218.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">WebXR immersive&#45;vr · local&#45;floor</text>
-<text text-anchor="middle" x="466" y="-1205.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Grip=deadman·clutch · Trigger=손 · B/Y=정지 · A/X=해제</text>
-<text text-anchor="middle" x="466" y="-1192.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">로봇 팔 골격을 1인칭으로 그림 · 왕복 지연 측정</text>
+<path fill="#ffffff" stroke="#6088c1" d="M619,-1248C619,-1248 301,-1248 301,-1248 295,-1248 289,-1242 289,-1236 289,-1236 289,-1194 289,-1194 289,-1188 295,-1182 301,-1182 301,-1182 619,-1182 619,-1182 625,-1182 631,-1188 631,-1194 631,-1194 631,-1236 631,-1236 631,-1242 625,-1248 619,-1248"/>
+<text text-anchor="middle" x="460" y="-1231.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Meta Quest 브라우저 (web/index.html)</text>
+<text text-anchor="middle" x="460" y="-1218.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">WebXR immersive&#45;vr · local&#45;floor</text>
+<text text-anchor="middle" x="460" y="-1205.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Grip=deadman·clutch · Trigger=손 · B/Y=정지 · A/X=해제</text>
+<text text-anchor="middle" x="460" y="-1192.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">로봇 팔 골격을 1인칭으로 그림 · 왕복 지연 측정</text>
 </g>
 <!-- ws -->
 <g id="node2" class="node">
 <title>ws</title>
-<path fill="#ffffff" stroke="#6088c1" d="M599.5,-1105C599.5,-1105 456.5,-1105 456.5,-1105 450.5,-1105 444.5,-1099 444.5,-1093 444.5,-1093 444.5,-1064 444.5,-1064 444.5,-1058 450.5,-1052 456.5,-1052 456.5,-1052 599.5,-1052 599.5,-1052 605.5,-1052 611.5,-1058 611.5,-1064 611.5,-1064 611.5,-1093 611.5,-1093 611.5,-1099 605.5,-1105 599.5,-1105"/>
-<text text-anchor="middle" x="528" y="-1088.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">xr_ws.py (표준 라이브러리)</text>
-<text text-anchor="middle" x="528" y="-1075.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">127.0.0.1 전용 · 조작자 1명</text>
-<text text-anchor="middle" x="528" y="-1062.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">패킷 검증 (틀리면 버림)</text>
+<path fill="#ffffff" stroke="#6088c1" d="M593.5,-1105C593.5,-1105 450.5,-1105 450.5,-1105 444.5,-1105 438.5,-1099 438.5,-1093 438.5,-1093 438.5,-1064 438.5,-1064 438.5,-1058 444.5,-1052 450.5,-1052 450.5,-1052 593.5,-1052 593.5,-1052 599.5,-1052 605.5,-1058 605.5,-1064 605.5,-1064 605.5,-1093 605.5,-1093 605.5,-1099 599.5,-1105 593.5,-1105"/>
+<text text-anchor="middle" x="522" y="-1088.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">xr_ws.py (표준 라이브러리)</text>
+<text text-anchor="middle" x="522" y="-1075.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">127.0.0.1 전용 · 조작자 1명</text>
+<text text-anchor="middle" x="522" y="-1062.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">패킷 검증 (틀리면 버림)</text>
 </g>
 <!-- quest&#45;&gt;ws -->
 <g id="edge1" class="edge">
 <title>quest&#45;&gt;ws</title>
-<path fill="none" stroke="#2c58a3" stroke-width="2" d="M453.49,-1181.96C450.59,-1169.67 449.69,-1155.78 455,-1144 460.86,-1131 470.78,-1119.57 481.44,-1110.08"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="483.32,-1111.7 487.07,-1105.3 480.15,-1107.97 483.32,-1111.7"/>
-<text text-anchor="middle" x="512.5" y="-1158" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">자세·버튼 72~90 Hz</text>
-<text text-anchor="middle" x="512.5" y="-1147" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">WebSocket (adb reverse)</text>
+<path fill="none" stroke="#2c58a3" stroke-width="2" d="M447.49,-1181.96C444.59,-1169.67 443.69,-1155.78 449,-1144 454.86,-1131 464.78,-1119.57 475.44,-1110.08"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="477.32,-1111.7 481.07,-1105.3 474.15,-1107.97 477.32,-1111.7"/>
+<text text-anchor="middle" x="506.5" y="-1158" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">자세·버튼 72~90 Hz</text>
+<text text-anchor="middle" x="506.5" y="-1147" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">WebSocket (adb reverse)</text>
 </g>
 <!-- ws&#45;&gt;quest -->
 <g id="edge2" class="edge">
 <title>ws&#45;&gt;quest</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="5,2" d="M555.46,-1105.24C570.83,-1122.85 584.6,-1146.46 572,-1166 569.49,-1169.9 566.57,-1173.49 563.34,-1176.78"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="561.48,-1175.17 558.03,-1181.73 564.82,-1178.75 561.48,-1175.17"/>
-<text text-anchor="middle" x="616" y="-1152.5" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">상태·팔 골격 10 Hz</text>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="5,2" d="M549.46,-1105.24C564.83,-1122.85 578.6,-1146.46 566,-1166 563.49,-1169.9 560.57,-1173.49 557.34,-1176.78"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="555.48,-1175.17 552.03,-1181.73 558.82,-1178.75 555.48,-1175.17"/>
+<text text-anchor="middle" x="610" y="-1152.5" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">상태·팔 골격 10 Hz</text>
 </g>
 <!-- clutch -->
 <g id="node3" class="node">
 <title>clutch</title>
-<path fill="#ffffff" stroke="#6088c1" d="M641,-1019C641,-1019 415,-1019 415,-1019 409,-1019 403,-1013 403,-1007 403,-1007 403,-965 403,-965 403,-959 409,-953 415,-953 415,-953 641,-953 641,-953 647,-953 653,-959 653,-965 653,-965 653,-1007 653,-1007 653,-1013 647,-1019 641,-1019"/>
-<text text-anchor="middle" x="528" y="-1002.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Clutch</text>
-<text text-anchor="middle" x="528" y="-989.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Grip 누르는 순간의 컨트롤러·말단 자세 기준</text>
-<text text-anchor="middle" x="528" y="-976.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">XR(y 위, &#45;z 앞) → 로봇 base(x 앞, z 위)</text>
-<text text-anchor="middle" x="528" y="-963.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">이동 × scale, 최대 0.6 m</text>
+<path fill="#ffffff" stroke="#6088c1" d="M635,-1019C635,-1019 409,-1019 409,-1019 403,-1019 397,-1013 397,-1007 397,-1007 397,-965 397,-965 397,-959 403,-953 409,-953 409,-953 635,-953 635,-953 641,-953 647,-959 647,-965 647,-965 647,-1007 647,-1007 647,-1013 641,-1019 635,-1019"/>
+<text text-anchor="middle" x="522" y="-1002.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Clutch</text>
+<text text-anchor="middle" x="522" y="-989.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Grip 누르는 순간의 컨트롤러·말단 자세 기준</text>
+<text text-anchor="middle" x="522" y="-976.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">XR(y 위, &#45;z 앞) → 로봇 base(x 앞, z 위)</text>
+<text text-anchor="middle" x="522" y="-963.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">이동 × scale, 최대 0.6 m</text>
 </g>
 <!-- ws&#45;&gt;clutch -->
 <g id="edge3" class="edge">
 <title>ws&#45;&gt;clutch</title>
-<path fill="none" stroke="#2c58a3" stroke-width="2" d="M528,-1051.81C528,-1043.89 528,-1034.98 528,-1026.36"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="530.45,-1026.21 528,-1019.21 525.55,-1026.21 530.45,-1026.21"/>
+<path fill="none" stroke="#2c58a3" stroke-width="2" d="M522,-1051.81C522,-1043.89 522,-1034.98 522,-1026.36"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="524.45,-1026.21 522,-1019.21 519.55,-1026.21 524.45,-1026.21"/>
 </g>
 <!-- ik -->
 <g id="node4" class="node">
 <title>ik</title>
-<path fill="#ffffff" stroke="#6088c1" d="M646.5,-920C646.5,-920 409.5,-920 409.5,-920 403.5,-920 397.5,-914 397.5,-908 397.5,-908 397.5,-892 397.5,-892 397.5,-886 403.5,-880 409.5,-880 409.5,-880 646.5,-880 646.5,-880 652.5,-880 658.5,-886 658.5,-892 658.5,-892 658.5,-908 658.5,-908 658.5,-914 652.5,-920 646.5,-920"/>
-<text text-anchor="middle" x="528" y="-903.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">URDF 사슬 + 감쇠 최소제곱 IK</text>
-<text text-anchor="middle" x="528" y="-890.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">관절 한계 · 관절 속도 ≤ max_joint_vel × dt</text>
+<path fill="#ffffff" stroke="#6088c1" d="M640.5,-920C640.5,-920 403.5,-920 403.5,-920 397.5,-920 391.5,-914 391.5,-908 391.5,-908 391.5,-892 391.5,-892 391.5,-886 397.5,-880 403.5,-880 403.5,-880 640.5,-880 640.5,-880 646.5,-880 652.5,-886 652.5,-892 652.5,-892 652.5,-908 652.5,-908 652.5,-914 646.5,-920 640.5,-920"/>
+<text text-anchor="middle" x="522" y="-903.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">URDF 사슬 + 감쇠 최소제곱 IK</text>
+<text text-anchor="middle" x="522" y="-890.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">관절 한계 · 관절 속도 ≤ max_joint_vel × dt</text>
 </g>
 <!-- clutch&#45;&gt;ik -->
 <g id="edge4" class="edge">
 <title>clutch&#45;&gt;ik</title>
-<path fill="none" stroke="#2c58a3" stroke-width="2" d="M528,-952.76C528,-944.4 528,-935.5 528,-927.47"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="530.45,-927.39 528,-920.39 525.55,-927.39 530.45,-927.39"/>
+<path fill="none" stroke="#2c58a3" stroke-width="2" d="M522,-952.76C522,-944.4 522,-935.5 522,-927.47"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="524.45,-927.39 522,-920.39 519.55,-927.39 524.45,-927.39"/>
 </g>
 <!-- gate -->
 <g id="node5" class="node">
 <title>gate</title>
-<path fill="#ffffff" stroke="#6088c1" d="M653,-837C653,-837 403,-837 403,-837 397,-837 391,-831 391,-825 391,-825 391,-783 391,-783 391,-777 397,-771 403,-771 403,-771 653,-771 653,-771 659,-771 665,-777 665,-783 665,-783 665,-825 665,-825 665,-831 659,-837 653,-837"/>
-<text text-anchor="middle" x="528" y="-820.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">안전 Gate</text>
-<text text-anchor="middle" x="528" y="-807.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">입력 150 ms 끊김 → 현재 명령 유지 (watchdog)</text>
-<text text-anchor="middle" x="528" y="-794.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">정지 버튼·로봇 /safety/estop → 잠금</text>
-<text text-anchor="middle" x="528" y="-781.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">해제는 두 Grip을 놓고 A/X</text>
+<path fill="#ffffff" stroke="#6088c1" d="M647,-837C647,-837 397,-837 397,-837 391,-837 385,-831 385,-825 385,-825 385,-783 385,-783 385,-777 391,-771 397,-771 397,-771 647,-771 647,-771 653,-771 659,-777 659,-783 659,-783 659,-825 659,-825 659,-831 653,-837 647,-837"/>
+<text text-anchor="middle" x="522" y="-820.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">안전 Gate</text>
+<text text-anchor="middle" x="522" y="-807.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">입력 150 ms 끊김 → 현재 명령 유지 (watchdog)</text>
+<text text-anchor="middle" x="522" y="-794.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">정지 버튼·로봇 /safety/estop → 잠금</text>
+<text text-anchor="middle" x="522" y="-781.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">해제는 두 Grip을 놓고 A/X</text>
 </g>
 <!-- ik&#45;&gt;gate -->
 <g id="edge5" class="edge">
 <title>ik&#45;&gt;gate</title>
-<path fill="none" stroke="#2c58a3" stroke-width="2" d="M528,-872.72C528,-863.97 528,-854.02 528,-844.5"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="525.55,-872.98 528,-879.98 530.45,-872.98 525.55,-872.98"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="530.45,-844.32 528,-837.32 525.55,-844.32 530.45,-844.32"/>
-<text text-anchor="middle" x="543.5" y="-856" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">100 Hz</text>
+<path fill="none" stroke="#2c58a3" stroke-width="2" d="M522,-872.72C522,-863.97 522,-854.02 522,-844.5"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="519.55,-872.98 522,-879.98 524.45,-872.98 519.55,-872.98"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="524.45,-844.32 522,-837.32 519.55,-844.32 524.45,-844.32"/>
+<text text-anchor="middle" x="537.5" y="-856" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">100 Hz</text>
 </g>
 <!-- kit -->
 <g id="node6" class="node">
 <title>kit</title>
-<path fill="#ffffff" stroke="#6088c1" d="M639.5,-598C639.5,-598 418.5,-598 418.5,-598 412.5,-598 406.5,-592 406.5,-586 406.5,-586 406.5,-544 406.5,-544 406.5,-538 412.5,-532 418.5,-532 418.5,-532 639.5,-532 639.5,-532 645.5,-532 651.5,-538 651.5,-544 651.5,-544 651.5,-586 651.5,-586 651.5,-592 645.5,-598 639.5,-598"/>
-<text text-anchor="middle" x="529" y="-581.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">키트 모드 xr_sim.py</text>
-<text text-anchor="middle" x="529" y="-568.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">운동학 로봇 (kit_dual_arm.urdf, 1차 지연)</text>
-<text text-anchor="middle" x="529" y="-555.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">카메라 6대 고정 그림 · 안전 Topic</text>
-<text text-anchor="middle" x="529" y="-542.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">GPU·ROS 없이 노트북에서</text>
+<path fill="#ffffff" stroke="#6088c1" d="M633.5,-598C633.5,-598 412.5,-598 412.5,-598 406.5,-598 400.5,-592 400.5,-586 400.5,-586 400.5,-544 400.5,-544 400.5,-538 406.5,-532 412.5,-532 412.5,-532 633.5,-532 633.5,-532 639.5,-532 645.5,-538 645.5,-544 645.5,-544 645.5,-586 645.5,-586 645.5,-592 639.5,-598 633.5,-598"/>
+<text text-anchor="middle" x="523" y="-581.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">키트 모드 xr_sim.py</text>
+<text text-anchor="middle" x="523" y="-568.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">운동학 로봇 (kit_dual_arm.urdf, 1차 지연)</text>
+<text text-anchor="middle" x="523" y="-555.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">카메라 6대 고정 그림 · 안전 Topic</text>
+<text text-anchor="middle" x="523" y="-542.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">GPU·ROS 없이 노트북에서</text>
 </g>
 <!-- gate&#45;&gt;kit -->
 <g id="edge6" class="edge">
 <title>gate&#45;&gt;kit</title>
-<path fill="none" stroke="#2c58a3" stroke-width="2" d="M542.63,-770.68C557.82,-732.6 577.26,-667.72 561,-614 560.02,-610.76 558.74,-607.53 557.25,-604.38"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="559.35,-603.1 553.95,-598.02 555,-605.36 559.35,-603.1"/>
-<text text-anchor="middle" x="586.5" y="-676" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">관절 목표</text>
+<path fill="none" stroke="#2c58a3" stroke-width="2" d="M536.63,-770.68C551.82,-732.6 571.26,-667.72 555,-614 554.02,-610.76 552.74,-607.53 551.25,-604.38"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="553.35,-603.1 547.95,-598.02 549,-605.36 553.35,-603.1"/>
+<text text-anchor="middle" x="580.5" y="-676" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">관절 목표</text>
 </g>
 <!-- bridge -->
 <g id="node7" class="node">
 <title>bridge</title>
-<path fill="#ffffff" stroke="#6088c1" d="M512.5,-705C512.5,-705 295.5,-705 295.5,-705 289.5,-705 283.5,-699 283.5,-693 283.5,-693 283.5,-664 283.5,-664 283.5,-658 289.5,-652 295.5,-652 295.5,-652 512.5,-652 512.5,-652 518.5,-652 524.5,-658 524.5,-664 524.5,-664 524.5,-693 524.5,-693 524.5,-699 518.5,-705 512.5,-705"/>
-<text text-anchor="middle" x="404" y="-688.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">트윈 모드 xr_bridge.py (ROS 2 노드)</text>
-<text text-anchor="middle" x="404" y="-675.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">use_sim_time · /clock 없으면 시작 안 함</text>
-<text text-anchor="middle" x="404" y="-662.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">/joint_states에서 시작 자세</text>
+<path fill="#ffffff" stroke="#6088c1" d="M506.5,-705C506.5,-705 289.5,-705 289.5,-705 283.5,-705 277.5,-699 277.5,-693 277.5,-693 277.5,-664 277.5,-664 277.5,-658 283.5,-652 289.5,-652 289.5,-652 506.5,-652 506.5,-652 512.5,-652 518.5,-658 518.5,-664 518.5,-664 518.5,-693 518.5,-693 518.5,-699 512.5,-705 506.5,-705"/>
+<text text-anchor="middle" x="398" y="-688.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">트윈 모드 xr_bridge.py (ROS 2 노드)</text>
+<text text-anchor="middle" x="398" y="-675.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">use_sim_time · /clock 없으면 시작 안 함</text>
+<text text-anchor="middle" x="398" y="-662.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">/joint_states에서 시작 자세</text>
 </g>
 <!-- gate&#45;&gt;bridge -->
 <g id="edge7" class="edge">
 <title>gate&#45;&gt;bridge</title>
-<path fill="none" stroke="#2c58a3" stroke-width="2" d="M495.74,-770.87C476.98,-752.19 453.46,-728.76 434.94,-710.31"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="436.54,-708.45 429.85,-705.25 433.08,-711.92 436.54,-708.45"/>
-<text text-anchor="middle" x="496.5" y="-747" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">관절 목표</text>
+<path fill="none" stroke="#2c58a3" stroke-width="2" d="M489.74,-770.87C470.98,-752.19 447.46,-728.76 428.94,-710.31"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="2" points="430.54,-708.45 423.85,-705.25 427.08,-711.92 430.54,-708.45"/>
+<text text-anchor="middle" x="490.5" y="-747" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">관절 목표</text>
 </g>
 <!-- mcap -->
 <g id="node9" class="node">
 <title>mcap</title>
-<path fill="#ffffff" stroke="#6088c1" d="M459,-466C459,-466 181,-466 181,-466 175,-466 169,-460 169,-454 169,-454 169,-425 169,-425 169,-419 175,-413 181,-413 181,-413 459,-413 459,-413 465,-413 471,-419 471,-425 471,-425 471,-454 471,-454 471,-460 465,-466 459,-466"/>
-<text text-anchor="middle" x="320" y="-449.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">session.mcap (시뮬레이션 시간, 1 s부터)</text>
-<text text-anchor="middle" x="320" y="-436.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">수집 Profile의 관측 11 + 명령 2 Topic, 같은 타입·주기</text>
-<text text-anchor="middle" x="320" y="-423.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">+ /xr_teleop/status · /xr_teleop/&lt;side&gt;/target</text>
+<path fill="#ffffff" stroke="#6088c1" d="M471,-466C471,-466 193,-466 193,-466 187,-466 181,-460 181,-454 181,-454 181,-425 181,-425 181,-419 187,-413 193,-413 193,-413 471,-413 471,-413 477,-413 483,-419 483,-425 483,-425 483,-454 483,-454 483,-460 477,-466 471,-466"/>
+<text text-anchor="middle" x="332" y="-449.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">session.mcap (시뮬레이션 시간, 1 s부터)</text>
+<text text-anchor="middle" x="332" y="-436.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">수집 Profile의 관측 11 + 명령 2 Topic, 같은 타입·주기</text>
+<text text-anchor="middle" x="332" y="-423.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">+ /xr_teleop/status · /xr_teleop/&lt;side&gt;/target</text>
 </g>
 <!-- kit&#45;&gt;mcap -->
 <g id="edge10" class="edge">
 <title>kit&#45;&gt;mcap</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M474.63,-531.87C442.09,-512.64 401.05,-488.39 369.42,-469.71"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="370.5,-467.5 363.23,-466.05 368.01,-471.72 370.5,-467.5"/>
-<text text-anchor="middle" x="462.5" y="-508" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">직접 기록</text>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M473.32,-531.87C443.7,-512.72 406.38,-488.59 377.53,-469.94"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="378.72,-467.79 371.51,-466.05 376.06,-471.9 378.72,-467.79"/>
+<text text-anchor="middle" x="463.5" y="-508" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">직접 기록</text>
 </g>
 <!-- dash -->
 <g id="node13" class="node">
 <title>dash</title>
-<path fill="#ffffff" stroke="#6088c1" d="M624.5,-69C624.5,-69 433.5,-69 433.5,-69 427.5,-69 421.5,-63 421.5,-57 421.5,-57 421.5,-28 421.5,-28 421.5,-22 427.5,-16 433.5,-16 433.5,-16 624.5,-16 624.5,-16 630.5,-16 636.5,-22 636.5,-28 636.5,-28 636.5,-57 636.5,-57 636.5,-63 630.5,-69 624.5,-69"/>
-<text text-anchor="middle" x="529" y="-52.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">대시보드</text>
-<text text-anchor="middle" x="529" y="-39.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Live: XR 조작 상태 · Topic 주기 (2초)</text>
-<text text-anchor="middle" x="529" y="-26.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Episode · CoC 타임라인</text>
+<path fill="#ffffff" stroke="#6088c1" d="M617.5,-69C617.5,-69 426.5,-69 426.5,-69 420.5,-69 414.5,-63 414.5,-57 414.5,-57 414.5,-28 414.5,-28 414.5,-22 420.5,-16 426.5,-16 426.5,-16 617.5,-16 617.5,-16 623.5,-16 629.5,-22 629.5,-28 629.5,-28 629.5,-57 629.5,-57 629.5,-63 623.5,-69 617.5,-69"/>
+<text text-anchor="middle" x="522" y="-52.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">대시보드</text>
+<text text-anchor="middle" x="522" y="-39.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Live: XR 조작 상태 · Topic 주기 (2초)</text>
+<text text-anchor="middle" x="522" y="-26.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Episode · CoC 타임라인</text>
 </g>
 <!-- kit&#45;&gt;dash -->
 <g id="edge17" class="edge">
 <title>kit&#45;&gt;dash</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="1,5" d="M529,-531.76C529,-506.84 529,-471.48 529,-440.5 529,-440.5 529,-440.5 529,-137.5 529,-117.22 529,-94.49 529,-76.45"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="531.45,-76.03 529,-69.03 526.55,-76.03 531.45,-76.03"/>
-<text text-anchor="middle" x="577.5" y="-303" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">&#45;&#45;live → live_relay.py</text>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="1,5" d="M523,-531.76C523,-506.84 523,-471.48 523,-440.5 523,-440.5 523,-440.5 523,-137.5 523,-117.22 522.76,-94.48 522.52,-76.45"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="524.97,-76 522.42,-69.03 520.07,-76.07 524.97,-76"/>
+<text text-anchor="middle" x="571.5" y="-303" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">&#45;&#45;live → live_relay.py</text>
 </g>
 <!-- isaac -->
 <g id="node8" class="node">
 <title>isaac</title>
-<path fill="#ffffff" stroke="#6088c1" stroke-dasharray="5,2" d="M369,-585C369,-585 193,-585 193,-585 187,-585 181,-579 181,-573 181,-573 181,-557 181,-557 181,-551 187,-545 193,-545 193,-545 369,-545 369,-545 375,-545 381,-551 381,-557 381,-557 381,-573 381,-573 381,-579 375,-585 369,-585"/>
-<text text-anchor="middle" x="281" y="-568.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Isaac Sim CLOiD 트윈</text>
-<text text-anchor="middle" x="281" y="-555.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">공급사 URDF · 물리 · 카메라 렌더</text>
+<path fill="#ffffff" stroke="#6088c1" stroke-dasharray="5,2" d="M363,-585C363,-585 187,-585 187,-585 181,-585 175,-579 175,-573 175,-573 175,-557 175,-557 175,-551 181,-545 187,-545 187,-545 363,-545 363,-545 369,-545 375,-551 375,-557 375,-557 375,-573 375,-573 375,-579 369,-585 363,-585"/>
+<text text-anchor="middle" x="275" y="-568.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Isaac Sim CLOiD 트윈</text>
+<text text-anchor="middle" x="275" y="-555.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">공급사 URDF · 물리 · 카메라 렌더</text>
 </g>
 <!-- bridge&#45;&gt;isaac -->
 <g id="edge8" class="edge">
 <title>bridge&#45;&gt;isaac</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="5,2" d="M396.77,-651.99C392.17,-639.36 385.14,-624.59 375,-614 365.09,-603.65 352.46,-595.14 339.7,-588.32"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="340.79,-586.12 333.44,-585.1 338.55,-590.48 340.79,-586.12"/>
-<text text-anchor="middle" x="472" y="-628" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">/joint_motion_controller/command</text>
-<text text-anchor="middle" x="472" y="-617" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">/omnihand_controller/command</text>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="5,2" d="M390.77,-651.99C386.17,-639.36 379.14,-624.59 369,-614 359.09,-603.65 346.46,-595.14 333.7,-588.32"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="334.79,-586.12 327.44,-585.1 332.55,-590.48 334.79,-586.12"/>
+<text text-anchor="middle" x="466" y="-628" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">/joint_motion_controller/command</text>
+<text text-anchor="middle" x="466" y="-617" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">/omnihand_controller/command</text>
 </g>
 <!-- isaac&#45;&gt;bridge -->
 <g id="edge9" class="edge">
 <title>isaac&#45;&gt;bridge</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="5,2" d="M234,-585.05C208.53,-598.15 185.19,-616.63 201,-636 211.77,-649.19 242.34,-658.3 276.6,-664.55"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="276.18,-666.96 283.49,-665.76 277.02,-662.14 276.18,-666.96"/>
-<text text-anchor="middle" x="285" y="-622.5" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">/joint_states · /clock · /safety/estop</text>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="5,2" d="M228,-585.05C202.53,-598.15 179.19,-616.63 195,-636 205.77,-649.19 236.34,-658.3 270.6,-664.55"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="270.18,-666.96 277.49,-665.76 271.02,-662.14 270.18,-666.96"/>
+<text text-anchor="middle" x="279" y="-622.5" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">/joint_states · /clock · /safety/estop</text>
 </g>
 <!-- isaac&#45;&gt;mcap -->
 <g id="edge11" class="edge">
 <title>isaac&#45;&gt;mcap</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="5,2" d="M287.01,-544.97C293.05,-525.84 302.48,-495.98 309.71,-473.07"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="312.11,-473.62 311.88,-466.21 307.44,-472.14 312.11,-473.62"/>
-<text text-anchor="middle" x="358" y="-508" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">rosbag2 (&#45;&#45;use&#45;sim&#45;time)</text>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" stroke-dasharray="5,2" d="M283.78,-544.97C292.65,-525.76 306.51,-495.72 317.1,-472.78"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="319.43,-473.59 320.14,-466.21 314.98,-471.54 319.43,-473.59"/>
+<text text-anchor="middle" x="360" y="-508" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">rosbag2 (&#45;&#45;use&#45;sim&#45;time)</text>
 </g>
 <!-- folder -->
 <g id="node10" class="node">
 <title>folder</title>
-<polygon fill="#ffffff" stroke="#6088c1" points="443.5,-380 190.5,-380 190.5,-327 449.5,-327 449.5,-374 443.5,-380"/>
-<polyline fill="none" stroke="#6088c1" points="443.5,-380 443.5,-374 "/>
-<polyline fill="none" stroke="#6088c1" points="449.5,-374 443.5,-374 "/>
-<text text-anchor="middle" x="320" y="-363.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">에피소드 폴더</text>
-<text text-anchor="middle" x="320" y="-350.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">rdf&#45;pack.json (결과 · SETUP·E_STOP 구간)</text>
-<text text-anchor="middle" x="320" y="-337.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">xr_session.json (기기·지연·설정 SHA&#45;256)</text>
+<polygon fill="#ffffff" stroke="#6088c1" points="455.5,-380 202.5,-380 202.5,-327 461.5,-327 461.5,-374 455.5,-380"/>
+<polyline fill="none" stroke="#6088c1" points="455.5,-380 455.5,-374 "/>
+<polyline fill="none" stroke="#6088c1" points="461.5,-374 455.5,-374 "/>
+<text text-anchor="middle" x="332" y="-363.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">에피소드 폴더</text>
+<text text-anchor="middle" x="332" y="-350.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">rdf&#45;pack.json (결과 · SETUP·E_STOP 구간)</text>
+<text text-anchor="middle" x="332" y="-337.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">xr_session.json (기기·지연·설정 SHA&#45;256)</text>
 </g>
 <!-- mcap&#45;&gt;folder -->
 <g id="edge12" class="edge">
 <title>mcap&#45;&gt;folder</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M320,-412.84C320,-404.7 320,-395.59 320,-387.03"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="322.45,-387 320,-380 317.55,-387 322.45,-387"/>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M332,-412.84C332,-404.7 332,-395.59 332,-387.03"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="334.45,-387 332,-380 329.55,-387 334.45,-387"/>
 </g>
 <!-- intake -->
 <g id="node11" class="node">
 <title>intake</title>
-<path fill="#ffffff" stroke="#6088c1" d="M439,-261C439,-261 201,-261 201,-261 195,-261 189,-255 189,-249 189,-249 189,-220 189,-220 189,-214 195,-208 201,-208 201,-208 439,-208 439,-208 445,-208 451,-214 451,-220 451,-220 451,-249 451,-249 451,-255 445,-261 439,-261"/>
-<text text-anchor="middle" x="320" y="-244.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">episode_intake.py &#45;&#45;source ISAAC_SIM</text>
-<text text-anchor="middle" x="320" y="-231.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">&#45;&#45;started&#45;at · &#45;&#45;scenario</text>
-<text text-anchor="middle" x="320" y="-218.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">NAS 보관 → 점검 → init(SIM 시계) → upload</text>
+<path fill="#ffffff" stroke="#6088c1" d="M451,-261C451,-261 213,-261 213,-261 207,-261 201,-255 201,-249 201,-249 201,-220 201,-220 201,-214 207,-208 213,-208 213,-208 451,-208 451,-208 457,-208 463,-214 463,-220 463,-220 463,-249 463,-249 463,-255 457,-261 451,-261"/>
+<text text-anchor="middle" x="332" y="-244.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">episode_intake.py &#45;&#45;source ISAAC_SIM</text>
+<text text-anchor="middle" x="332" y="-231.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">&#45;&#45;started&#45;at · &#45;&#45;scenario</text>
+<text text-anchor="middle" x="332" y="-218.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">NAS 보관 → 점검 → init(SIM 시계) → upload</text>
 </g>
 <!-- folder&#45;&gt;intake -->
 <g id="edge13" class="edge">
 <title>folder&#45;&gt;intake</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M320,-326.82C320,-309.6 320,-286.77 320,-268.24"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="322.45,-268.12 320,-261.12 317.55,-268.12 322.45,-268.12"/>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M332,-326.82C332,-309.6 332,-286.77 332,-268.24"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="334.45,-268.12 332,-261.12 329.55,-268.12 334.45,-268.12"/>
 </g>
 <!-- qc -->
 <g id="node12" class="node">
 <title>qc</title>
-<path fill="#ffffff" stroke="#6088c1" d="M431.5,-165C431.5,-165 208.5,-165 208.5,-165 202.5,-165 196.5,-159 196.5,-153 196.5,-153 196.5,-124 196.5,-124 196.5,-118 202.5,-112 208.5,-112 208.5,-112 431.5,-112 431.5,-112 437.5,-112 443.5,-118 443.5,-124 443.5,-124 443.5,-153 443.5,-153 443.5,-159 437.5,-165 431.5,-165"/>
-<text text-anchor="middle" x="320" y="-148.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">QC (qc&#45;v0.6)</text>
-<text text-anchor="middle" x="320" y="-135.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Topic · 타입 · 주기 · 관절 이름 · 시각 정렬</text>
-<text text-anchor="middle" x="320" y="-122.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">→ VALID (2026&#45;12&#45;12 키트 실행)</text>
+<path fill="#ffffff" stroke="#6088c1" d="M473.5,-165C473.5,-165 190.5,-165 190.5,-165 184.5,-165 178.5,-159 178.5,-153 178.5,-153 178.5,-124 178.5,-124 178.5,-118 184.5,-112 190.5,-112 190.5,-112 473.5,-112 473.5,-112 479.5,-112 485.5,-118 485.5,-124 485.5,-124 485.5,-153 485.5,-153 485.5,-159 479.5,-165 473.5,-165"/>
+<text text-anchor="middle" x="332" y="-148.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">QC (현재 qc&#45;v0.13)</text>
+<text text-anchor="middle" x="332" y="-135.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">Topic · 타입 · 주기 · 관절 이름 · 시각 정렬 · 명령 내용</text>
+<text text-anchor="middle" x="332" y="-122.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">→ VALID (2026&#45;12&#45;12 키트 실행은 qc&#45;v0.6)</text>
 </g>
 <!-- intake&#45;&gt;qc -->
 <g id="edge14" class="edge">
 <title>intake&#45;&gt;qc</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M320,-207.81C320,-196.83 320,-183.88 320,-172.22"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="322.45,-172.15 320,-165.15 317.55,-172.15 322.45,-172.15"/>
-<text text-anchor="middle" x="334" y="-184" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">업로드</text>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M332,-207.81C332,-196.83 332,-183.88 332,-172.22"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="334.45,-172.15 332,-165.15 329.55,-172.15 334.45,-172.15"/>
+<text text-anchor="middle" x="346" y="-184" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">업로드</text>
 </g>
 <!-- qc&#45;&gt;dash -->
 <g id="edge15" class="edge">
 <title>qc&#45;&gt;dash</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M376.83,-111.94C404.25,-99.61 437.24,-84.77 465.48,-72.07"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="466.8,-74.16 472.18,-69.06 464.79,-69.69 466.8,-74.16"/>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M383.67,-111.94C408.49,-99.66 438.33,-84.9 463.93,-72.23"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="465.16,-74.36 470.34,-69.06 462.98,-69.96 465.16,-74.36"/>
 </g>
 <!-- lerobot -->
 <g id="node14" class="node">
 <title>lerobot</title>
-<path fill="#ffffff" stroke="#6088c1" d="M384,-69C384,-69 198,-69 198,-69 192,-69 186,-63 186,-57 186,-57 186,-28 186,-28 186,-22 192,-16 198,-16 198,-16 384,-16 384,-16 390,-16 396,-22 396,-28 396,-28 396,-57 396,-57 396,-63 390,-69 384,-69"/>
-<text text-anchor="middle" x="291" y="-52.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">rdf&#45;lerobot (같은 매핑)</text>
-<text text-anchor="middle" x="291" y="-39.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">같은 state·action·카메라 Feature</text>
-<text text-anchor="middle" x="291" y="-26.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">source_type=ISAAC_SIM으로 구분</text>
+<path fill="#ffffff" stroke="#6088c1" d="M377,-69C377,-69 191,-69 191,-69 185,-69 179,-63 179,-57 179,-57 179,-28 179,-28 179,-22 185,-16 191,-16 191,-16 377,-16 377,-16 383,-16 389,-22 389,-28 389,-28 389,-57 389,-57 389,-63 383,-69 377,-69"/>
+<text text-anchor="middle" x="284" y="-52.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">rdf&#45;lerobot (같은 매핑)</text>
+<text text-anchor="middle" x="284" y="-39.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">같은 state·action·카메라 Feature</text>
+<text text-anchor="middle" x="284" y="-26.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#142742">source_type=ISAAC_SIM으로 구분</text>
 </g>
 <!-- qc&#45;&gt;lerobot -->
 <g id="edge16" class="edge">
 <title>qc&#45;&gt;lerobot</title>
-<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M312.08,-111.81C308.66,-100.73 304.62,-87.63 300.99,-75.89"/>
-<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="303.32,-75.12 298.91,-69.15 298.64,-76.57 303.32,-75.12"/>
-<text text-anchor="middle" x="325" y="-88" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">Release</text>
+<path fill="none" stroke="#2c58a3" stroke-width="1.3" d="M318.88,-111.81C313.17,-100.62 306.41,-87.39 300.37,-75.56"/>
+<polygon fill="#2c58a3" stroke="#2c58a3" stroke-width="1.3" points="302.47,-74.27 297.1,-69.15 298.1,-76.5 302.47,-74.27"/>
+<text text-anchor="middle" x="328" y="-88" font-family="Noto Sans CJK KR" font-size="10.00" fill="#4a5a72">Release</text>
 </g>
 </g>
 </svg>

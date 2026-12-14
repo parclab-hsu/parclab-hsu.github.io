@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.18 검토안 |
+| 버전 | v0.9.19 검토안 |
 | 기준일 | 2026-12-14 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -46,6 +46,7 @@ noindex: true
 | 0.9.15 | 2026-12-14 | 화면 Release 현황(11.1): 로봇 UI 벤치마킹(NVIDIA Isaac Sim·Formant·InOrbit·Foxglove) 반영 — 여러 Task·로봇 범위 선택과 수집 셀·검토 대기(UI-1), Episode 분석 작업대(UI-3). 예약·제어권·평가 화면은 서버 기능 후 | 검토안 |
 | 0.9.16 | 2026-12-14 | Git·SRS·SDP 추가점검 반영: 6.1 CLOiD 실로봇 데이터 경로 구조도(MDE mediator R10 → Profile 0.3 → 수집 PC → 플랫폼), 6.6 V1 상태(QC `qc-v0.11` float32 넘침, 손상 원본 격리 유지·복사 전 예약 공간 — 단일 셀 MVP v0.8.14), 통합 상태와 남은 과제(6.7: 수정 브랜치 기준 브랜치 병합, 다중 사용자·예약/제어권, 시간축 seek) | 검토안 |
 | 0.9.17 | 2026-12-14 | 현재 Git 검증 반영: 6.6 V1 상태(Judge `parc-judge/0.5` Rollout ID 유일성, 정본 Manifest 참조 권한, 신호 게시를 성공 시도에 고정, QC `qc-v0.12` 이름·상태 전수 검사), 6.7 표 갱신(최적화 3건 적용, 운영 영향) | 검토안 |
+| 0.9.19 | 2026-12-14 | 구조도 점검: 6.1 목표 구성에 구현 차이 주석(Job 3종·PostgreSQL 큐, Edge·MDE·Dataset Builder Worker 없음), PARC Judge 구조도(`parc-judge/0.6`, J2 구현, J0 계보·시각 계약, 작업대 바로가기)·시뮬레이션 XR 구조도(현재 `qc-v0.13`) 갱신 | 검토안 |
 | 0.9.18 | 2026-12-14 | 최종 Git 검증 반영: 6.6 V1 상태·구조도(QC `qc-v0.13` 표본 검사 WARNING, 신호 참조 `rdf-signals/2`, Judge `parc-judge/0.6` 기대 hash 계보·시각 경계), 6.7 표(G-01~G-13 처리, 자동 시험 실행 기록 분리) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
@@ -302,6 +303,8 @@ flowchart TB
     OBS --- EDGE
     OBS --- MDE
 ```
+
+위 그림은 **목표 구성**이다. 2026-12-14 구현(코드 `worker.HANDLERS`)과 다른 점: Job 큐는 별도 Queue가 아니라 PostgreSQL `job` 표(`FOR UPDATE SKIP LOCKED`, ADR-0004)이고, Worker Job은 CHECKSUM·QC(`qc-v0.13`)·PREVIEW(대표 프레임 + 신호 요약 `rdf-signals/2`) 세 가지다. Edge Detector Worker·MDE Adapter Worker·Dataset Builder Job은 없다 — Dataset Release는 API 요청 안에서 만들고, LeRobot 변환(`rdf-lerobot`)과 판정(`rdf-judge`)은 오프라인 CLI다. 구현 기준 실행 구조도는 저장소 `docs/assets/platform-runtime-architecture.svg`(docs/01 3.3).
 
 #### 한성대 CLOiD Pilot 구현과 검증 순서
 
