@@ -111,6 +111,20 @@
   margin: 0 0 1rem;
   color: #fff;
 }
+.parc-hero .parc-kick {
+  max-width: 680px;
+  margin: 0 auto 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  color: #fff;
+  word-break: keep-all;
+}
+.parc-hero .parc-kick em {
+  font-style: normal;
+  color: #8aa4ff;
+}
 .parc-hero .parc-sub {
   max-width: 640px;
   margin: 0 auto 2rem;
@@ -133,6 +147,7 @@
 @media screen and (max-width: 600px) {
   .parc-hero { padding: 3.2rem 1.1rem 3rem; }
   .parc-hero .parc-tagline { font-size: 1.15rem; }
+  .parc-hero .parc-kick { font-size: 1.05rem; }
 }
 
 /* ---- Stat strip ---- */
