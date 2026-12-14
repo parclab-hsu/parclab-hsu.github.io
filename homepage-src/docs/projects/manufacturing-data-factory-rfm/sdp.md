@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.17 검토안 |
+| 버전 | v0.9.18 검토안 |
 | 기준일 | 2026-12-14 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -46,6 +46,7 @@ noindex: true
 | 0.9.15 | 2026-12-14 | 화면 Release 현황(11.1): 로봇 UI 벤치마킹(NVIDIA Isaac Sim·Formant·InOrbit·Foxglove) 반영 — 여러 Task·로봇 범위 선택과 수집 셀·검토 대기(UI-1), Episode 분석 작업대(UI-3). 예약·제어권·평가 화면은 서버 기능 후 | 검토안 |
 | 0.9.16 | 2026-12-14 | Git·SRS·SDP 추가점검 반영: 6.1 CLOiD 실로봇 데이터 경로 구조도(MDE mediator R10 → Profile 0.3 → 수집 PC → 플랫폼), 6.6 V1 상태(QC `qc-v0.11` float32 넘침, 손상 원본 격리 유지·복사 전 예약 공간 — 단일 셀 MVP v0.8.14), 통합 상태와 남은 과제(6.7: 수정 브랜치 기준 브랜치 병합, 다중 사용자·예약/제어권, 시간축 seek) | 검토안 |
 | 0.9.17 | 2026-12-14 | 현재 Git 검증 반영: 6.6 V1 상태(Judge `parc-judge/0.5` Rollout ID 유일성, 정본 Manifest 참조 권한, 신호 게시를 성공 시도에 고정, QC `qc-v0.12` 이름·상태 전수 검사), 6.7 표 갱신(최적화 3건 적용, 운영 영향) | 검토안 |
+| 0.9.18 | 2026-12-14 | 최종 Git 검증 반영: 6.6 V1 상태·구조도(QC `qc-v0.13` 표본 검사 WARNING, 신호 참조 `rdf-signals/2`, Judge `parc-judge/0.6` 기대 hash 계보·시각 경계), 6.7 표(G-01~G-13 처리, 자동 시험 실행 기록 분리) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -322,7 +323,7 @@ flowchart LR
     ROB -->|"joint_states·카메라·/motion_bridge/status"| REC["수집 PC<br/>ros2 bag(MCAP) · 기록 점검(구독만)"]
     MED -->|"/mde/mode · /mde/state"| REC
     REC --> INT["접수 도구<br/>원본 보관·SHA-256 → 등록·업로드"]
-    INT --> PLT["플랫폼<br/>QC qc-v0.12 · CoC · 검토 · Release"]
+    INT --> PLT["플랫폼<br/>QC qc-v0.13 · CoC · 검토 · Release"]
     PLT -.->|"링크만"| OP
 ```
 
@@ -461,7 +462,7 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 ```mermaid
 flowchart LR
     R["ROS 2 수집<br/>clock source·quality·offset"] --> M["MCAP + Manifest<br/>예약 경로·SHA-256·VersionId"]
-    M --> Q["QC qc-v0.12<br/>명령 내용·관절 이름·상태 값 전수·CLOCK·LOG-TIME<br/>signals-v0.4 원점·추종 오차"]
+    M --> Q["QC qc-v0.13<br/>명령 내용·관절 이름·상태 값 전수·CLOCK·LOG-TIME<br/>signals-v0.4 원점·추종 오차"]
     Q --> D["승인 Release<br/>rdf-dataset-release/0.3<br/>operator·source 필수, rdf-lineage/1 뿌리"]
     D --> L["LeRobot Export<br/>trace: parent·root"]
     D --> LN["rdf-judge lineage<br/>Manifest hash 확인 → Episode·뿌리"]
@@ -488,10 +489,12 @@ DB 확장(설계안, 미적용): 기존 Migration 0001~0018 위에 새 Migration
 | 단일 셀 MVP 저장 무결성(M-01·M-02) | v0.8.14 수정, 시험 4건 추가(수정 전 실패) | 복구 actor·사유 기록, 복구와 검수 경합 |
 | 요구 추적(T-01·G-01) | 추출기가 목표·성공 기준을 본문에 보존, 정본 대비 본문 불일치 0. 시험이 직접 인용하는 요구를 연결해 근거 16 → 40개(모두 PARTIAL/NOT_RUN) | 나머지 257개 NOT_ASSESSED — 1차년도 일괄 평가 필요 |
 | 개발 DB 갱신 리허설 | 개발 DB 사본(0009)에 0010~0018 적용: 0018 사전 확인 0건, 행 수 동일, amcheck 오류 없음, 새 API로 기존 Episode 읽기. QC `qc-v0.12`는 기록 5분 기준 0.44 → 1.36 s | 실제 적용·재빌드는 담당자. 적용 뒤 PREVIEW·QC 다시 넣기 |
-| 현재 Git 검증 N-01~N-05 | Judge Rollout ID 유일성, 정본 Manifest 참조 권한, 신호 게시 시도 고정, QC 이름·상태 전수 — 새 시험은 모두 수정 전 코드에서 실패, 검토의 재현 스크립트도 기대값 | Worker 재빌드 후 QC 시간 증가 관찰. Judge 0.4 Benchmark Card는 0.5로 재작성 |
+| 현재 Git 검증 N-01~N-05 | Judge Rollout ID 유일성, 정본 Manifest 참조 권한, 신호 게시 시도 고정, QC 이름·상태 전수 — 새 시험은 모두 수정 전 코드에서 실패, 검토의 재현 스크립트도 기대값 | Worker 재빌드 후 QC 시간 증가 관찰. Judge 0.5 이하 Benchmark Card는 0.6으로 재작성 |
 | 성능(O-01~O-03) | 세션 목록 한 연결(단일 셀 MVP v0.8.15), 추적표 hash 1회, 허용 이름 집합 1회 — 결과 동일 | 함수 단위 측정이며 성능 인수(NFR-PERF)가 아님. 10만 Episode 규모는 SQL 단계 필터·keyset |
 | 다중 사용자·예약/제어권(C-01·G-03) | 미구현 (화면은 읽기 범위 선택만) | 서버 lease·quota·분산 fence 후 화면. 여러 사용자에게 장비 제어를 열기 전 필수 |
-| 시간축 seek·모델 실행 → Episode(C-02) | 미구현 | Judge 결과의 Episode 구간 링크 |
+| 시간축 seek·모델 실행 → Episode(C-02) | Judge 실패 구간 → `/dashboard/?episode=&t=` 작업대 바로가기, 잘못된 시각은 판정 불가·화면 경고 | 모델 실행·판정 결과 서버 저장과 Edge 후보 환류(G-06) |
+| 최종 Git 검증 G-01~G-13 | 반영 9건: 신호 요약 입력·출력 고정과 상태 표시, 이전 요약 미게시(`rdf-signals/2`), 기대 hash 없는 계보는 미확인(`parc-judge/0.6`), 단일 셀 MVP 순위는 고정 Release 분할만(v0.8.16), 표본 검사 WARNING(`qc-v0.13`), 실행 기록 분리, 시험 순서 독립, Rollout 시각 경계. 새 시험은 모두 수정 전 코드에서 실패 | 미반영 4건은 실측·운영 인수와 다음 개발: 실측 1건 전 과정(V2), 모델·판정 실행 DB와 환류, 다중 장비 제어권, 운영 이관·복원 |
+| 요구 추적 실행 근거(G-10) | 근거 행의 "자동 시험 PASS"는 시험한 commit과 실행 기록(`docs/traceability/test-runs.md`: 명령·환경·묶음별 결과)을 가리키고, 공식 인수 전이라 검증 상태는 NOT_RUN 유지 | 요구별 공식 인수 시험과 원시 결과 보관 |
 
 
 ---
