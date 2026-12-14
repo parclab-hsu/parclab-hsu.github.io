@@ -18,8 +18,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SRS-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 시스템 요구사항 명세서 |
-| 버전 | v0.9.11 검토안 |
-| 기준일 | 2026-12-13 |
+| 버전 | v0.9.12 검토안 |
+| 기준일 | 2026-12-14 (KST) |
 | 작성 | 한성대학교 PARC Lab |
 | 검토 | 컨소시엄 PMO, 제조·로봇·RFM·Digital Twin 참여기관 |
 | 승인 | 컨소시엄 기술책임자 및 데이터 거버넌스 책임자(TBC) |
@@ -41,6 +41,7 @@ noindex: true
 | 0.9.9 | 2026-12-12 | 실로봇 없이 시뮬레이션에서 XR(Meta Quest) 원격조작하고 실로봇과 같은 데이터 경로로 저장(FR-ING-020), 원격조작 제어 지연(NFR-PERF-008), 미결항목 TBC-012 | 검토안 |
 | 0.9.10 | 2026-12-12 | Episode 신호 요약으로 업로드한 기록의 Topic 주기·시각 지연·관절 추종·안전 신호를 CoC 구간과 같은 시간축에서 확인(FR-ING-021), 녹화 중 Topic 주기 추이(FR-ING-019 보완) | 검토안 |
 | 0.9.11 | 2026-12-13 | 판정 신뢰성 보강(플랫폼 정밀 검토 반영): 결측을 성공으로 채우지 않고 안전 Gate는 coverage와 무관(FR-RFM-007·008), 학습·평가 누설을 원천 뿌리로 검사하고 계보 미해결은 판정 불가(FR-RFM-005), 필수 Split 묶음은 설정으로 끌 수 없음(FR-REL-004), 행동 명령 내용·시계 품질 QC(FR-QC-004), QC 결과 화면(FR-QC-005), 시간축 원점(FR-ING-018·021), 예약 경로(FR-ING-004), 묶음 label 비노출(FR-CAT-003), 구현 상태와 검증 상태 분리(9.2) | 검토안 |
+| 0.9.12 | 2026-12-14 | 추가 개선 검토 반영: 원천 뿌리를 확정하지 못한 계보(순환·깊이 초과·누락·다른 Project)는 Dataset 후보·사전검사에서 거부(FR-REL-004), Parent는 같은 Project만·볼 수 없는 계보 ID 비노출(FR-CAT-006), 학습 Manifest hash로 확인하지 못한 미세조정 모델은 PASS 불가·Open-loop 입력 Release hash 고정(FR-RFM-005), 명령 내용 전수 검사·검사 방식 표시·채널 타입 혼재 FAIL·SIM 시계 면제는 시뮬레이션 출처만·기록 시각 역행 검사(FR-QC-004), Export 값 float32 유한성(FR-REL-007), 짧은 안전 신호 보존·표본 시각 추종 오차(FR-ING-021), 시뮬레이션 시계 이동 원점 = Episode 공통 축(FR-ING-018), 미결 TBC-013 | 검토안 |
 | 1.0 | TBC | 컨소시엄 Use Case, KPI, 보안등급 반영 | 기준선 예정 |
 
 ### 0.2 요구사항 표기 규칙
@@ -250,10 +251,10 @@ flowchart LR
 | FR-ING-015 | 실측 원본은 플랫폼 업로드와 별도로 원본 보관소에 복사하고, SHA-256 대조 결과를 남겨야 한다. 이미 보관된 기록 파일은 덮어쓰지 않아야 한다. | Must | 시험 |
 | FR-ING-016 | 같은 수집 단위의 등록·업로드를 다시 실행하면 새 Episode나 중복 Object를 만들지 않아야 한다. 미완료면 이어서 올리고, 완료됐으면 기존 Episode와 상태를 알려야 한다. | Must | 시험 |
 | FR-ING-017 | 업로드 후 수집자가 입력한 결과·Event의 정정은 원본 Episode를 덮어쓰지 않아야 하며, 정정 사유·작업자·이전 값을 남겨야 한다. 다른 시도를 올린 경우처럼 정정으로 바로잡을 수 없으면 권한자의 Soft Delete(FR-ADM-007) 후 새 Episode로 등록한다. | Should | 시험 |
-| FR-ING-018 | Event는 시작·끝 시각과 설명(최대 2000자)을 가진 CoC 구간으로 저장해야 한다. 시스템은 Episode마다 구간이 기록을 덮은 비율, 빈 구간, 결정 시점, 실패·안전·데이터 이상 구간을 시간축에 표시해야 한다. 데이터 이상 구간은 덮은 비율 계산에서 뺀다. 설명도 정정(FR-ING-017) 대상이다. 구간에서 원본 기록으로 이동할 때는 그 Stream의 시계 기준을 쓴다: 시뮬레이션 시계는 기록의 첫 log_time이 원점이고, 실행 일시(wall clock)로 계산하지 않는다. 응답은 사용한 시각 기준을 밝혀야 한다. | Must | 시연 |
+| FR-ING-018 | Event는 시작·끝 시각과 설명(최대 2000자)을 가진 CoC 구간으로 저장해야 한다. 시스템은 Episode마다 구간이 기록을 덮은 비율, 빈 구간, 결정 시점, 실패·안전·데이터 이상 구간을 시간축에 표시해야 한다. 데이터 이상 구간은 덮은 비율 계산에서 뺀다. 설명도 정정(FR-ING-017) 대상이다. 구간에서 원본 기록으로 이동할 때는 그 Stream의 시계 기준을 쓴다: 시뮬레이션 시계는 그 Episode의 시뮬레이션 시계 기록 전체 중 가장 이른 첫 log_time이 원점이고(FR-ING-021 공통 시간축과 같음, 선택한 기록 자신의 시작이 아님), 실행 일시(wall clock)로 계산하지 않는다. 서로 다른 시뮬레이터 실행의 시계 대응은 TBC-013. 응답은 사용한 시각 기준을 밝혀야 한다. | Must | 시연 |
 | FR-ING-019 | 시스템은 녹화 중인 로봇의 수집 Profile Topic별 수신 주기(기대 대비), header.stamp 지연 p95, 마지막 수신 시각, E-STOP·모터 상태, 기록 폴더 크기·증가 속도·남은 공간을 2초 간격으로 대시보드에 표시해야 한다. 10초 넘게 상태가 오지 않으면 끊김으로 표시한다. 로봇 쪽 점검은 Topic 구독만 하고(읽기 전용), 로봇에 네트워크·계정 설정을 추가하지 않는다. 상태는 프로젝트의 수집 역할만 보내고 구성원만 본다. | Should | 시연 |
 | FR-ING-020 | 실로봇이 없을 때 조작자는 XR 기기(Meta Quest)로 시뮬레이션 로봇을 실시간 원격조작할 수 있어야 한다. 시스템은 그 기록을 실로봇과 같은 수집 Profile의 관측·명령 Topic(같은 타입·주기)으로 저장하고, 실로봇과 같은 접수·보관·QC·Release 경로로 처리해야 한다. 시뮬레이션 기록은 source_type ISAAC_SIM, 시뮬레이션 시계, 시나리오 Version으로 구분하고 원격조작 세션 정보(기기, 지연, 설정 Hash)를 함께 보관한다. 원격조작은 deadman(누르는 동안만 동작), 입력 끊김 시 정지 유지, 정지 버튼 잠금, 관절 한계·속도 제한을 지켜야 하고, 시뮬레이션 시계가 없는 환경(실로봇)에서는 시작하지 않아야 한다. | Should | 시연 |
-| FR-ING-021 | 시스템은 업로드·검증된 ROS 기록마다 Topic별 주기와 시각 지연, 관절 상태와 명령, 안전 신호를 기록 시작 기준 시간 구간으로 요약해야 한다. 사용자는 Episode 상세에서 이를 CoC 구간과 같은 시간축으로 보고, 주기 저하·끊김·시각 지연·E-STOP 구간과 관절 추종 오차가 큰 시각으로 이동할 수 있어야 한다. 요약의 열람 권한은 원본 Stream·Preview와 같고, 기존 Episode는 다시 만들 수 있어야 한다. 요약은 기록마다 원점(첫 log_time, 정밀도 손실 없는 정수 문자열)과 Episode 시간축 위치를 보존해야 하고, 시작이 다른 기록을 0에 겹쳐 그리지 않는다. 추종 오차는 같은 시각의 상태와 명령끼리 계산하고, 자료가 없는 시각은 빈칸으로 둔다(0으로 채우지 않음). | Should | 시연 |
+| FR-ING-021 | 시스템은 업로드·검증된 ROS 기록마다 Topic별 주기와 시각 지연, 관절 상태와 명령, 안전 신호를 기록 시작 기준 시간 구간으로 요약해야 한다. 사용자는 Episode 상세에서 이를 CoC 구간과 같은 시간축으로 보고, 주기 저하·끊김·시각 지연·E-STOP 구간과 관절 추종 오차가 큰 시각으로 이동할 수 있어야 한다. 요약의 열람 권한은 원본 Stream·Preview와 같고, 기존 Episode는 다시 만들 수 있어야 한다. 요약은 기록마다 원점(첫 log_time, 정밀도 손실 없는 정수 문자열)과 Episode 시간축 위치를 보존해야 하고, 시작이 다른 기록을 0에 겹쳐 그리지 않는다. 추종 오차는 상태 표본마다 그 시각에 유효한 최근 명령(유지 허용 시간 이내)과 비교해 계산하고, 자료가 없는 시각은 빈칸으로 둔다(0으로 채우지 않음). 구간 요약 값끼리 뺀 근사를 쓸 때는 화면에 근사임을 표시한다. 안전 신호는 구간 안의 짧은 발생(구간 내 한 번이라도 발생)과 값이 바뀐 시각을 잃지 않아야 한다. | Should | 시연 |
 
 ### 4.2 품질검사·시간 동기화
 
@@ -262,7 +263,7 @@ flowchart LR
 | FR-QC-001 | 필수 Stream 존재 여부를 Task Profile 기준으로 검사해야 한다. | Must | 시험 |
 | FR-QC-002 | 영상·센서 Timestamp의 단조 증가, Gap, 중복, Drift를 검사해야 한다. | Must | 시험 |
 | FR-QC-003 | 단위·좌표계·Sampling Rate·Calibration Version을 검사해야 한다. | Must | 시험 |
-| FR-QC-004 | NaN, Infinity, 물리범위 이탈 및 비정상 고정값을 검출해야 한다. 행동 명령은 Topic 존재와 내용 유효(빈 명령·중복 이름·이름과 값 수 불일치·비유한 값·Profile 범위)를 구분해 기록하고, 내용이 무효이면 행동 라벨이 있는 것으로 보지 않는다. 표본만 검사했으면 검사 비율을 함께 남긴다. 기록된 시계 품질이 나쁘거나 offset이 Profile 허용치를 넘으면 FAIL, 의미를 알 수 없으면 WARN으로 기록한다(외부 동기 측정을 대신하지 않는다). | Must | 시험 |
+| FR-QC-004 | NaN, Infinity, 물리범위 이탈 및 비정상 고정값을 검출해야 한다. 행동 명령은 Topic 존재와 내용 유효(빈 명령·중복 이름·이름과 값 수 불일치·비유한 값·Profile 범위)를 구분해 기록하고, 내용이 무효이면 행동 라벨이 있는 것으로 보지 않는다. 명령 내용은 모든 메시지를 검사하고(처리 상한을 넘을 때만 표본 검사), 결과에 내용 상태(VALID·SAMPLED_VALID·INVALID·PARTIAL·UNCHECKED), 검사 방식(전수·표본), 검사 비율, 첫 위반 시각을 남긴다. 한 Topic에 타입이 다른 채널이 섞이면 FAIL로 기록하고 첫 타입으로 해석하지 않는다. 기록된 시계 품질이 나쁘거나 offset이 Profile 허용치를 넘으면 FAIL, 의미를 알 수 없으면 WARN으로 기록한다(외부 동기 측정을 대신하지 않는다). 시뮬레이션 시계 선언은 시뮬레이션 출처에서만 동기 검사에서 면제하고 면제 사실과 근거를 결과에 남긴다. 실측·원격조작·HIL 출처가 시뮬레이션 시계를 선언하면 FAIL이다. 시뮬레이션 출처는 기록 시각(log_time)의 역행(녹화기 시계 reset)을 따로 검사한다. 같은 값 반복은 정상이다. | Must | 시험 |
 | FR-QC-005 | QC 결과는 Rule ID, 결과, 측정값, 임계값, 증거 URI로 기록해야 한다. Episode 상세 화면은 규칙별 결과를 글자로(색만이 아니라) 보여주고, 결과가 없으면 '미실행'으로 표시해야 한다(PASS로 보이지 않음). 증거 URI는 권한 확인 없이 바로 열지 않는다. | Must | 검사 |
 | FR-QC-006 | QC 상태는 `PENDING/VALID/WARNING/REJECTED`로 관리해야 한다. | Must | 시험 |
 | FR-QC-007 | QC Rule과 임계값은 Version으로 관리되고 과거 결과의 적용 Version을 보존해야 한다. | Must | 검사 |
@@ -277,7 +278,7 @@ flowchart LR
 | FR-CAT-003 | 검색 결과는 권한이 없는 Episode의 존재·Metadata·Thumbnail을 노출하지 않아야 한다. Dataset Version의 Split 묶음 상세(작업자 가명·원천·Episode ID)는 호출자가 모든 멤버를 볼 수 있을 때만 응답하고, 아니면 묶음 수만 준다. | Must | 보안시험 |
 | FR-CAT-004 | Episode 상세에서 다중 영상과 시계열을 하나의 Timeline으로 탐색해야 한다. | Must | 시연 |
 | FR-CAT-005 | Event와 Edge Case 구간을 Timeline Marker로 표시해야 한다. | Must | 시연 |
-| FR-CAT-006 | 원본·파생·생성 Episode 간 Parent/Child 계보를 표시해야 한다. | Must | 시연 |
+| FR-CAT-006 | 원본·파생·생성 Episode 간 Parent/Child 계보를 표시해야 한다. Parent는 같은 Project의 Episode만 지정할 수 있다. 사용자가 볼 수 없는 Episode의 ID는 상세·목록·Dataset 묶음·Release Manifest 열람으로 노출하지 않는다(가려진 사실만 표시). | Must | 시연 |
 | FR-CAT-007 | 승인된 사용자는 Metadata와 Annotation을 CSV/JSON으로 내보낼 수 있어야 한다. | Should | 시험 |
 | FR-CAT-008 | 사용자는 자연어·Tag·Embedding 기반 유사 Episode 검색을 수행할 수 있어야 한다. | Could | 시연 |
 
@@ -329,17 +330,17 @@ flowchart LR
 | FR-REL-001 | 승인 사용자는 Query 결과를 Dataset 후보로 저장해야 한다. | Must | 시험 |
 | FR-REL-002 | Release 전 QC, 권한, 중복, Split Leakage, 필수 Field를 검사해야 한다. | Must | 시험 |
 | FR-REL-003 | Dataset은 Train/Validation/Test Split과 분할 근거를 저장해야 한다. | Must | 검사 |
-| FR-REL-004 | 동일 작업자·동일 원천 Episode의 파생물이 서로 다른 Split에 섞이지 않도록 해야 한다. 작업자·원천 묶음은 Split 정책으로 끌 수 없는 필수 제약이다. 이미 저장된 약화 정책도 Release 사전검사에서 실패해야 하며, 공개된 Release는 덮어쓰지 않고 철회·새 버전으로 처리한다. Release Manifest는 멤버마다 원천 뿌리 Episode를 싣는다. | Must | 시험 |
+| FR-REL-004 | 동일 작업자·동일 원천 Episode의 파생물이 서로 다른 Split에 섞이지 않도록 해야 한다. 작업자·원천 묶음은 Split 정책으로 끌 수 없는 필수 제약이다. 이미 저장된 약화 정책도 Release 사전검사에서 실패해야 하며, 공개된 Release는 덮어쓰지 않고 철회·새 버전으로 처리한다. Release Manifest는 멤버마다 원천 뿌리 Episode를 싣는다. 원천 뿌리는 Parent가 없는 Episode에 도달해야 확정된다. 순환·깊이 초과·누락·다른 Project 참조로 확정하지 못한 Episode는 Dataset 후보 생성과 Release 사전검사에서 거부한다. | Must | 시험 |
 | FR-REL-005 | Release는 Manifest, Schema, 통계, License, Checksum, Episode 목록을 포함해야 한다. | Must | 검사 |
 | FR-REL-006 | Release 후 내용 변경을 금지하고 변경 시 새 Version을 생성해야 한다. | Must | 시험 |
-| FR-REL-007 | 표준 Field를 보존한 LeRobotDataset 계열 Export를 지원해야 한다. | Must | 시험 |
+| FR-REL-007 | 표준 Field를 보존한 LeRobotDataset 계열 Export를 지원해야 한다. 관절 값은 저장 형식(float32)으로 바꾼 뒤에도 유한해야 하며, 넘치는 값이 있으면 Export를 실패시킨다. | Must | 시험 |
 | FR-REL-008 | 접촉력·변형·물성·Edge Case ID는 확장 Field로 제공해야 한다. | Must | 검사 |
 | FR-REL-009 | LeRobot Export는 Frame마다 그 시각의 CoC 구간 번호(빈 구간 표시 포함)를 학습 Field로 제공해야 한다. 구간 표(유형·설명·Frame 범위)와 Episode별 덮은 비율도 함께 제공해야 한다. CoC 내용이 바뀌면 새 Release가 되어야 한다. | Must | 시험 |
 | FR-RFM-001 | Model Evaluation은 Model Version과 Dataset Release Version을 함께 기록해야 한다. | Must | 검사 |
 | FR-RFM-002 | 평가결과에서 실패 Episode와 신규 Edge Case 후보를 역추적해야 한다. | Must | 시연 |
 | FR-RFM-003 | Metric 정의·계산 Code·Threshold를 Version 관리해야 한다. | Must | 검사 |
 | FR-RFM-004 | PARC RFM, 참여기업 RFM, 공개 RFM은 같은 Benchmark Card와 같은 판정 절차로 평가해야 한다. 판정 결과는 Benchmark Card가 같은 것끼리만 비교해야 한다. 공개 RFM은 zero-shot과 미세조정을 구분해야 한다. | Must | 검사 |
-| FR-RFM-005 | 평가 대상 모델은 Model Card(체크포인트 SHA-256, 학습 Release와 Episode 목록, 관측·행동 Mapping, 제공기관, License)를 등록해야 한다. 학습 Episode와 시험 Episode가 겹치면(같은 원천·파생 포함) 판정하지 않아야 한다. 겹침은 승인 Release Manifest(hash 확인)에서 얻은 Episode와 원천 뿌리의 합집합으로 검사하고, 사용자가 적은 뿌리를 그대로 믿지 않는다. 뿌리를 다 찾지 못하면 판정하지 않는다. 학습 계보를 제공할 수 없는 외부 모델은 '계보 미상'으로 표시하고 누설 없음으로 보고하지 않는다. 시뮬레이션 결과는 과제 환경·판정 규칙(시뮬레이션 프로토콜)이 Benchmark Card와 같아야 판정한다. 시뮬레이션 증거 수준에서 프로토콜 hash는 필수이고, 없거나 다르면 판정하지 않는다. | Must | 시험 |
+| FR-RFM-005 | 평가 대상 모델은 Model Card(체크포인트 SHA-256, 학습 Release와 Episode 목록, 관측·행동 Mapping, 제공기관, License)를 등록해야 한다. 학습 Episode와 시험 Episode가 겹치면(같은 원천·파생 포함) 판정하지 않아야 한다. 겹침은 승인 Release Manifest(hash 확인)에서 얻은 Episode와 원천 뿌리의 합집합으로 검사하고, 사용자가 적은 뿌리를 그대로 믿지 않는다. 뿌리를 다 찾지 못하면 판정하지 않는다. 학습 계보를 제공할 수 없는 외부 모델은 '계보 미상'으로 표시하고 누설 없음으로 보고하지 않는다. 학습 Episode 목록만 있고 Manifest hash로 확인하지 못한 미세조정 모델은 PASS로 판정하지 않는다(INCONCLUSIVE). Open-loop 평가 입력은 기대 hash로 고정한 Release Split이어야 하며, 파일 목록·파일별 hash·trace가 Manifest와 정확히 같아야 한다. 입력의 성공·충돌 값은 형 변환하지 않는다(문자열 "false"·null은 무효). 시뮬레이션 결과는 과제 환경·판정 규칙(시뮬레이션 프로토콜)이 Benchmark Card와 같아야 판정한다. 시뮬레이션 증거 수준에서 프로토콜 hash는 필수이고, 없거나 다르면 판정하지 않는다. | Must | 시험 |
 | FR-RFM-006 | 평가 증거는 Open-loop, Sim closed-loop, HILS, 실로봇 Rollout으로 구분해 기록해야 한다. 서로 다른 증거 수준의 결과를 합산하지 않아야 한다. 실로봇 Rollout은 데이터팩토리 Episode로 수집해 같은 QC를 적용해야 한다. | Must | 검사 |
 | FR-RFM-007 | 판정은 CoC 구간 단위로 해야 한다. 내용은 단계 도달, 첫 실패 구간과 유형, 회복 성공, 유형별 행동 오차, 물리 결과(변형 없는 성공·접촉력) 위반 구간이다. CoC 덮은 비율이 기준 미만인 Rollout은 판정하지 않아야 한다. 물리 결과가 기록되지 않았으면 성공이나 실패로 채우지 않고 미측정으로 센다. 성공률·신뢰구간은 측정 표본으로만 계산하고 측정·전체·누락 수를 함께 낸다. 미측정이 있으면 합격으로 판정하지 않는다. | Must | 시험 |
 | FR-RFM-008 | 안전 구간(비상정지·충돌·개입)이 있는 모델은 다른 점수와 관계없이 합격으로 판정하지 않아야 한다. 안전 검사는 CoC 덮은 비율과 무관하게 모든 Rollout에 먼저 적용한다. 안전 신호를 읽을 수 없는 Rollout이 있으면 판정하지 않는다. | Must | 시험 |
@@ -693,6 +694,7 @@ POST   /api/v1/dataset-releases/{id}/publish
 | TBC-009 | PARC Judge 비열등성 여유(초안 0.05)와 판정 최소 CoC 덮은 비율(초안 95%) | 한성대·RFM 참여기관 | M2 Pilot 후 |
 | TBC-010 | 사람 보정 일치도 기준(κ)과 검수 표본 비율 | 한성대 | 첫 Rollout 검수 후 |
 | TBC-011 | 참여기업 RFM 평가 방식(on-prem 실행, 결과 공개범위) | 참여기업·PMO | 비교 평가 전 |
+| TBC-013 | 서로 다른 시뮬레이터 실행·기록 간 시계 대응(epoch, offset 방향·불확실성, 승인 상태)과 다중 기록 Episode의 LeRobot 변환 원점 | 데이터 담당·시뮬레이션 담당 | 다중 시뮬레이션 기록 수집 전 |
 | TBC-012 | 원격조작 기기·방식을 Episode Manifest 필드로 둘지 (현재는 세션 파일 Stream으로 보관), 시뮬레이션 원격조작 시간을 KPI에 따로 셀지 | 데이터 담당·PMO | Pilot 전 |
 
 ---

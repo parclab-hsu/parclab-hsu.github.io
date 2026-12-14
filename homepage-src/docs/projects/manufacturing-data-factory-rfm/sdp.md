@@ -17,8 +17,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.12 검토안 |
-| 기준일 | 2026-12-14 |
+| 버전 | v0.9.13 검토안 |
+| 기준일 | 2026-12-14 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
 | 적용 기간 | 착수일부터 사업 종료 및 기술이전·운영이관까지 |
@@ -41,6 +41,7 @@ noindex: true
 | 0.9.10 | 2026-12-12 | PARC Judge P1b(J2 구간 행동 충실도, E0 open-loop) 완료 반영(6.4) | 검토안 |
 | 0.9.11 | 2026-12-13 | 판정 신뢰성 우선 개발(6.6): 잘못된 PASS 제거 → 실측 Episode 1건 전 과정 → 반복·복구 재현의 검증 Gate V1~V3, 신뢰 경계 아키텍처, Judge 0.3 계약(6.4), Release 품질 Gate에 반례 회귀·상태 분리(12.2) | 검토안 |
 | 0.9.12 | 2026-12-14 | 6.6 Gate 상태 갱신: V1에 기존 Dataset Version 읽기 전용 진단(약화 정책·Split 누설·Manifest 키 충돌)과 QC 표 실제 브라우저 시험, V2에 승인 Release → LeRobot CLI 통합시험(합성 MCAP) 통과 | 검토안 |
+| 0.9.13 | 2026-12-14 | 추가 개선 검토 반영: 6.6 V1 상태(계보 해석기 `rdf-lineage/1`, Judge 입력 계약 `parc-judge/0.4`·`parc-j2/0.3`, QC `qc-v0.10`·신호 `signals-v0.4`, Release `rdf-dataset-release/0.3`)와 신뢰 경계 그림, DB 확장 기준 Migration 0017, 개발 스택 업그레이드 Runbook(16.2), 규칙 버전 변경 시 재처리 범위 기록(12.2) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -393,8 +394,8 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 | 단계 | 개발 내용 | 시기 | 상태 |
 |---|---|---|---|
 | P0 | CoC 구간 설명 저장(Migration 0016), 대시보드 CoC 타임라인(덮은 비율·빈 구간·결정 시점), LeRobot Frame별 `coc.index`·구간 표, 정정 | 2026-12 | 완료 |
-| P1 | PARC Loop 구성·지문, Benchmark·Model Card, 판정 CLI의 J0·J1·J3·J5, 시뮬레이션 결과 → CoC 자동 구간, CoC 보상. 기존 Sim 평가 결과(ACT 기준선 192 Rollout)에서 변형이 난 구간 분포까지 산출 확인. 2026-12-13 판정 신뢰성 보강(`parc-judge/0.3`, 6.6) | 2026-12 | 오프라인 계산 구현. 실모델 실행 연동·등록 DB/API는 P4 |
-| P1b | J2 (Open-loop 행동 오차): CoC 유형별 오차표, 결정 경계 지연, 계약 Gate (`rdf-judge openloop`, `parc-j2/0.2` 원천 뿌리 누설) | 2026-12 | 오프라인 계산 구현 |
+| P1 | PARC Loop 구성·지문, Benchmark·Model Card, 판정 CLI의 J0·J1·J3·J5, 시뮬레이션 결과 → CoC 자동 구간, CoC 보상. 기존 Sim 평가 결과(ACT 기준선 192 Rollout)에서 변형이 난 구간 분포까지 산출 확인. 2026-12-13 판정 신뢰성 보강(`parc-judge/0.3`, 6.6), 2026-12-14 입력 계약 강화(`parc-judge/0.4`: 형 변환 거부, 프로토콜 본문 재hash, 학습 Manifest hash 확인) | 2026-12 | 오프라인 계산 구현. 실모델 실행 연동·등록 DB/API는 P4 |
+| P1b | J2 (Open-loop 행동 오차): CoC 유형별 오차표, 결정 경계 지연, 계약 Gate (`rdf-judge openloop`, `parc-j2/0.3`: Release hash 고정·파일별 SHA-256·trace 1:1, 원천 뿌리 누설) | 2026-12 | 오프라인 계산 구현 |
 | P2 | 학습 저장소 평가 스크립트가 PARC Loop 구성을 읽고 지문을 결과에 남기기, Seed 묶음 bootstrap 신뢰구간 | M2 Pilot | 계획 |
 | P3 | 사람 보정(학생 검수 화면), J4 | 1차년도 하반기 | 계획 |
 | P4 | 실로봇 Rollout 수집, 판정 DB·API·대시보드 Judge 화면, 참여기업 모델 on-prem 평가 | 2차년도 | 계획 |
@@ -430,9 +431,9 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 
 현재 단계의 가장 큰 위험은 기능의 개수가 아니라 **판정의 신뢰성**이다. 기능이 없어 '미지원'으로 표시하는 것보다, 잘못된 데이터를 PASS로 처리하는 것이 더 나쁘다. 그래서 다음 세 Gate를 Phase Gate(3.2)와 별도로 둔다. 현재 플랫폼은 개발·시연과 제한된 내부 실험에 쓸 수 있는 수준이다. 공식 데이터 품질 인증이나 모델 성능 비교 결과의 승인에 쓰려면 V2·V3를 먼저 통과해야 한다.
 
-| Gate | 내용 | 종료 조건 | 상태 (2026-12-13) |
+| Gate | 내용 | 종료 조건 | 상태 (2026-12-14 KST) |
 |---|---|---|---|
-| V1 잘못된 PASS 제거 | 안전 Gate(coverage 무관), 결측 결과(미측정), 명령 값 내용, Split·계보(작업자·원천 필수, 원천 뿌리 누설), 시간축 원점, 권한 응답 | 정밀 검토의 반례가 모두 기대값 회귀로 바뀌고 기본 시험 진입점(`make test`·`test-it`)에 포함. 수정 이전 Dataset Version은 읽기 전용 진단(`make diagnose-release`)으로 약화 정책·Split 누설·Manifest 키 충돌 0건 확인, RELEASED는 철회·새 Version | 소프트웨어 반례 해소, 진단 도구 구현(개발 DB 0건). 운영·공유 DB 진단은 사용자 |
+| V1 잘못된 PASS 제거 | 안전 Gate(coverage 무관), 결측 결과(미측정), 명령 값 내용, Split·계보(작업자·원천 필수, 원천 뿌리 누설), 시간축 원점, 권한 응답 | 정밀 검토의 반례가 모두 기대값 회귀로 바뀌고 기본 시험 진입점(`make test`·`test-it`)에 포함. 수정 이전 Dataset Version은 읽기 전용 진단(`make diagnose-release`)으로 약화 정책·Split 누설·Manifest 키 충돌 0건 확인, RELEASED는 철회·새 Version | 소프트웨어 반례 해소, 진단 도구 구현(개발 DB 0건). 2026-12-14 추가 검토 반례(MDE 입력 형 변환, 계보 순환·33단계, 다른 Project 조상 노출, float32 넘침, 채널 타입 혼재, 10 ms E-STOP, 표본 검사, SIM 시계 면제·기록 시각 역행, 재생 원점)도 회귀 시험으로 해소. 운영·공유 DB 진단과 Migration 0010~0017 적용은 사용자 |
 | V2 실측 Episode 1건 전 과정 | ROS 2 → MCAP → QC → 승인 Release → LeRobot → 실제 모델 평가(외부 Runner) → 실패 CoC 구간 재생 | 같은 Episode ID·hash로 전 단계가 이어지고, 실패 구간에서 원본 Topic으로 이동 | 일부: 승인 Release → LeRobot CLI → trace 대조 통합시험 통과(합성 MCAP, `make test-lerobot-it`). 실측 Episode·실제 모델 실행은 계획 |
 | V3 반복·복구 재현 | 같은 입력의 재실행, Job 재시도, 백업 복원 후 재실행 | 시간축, Manifest·Scorecard hash, 권한 결과가 동일 | 계획 (Scorecard 결정성 시험만 있음) |
 
@@ -441,8 +442,8 @@ PARC Judge는 이 구간 위에서 PARC RFM, 참여기업 RFM, 공개 RFM을 같
 ```mermaid
 flowchart LR
     R["ROS 2 수집<br/>clock source·quality·offset"] --> M["MCAP + Manifest<br/>예약 경로·SHA-256·VersionId"]
-    M --> Q["QC qc-v0.7<br/>ACTION-CONTENT·CLOCK<br/>signals-v0.2 원점"]
-    Q --> D["승인 Release<br/>rdf-dataset-release/0.2<br/>operator·source 필수, root_episode_id"]
+    M --> Q["QC qc-v0.10<br/>ACTION-CONTENT 전수·CLOCK·LOG-TIME<br/>signals-v0.4 원점·추종 오차"]
+    Q --> D["승인 Release<br/>rdf-dataset-release/0.3<br/>operator·source 필수, rdf-lineage/1 뿌리"]
     D --> L["LeRobot Export<br/>trace: parent·root"]
     D --> LN["rdf-judge lineage<br/>Manifest hash 확인 → Episode·뿌리"]
     L --> T["외부 학습·평가 Runner<br/>(checkpoint·image·protocol hash)"]
@@ -457,7 +458,7 @@ flowchart LR
 
 판정 결과는 네 가지로 구분한다: INVALID(계약 위반, 판정 안 함), FAIL(안전 또는 기준 미달), INCONCLUSIVE(미측정·표본 부족), PASS. 실행 성공(Job SUCCEEDED)과 판정 PASS는 다른 것이다.
 
-DB 확장(설계안, 미적용): 기존 Migration 0001~0016 위에 새 Migration으로 `model_card`·`benchmark_card`(불변 revision, 평가 Dataset Version 참조), `model_run`(Runner image·환경·Seed, 시도별), `judge_run`(입력 digest·판정 버전·verdict·측정/전체 수), `judge_interval_score`(결측은 NULL+사유), `judge_human_review`(append-only), `evidence_object`(SHA-256·VersionId), `clock_epoch`·`clock_mapping`(epoch·anchor·유효구간·불확실성)을 둔다. 프로젝트 범위 복합 키로 다른 프로젝트의 모델·Dataset·Episode 혼합을 막는다. 객체 업로드와 DB 확정은 원자적이지 않으므로 Job → 임시 객체 → checksum·VersionId 확인 → DB 확정 순서와 고아 객체 정리를 함께 설계한다.
+DB 확장(설계안, 미적용): 기존 Migration 0001~0017 위에 새 Migration으로 `model_card`·`benchmark_card`(불변 revision, 평가 Dataset Version 참조), `model_run`(Runner image·환경·Seed, 시도별), `judge_run`(입력 digest·판정 버전·verdict·측정/전체 수), `judge_interval_score`(결측은 NULL+사유), `judge_human_review`(append-only), `evidence_object`(SHA-256·VersionId), `clock_epoch`·`clock_mapping`(epoch·anchor·유효구간·불확실성)을 둔다. 프로젝트 범위 복합 키로 다른 프로젝트의 모델·Dataset·Episode 혼합을 막는다. 객체 업로드와 DB 확정은 원자적이지 않으므로 Job → 임시 객체 → checksum·VersionId 확인 → DB 확정 순서와 고아 객체 정리를 함께 설계한다.
 
 ---
 
@@ -725,6 +726,7 @@ edge_score_vN
 - 신규 Detector/MDE 모델의 재현 Package 및 평가 Report 등록
 - 알려진 결함, 적용한계, 운영 변경사항을 Release Note에 기록
 - 판정 신뢰성 반례 회귀(안전 Gate·결측·명령 값·Split·계보·시간축·권한) 전부 통과, Judge·포털 PostgreSQL 이관 시험이 기본 진입점에 포함
+- QC·신호·판정 규칙 버전이 바뀌면 기존 Episode 재QC·Preview 재실행 범위와 이미지 교체 여부를 Release Note에 기록
 - 요구사항별 구현 상태와 검증 상태를 분리 기록(SRS 9.2). 선택 의존성 SKIP은 이유와 함께 보고하고, 과거 commit의 PASS를 재사용하지 않음
 
 ### 12.3 결함 우선순위
@@ -866,6 +868,7 @@ Release에는 다음 승인자가 필요합니다.
 - Key/Secret Rotation
 - 사용자·기관 Offboarding
 - 실로봇 수집 시험 당일 절차(시작 전 점검 → 기록 중 점검 → 에피소드 접수 → 세션 정리)
+- 개발 스택 업그레이드(백업 → 이미지 빌드 → Migration → 재기동 → 점검 → Release 진단, 실패 시 덤프로 되돌림; 저장소 `docs/24`, 관리자가 실행)
 - 업로드 후 결과·Event 정정(정정 담당이 사유와 함께 정정, 이전 값은 이력에 보존. 다른 시도를 올린 경우는 Soft Delete 후 재등록, SRS FR-ING-017)
 
 ### 16.3 Backup·복원시험
