@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.14 검토안 |
+| 버전 | v0.9.15 검토안 |
 | 기준일 | 2026-12-14 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -43,6 +43,7 @@ noindex: true
 | 0.9.12 | 2026-12-14 | 6.6 Gate 상태 갱신: V1에 기존 Dataset Version 읽기 전용 진단(약화 정책·Split 누설·Manifest 키 충돌)과 QC 표 실제 브라우저 시험, V2에 승인 Release → LeRobot CLI 통합시험(합성 MCAP) 통과 | 검토안 |
 | 0.9.13 | 2026-12-14 | 추가 개선 검토 반영: 6.6 V1 상태(계보 해석기 `rdf-lineage/1`, Judge 입력 계약 `parc-judge/0.4`·`parc-j2/0.3`, QC `qc-v0.10`·신호 `signals-v0.4`, Release `rdf-dataset-release/0.3`)와 신뢰 경계 그림, DB 확장 기준 Migration 0017, 개발 스택 업그레이드 Runbook(16.2), 규칙 버전 변경 시 재처리 범위 기록(12.2) | 검토안 |
 | 0.9.14 | 2026-12-14 | DB 계보 제약: Migration 0018(같은 Project parent 복합 FK, 적용 전 기존 행 확인)을 6.6 V1 상태와 DB 확장 기준에 반영 | 검토안 |
+| 0.9.15 | 2026-12-14 | 화면 Release 현황(11.1): 로봇 UI 벤치마킹(NVIDIA Isaac Sim·Formant·InOrbit·Foxglove) 반영 — 여러 Task·로봇 범위 선택과 수집 셀·검토 대기(UI-1), Episode 분석 작업대(UI-3). 예약·제어권·평가 화면은 서버 기능 후 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -676,9 +677,9 @@ edge_score_vN
 
 | Release | 화면 | 핵심 기능 |
 |---|---|---|
-| UI-1 | Login·Dashboard | 인증, Project 선택, 수집·Job 상태. 2026-12 구현: 녹화 중 Live(2초 갱신, Topic 주기 3분 추이, XR 원격조작 상태) |
+| UI-1 | Login·Dashboard | 인증, Project 선택, 수집·Job 상태. 2026-12 구현: 녹화 중 Live(2초 갱신, Topic 주기 3분 추이, XR 원격조작 상태). 2026-12-14: Task·Robot 범위 선택(주소에 보존), Robot × Task 수집 셀(서버 집계·같은 가시성), 검토 대기(안전·반려·업로드 실패·실패 Job·CoC 미라벨 순) |
 | UI-2 | Episode Explorer | Filter, 권한 적용, Saved Query |
-| UI-3 | Episode Viewer | 다중 영상, Signal, Event/Edge Marker. 2026-12 구현: CoC 타임라인과 같은 시간축의 Topic 주기·지연·안전 신호 띠, 관절 상태/명령·추종 오차 그래프, 처리 중 자동 갱신 (FR-ING-021) |
+| UI-3 | Episode Viewer | 다중 영상, Signal, Event/Edge Marker. 2026-12 구현: CoC 타임라인과 같은 시간축의 Topic 주기·지연·안전 신호 띠, 관절 상태/명령·추종 오차 그래프, 처리 중 자동 갱신 (FR-ING-021) 2026-12-14: 분석 작업대(어두운 화면) — 데이터 소스 / Preview·CoC·신호 / 근거 검사창(Evidence·QC·Details) / 공유 시간 이동(±10 ms~1 s, 시각 입력, 이전·다음 문제), 고른 정확한 시각에 커서 |
 | UI-4 | Edge Review Queue | 할당, 1차 검수, 전문가 승인, 감사이력 |
 | UI-5 | Scenario/MDE Job | Replay, Parameter Range, 실행상태, 결과 비교 |
 | UI-6 | Dataset Release | 후보집합, QC, Split, Manifest, Export |
