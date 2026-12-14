@@ -29,8 +29,8 @@ noindex: true
 ## 1. Partnership Structure
 
 <figure markdown>
-  [![Partnership structure — LG Electronics CLOiD platform, Hansung HSU-PAC hub and four cooperation pillars](../../assets/hsu-pac-lg-cloid-coop-en.webp){ loading=lazy }](../../assets/hsu-pac-lg-cloid-coop-en.webp){ target=_blank title="Open full size" }
-  <figcaption>LG Electronics provides the CLOiD platform and technical support. Hansung's HSU-PAC runs the hub that links simulation, the real CLOiD, data and retraining. Through four pillars, the two partners develop talent and deliver results in the field. Click the figure to open it full size.</figcaption>
+  [![Partnership structure — LG Electronics CLOiD platform, Hansung HSU-PAC hub and four cooperation pillars](../../assets/hsu-pac-lg-cloid-coop-en.webp){ loading=lazy }](../../assets/hsu-pac-lg-cloid-coop-en.webp){ target=_blank title="View larger" }
+  <figcaption>LG Electronics provides the CLOiD platform and technical support. Hansung's HSU-PAC runs the hub that links simulation, the real CLOiD, data and retraining. Through four pillars, the two partners develop talent and deliver results in the field. Click the figure to view it larger; close it with Close, Esc or Back.</figcaption>
 </figure>
 
 [:material-download: Partnership slide (PPTX)](../../assets/hsu-pac-lg-cloid-coop-en.pptx){ .md-button } [:material-download: Korean slide (PPTX)](../../assets/hsu-pac-lg-cloid-coop-ko.pptx){ .md-button }
@@ -123,7 +123,7 @@ noindex: true
 </figure>
 
 <figure markdown>
-  [![HSU-PAC concept diagram: a Physical AI loop verified on LG Electronics CLOiD](../../assets/hsu-pac-concept-en.webp){ loading=lazy }](../../assets/hsu-pac-concept-en.webp){ target=_blank title="Open full size" }
+  [![HSU-PAC concept diagram: a Physical AI loop verified on LG Electronics CLOiD](../../assets/hsu-pac-concept-en.webp){ loading=lazy }](../../assets/hsu-pac-concept-en.webp){ target=_blank title="View larger" }
   <figcaption>Concept diagram: policies trained in simulation are verified on LG Electronics CLOiD with the same control code, and real data flows back into training (once CLOiD is in place).</figcaption>
 </figure>
 

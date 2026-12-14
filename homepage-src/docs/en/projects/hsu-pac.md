@@ -18,7 +18,7 @@ noindex: true
 > **Within one semester, a robot trained in simulation moves in a real space.**
 
 <figure markdown>
-  [![HSU-PAC concept diagram: one Physical AI loop between a space to think and a space to move](../../assets/hsu-pac-concept-en.webp){ loading=lazy }](../../assets/hsu-pac-concept-en.webp){ target=_blank title="Open full size" }
+  [![HSU-PAC concept diagram: one Physical AI loop between a space to think and a space to move](../../assets/hsu-pac-concept-en.webp){ loading=lazy }](../../assets/hsu-pac-concept-en.webp){ target=_blank title="View larger" }
   <figcaption>Concept diagram: train in the AI lab, verify on real robots such as LG Electronics CLOiD, and retrain on real data. Solid lines show the year-1 build scope; dashed lines show year-2+ expansion and items planned once CLOiD is in place.</figcaption>
 </figure>
 

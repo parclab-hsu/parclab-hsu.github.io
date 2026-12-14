@@ -28,8 +28,8 @@ noindex: true
 ## 1. 협력 구도
 
 <figure markdown>
-  [![협력 구도 — LG전자 CLOiD 플랫폼, 한성대 HSU-PAC 거점, 네 가지 협력 축](../assets/hsu-pac-lg-cloid-coop-ko.webp){ loading=lazy }](../assets/hsu-pac-lg-cloid-coop-ko.webp){ target=_blank title="원본 크기로 보기" }
-  <figcaption>LG전자는 CLOiD 플랫폼과 기술지원을 제공하고, 한성대 HSU-PAC는 시뮬레이션 → 실물 CLOiD → 데이터 → 재학습이 이어지는 거점을 운영합니다. 두 기관은 네 가지 협력 축으로 인재를 기르고 현장 성과를 만듭니다. 그림을 누르면 원본 크기로 열립니다.</figcaption>
+  [![협력 구도 — LG전자 CLOiD 플랫폼, 한성대 HSU-PAC 거점, 네 가지 협력 축](../assets/hsu-pac-lg-cloid-coop-ko.webp){ loading=lazy }](../assets/hsu-pac-lg-cloid-coop-ko.webp){ target=_blank title="크게 보기" }
+  <figcaption>LG전자는 CLOiD 플랫폼과 기술지원을 제공하고, 한성대 HSU-PAC는 시뮬레이션 → 실물 CLOiD → 데이터 → 재학습이 이어지는 거점을 운영합니다. 두 기관은 네 가지 협력 축으로 인재를 기르고 현장 성과를 만듭니다. 그림을 누르면 크게 볼 수 있고, 닫기·Esc·뒤로 가기로 돌아옵니다.</figcaption>
 </figure>
 
 [:material-download: 협력 구도 슬라이드 (PPTX)](../assets/hsu-pac-lg-cloid-coop-ko.pptx){ .md-button } [:material-download: English slide (PPTX)](../assets/hsu-pac-lg-cloid-coop-en.pptx){ .md-button }
@@ -122,7 +122,7 @@ noindex: true
 </figure>
 
 <figure markdown>
-  [![HSU-PAC 대표 개념도 — LG전자 CLOiD로 실물 검증하는 Physical AI 루프](../assets/hsu-pac-concept-ko.webp){ loading=lazy }](../assets/hsu-pac-concept-ko.webp){ target=_blank title="원본 크기로 보기" }
+  [![HSU-PAC 대표 개념도 — LG전자 CLOiD로 실물 검증하는 Physical AI 루프](../assets/hsu-pac-concept-ko.webp){ loading=lazy }](../assets/hsu-pac-concept-ko.webp){ target=_blank title="크게 보기" }
   <figcaption>대표 개념도 — 시뮬레이션에서 학습한 정책을 같은 제어 코드로 LG전자 CLOiD에서 검증하고, 실물 데이터로 다시 학습합니다(CLOiD 배치 후).</figcaption>
 </figure>
 
