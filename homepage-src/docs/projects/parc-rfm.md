@@ -78,6 +78,18 @@ ACT는 학습 시드 5개를 합한 값입니다(시드당 192 에피소드). �
 - **반복 변동이 효과보다 큽니다.** 같은 설정을 학습 시드만 바꿔 다시 학습하면 MDE 성공이 15–20 %p 움직였습니다. 같은 π0.5 체크포인트를 다시 평가했을 때도 96 에피소드 중 49개에서 13개로 달라졌습니다. 첫 평가는 하나씩, 두 번째는 두 평가를 동시에 돌렸으므로, 동시 실행이 결과를 바꾸는지 지금 따로 측정하고 있습니다.
 - **다음 단계.** 평가 실행 조건을 정한 뒤, VLA 모델에서 학습 시드 3개 이상으로 결합 효과를 다시 잽니다.
 
+### 평가 영상 { #videos }
+
+로봇은 CLOiD 팔과 손입니다. 학습과 평가 모두 이 구성을 기준으로 합니다. 영상은 시드 0의 첫 번째 환경 한 개를 찍은 것으로, 위 표의 수치는 영상 한 편이 아니라 192 에피소드의 집계입니다. 대표 장면으로 고른 영상이 아닙니다.
+
+**π0.5 — 표준 후학습(왼쪽)과 MDE 결합 1차(오른쪽).** 두 모델 모두 이 에피소드에서 컵을 들어 올렸지만, MDE 판정에서는 둘 다 컵이 변형되어 실패했습니다.
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../assets/parc-rfm/parc_rfm_pi05_compare_s0.jpg" src="../../assets/parc-rfm/parc_rfm_pi05_compare_s0.mp4"></video>
+
+**SmolVLA — 표준 후학습.** 이 에피소드는 컵을 들어 올렸고, MDE 판정에서도 변형 없이 성공했습니다.
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../assets/parc-rfm/parc_rfm_smolvla_s0.jpg" src="../../assets/parc-rfm/parc_rfm_smolvla_s0.mp4"></video>
+
 ## 구조 — 고정된 MDE 코어, 교체 가능한 모델 { #structure }
 
 로봇 파운데이션 모델은 몇 달 단위로 새로운 계열이 나옵니다. 특정 모델 하나에 결과를 묶으면, 그 모델이 밀려날 때 결과도 함께 낡습니다. PARC RFM은 그래서 두 부분을 나눕니다.
