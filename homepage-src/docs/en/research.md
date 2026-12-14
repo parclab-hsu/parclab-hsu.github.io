@@ -150,10 +150,10 @@ We connect simulation and real hardware to shorten development cycles and make v
 
 -   __ROS 2 Integration__
 
-    Simulation-to-hardware data bridges built on micro-ROS and ROS 2.
+    Data bridges between simulation and real robots, built on micro-ROS and ROS 2.
 
 -   __Sim-to-Real Transfer__
 
-    Applying learned policies on hardware through domain randomization and calibration against real measurements.
+    Applying learned policies in real-world environments through domain randomization and calibration against real measurements.
 
 </div>

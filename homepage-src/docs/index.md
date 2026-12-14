@@ -12,8 +12,9 @@ hide:
 <p class="parc-tagline">Physical AI &amp; Real-Time Control<br>for Robotics &amp; Mobility</p>
 
 <p class="parc-sub">
-한성대학교 미래모빌리티학과 PARC Lab은 Physical AI와 실시간 제어를 실제 로봇·모빌리티 시스템에 연결합니다.
-디지털 트윈에서 검증하고, 실기에서 동작하는 시스템을 만듭니다.
+한성대학교 미래모빌리티학과 PARC Lab은 Physical AI와 실시간 제어 기술로
+실환경에서 동작하는 로보틱스·모빌리티 시스템을 만듭니다.
+디지털 트윈에서 설계·검증하고, 실제 하드웨어에서 성능을 확인합니다.
 </p>
 
 <div class="parc-cta">

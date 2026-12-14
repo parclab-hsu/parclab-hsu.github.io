@@ -150,10 +150,10 @@ EtherCAT·CANopen 기반 다축 동기 네트워크를 마스터부터 슬레이
 
 -   __ROS 2 Integration__
 
-    micro-ROS·ROS 2 기반 시뮬레이션-실기 데이터 브리지.
+    micro-ROS·ROS 2 기반 시뮬레이션–실제 로봇 간 데이터 브리지.
 
 -   __Sim-to-Real Transfer__
 
-    도메인 랜덤화와 실계측 보정을 통한 학습 정책의 실기 적용.
+    도메인 랜덤화와 실계측 보정을 통한 학습 정책의 실환경 적용.
 
 </div>
