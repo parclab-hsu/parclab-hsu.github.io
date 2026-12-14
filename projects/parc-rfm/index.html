@@ -1222,28 +1222,28 @@
 <td>ACT</td>
 <td>행동 정책</td>
 <td>960 / 960</td>
-<td>184 / 960 (19.2 %)</td>
-<td>196 / 960 (20.4 %)</td>
-<td>+1.2 %p, 유의하지 않음</td>
-<td>동시 실행 · 다시 측정 중</td>
+<td>302 / 960 (31.5 %)</td>
+<td>263 / 960 (27.4 %)</td>
+<td>−4.1 %p, 유의하지 않음</td>
+<td>하나씩 2회 × 학습 시드 5개</td>
 </tr>
 <tr>
 <td>SmolVLA</td>
 <td>VLA</td>
 <td>192 / 192</td>
-<td>51 / 192 (26.6 %)</td>
+<td>73 / 192 (38.0 %)</td>
 <td>측정 전</td>
 <td>—</td>
-<td>동시 실행 · 다시 측정 중</td>
+<td>하나씩 2회</td>
 </tr>
 </tbody>
 </table>
-<p>ACT는 학습 시드 5개를 합한 값입니다(시드당 192 에피소드). 결합 모델은 학습 시연 수가 표준 후학습과 달라, 조건이 완전히 같지 않습니다. ACT와 SmolVLA는 평가 두세 개를 같은 GPU에서 동시에 돌린 값이라 MDE 성공이 실제보다 낮게 나왔을 수 있습니다(아래). 지금 하나씩 다시 평가하고 있습니다.</p>
+<p>ACT는 학습 시드 5개를 합한 값입니다(시드당 192 에피소드). 결합 모델은 학습 시연 수가 표준 후학습과 달라, 조건이 완전히 같지 않습니다. 세 모델 모두 평가를 하나씩 돌린 값입니다. ACT와 SmolVLA는 처음에 평가 두세 개를 동시에 돌려 19.2 %·20.4 %·26.6 %로 보고했는데, 하나씩 다시 평가해 바꿨습니다. 표준 후학습 MDE 성공은 세 모델 모두 30–40 % 범위입니다. 학습 시드와 평가 반복에 따른 변동이 이 차이보다 커서, 모델 사이 우열은 판단하지 않습니다.</p>
 <ul>
 <li><strong>평가를 동시에 돌리면 MDE 판정이 나빠집니다.</strong> 같은 π0.5 체크포인트를 하나씩 세 번, 두 개씩 동시에 세 번 번갈아 평가했습니다. 결합 모델은 하나씩일 때 96 에피소드 중 48·26·43개가 MDE 성공이었고, 동시에 돌리면 9·9·1개였습니다. 작업 성공은 두 방식 모두 거의 그대로였고, 차이는 컵 변형 판정에서만 나왔습니다. 이제 결론에 쓰는 평가는 하나씩만 돌리고, 평가마다 동시 실행 여부를 기록합니다.</li>
-<li><strong>결합 효과는 확인하지 못했습니다.</strong> 이전에 π0.5에서 보고한 +12.0 %p는 동시 실행 평가가 섞인 값이라 철회합니다. 하나씩 돌린 평가만 쓰면 +1.0 %p이고 신뢰구간이 0을 포함합니다. ACT도 +1.2 %p로 거의 차이가 없습니다.</li>
-<li><strong>반복 변동이 효과보다 큽니다.</strong> 학습 시드만 바꿔 다시 학습하면 MDE 성공이 15–20 %p 움직였습니다. 하나씩 돌린 같은 평가끼리도 96 에피소드 중 26–48개로 흔들립니다. 그래서 체크포인트마다 평가를 여러 번 반복합니다.</li>
-<li><strong>다음 단계.</strong> ACT·SmolVLA를 하나씩 다시 평가한 뒤, VLA 모델에서 학습 시드 3개 이상으로 결합 효과를 다시 잽니다.</li>
+<li><strong>결합 효과는 확인하지 못했습니다.</strong> 이전에 π0.5에서 보고한 +12.0 %p는 동시 실행 평가가 섞인 값이라 철회합니다. 하나씩 돌린 평가만 쓰면 +1.0 %p이고 신뢰구간이 0을 포함합니다. ACT는 하나씩 다시 평가하니 −4.1 %p로, 신뢰구간이 0을 포함해 효과도 해로움도 확인되지 않았습니다.</li>
+<li><strong>반복 변동이 효과보다 큽니다.</strong> 학습 시드만 바꿔 다시 학습하면 ACT 표준 후학습의 MDE 성공이 13.5 %에서 54.2 %까지 움직였습니다. 하나씩 돌린 같은 평가끼리도 96 에피소드 중 26–48개로 흔들립니다. 그래서 체크포인트마다 평가를 여러 번 반복합니다.</li>
+<li><strong>다음 단계.</strong> π0.5를 학습 시드 3개로 다시 학습해 결합 효과를 잽니다(진행 중, 약 1.5일). 판정 규칙은 학습 전에 정해 두었습니다.</li>
 </ul>
 <h3 id="videos">평가 영상<a class="headerlink" href="#videos" title="Permanent link">&para;</a></h3>
 <p>로봇은 CLOiD 팔과 손입니다. 학습과 평가 모두 이 구성을 기준으로 합니다. 영상은 해당 시드의 첫 번째 환경 한 개를 찍은 것으로, 위 표의 수치는 영상 한 편이 아니라 192 에피소드의 집계입니다. 대표 장면으로 고른 영상이 아닙니다.</p>
@@ -1253,8 +1253,10 @@
 <video controls="controls" muted="muted" playsinline="playsinline" poster="../../assets/parc-rfm/parc_rfm_e007_solo_vs_parallel_s0.jpg" preload="metadata" src="../../assets/parc-rfm/parc_rfm_e007_solo_vs_parallel_s0.mp4" width="100%"></video>
 <video controls="controls" muted="muted" playsinline="playsinline" poster="../../assets/parc-rfm/parc_rfm_e007_solo_vs_parallel_s7.jpg" preload="metadata" src="../../assets/parc-rfm/parc_rfm_e007_solo_vs_parallel_s7.mp4" width="100%"></video>
 <video controls="controls" muted="muted" playsinline="playsinline" poster="../../assets/parc-rfm/parc_rfm_e007_solo_vs_parallel_s13.jpg" preload="metadata" src="../../assets/parc-rfm/parc_rfm_e007_solo_vs_parallel_s13.mp4" width="100%"></video>
-<p><strong>SmolVLA — 표준 후학습(동시 실행 평가).</strong> 이 에피소드는 컵을 들어 올렸고, MDE 판정에서도 변형 없이 성공했습니다.</p>
-<video controls="controls" muted="muted" playsinline="playsinline" poster="../../assets/parc-rfm/parc_rfm_smolvla_s0.jpg" preload="metadata" src="../../assets/parc-rfm/parc_rfm_smolvla_s0.mp4" width="100%"></video>
+<p><strong>ACT — 표준 후학습(왼쪽)과 MDE 결합 1차(오른쪽), 하나씩 평가.</strong> 학습 시드 0, 평가 시드 0입니다. 두 모델 모두 컵을 들어 올렸지만, MDE 판정에서는 둘 다 컵이 변형되어 실패했습니다.</p>
+<video controls="controls" muted="muted" playsinline="playsinline" poster="../../assets/parc-rfm/parc_rfm_act_compare_s0.jpg" preload="metadata" src="../../assets/parc-rfm/parc_rfm_act_compare_s0.mp4" width="100%"></video>
+<p><strong>SmolVLA — 표준 후학습, 하나씩 평가.</strong> 평가 시드 0입니다. 컵을 들어 올렸지만 MDE 판정에서는 컵이 변형되어 실패했습니다. 이전에 올린 영상(동시 실행 평가)에서는 같은 시드에서 변형 없이 성공했습니다. 같은 모델도 평가마다 판정이 바뀔 수 있다는 예입니다.</p>
+<video controls="controls" muted="muted" playsinline="playsinline" poster="../../assets/parc-rfm/parc_rfm_smolvla_solo_s0.jpg" preload="metadata" src="../../assets/parc-rfm/parc_rfm_smolvla_solo_s0.mp4" width="100%"></video>
 <h2 id="structure">구조 — 고정된 MDE 코어, 교체 가능한 모델<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h2>
 <p>로봇 파운데이션 모델은 몇 달 단위로 새로운 계열이 나옵니다. 특정 모델 하나에 결과를 묶으면, 그 모델이 밀려날 때 결과도 함께 낡습니다. PARC RFM은 그래서 두 부분을 나눕니다.</p>
 <table>
