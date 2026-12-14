@@ -431,7 +431,7 @@ whole Physical AI lifecycle, from drivers and control to AI models**, and turns 
 
     ---
 
-    Together we are pursuing a co-designed CLOiD humanoid track, industry lectures and mentoring, and internships and hiring for graduates.
+    Together we are pursuing a co-designed CLOiD humanoid track, home-appliance problems in the [company collaboration project track](#bootcamp-company-projects), industry lectures and mentoring, and internships and hiring for graduates.
 
 -   :material-account-school-outline:{ .lg .middle } __CLOiD adoption training__
 

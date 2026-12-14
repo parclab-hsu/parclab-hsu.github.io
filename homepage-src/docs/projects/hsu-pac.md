@@ -423,7 +423,7 @@ HSU-PAC는 이 트랙을 로봇 실습에만 묶지 않고, **드라이버·제�
 
     ---
 
-    CLOiD 휴머노이드 트랙 공동 설계, 현직자 강의·멘토링, 수료생 인턴십·채용 연계를 함께 추진합니다.
+    CLOiD 휴머노이드 트랙 공동 설계, [기업협업 프로젝트 문제해결형](#bootcamp-company-projects) 가전·가사 과제, 현직자 강의·멘토링, 수료생 인턴십·채용 연계를 함께 추진합니다.
 
 -   :material-account-school-outline:{ .lg .middle } __CLOiD 확산 교육__
 

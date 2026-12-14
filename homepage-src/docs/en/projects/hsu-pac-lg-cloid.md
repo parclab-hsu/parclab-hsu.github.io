@@ -15,7 +15,8 @@ noindex: true
     2. **Research platform**: CLOiD used for research on contact and deformation in grasping,
        teleoperation data, and Sim-to-Real household manipulation.
     3. **Co-running the bootcamp**: a **CLOiD humanoid track** in the 2027 Physical AI Talent Bootcamp,
-       designed and run with LG Electronics, with graduates linked to internships and hiring.
+       designed and run with LG Electronics, plus home-appliance and household problems in the new
+       **company collaboration project (problem-solving) track**, with graduates linked to internships and hiring.
     4. **CLOiD adoption training**: Hansung University provides **practical courses, learning materials
        and train-the-trainer programs** for universities and research institutes adopting CLOiD, helping it take root quickly.
 
@@ -41,7 +42,7 @@ noindex: true
     |---|---|---|
     | **Education and training hub** | Space, safety and operations; CLOiD curriculum; management of training data | CLOiD placement, SDK and simulation models for teaching, technical support |
     | **Research platform** | Contact and deformation engine (MDE), data collection and training, papers and projects | Joint research topics, shared results |
-    | **Co-running the bootcamp** | Leads the bootcamp program; academic and teaching operations | Co-designed curriculum, lectures and mentoring by engineers, field problems, hiring links |
+    | **Co-running the bootcamp** | Leads the bootcamp program; academics; company collaboration projects (problem-solving track) | Co-designed curriculum, mentoring by engineers, company project problems, hiring links |
     | **CLOiD adoption training** | Practical courses, learning materials, train-the-trainer and onboarding for adopting institutions | Agreeing content and scope of materials, connecting adopting institutions, technical documentation |
 
 ---
