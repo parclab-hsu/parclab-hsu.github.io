@@ -1218,10 +1218,17 @@
 
 
 <h1 id="manufacturing-deformation-engine-mde">Manufacturing Deformation Engine (MDE)<a class="headerlink" href="#manufacturing-deformation-engine-mde" title="Permanent link">&para;</a></h1>
-<p><span class="twemoji" style="color:#2e9e44"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></span> <strong>연구개발 진행 중</strong> · 한성대학교 PARC Lab · 기준일 <strong>2026-10-23</strong></p>
+<p><span class="twemoji" style="color:#2e9e44"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></span> <strong>연구개발 진행 중</strong> · 한성대학교 PARC Lab · 기준일 <strong>2026-12-14</strong></p>
 <div class="admonition tip">
 <p class="admonition-title">실험 결과 사이트</p>
 <p>영상·이미지·접촉력·관절 토크 등 시뮬레이션 실험 결과는 <strong><a href="https://parclab-hsu.github.io/hsu-mde/">MDE 실험 결과 사이트</a></strong>에 모아 두었습니다.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">CLOiD 팔과 손으로 전환 (2026-12-14)</p>
+<p>아래 결과는 팔 없이 떠 있는 Allegro Hand로 얻은 <strong>이전 결과</strong>입니다. 2026-12-14부터 모든 실험·학습·영상은
+휴머노이드 로봇 <strong>LG CLOiD의 팔과 손</strong>으로 다시 수행하며, 로봇 손은 여러 제조사 손으로 넓힐 계획입니다.
+첫 결과(컵 다섯 가지 쥐고 들기, 가전 문 세 가지 열기, 소재 다섯 가지 손끝 가압)는
+<strong><a href="https://parclab-hsu.github.io/hsu-mde/cloid/">CLOiD 로봇 팔과 손</a></strong>에 있습니다.</p>
 </div>
 <div class="admonition abstract">
 <p class="admonition-title">요약</p>
@@ -1232,7 +1239,7 @@ NVIDIA Isaac Sim 위에서 <strong>로봇의 접촉으로 부품이 어떻게 �
 <li><strong>대상</strong> — 금속·수지·포장재·탄성체 부품 표면의 접촉 변형과 누적 이력</li>
 <li><strong>산출</strong> — 변형된 형상과 모델 상태에서 산출한 학습용 라벨(접촉·변형량·설정 한계 초과 이벤트)</li>
 <li><strong>현황</strong> — 기준 모델(v0) 재현을 완료했고, 제조 소재용 응답 모델을 구현해 Isaac Sim의 Allegro Hand 장면에서
-  소재 5종 가압과 종이컵 쥐기를 시험했습니다. 실제 컨소시엄 로봇 모델은 미확정이며,
+  소재 5종 가압과 종이컵 쥐기를 시험했고, 2026-12-14부터 LG CLOiD 팔과 손으로 다시 시험·학습하고 있습니다. 실제 컨소시엄 로봇 모델은 미확정이며,
   실측 보정과 단계별 통합 검증을 계획하고 있습니다.</li>
 </ul>
 <p>특허 출원과 논문 투고를 준비하는 단계이며, 실제 출원·등록 완료는 확인되지 않았습니다. 이 페이지는 기존 공개 수준의 구조와 진행 현황만 다룹니다.</p>
