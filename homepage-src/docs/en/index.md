@@ -12,8 +12,8 @@ hide:
 <p class="parc-tagline">Physical AI &amp; Real-Time Control<br>for Robotics &amp; Mobility</p>
 
 <p class="parc-sub">
-PARC Lab at the Department of Future Mobility, Hansung University, researches and develops robotics and mobility systems that operate in real-world environments, powered by Physical AI and real-time control.
-We cover the full process, from digital twin–based design and verification to deployment on real robots.
+Building on Physical AI and real-time control, PARC Lab at the Department of Future Mobility, Hansung University, researches and develops robotics and mobility systems that operate in real-world environments,
+from digital twin–based design and verification to deployment on real robots.
 </p>
 
 <div class="parc-cta">
