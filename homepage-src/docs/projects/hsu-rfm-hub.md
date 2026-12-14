@@ -16,30 +16,31 @@ hide:
 
 # HSU RFM HUB
 
-<p class="rfm-hub-lead">실제 로봇의 실패를 재현하고, 복구 행동을 학습 데이터로 만듭니다.</p>
+<p class="rfm-hub-lead">제조 로봇의 조작 능력과 실패 원인을 공정별로 평가합니다.</p>
 
-제조 현장의 로봇 작업을 기록하고, 디지털 트윈에서 접촉·변형과 실패 조건을 재현해 학습 데이터를 증강합니다. 증강 데이터가 로봇 파운데이션 모델(RFM)의 실제 작업 성능에 미치는 영향을 검증합니다.
+CLOiD 시뮬레이션에서 종이컵 잡기와 양팔 토트 작업 등 일곱 가지 시험을 수행했습니다. 공정별 성공 횟수와 실패 유형, 같은 시드의 비교 영상을 공개합니다.
 
-<p class="rfm-hub-status">과제 선정 · 협약 준비 및 진행 중 <small>2026년 12월 8일 기준</small></p>
-
-[데이터팩토리 개발 현황](robot-data-factory-development.md){ .md-button .md-button--primary }
-[최신 RFM 모델 비교](#latest-rfm-models){ .md-button }
+[평가 결과와 영상](hsu-rfm-hub/progress.md){ .md-button .md-button--primary }
+[모델별 학습 매뉴얼](hsu-rfm-hub/finetune-manual.md){ .md-button }
+[데이터팩토리 개발 현황](robot-data-factory-development.md)
 
 </section>
 
 ## RFM 평가 진행 현황 { #rfm-progress }
 
-- [T0 종이컵 잡기](hsu-rfm-hub/progress.md#cloid-t0)
-- [P01 토트 이송](hsu-rfm-hub/progress.md#cloid-p01) · [P02 토트 적재](hsu-rfm-hub/progress.md#cloid-p02) · [P03 종이컵 분류](hsu-rfm-hub/progress.md#cloid-p03) · [P04 상자 포장](hsu-rfm-hub/progress.md#cloid-p04)
-- [P05 Bin Picking](hsu-rfm-hub/progress.md#cloid-p05) · [P06 Kitting](hsu-rfm-hub/progress.md#cloid-p06)
-- 보조 트랙 A · [T0](hsu-rfm-hub/progress.md#cloid-t0-track-a) · [P05](hsu-rfm-hub/progress.md#cloid-p05-track-a) · [P06](hsu-rfm-hub/progress.md#cloid-p06-track-a)
+| 시험 | 결과·영상 |
+| --- | --- |
+| 손 조작 | [T0 CLOiD 핸드 종이컵 잡기](hsu-rfm-hub/progress.md#cloid-t0) |
+| 양팔 토트 작업 | [P01 이송](hsu-rfm-hub/progress.md#cloid-p01) · [P02 적재](hsu-rfm-hub/progress.md#cloid-p02) |
+| 분류·포장 | [P03 종이컵 분류](hsu-rfm-hub/progress.md#cloid-p03) · [P04 상자 포장](hsu-rfm-hub/progress.md#cloid-p04) |
+| 집기·배치 | [P05 Bin Picking](hsu-rfm-hub/progress.md#cloid-p05) · [P06 Kitting](hsu-rfm-hub/progress.md#cloid-p06) |
+| 보조 트랙 A | [T0](hsu-rfm-hub/progress.md#cloid-t0-track-a) · [P05](hsu-rfm-hub/progress.md#cloid-p05-track-a) · [P06](hsu-rfm-hub/progress.md#cloid-p06-track-a) |
 
-- **데이터 파이프라인 검증** — 2026년 12월 10일 개발 환경에서 합성 MCAP으로 통합시험 62건을 통과했습니다. 등록·품질 검수, 대표 카메라 프레임 미리보기, 원본·증강 에피소드의 동일 데이터 분할 배정, LeRobot 변환 후 원본 해시·부모 에피소드 ID 보존을 확인했습니다. 변환기와 품질 검수 시험 51건도 통과했습니다. [합성 데이터 검증 결과](robot-data-factory-development/validation.md#synthetic-check)
-- **16 GB GPU 모델 실측** — 공개 RFM 61종을 확보·무결성 검증하고, RTX 5080 16 GB에서 π0.5·GR00T N1.7·SmolVLA·X-VLA·π0-FAST의 추론과 fine-tune 경로를 시험했습니다. 합성 데이터 결과라 학습·평가 경로와 자원 사용의 검증이며 모델 성능 비교는 아닙니다. π0.5의 LIBERO 재현은 공개 평가 설정에서 평균 성공률 96.75%를 기록했습니다. [실측 진행 현황](hsu-rfm-hub/progress.md) · [모델별 fine-tune 매뉴얼](hsu-rfm-hub/finetune-manual.md)
-- **L5 정책 서버 연결 확인** — 합성 입력으로 학습한 CPU 시험 모델을 저장하고, 정책 서버에서 다시 적재해 16차원 행동 반환을 확인했습니다. [학습·적재 검증 결과](hsu-rfm-hub/progress.md#l5-policy-server)
-- **실로봇 검증 예정** — 실측 MCAP의 시간 동기와 필수 관측값을 확인하고, 대표 제조 작업에서 동일한 조건으로 모델을 평가할 계획입니다. 모델별 작업 성공률과 실패 후 복구율은 현장 시험에서 계측합니다. [다음 검증 항목](robot-data-factory-development.md#next-validation)
+표준 시험에서는 정책이 스크립트 경로 주변에서 동작을 보정합니다. 보조 트랙 A에서는 정책이 스크립트 경로 없이 팔·손 목표를 직접 냅니다. 각 표에는 시드별 64회와 총 192회의 결과를 표시합니다. 영상은 각 시드의 대표 실행을 보여줍니다.
 
-## 최신 RFM 모델 비교 { #latest-rfm-models }
+**공개 모델 재현과 개발 검증** · [LIBERO 시뮬레이터 재현](hsu-rfm-hub/progress.md#libero) · [L5 정책 서버 연결](hsu-rfm-hub/progress.md#l5-policy-server) · [합성 데이터 검증](robot-data-factory-development/validation.md#synthetic-check)
+
+## 공개 RFM 모델과 평가 후보 { #latest-rfm-models }
 
 **2026년 12월 10일 기준.** Hugging Face의 Robotics 최신 등록 목록에서 출발해 제작사 모델 카드, 공개 체크포인트, LeRobot 연동 문서를 확인했습니다. 아래는 제조 조작·실패 복구 평가에 참고할 후보입니다. [Robotics 모델 목록](https://huggingface.co/models?p=0&pipeline_tag=robotics&sort=created) · [LeRobot v0.7.0 릴리스](https://huggingface.co/blog/lerobot/lerobot-release-v070)
 
@@ -48,7 +49,7 @@ hide:
 | **LingBot-VLA 2.0** | 6B VLA. 여러 로봇의 상태와 행동을 공통 표현으로 매핑하며 LeRobot용 기본 체크포인트가 공개돼 있습니다. [모델 카드](https://huggingface.co/lerobot/lingbot_vla_v2_base) · [연동 문서](https://huggingface.co/docs/lerobot/v0.7.0/lingbot_vla_v2) | 카메라 순서와 관절·그리퍼 채널을 맞춘 후 미학습 배치에서 전이 성능을 확인합니다. |
 | **Wall-OSS-0.5** | 4B VLA. 행동과 텍스트를 생성하며 LeRobot에서 작업 중 장면 질의와 하위 작업 지시를 지원합니다. [모델 카드](https://huggingface.co/lerobot/wall-oss-0.5) · [연동 문서](https://huggingface.co/docs/lerobot/main/en/wall_oss_05) | 실패 이벤트 뒤 하위 작업을 다시 지시했을 때 복구 성공률과 응답 지연을 함께 측정합니다. |
 | **GR00T N1.7** | 3B VLA. 영상·언어·로봇 상태로 연속 행동을 예측하며 실측 또는 합성 데이터로 후학습할 수 있습니다. [NVIDIA 모델 카드](https://huggingface.co/nvidia/GR00T-N1.7-3B) | 양팔 조작 후보입니다. 각 팔과 그리퍼의 행동 채널을 먼저 검증하고 동일 조건에서 실측 데이터와 증강 데이터의 기여도를 비교합니다. |
-| **FLUX 3 Action** | 7B World Action Model(WAM). 영상·지시로 행동 구간을 생성하며, DROID와 SO-101용 체크포인트가 제공되며, SO-101 가중치 접근에는 라이선스 동의가 필요합니다. [제작사 발표](https://huggingface.co/blog/black-forest-labs/flux-3-action) · [SO-101 모델 카드](https://huggingface.co/black-forest-labs/flux-3-action-so101) | SO-101 환경에서 WAM 비교 기준을 확보할 후보입니다. 행동 구간 길이와 추론 지연이 접촉 작업에 미치는 영향을 확인합니다. |
+| **FLUX 3 Action** | 7B World Action Model(WAM). 영상·지시로 행동 구간을 생성하며, DROID와 SO-101용 체크포인트가 제공됩니다. SO-101 가중치 접근에는 라이선스 동의가 필요합니다. [제작사 발표](https://huggingface.co/blog/black-forest-labs/flux-3-action) · [SO-101 모델 카드](https://huggingface.co/black-forest-labs/flux-3-action-so101) | SO-101 환경에서 WAM 비교 기준을 확보할 후보입니다. 행동 구간 길이와 추론 지연이 접촉 작업에 미치는 영향을 확인합니다. |
 | **Cosmos 3 Edge Policy (DROID)** | DROID 조작 데이터로 후학습한 4B WAM입니다. Cosmos 3 계열은 행동과 그에 따른 시각적 변화를 예측할 수 있습니다. [NVIDIA 모델 카드](https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID) · [제작사 발표](https://huggingface.co/blog/nvidia/cosmos3edge) | 예측된 장면과 Physics Twin·실측 결과를 비교해 접촉 시점, 미끄럼, 물체 상태 변화가 일치하는지 확인합니다. |
 | **SenseNova-RoboRSI-27B** | 11월 25일 공개 발표. VLA가 제안한 행동을 검토하고, 필요한 구간에서 코드 기반 제어를 호출하는 상위 판단 모델입니다. 제작사는 Piper와 Piper X에서 소규모 실로봇 시험을 보고했습니다. [모델 카드](https://huggingface.co/sensenova/SenseNova-RoboRSI-27B) · [실험 보고](https://huggingface.co/blog/sensenova/roborsi) | 복구 전략과 재시도 판단을 검토할 때 참고합니다. 저수준 정책과 상위 판단의 성능을 각각 기록합니다. |
 
@@ -71,7 +72,7 @@ hide:
 
 -   **Real-to-Sim-to-Real**
 
-    제조 셀의 형상에 접촉·마찰·변형 모델을 더하고 실측값으로 보정합니다. [Manufacturing Deformation Engine](mde.md)
+    제조 셀의 형상에 접촉·마찰·변형 모델을 더하고 실측값으로 보정합니다. [물리 모델과 보정 절차](manufacturing-data-factory-rfm/technical.md)
 
 -   **Zero-shot Transfer**
 

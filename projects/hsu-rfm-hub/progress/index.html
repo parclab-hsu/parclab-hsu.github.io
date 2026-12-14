@@ -972,18 +972,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        한눈에 보기
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        진행 중인 작업
+        평가 결과 바로가기
       
     </span>
   </a>
@@ -1003,7 +992,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
 
         시드별 비교 영상
@@ -1153,7 +1142,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         재현 실행 영상
@@ -1230,7 +1219,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         변경 이력
@@ -1259,104 +1248,33 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-14 09:30 KST</strong> · 데이터팩토리의 공개 로봇 파운데이션 모델(RFM) 허브와 16 GB GPU 실측 진행 상황입니다.
-작업이 끝날 때마다 이 페이지를 갱신합니다. 모델별 구조·장단점과 학습 명령은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에 정리했습니다.</p>
-<div class="admonition warning">
-<p class="admonition-title">읽는 법</p>
-<p>아래 행동 오차는 <strong>합성 SO-101 데이터</strong>(6자유도, 카메라 2대)에서 잰 open-loop 값입니다.
-이 데이터는 다음 행동이 현재 상태와 거의 같아서, 현재 상태를 그대로 내보내는 기준선의 오차가 <strong>0.013</strong> 입니다.
-지금까지 fine-tune한 모델은 모두 이 기준선보다 나쁩니다. 이 수치는 <strong>학습·평가 파이프라인과 16 GB 자원 사용을 검증</strong>한 것이며,
-모델 성능 비교가 아닙니다. 성능 비교는 실측 셀 데이터와 시뮬레이터 성공률로 합니다.</p>
-</div>
-<h2 id="_1">한눈에 보기<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><strong>최종 갱신: 2026-12-14 09:46 KST</strong></p>
+<p>CLOiD 공정별 시뮬레이션, LIBERO 공개 벤치마크 재현, 16 GB GPU 학습·추론 검증을 모았습니다. 모델 구조와 학습 설정은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에서 확인할 수 있습니다.</p>
+<h2 id="_1">평가 결과 바로가기<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>항목</th>
-<th>상태</th>
+<th>평가</th>
+<th>결과·영상</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>RFM 모델 허브</td>
-<td>레지스트리 69종, 그중 61종(1.38 TB) 수신·무결성 검증 완료</td>
+<td>CLOiD 표준 시험</td>
+<td><a href="#cloid-t0">T0 오른손 종이컵 잡기</a> · <a href="#cloid-p01">P01 토트 이송</a> · <a href="#cloid-p02">P02 토트 적재</a> · <a href="#cloid-p03">P03 분류</a> · <a href="#cloid-p04">P04 포장</a> · <a href="#cloid-p05">P05 Bin Picking</a> · <a href="#cloid-p06">P06 Kitting</a></td>
 </tr>
 <tr>
-<td>16 GB GPU 추론 실측</td>
-<td>SmolVLA · X-VLA · WALL-OSS 0.5 · π0 · π0.5 · GR00T N1.7 완료</td>
+<td>CLOiD 보조 트랙 A</td>
+<td><a href="#cloid-t0-track-a">T0</a> · <a href="#cloid-p05-track-a">P05</a> · <a href="#cloid-p06-track-a">P06</a></td>
 </tr>
 <tr>
-<td>16 GB GPU fine-tune</td>
-<td>SmolVLA · X-VLA · GR00T N1.7 · π0.5 · π0-FAST 학습→평가 루프 완료</td>
-</tr>
-<tr>
-<td>LoRA 병합</td>
-<td>병합 체크포인트로 추론 지연·메모리가 base 모델 수준으로 복귀 확인</td>
-</tr>
-<tr>
-<td>LIBERO 재현</td>
-<td>π0.5 <strong>96.75 %</strong>(제작사 보고 96.85 %) · X-VLA 94.75 % · SmolVLA 81.0 % · π0 70.5 %</td>
-</tr>
-<tr>
-<td><strong>분석 기준</strong></td>
-<td><strong>LG CLOiD 실로봇 + 증강 시뮬레이션 데이터</strong> — 아래 「CLOiD 기준 RFM 분석」</td>
-</tr>
-<tr>
-<td>CLOiD 형상 fine-tune</td>
-<td>GR00T N1.7(34차원)·π0.5(16차원) 모두 16 GB에서 학습→병합→평가 완료</td>
-</tr>
-<tr>
-<td>시뮬레이션 정책 연결</td>
-<td>CPU 합성 학습본의 저장·적재·행동 반환 검증 완료</td>
-</tr>
-<tr>
-<td>다음</td>
-<td>Isaac Lab 폐루프 시험 및 실측 CLOiD 데이터로 학습·증강 효과 비교</td>
+<td>재현 및 구현 검증</td>
+<td><a href="#libero">LIBERO 재현</a> · <a href="#l5-policy-server">L5 정책 연결</a> · <a href="#16-gb-gpu">16 GB GPU 추론</a> · <a href="#16-gb-gpu-fine-tune">16 GB GPU 학습</a></td>
 </tr>
 </tbody>
 </table>
-<h2 id="_2">진행 중인 작업<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>작업</th>
-<th>상태</th>
-<th>예상</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>LIBERO 재현 ② 공개 평가 설정(행동 10개마다 재예측)</td>
-<td><strong>완료</strong> — 평균 96.75 %</td>
-<td>17:27</td>
-</tr>
-<tr>
-<td>GR00T N1.7 CLOiD 34차원 3,000 step</td>
-<td><strong>완료</strong> — 행동 오차 0.054</td>
-<td>18:58</td>
-</tr>
-<tr>
-<td>CLOiD 형상 실측: GR00T N1.7(34차원)·π0.5(16차원) zero-shot → LoRA → 평가</td>
-<td><strong>완료</strong> — 아래 표</td>
-<td>18:43</td>
-</tr>
-<tr>
-<td>CLOiD 형상 합성 데이터(카메라 6대, 34·16차원)</td>
-<td><strong>완료</strong></td>
-<td>17:08</td>
-</tr>
-<tr>
-<td>LIBERO 재현 ① 체크포인트 기본 설정(행동 50개 실행 후 재예측)</td>
-<td><strong>완료</strong> — 평균 88.3 %</td>
-<td>16:52</td>
-</tr>
-<tr>
-<td>π0-FAST 장기 학습(3,000 step)</td>
-<td><strong>완료</strong> — 아래 표</td>
-<td>16:17</td>
-</tr>
-</tbody>
-</table>
+<p><strong>평가 조건.</strong> 표준 시험은 스크립트 경로 주변의 제한된 보정 범위에서 수행합니다. 보조 트랙 A는 정책이 팔·손 목표를 직접 내는 별도 시험입니다. 표의 수치는 각 시드 64회, 총 192회에 대한 성공 횟수입니다. P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 우열을 판단하지 않습니다.</p>
+<p><strong>실로봇 검증 계획.</strong> 실측 데이터의 시간 동기와 관측값을 확인한 뒤 동일한 작업 조건에서 성공률과 실패 후 복구율을 측정합니다.</p>
 <h2 id="cloid-t0">CLOiD 핸드 종이컵 잡기 표준 시험 T0<a class="headerlink" href="#cloid-t0" title="Permanent link">&para;</a></h2>
 <p>시뮬레이션에서 <strong>CLOiD의 오른손</strong>으로 종이컵을 감싸 쥐고 들어 올렸습니다.</p>
 <figure>
@@ -1429,7 +1347,7 @@
 </tbody>
 </table>
 <p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05에서 시드 0을 반복 평가했을 때 스크립트 기준선은 59~62/64, ACT는 62~64/64였습니다. 192회 합계 기준 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다.</p>
-<h3 id="_3">시드별 비교 영상<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="_2">시드별 비교 영상<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>각 패널은 해당 정책의 대표 에피소드를 보여줍니다. 영상의 숫자는 해당 시드에서 실행한 64개 환경의 집계입니다.</p>
 <p><strong>시드 0</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_t0_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_t0_compare_s0.mp4"></video>
@@ -2083,7 +2001,7 @@
 <li><strong>π0-FAST</strong>(<code>lerobot/pi0fast-libero-v044</code>, 모델 카드 보고 82.5 %)는 측정하지 못했습니다. 이전 LeRobot 버전으로 학습한 체크포인트가 현재 버전의 출력 형식(<code>Action:</code> 접두어)과 다른 형식으로 답해 행동을 복원하지 못합니다. 이전 버전 환경이나 재학습으로 다시 잽니다.</li>
 <li>공개 보고값은 대부분 다른 체크포인트·학습 조건의 값이라, 차이가 곧 재현 실패를 뜻하지는 않습니다.</li>
 </ul>
-<h3 id="_4">재현 실행 영상<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<h3 id="_3">재현 실행 영상<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>아래 영상은 RTX 5080으로 진행한 재현 평가에서 녹화한 에피소드입니다(시뮬레이터 카메라 360×360, 20 fps).</p>
 <p><strong>② 공개 평가 설정 — suite별 성공 에피소드.</strong> 왼쪽 위부터 Spatial · Object · Goal · Long. 에피소드가 끝나면 마지막 장면에 결과를 표시합니다.</p>
 <video controls preload="metadata" muted playsinline loop width="100%" poster="../../../assets/hsu-rfm-hub/libero_pi05_4suites.jpg" src="../../../assets/hsu-rfm-hub/libero_pi05_4suites.mp4"></video>
@@ -2263,6 +2181,7 @@ CLOiD는 몸체 20관절(허리 4 · 목 2 · 팔 7×2)과 손당 구동 10관�
 </tbody>
 </table>
 <h2 id="16-gb-gpu-fine-tune">16 GB GPU fine-tune<a class="headerlink" href="#16-gb-gpu-fine-tune" title="Permanent link">&para;</a></h2>
+<p>이 절의 행동 오차는 합성 SO-101 데이터에서 실행 전 예측값을 비교한 값입니다. 직전 상태를 그대로 내보내는 기준선의 오차는 약 0.013입니다. 표는 이 데이터에서의 학습 경로와 자원 사용을 확인하는 데 사용합니다.</p>
 <p>합성 학습 데이터(6에피소드) 1,000 step(π0-FAST는 3,000 step 학습의 2,000 step 체크포인트), batch 8. 평가는 학습에 쓰지 않은 에피소드에서 합니다.</p>
 <table>
 <thead>
@@ -2318,7 +2237,7 @@ CLOiD는 몸체 20관절(허리 4 · 목 2 · 팔 7×2)과 손당 구동 10관�
 <li><strong>π0-FAST</strong>: 상태 정규화를 [-1, 1] 범위로 바꾸고 fine-tune하자 행동 토큰 디코딩이 모든 프레임에서 성공했습니다. 3,000 step 학습에서 1k·2k·3k 체크포인트의 오차는 0.073·0.050·0.055로, 2,000 step 이후에는 줄지 않았습니다. 행동을 토큰으로 하나씩 생성해 추론이 가장 느립니다.</li>
 <li><strong>LoRA 병합</strong>: 어댑터를 병합하지 않으면 추론이 느려집니다(π0.5 122 → 167 ms). 병합 체크포인트로 저장하면 지연과 메모리가 base 모델과 같아집니다.</li>
 </ul>
-<h2 id="_5">변경 이력<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_4">변경 이력<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>

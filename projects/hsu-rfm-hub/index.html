@@ -987,7 +987,7 @@
   <a href="#latest-rfm-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        최신 RFM 모델 비교
+        공개 RFM 모델과 평가 후보
       
     </span>
   </a>
@@ -1051,28 +1051,46 @@
 <section class="rfm-hub-hero">
 <p class="parc-eyebrow">PARC Lab · Manufacturing Physical AI</p>
 <h1 id="hsu-rfm-hub">HSU RFM HUB<a class="headerlink" href="#hsu-rfm-hub" title="Permanent link">&para;</a></h1>
-<p class="rfm-hub-lead">실제 로봇의 실패를 재현하고, 복구 행동을 학습 데이터로 만듭니다.</p>
-<p>제조 현장의 로봇 작업을 기록하고, 디지털 트윈에서 접촉·변형과 실패 조건을 재현해 학습 데이터를 증강합니다. 증강 데이터가 로봇 파운데이션 모델(RFM)의 실제 작업 성능에 미치는 영향을 검증합니다.</p>
-<p class="rfm-hub-status">과제 선정 · 협약 준비 및 진행 중 <small>2026년 12월 8일 기준</small></p>
-<p><a class="md-button md-button--primary" href="../robot-data-factory-development/">데이터팩토리 개발 현황</a>
-<a class="md-button" href="#latest-rfm-models">최신 RFM 모델 비교</a></p>
+<p class="rfm-hub-lead">제조 로봇의 조작 능력과 실패 원인을 공정별로 평가합니다.</p>
+<p>CLOiD 시뮬레이션에서 종이컵 잡기와 양팔 토트 작업 등 일곱 가지 시험을 수행했습니다. 공정별 성공 횟수와 실패 유형, 같은 시드의 비교 영상을 공개합니다.</p>
+<p><a class="md-button md-button--primary" href="progress/">평가 결과와 영상</a>
+<a class="md-button" href="finetune-manual/">모델별 학습 매뉴얼</a>
+<a href="../robot-data-factory-development/">데이터팩토리 개발 현황</a></p>
 </section>
 <h2 id="rfm-progress">RFM 평가 진행 현황<a class="headerlink" href="#rfm-progress" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="progress/#cloid-t0">T0 종이컵 잡기</a></li>
-<li><a href="progress/#cloid-p01">P01 토트 이송</a> · <a href="progress/#cloid-p02">P02 토트 적재</a> · <a href="progress/#cloid-p03">P03 종이컵 분류</a> · <a href="progress/#cloid-p04">P04 상자 포장</a></li>
-<li><a href="progress/#cloid-p05">P05 Bin Picking</a> · <a href="progress/#cloid-p06">P06 Kitting</a></li>
-<li>
-<p>보조 트랙 A · <a href="progress/#cloid-t0-track-a">T0</a> · <a href="progress/#cloid-p05-track-a">P05</a> · <a href="progress/#cloid-p06-track-a">P06</a></p>
-</li>
-<li>
-<p><strong>데이터 파이프라인 검증</strong> — 2026년 12월 10일 개발 환경에서 합성 MCAP으로 통합시험 62건을 통과했습니다. 등록·품질 검수, 대표 카메라 프레임 미리보기, 원본·증강 에피소드의 동일 데이터 분할 배정, LeRobot 변환 후 원본 해시·부모 에피소드 ID 보존을 확인했습니다. 변환기와 품질 검수 시험 51건도 통과했습니다. <a href="../robot-data-factory-development/validation/#synthetic-check">합성 데이터 검증 결과</a></p>
-</li>
-<li><strong>16 GB GPU 모델 실측</strong> — 공개 RFM 61종을 확보·무결성 검증하고, RTX 5080 16 GB에서 π0.5·GR00T N1.7·SmolVLA·X-VLA·π0-FAST의 추론과 fine-tune 경로를 시험했습니다. 합성 데이터 결과라 학습·평가 경로와 자원 사용의 검증이며 모델 성능 비교는 아닙니다. π0.5의 LIBERO 재현은 공개 평가 설정에서 평균 성공률 96.75%를 기록했습니다. <a href="progress/">실측 진행 현황</a> · <a href="finetune-manual/">모델별 fine-tune 매뉴얼</a></li>
-<li><strong>L5 정책 서버 연결 확인</strong> — 합성 입력으로 학습한 CPU 시험 모델을 저장하고, 정책 서버에서 다시 적재해 16차원 행동 반환을 확인했습니다. <a href="progress/#l5-policy-server">학습·적재 검증 결과</a></li>
-<li><strong>실로봇 검증 예정</strong> — 실측 MCAP의 시간 동기와 필수 관측값을 확인하고, 대표 제조 작업에서 동일한 조건으로 모델을 평가할 계획입니다. 모델별 작업 성공률과 실패 후 복구율은 현장 시험에서 계측합니다. <a href="../robot-data-factory-development/#next-validation">다음 검증 항목</a></li>
-</ul>
-<h2 id="latest-rfm-models">최신 RFM 모델 비교<a class="headerlink" href="#latest-rfm-models" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>시험</th>
+<th>결과·영상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>손 조작</td>
+<td><a href="progress/#cloid-t0">T0 CLOiD 핸드 종이컵 잡기</a></td>
+</tr>
+<tr>
+<td>양팔 토트 작업</td>
+<td><a href="progress/#cloid-p01">P01 이송</a> · <a href="progress/#cloid-p02">P02 적재</a></td>
+</tr>
+<tr>
+<td>분류·포장</td>
+<td><a href="progress/#cloid-p03">P03 종이컵 분류</a> · <a href="progress/#cloid-p04">P04 상자 포장</a></td>
+</tr>
+<tr>
+<td>집기·배치</td>
+<td><a href="progress/#cloid-p05">P05 Bin Picking</a> · <a href="progress/#cloid-p06">P06 Kitting</a></td>
+</tr>
+<tr>
+<td>보조 트랙 A</td>
+<td><a href="progress/#cloid-t0-track-a">T0</a> · <a href="progress/#cloid-p05-track-a">P05</a> · <a href="progress/#cloid-p06-track-a">P06</a></td>
+</tr>
+</tbody>
+</table>
+<p>표준 시험에서는 정책이 스크립트 경로 주변에서 동작을 보정합니다. 보조 트랙 A에서는 정책이 스크립트 경로 없이 팔·손 목표를 직접 냅니다. 각 표에는 시드별 64회와 총 192회의 결과를 표시합니다. 영상은 각 시드의 대표 실행을 보여줍니다.</p>
+<p><strong>공개 모델 재현과 개발 검증</strong> · <a href="progress/#libero">LIBERO 시뮬레이터 재현</a> · <a href="progress/#l5-policy-server">L5 정책 서버 연결</a> · <a href="../robot-data-factory-development/validation/#synthetic-check">합성 데이터 검증</a></p>
+<h2 id="latest-rfm-models">공개 RFM 모델과 평가 후보<a class="headerlink" href="#latest-rfm-models" title="Permanent link">&para;</a></h2>
 <p><strong>2026년 12월 10일 기준.</strong> Hugging Face의 Robotics 최신 등록 목록에서 출발해 제작사 모델 카드, 공개 체크포인트, LeRobot 연동 문서를 확인했습니다. 아래는 제조 조작·실패 복구 평가에 참고할 후보입니다. <a href="https://huggingface.co/models?p=0&amp;pipeline_tag=robotics&amp;sort=created">Robotics 모델 목록</a> · <a href="https://huggingface.co/blog/lerobot/lerobot-release-v070">LeRobot v0.7.0 릴리스</a></p>
 <table>
 <thead>
@@ -1100,7 +1118,7 @@
 </tr>
 <tr>
 <td><strong>FLUX 3 Action</strong></td>
-<td>7B World Action Model(WAM). 영상·지시로 행동 구간을 생성하며, DROID와 SO-101용 체크포인트가 제공되며, SO-101 가중치 접근에는 라이선스 동의가 필요합니다. <a href="https://huggingface.co/blog/black-forest-labs/flux-3-action">제작사 발표</a> · <a href="https://huggingface.co/black-forest-labs/flux-3-action-so101">SO-101 모델 카드</a></td>
+<td>7B World Action Model(WAM). 영상·지시로 행동 구간을 생성하며, DROID와 SO-101용 체크포인트가 제공됩니다. SO-101 가중치 접근에는 라이선스 동의가 필요합니다. <a href="https://huggingface.co/blog/black-forest-labs/flux-3-action">제작사 발표</a> · <a href="https://huggingface.co/black-forest-labs/flux-3-action-so101">SO-101 모델 카드</a></td>
 <td>SO-101 환경에서 WAM 비교 기준을 확보할 후보입니다. 행동 구간 길이와 추론 지연이 접촉 작업에 미치는 영향을 확인합니다.</td>
 </tr>
 <tr>
@@ -1129,7 +1147,7 @@
 <ul>
 <li>
 <p><strong>Real-to-Sim-to-Real</strong></p>
-<p>제조 셀의 형상에 접촉·마찰·변형 모델을 더하고 실측값으로 보정합니다. <a href="../mde/">Manufacturing Deformation Engine</a></p>
+<p>제조 셀의 형상에 접촉·마찰·변형 모델을 더하고 실측값으로 보정합니다. <a href="../manufacturing-data-factory-rfm/technical/">물리 모델과 보정 절차</a></p>
 </li>
 <li>
 <p><strong>Zero-shot Transfer</strong></p>
