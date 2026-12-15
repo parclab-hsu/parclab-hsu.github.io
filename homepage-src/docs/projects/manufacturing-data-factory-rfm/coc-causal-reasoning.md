@@ -5,7 +5,8 @@ noindex: true
 # CoC 인과 구조와 반사실 실험 — MDE 기반 Causal Reasoning 연구 방법론
 
 [과제 개요](index.md) · [SRS 4.9](srs.md#49-coc-causal-reasoning) ·
-[SDP 6.8](sdp.md#68-coc-srs-49-fr-cau)
+[SDP 6.8](sdp.md#68-coc-srs-49-fr-cau) ·
+[연구 제안서 초안](coc-chain-of-causation-proposal.md)
 
 !!! abstract "한눈에 보기"
     **CoC(Chain-of-Causation)** 는 로봇 Episode를 "무엇을 했는가"의 라벨이 아니라

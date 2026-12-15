@@ -72,6 +72,7 @@ noindex: true
     CoC(Chain-of-Causation)를 물리적 인과 설명 구조로 쓰고, 같은 물체·같은 초기 상태에서 파지력·접촉 위치·접근
     속도를 하나씩 바꾸는 반사실 실험으로 검증하는 연구 방법론은
     **[CoC 인과 구조와 반사실 실험](coc-causal-reasoning.md)** 에 정리했습니다.
+    연구 제안서 초안은 **[PARC-RFM 물리 기반 인과 추론과 인과 사슬](coc-chain-of-causation-proposal.md)** 입니다.
 
     제조 ODD·SOTIF Episode와 LG전자–한성대 2-Site Computing 구축 기준은
     **[ODD·SOTIF 시스템 개요](odd-sotif.md)** 에 정리했습니다. 상세 기준은
@@ -460,6 +461,7 @@ flowchart TB
   RACI, 형상관리, CI/CD, 시험·보안·운영·위험관리
 - **[CoC 인과 구조와 반사실 실험](coc-causal-reasoning.md)** — CoC 물리적 인과 설명(원인 변수 → 기전 → 결과),
   인과 주장 수준(관찰·개입·반사실), 종이컵 반사실 실험 설계, MDE–실로봇 인과 일치도
+- **[PARC-RFM 물리 기반 인과 추론과 인과 사슬 (연구 제안서 초안)](coc-chain-of-causation-proposal.md)** — 종이컵 파지력 개입 실험, C1·C3 역할, A/B/C 비교와 인과 실험 연결
 - **[ODD·SOTIF Episode 시스템 개요](odd-sotif.md)** — 제조 M-ODD 9개 차원, SOTIF 인과사슬,
   LG전자 Production·한성대 HSU-PAC 2-Site 아키텍처와 Computing 기준안
 - **[ODD·SOTIF SRS](odd-sotif-srs.md)** — 제조 M-ODD·기능불충분·Trigger·Hazard·Coverage·
