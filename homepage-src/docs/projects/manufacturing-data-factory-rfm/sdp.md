@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.21 검토안 |
+| 버전 | v0.9.22 검토안 |
 | 기준일 | 2026-12-15 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -50,6 +50,7 @@ noindex: true
 | 0.9.18 | 2026-12-14 | 최종 Git 검증 반영: 6.6 V1 상태·구조도(QC `qc-v0.13` 표본 검사 WARNING, 신호 참조 `rdf-signals/2`, Judge `parc-judge/0.6` 기대 hash 계보·시각 경계), 6.7 표(G-01~G-13 처리, 자동 시험 실행 기록 분리) | 검토안 |
 | 0.9.20 | 2026-12-15 | 6.8 CoC 인과 구조와 반사실 실험 설계(SRS 4.9 FR-CAU): 인과 Field Schema, 반사실 실험 묶음 데이터 모델·실행 절차, 종이컵 1차 실험 설계(파지력·접촉 위치·접근 속도), 분석 방법·판정, MDE–실로봇 인과 일치도, 단계 C0~C4. 10.1 MDE-P3에 반사실 실행 추가, 17 위험 R-18, 18.2 연구 Metric 보강. Episode 상세 카메라 재생이 CoC 커서와 연동(6.7) | 검토안 |
 | 0.9.21 | 2026-12-15 | 8.4 랜 게이트웨이(SRS FR-ADM-008): Caddy 공용 암호·HTTPS, 서명 URL만 통과, 접속 경로별 서명 주소, 14.2 공용 암호 위협·통제 추가. 로봇 code `Cloid-1` 변경 운영 기록 | 검토안 |
+| 0.9.22 | 2026-12-15 | 대시보드 기록 저장(SRS FR-ING-022): 수집 PC 접수 에이전트(받은 편지함 → API 보고 → 저장 요청 → episode_intake --upload → 진행 보고), UI-1 Save data 화면, 격리 스택 E2E | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -841,7 +842,7 @@ edge_score_vN
 
 | Release | 화면 | 핵심 기능 |
 |---|---|---|
-| UI-1 | Login·Dashboard | 인증, Project 선택, 수집·Job 상태. 2026-12 구현: 녹화 중 Live(2초 갱신, Topic 주기 3분 추이, XR 원격조작 상태). 2026-12-14: Task·Robot 범위 선택(주소에 보존), Robot × Task 수집 셀(서버 집계·같은 가시성), 검토 대기(안전·반려·업로드 실패·실패 Job·CoC 미라벨 순) |
+| UI-1 | Login·Dashboard | 인증, Project 선택, 수집·Job 상태. 2026-12 구현: 녹화 중 Live(2초 갱신, Topic 주기 3분 추이, XR 원격조작 상태). 2026-12-14: Task·Robot 범위 선택(주소에 보존), Robot × Task 수집 셀(서버 집계·같은 가시성), 검토 대기(안전·반려·업로드 실패·실패 Job·CoC 미라벨 순) 2026-12-15: Save data — 수집 PC로 복사된 기록에 수집자·결과·CoC 이벤트를 넣고 Save(FR-ING-022), Grafana D3 실시간 녹화(8.4). |
 | UI-2 | Episode Explorer | Filter, 권한 적용, Saved Query |
 | UI-3 | Episode Viewer | 다중 영상, Signal, Event/Edge Marker. 2026-12 구현: CoC 타임라인과 같은 시간축의 Topic 주기·지연·안전 신호 띠, 관절 상태/명령·추종 오차 그래프, 처리 중 자동 갱신 (FR-ING-021) 2026-12-14: 분석 작업대(어두운 화면) — 데이터 소스 / Preview·CoC·신호 / 근거 검사창(Evidence·QC·Details) / 공유 시간 이동(±10 ms~1 s, 시각 입력, 이전·다음 문제), 고른 정확한 시각에 커서 |
 | UI-4 | Edge Review Queue | 할당, 1차 검수, 전문가 승인, 감사이력 |
