@@ -120,6 +120,7 @@
   letter-spacing: -.01em;
   color: #fff;
   word-break: keep-all;
+  text-wrap: balance;
 }
 .parc-hero .parc-kick em {
   font-style: normal;
