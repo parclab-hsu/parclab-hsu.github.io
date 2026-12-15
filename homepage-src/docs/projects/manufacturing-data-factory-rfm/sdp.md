@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.27 검토안 |
+| 버전 | v0.9.28 검토안 |
 | 기준일 | 2026-12-15 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -56,6 +56,7 @@ noindex: true
 | 0.9.25 | 2026-12-15 | 기록 저장 위임 확인(SRS FR-ING-022, R2-09): 에이전트는 자기 계정 + 요청 id 헤더, 서버가 실행 중 요청·에이전트 주인·요청자 활성을 확인해 요청자 신원으로 등록(다른 기관 요청자 포함), 위임 범위는 요청자 Episode·실행 중 요청, 감사 `intake.delegated`. 개발 스택 0019 적용 반영 | 검토안 |
 | 0.9.26 | 2026-12-15 | 최적화 검토 재검증(기준 `21d1050`): 재현 스크립트·전체 묶음 PASS, 요구 근거 40 → 47(Save data, Split 근거, ODD 분류 4개). 대규모 측정(R2-11) 기준선: 재예약 시간이 Episode 수의 제곱으로 증가(`job.episode_id` Index 없음) 등 개선 목록 | 검토안 |
 | 0.9.27 | 2026-12-15 | 대규모 개선(R2-11): Migration 0020(Episode별 Job Index), 재예약 keyset 묶음·집합 INSERT·묶음별 감사, 객체 확인 병렬, QC 시각열 배열 — 전후 측정 | 검토안 |
+| 0.9.28 | 2026-12-16 | SRS 기준 진도 점검(`197ef2d`): 1차년도 CORE 143개 중 100개 대조(IMPLEMENTED 25·PARTIAL 62·없음 13), CoC 인과 설명·원인 구간 연결(FR-CAU-001~003, Migration 0021), 기관·Cell 검색, 시험 보강(BR-SEC-001·NFR-MNT-007·008). 6.7 상태 1행 추가 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -513,6 +514,7 @@ DB 확장(설계안, 미적용): 기존 Migration 0001~0018 위에 새 Migration
 | 접수 원장(2026-12-15, R2-04) | Migration `0019_intake_ledger`: 에이전트(상태 파일의 고정 agent_id, 처음 보고한 사용자가 주인 — 다른 사용자 보고 403·감사)·요청(에이전트·기록·attempt, 진행 중 하나·완료 하나는 부분 유일 Index, 끝난 결과는 trigger로 고정, 완료는 같은 Project Episode 복합 FK)·상태 변화(추가만, 끝난 보고 SHA-256). QUEUED→CLAIMED 전달, 시작 보고 전까지 재전달(에이전트가 id로 거름), 2분 넘게 보고되지 않는 RUNNING은 FAILED. 대시보드 PC 선택. 개발 DB 덤프 사본 리허설: 새 표 3개만, 기존 행 수 변화 없음 | NAS 설정 변경 요청의 DB 보관 (개발 스택 0019 적용 2026-12-15) |
 | 저장 위임(2026-12-15, R2-09) | 에이전트는 자기 계정(개발 헤더·OIDC 토큰)으로 올리고 `X-RDF-Intake-Request`에 요청 id. 서버(`uploader_principal`)가 요청 CLAIMED·RUNNING, 호출자 = 그 에이전트 주인, 요청자 활성·수집 역할을 확인하고 요청자 신원으로 처리 — Episode 작성자·소유기관 = 요청자, 등록 감사에 요청 id·실행 계정, 호출마다 `intake.delegated`(거부 포함). 위임은 요청자가 그 Project에 만든 Episode의 등록·조회·업로드 경로에만, 끝난 요청은 409. 원장 DONE도 요청자 Episode만 | 실제 IdP 에이전트 계정 연결(OIDC 전환 때) |
 | 대규모 측정·개선(2026-12-15, R2-11) | 측정 도구(임시 DB, 합성 Episode, 저장소 요청 수 계수)로 전후를 잼. Migration `0020_job_episode_index`(Episode별 Job Index — 없어서 재예약 시간이 제곱으로 늘었음), 재예약 episode_id keyset 500개 묶음(CLI 묶음마다 commit)·집합 INSERT·묶음별 감사 행·상한, 신호 요약 객체 확인 병렬, QC 시각열 8 B 배열. 10만 Episode 전체 PREVIEW 재예약 미완료 → 12.4 s, QC 재예약 감사 행 1.9 MB → 19 KB, 500만 메시지 MCAP RSS 964 → 140 MB. 메모리 일정 보장은 하지 않음 | 실제 저장소 지연 포함 측정, 운영 규모 Index 생성 시간 |
+| SRS 기준 진도 점검(2026-12-16, 기준 `197ef2d`) | 아직 평가하지 않은 1차년도 CORE 요구사항을 코드·시험과 대조. 인용한 시험이 있는지, PASS인지 확인했다. 1차년도 CORE 143개 = IMPLEMENTED 25 · PARTIAL 62 · PLANNED(없음) 13 · 미대조 43, 검증은 공식 인수 전이라 모두 NOT_RUN. 구현: CoC 구간 인과 설명 `events[].causal`(원인 변수 → 물리 기전 → 결과, 주장 수준 L1/L2/L3, L2·L3 근거 필수, L1은 가설 표시)과 원인 구간 `caused_by`(앞선 구간만, 순환 거부)를 등록·정정 같은 Schema로 받음. Migration `0021_event_causal`(같은 Episode 복합 FK)로 저장하고 대시보드 CoC 카드에 표시. 기관·Cell 검색 추가. 시험 보강: 관리자도 반출 금지 원본 경로 없음, 감시 계정 업무 Table 불가, 바뀐 Migration 중단. 개발 DB 사본 리허설 통과. 근거: 플랫폼 docs/29 | 반사실 실험 묶음·효과 추정(FR-CAU-004~011), LeRobot 확장 Field(FR-REL-008), 보존 정책(FR-ADM-006), PUBLIC/CONSORTIUM 구분·등급 변경, 검증 뒤 PUT 차단 여부, MDE·성능·인수 시나리오 대조 |
 
 
 ### 6.8 CoC 인과 구조와 반사실 실험 (SRS 4.9, FR-CAU)
