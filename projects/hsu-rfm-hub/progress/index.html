@@ -1259,7 +1259,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-15 14:36 KST</strong></p>
+<p><strong>최종 갱신: 2026-12-15 21:55 KST</strong></p>
 <p>CLOiD 공정별 시뮬레이션, LIBERO 공개 벤치마크 재현, 16 GB GPU 학습·추론 검증을 모았습니다. 모델 구조와 학습 설정은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에서 확인할 수 있습니다.</p>
 <h2 id="rfm-follow-up">후속 진행 사항<a class="headerlink" href="#rfm-follow-up" title="Permanent link">&para;</a></h2>
 <p><strong>12월 15일 공식 요약 기준</strong></p>
@@ -1267,6 +1267,8 @@
 <li><strong>P02 토트 적재</strong> · GR00T N1.7이 192회 중 2회 성공했습니다. <a href="#cloid-p02">결과와 영상</a></li>
 <li><strong>P05 Bin Picking</strong> · π0.5는 표준 시험 190/192, 보조 트랙 A 181/192를 기록했습니다. <a href="#cloid-p05">표준 시험</a> · <a href="#cloid-p05-track-a">보조 트랙 A</a></li>
 <li><strong>P06 Kitting</strong> · 표준 시험에서 EO-1은 171/192, WALL-OSS 0.5는 96/192였습니다. 보조 트랙 A에서 EO-1은 144/192였습니다. <a href="#cloid-p06">표준 시험</a> · <a href="#cloid-p06-track-a">보조 트랙 A</a></li>
+<li><strong>P03 종이컵 분류</strong> · WALL-OSS 0.5는 191/192였습니다. <a href="#cloid-p03">결과와 영상</a></li>
+<li><strong>P04 상자 포장</strong> · EO-1은 83/192였습니다. <a href="#cloid-p04">결과와 영상</a></li>
 <li><strong>평가 결과 대기</strong> · P06 표준 π0.5와 보조 트랙 A의 π0.5·WALL-OSS는 세 시드의 공식 완료 결과가 집계되면 공개합니다.</li>
 </ul>
 <h2 id="_1">평가 결과 바로가기<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
@@ -1601,6 +1603,13 @@
 <td style="text-align: right;">64/64</td>
 <td style="text-align: right;"><strong>187/192</strong></td>
 </tr>
+<tr>
+<td>WALL-OSS 0.5</td>
+<td style="text-align: right;">63/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;"><strong>191/192</strong></td>
+</tr>
 </tbody>
 </table>
 <p>P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 각 영상은 해당 시드의 환경 0을 보여주며, 상단 수치는 64개 환경의 집계입니다.</p>
@@ -1653,6 +1662,13 @@
 <td style="text-align: right;">45/64</td>
 <td style="text-align: right;">48/64</td>
 <td style="text-align: right;"><strong>122/192</strong></td>
+</tr>
+<tr>
+<td>EO-1 (연구 비교용)</td>
+<td style="text-align: right;">27/64</td>
+<td style="text-align: right;">28/64</td>
+<td style="text-align: right;">28/64</td>
+<td style="text-align: right;"><strong>83/192</strong></td>
 </tr>
 </tbody>
 </table>
