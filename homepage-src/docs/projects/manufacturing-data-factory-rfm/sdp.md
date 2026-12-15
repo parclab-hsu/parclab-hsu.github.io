@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.20 검토안 |
+| 버전 | v0.9.21 검토안 |
 | 기준일 | 2026-12-15 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -49,6 +49,7 @@ noindex: true
 | 0.9.19 | 2026-12-14 | 구조도 점검: 6.1 목표 구성에 구현 차이 주석(Job 3종·PostgreSQL 큐, Edge·MDE·Dataset Builder Worker 없음), PARC Judge 구조도(`parc-judge/0.6`, J2 구현, J0 계보·시각 계약, 작업대 바로가기)·시뮬레이션 XR 구조도(현재 `qc-v0.13`) 갱신 | 검토안 |
 | 0.9.18 | 2026-12-14 | 최종 Git 검증 반영: 6.6 V1 상태·구조도(QC `qc-v0.13` 표본 검사 WARNING, 신호 참조 `rdf-signals/2`, Judge `parc-judge/0.6` 기대 hash 계보·시각 경계), 6.7 표(G-01~G-13 처리, 자동 시험 실행 기록 분리) | 검토안 |
 | 0.9.20 | 2026-12-15 | 6.8 CoC 인과 구조와 반사실 실험 설계(SRS 4.9 FR-CAU): 인과 Field Schema, 반사실 실험 묶음 데이터 모델·실행 절차, 종이컵 1차 실험 설계(파지력·접촉 위치·접근 속도), 분석 방법·판정, MDE–실로봇 인과 일치도, 단계 C0~C4. 10.1 MDE-P3에 반사실 실행 추가, 17 위험 R-18, 18.2 연구 Metric 보강. Episode 상세 카메라 재생이 CoC 커서와 연동(6.7) | 검토안 |
+| 0.9.21 | 2026-12-15 | 8.4 랜 게이트웨이(SRS FR-ADM-008): Caddy 공용 암호·HTTPS, 서명 URL만 통과, 접속 경로별 서명 주소, 14.2 공용 암호 위협·통제 추가. 로봇 code `Cloid-1` 변경 운영 기록 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -722,6 +723,26 @@ M1에 실제 Sample 20개 이상을 이용해 평균·p95 Episode 크기와 변�
 
 ---
 
+### 8.4 랜 게이트웨이 (SRS FR-ADM-008, 2026-12-15 Pilot 적용)
+
+연구실 랜의 다른 PC에서 대시보드·MCAP Viewer를 보기 위한 임시 구성이다. 사람별 인증(OIDC) 전환 뒤에는 공용 암호를 걷어낸다.
+
+| 경로 | 처리 | 보호 |
+|---|---|---|
+| `https://<랜 주소>:8443/` (대시보드·API) | Platform API로 전달, `X-RDF-Gateway: lan`을 덮어써 붙임 | 공용 암호(Basic auth, bcrypt hash만 저장) |
+| 같은 주소 `/<bucket>/…` | Object Storage로 전달, Host 그대로 | `X-Amz-Signature` 있는 서명 URL만, 나머지 403 |
+| `https://<랜 주소>:8444/` (MCAP Viewer) | 정적 앱 | 데이터는 서명 URL로만 읽음 |
+| `http://<랜 주소>`, `http://…:8443/8444` | https로 재지정만 | 데이터 없음 |
+
+- 게이트웨이는 Caddy(버전·Digest 고정), 내부 CA로 TLS. 랜 PC는 처음 한 번 인증서 경고(루트 인증서를 신뢰하면 사라짐).
+- 서명에 호스트가 들어가므로 API는 게이트웨이를 거친 요청에만 서명 URL·Viewer 주소를 랜 주소로 만든다. 이 표시는 주소만 바꾸고
+  권한 판단에 쓰지 않는다(권한은 같은 서버측 검사). 이 PC의 `127.0.0.1` 경로와 수집 도구(`rdf-pack`)의 업로드 주소는 바뀌지 않는다.
+- 컨테이너가 공개한 포트는 호스트 방화벽(ufw)을 거치지 않으므로 랜 주소에만 묶는다(0.0.0.0 금지). 출발지 대역 제한이 더 필요하면
+  `DOCKER-USER` 규칙으로 둔다.
+- 공용 암호는 저장소 밖 파일에만 두고, 운영 절차는 플랫폼 저장소 docs/18 4.1절.
+
+---
+
 ## 9. DB·Schema 개발계획
 
 ### 9.1 Migration 원칙
@@ -941,6 +962,7 @@ flowchart LR
 |---|---|
 | 타 기관 Episode ID 추측·조회 | 서버측 Object Authorization, UUID만 신뢰하지 않음 |
 | 서명 URL 공유 | 짧은 TTL, 권한 확인 후 발급, 감사 Log, 필요시 IP/Network 제한 |
+| 랜 게이트웨이 공용 암호 유출·추측 (8.4) | 랜 주소에만 공개, HTTPS, hash만 저장, 암호 교체 절차, 저장소는 서명 URL만; 공용 암호로는 사람을 구분하지 못하므로 관리자 작업은 이 PC에서, OIDC 전환 후 폐지 |
 | 악성 파일 Upload | 확장자·MIME·크기·Checksum 검사, 격리 Bucket, Malware Scan |
 | Dataset Poisoning | Source 신뢰등급, QC, 승인, 계보, Release Freeze |
 | Secret 노출 | Secret Store, Commit Scan, Log Masking, Rotation |
