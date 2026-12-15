@@ -17,8 +17,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.19 검토안 |
-| 기준일 | 2026-12-14 (KST) |
+| 버전 | v0.9.20 검토안 |
+| 기준일 | 2026-12-15 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
 | 적용 기간 | 착수일부터 사업 종료 및 기술이전·운영이관까지 |
@@ -48,6 +48,7 @@ noindex: true
 | 0.9.17 | 2026-12-14 | 현재 Git 검증 반영: 6.6 V1 상태(Judge `parc-judge/0.5` Rollout ID 유일성, 정본 Manifest 참조 권한, 신호 게시를 성공 시도에 고정, QC `qc-v0.12` 이름·상태 전수 검사), 6.7 표 갱신(최적화 3건 적용, 운영 영향) | 검토안 |
 | 0.9.19 | 2026-12-14 | 구조도 점검: 6.1 목표 구성에 구현 차이 주석(Job 3종·PostgreSQL 큐, Edge·MDE·Dataset Builder Worker 없음), PARC Judge 구조도(`parc-judge/0.6`, J2 구현, J0 계보·시각 계약, 작업대 바로가기)·시뮬레이션 XR 구조도(현재 `qc-v0.13`) 갱신 | 검토안 |
 | 0.9.18 | 2026-12-14 | 최종 Git 검증 반영: 6.6 V1 상태·구조도(QC `qc-v0.13` 표본 검사 WARNING, 신호 참조 `rdf-signals/2`, Judge `parc-judge/0.6` 기대 hash 계보·시각 경계), 6.7 표(G-01~G-13 처리, 자동 시험 실행 기록 분리) | 검토안 |
+| 0.9.20 | 2026-12-15 | 6.8 CoC 인과 구조와 반사실 실험 설계(SRS 4.9 FR-CAU): 인과 Field Schema, 반사실 실험 묶음 데이터 모델·실행 절차, 종이컵 1차 실험 설계(파지력·접촉 위치·접근 속도), 분석 방법·판정, MDE–실로봇 인과 일치도, 단계 C0~C4. 10.1 MDE-P3에 반사실 실행 추가, 17 위험 R-18, 18.2 연구 Metric 보강. Episode 상세 카메라 재생이 CoC 커서와 연동(6.7) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -498,7 +499,111 @@ DB 확장(설계안, 미적용): 기존 Migration 0001~0018 위에 새 Migration
 | 시간축 seek·모델 실행 → Episode(C-02) | Judge 실패 구간 → `/dashboard/?episode=&t=` 작업대 바로가기, 잘못된 시각은 판정 불가·화면 경고 | 모델 실행·판정 결과 서버 저장과 Edge 후보 환류(G-06) |
 | 최종 Git 검증 G-01~G-13 | 반영 9건: 신호 요약 입력·출력 고정과 상태 표시, 이전 요약 미게시(`rdf-signals/2`), 기대 hash 없는 계보는 미확인(`parc-judge/0.6`), 단일 셀 MVP 순위는 고정 Release 분할만(v0.8.16), 표본 검사 WARNING(`qc-v0.13`), 실행 기록 분리, 시험 순서 독립, Rollout 시각 경계. 새 시험은 모두 수정 전 코드에서 실패 | 미반영 4건은 실측·운영 인수와 다음 개발: 실측 1건 전 과정(V2), 모델·판정 실행 DB와 환류, 다중 장비 제어권, 운영 이관·복원 |
 | 요구 추적 실행 근거(G-10) | 근거 행의 "자동 시험 PASS"는 시험한 commit과 실행 기록(`docs/traceability/test-runs.md`: 명령·환경·묶음별 결과)을 가리키고, 공식 인수 전이라 검증 상태는 NOT_RUN 유지 | 요구별 공식 인수 시험과 원시 결과 보관 |
+| Episode 상세 카메라 재생(2026-12-15) | PREVIEW Job이 카메라마다 재생용 프레임 묶음(`filmstrip-v0.1`, 초당 최대 4장·폭 384px)과 색인을 신호 요약과 같은 고정 규칙으로 게시. 작업대에서 재생·구간 리플레이가 CoC 커서·신호를 움직이고, 구간을 누르면 그 프레임으로 이동 | 반사실 실험 묶음의 조건별 나란히 재생(6.8 C2~C3) |
 
+
+### 6.8 CoC 인과 구조와 반사실 실험 (SRS 4.9, FR-CAU)
+
+**목표.** CoC(Chain-of-Causation) 구간을 "무엇을 했나"의 라벨에서 "왜 그 결과가 났나"의 **물리적 인과 설명**으로 넓히고,
+그 설명을 실험으로 검증하는 연구 방법론(Causal Reasoning)을 데이터팩토리의 기본 흐름으로 만든다. 1차 대상은 CLOiD
+종이컵 파지이며, 같은 물체·같은 초기 상태에서 **파지력·접촉 위치·접근 속도**를 하나씩 바꿔 변형·손상을 비교한다.
+
+**왜 MDE의 차별성인가.** 실로봇 기록만으로는 "세게 쥐어서 찌그러졌다"가 관찰(L1)에 머문다. 같은 컵을 두 번 쥘 수 없고
+(비가역 변형), 다른 변수가 함께 바뀌기 때문이다. MDE는 같은 초기 상태·Seed를 정확히 되돌려 **한 변수만 다른 반사실
+실행(L3)**을 할 수 있다. 실로봇은 같은 규격 시편과 측정된 초기 상태로 **개입 실험(L2)**을 한다. 두 경로의 변수별 효과가
+방향과 크기에서 일치하는지(인과 일치도)를 보이면, MDE가 단순 증강기가 아니라 **실제 인과를 재현하는 모델**이라는 근거가
+된다. 이것은 외관 증강·도메인 랜덤화 중심의 기존 합성 데이터와 구분되는 점이다.
+
+#### 인과 설명 구조 (FR-CAU-001~003)
+
+```mermaid
+flowchart LR
+    subgraph I1["CoC 구간 2 · APPROACH"]
+      C1["원인 변수<br/>접근 속도 0.10 m/s<br/>접촉 위치 rim+8 mm"] --> M1["기전<br/>측면 첫 접촉·충격"] --> E1["결과<br/>컵 기울어짐 3°"]
+    end
+    subgraph I2["CoC 구간 3 · GRASP"]
+      C2["원인 변수<br/>파지력 6 N"] --> M2["기전<br/>벽면 국부 좌굴"] --> E2["결과<br/>잔류 변형 2.4 mm<br/>손상: 영구 변형"]
+    end
+    E1 -- "caused_by" --> C2
+```
+
+그림의 값은 구조를 보이는 예시다(실측 아님). Manifest·정정 API의 Event에 선택 Field `causal`을 둔다.
+
+```json
+{"event_type": "GRASP", "start_ns": 12400000000, "end_ns": 14400000000, "note": "...",
+ "causal": {
+   "level": "L2",
+   "causes": [{"name": "grip_force", "unit": "N", "set": 6.0, "measured": 5.8,
+               "topic": "/hand/force", "role": "varied"}],
+   "mechanism": {"type": "LOCAL_BUCKLING", "note": "벽면 중간 높이 국부 좌굴"},
+   "effects": [{"name": "residual_deformation", "unit": "mm", "value": 2.4, "method": "depth-v1"},
+               {"name": "damage_grade", "value": "PERMANENT", "criterion": "cup-damage/0.1"}],
+   "caused_by": [2],
+   "evidence": {"set_id": "CF-CUP-0001", "analysis": "cf-analysis/0.1"}}}
+```
+
+- `level`: L1 관찰은 가설로만 표시하고 대시보드·보고서에 효과 크기로 내지 않는다. L2·L3는 `evidence`가 묶음·분석을 가리켜야 한다.
+- `caused_by`: 같은 Episode의 앞선 구간 번호만, 순환 거부. CoC 규칙 모듈(`rdf_pack/coc.py`와 복사본)에 검사를 추가한다.
+- 측정하지 못한 결과는 `value: null` + 사유 — 성공·실패로 채우지 않는다(FR-RFM-007과 같은 원칙).
+
+#### 반사실 실험 묶음 데이터 모델 (FR-CAU-004~006)
+
+| 객체 | 주요 Field | 비고 |
+|---|---|---|
+| `counterfactual_set` | set_id, project, 물체 규격(Asset·SKU·Lot·측정 물성), 초기 상태(물체 Pose·로봇 자세)와 허용오차, 비교 구간 CoC 유형, 결과 측정 방법·판정 기준 버전, 반복 수, 무작위 Seed, 사전 등록 시각·hash | 사전 등록 후 변경 불가(바꾸면 새 묶음) |
+| `cf_condition` | condition_id, role(BASELINE/VARIANT), 바꾼 변수 하나와 수준 값, 나머지 변수의 기준값 | VARIANT는 기준 대비 **변수 하나만** 다르다(등록 때 검사) |
+| Episode 확장 | set_id, condition_id, repeat, 시편 ID·Lot·누적 하중 이력, 측정 초기 상태 | Manifest `experiment` 블록. 실로봇·MDE·시뮬레이션 모두 같은 형식 |
+| `cf_trial_check` | Episode별 균형 검사 결과(PASS/EXCLUDED)와 사유, 측정값 | 제외해도 Episode는 보존 |
+| `cf_analysis` | 분석 버전·Code SHA·입력 Episode 목록 hash, 변수별 효과·신뢰구간·임계값, 판정(SUPPORTED/NOT_SUPPORTED/INCONCLUSIVE), 재현 명령 | Release·Benchmark Card처럼 불변 |
+
+1단계는 DB Table 없이 Manifest `experiment`·Event `causal` 블록과 분석 도구로 시작하고(Migration 없음), 묶음 조회·
+대시보드 비교 화면이 필요해지는 2단계에서 Migration으로 Table을 만든다.
+
+#### 1차 실험 설계 — CLOiD 종이컵 (AC-E2E-008)
+
+| 변수 | 기준 조건 | 변경 수준(예시, TBC-014) | 고정하는 것 | 측정 결과 |
+|---|---|---|---|---|
+| 파지력 | 중간값 | 낮음·기준·높음·매우 높음 (4수준) | 접촉 위치·접근 속도·컵 Pose·손 자세 | 최대·잔류 변형, 손상 등급, 미끄러짐 |
+| 접촉 위치 | 컵 몸통 중간 높이 | 림(rim) 근처·중간·바닥 근처 (3수준) | 파지력·접근 속도 | 같은 항목 + Contact Patch |
+| 접근 속도 | 저속 | 저속·중속·고속 (3수준) | 파지력·접촉 위치 | 첫 접촉 충격, 기울어짐, 같은 항목 |
+
+- 시편: 같은 SKU·Lot 종이컵, Trial마다 새 컵(비가역 변형). Lot 간 물성 차이는 Coupon 압축시험으로 Lot마다 기록.
+- 초기 상태: 표시된 위치에 컵을 두고 머리 카메라로 Pose를 측정 → 허용오차(TBC-014) 밖이면 다시 놓는다. 손 자세는 같은 시작 자세.
+- 순서: 조건 순서를 Seed로 무작위화하고, 시간·온습도 영향을 줄이려고 Block(한 Block = 모든 조건 1회씩)으로 돈다.
+- 결과 측정: 잔류 변형은 파지 해제 후 깊이 카메라(또는 지그 측정), 손상 등급은 판정 기준 `cup-damage/x`(TBC-015).
+  힘 측정은 손 촉각 센서와 관절 Effort — 현재 손 촉각 패널 일부가 NaN이므로(실로봇 점검) 수리 전에는 측정값 대신
+  설정값 + 관절 Effort를 쓰고 그 사실을 `measured: null`로 남긴다.
+- MDE: 같은 묶음 정의를 Scenario Package(FR-MDE-002)로 바꾸고 같은 Seed·초기 상태에서 조건만 바꿔 실행(반사실).
+
+#### 실행·분석 흐름
+
+```mermaid
+flowchart LR
+    A["1 사전 등록<br/>묶음·조건·반복·측정법 hash 고정"] --> B["2 실행<br/>실로봇(L2) · MDE(L3)<br/>Episode마다 set·condition·시편"]
+    B --> C["3 수집·QC<br/>기존 Ingest·QC·CoC"]
+    C --> D["4 균형 검사<br/>측정 초기 상태·비대상 변수"]
+    D --> E["5 결과 측정<br/>비교 CoC 구간에서 변형·손상"]
+    E --> F["6 효과 추정<br/>변수별 효과·CI·임계값"]
+    F --> G["7 인과 일치도<br/>MDE vs 실로봇"]
+    G --> H["8 반영<br/>CoC causal L2/L3 · Edge 후보 · Release · Judge"]
+```
+
+| 분석 | 방법 | 판정 |
+|---|---|---|
+| 변수별 효과 | 기준 조건 대비 평균 변형량 차이(Block 고려), 손상 확률 차이·비, Bootstrap 95% 신뢰구간 | 신뢰구간이 0(또는 1)을 벗어나면 SUPPORTED |
+| 반응 곡선·임계값 | 손상 여부를 수준에 대해 Logistic 회귀, 손상 확률 50% 수준과 신뢰구간 | 임계값 부근 조건 → Edge Case 후보 |
+| 인과 일치도 | 변수별 효과 방향 일치율, 크기 비(MDE/실로봇)와 신뢰구간 | 방향 불일치 → MDE Calibration 과제(10.1 MDE-P2) |
+| 판정 불가 | 균형 검사 통과 Trial이 조건별 반복 수 미만, 결과 미측정 비율 초과 | INCONCLUSIVE (성공·실패로 채우지 않음) |
+
+#### 단계
+
+| 단계 | 내용 | 산출물 | 상태 |
+|---|---|---|---|
+| C0 | SRS 4.9·SDP 6.8 설계, 대시보드 카메라 재생을 CoC 커서와 연동(결과 구간을 영상으로 확인) | 본 문서, 플랫폼 0859c82 | 설계 반영, 재생 구현 |
+| C1 | Manifest `experiment`·Event `causal` Schema와 검사(rdf-pack·API·CoC 규칙), 정정 API | Schema·시험 | 미구현 |
+| C2 | MDE 종이컵 반사실 Sweep(파지력·접촉 위치·접근 속도), 분석 도구 `cf-analysis/0.1` | 효과·임계값 Report(L3) | 미구현 |
+| C3 | 실로봇 종이컵 묶음(학생 수집, 손 촉각 수리 후), 균형 검사·결과 측정 | 실측 효과 Report(L2), 인과 일치도 | 미구현 |
+| C4 | Release 확장 Field·Split 묶음 보존, PARC Judge 반사실 재생 원인 후보(FR-CAU-011) | Release·Scorecard | 미구현 |
 
 ---
 
@@ -673,7 +778,7 @@ Test Fixture는 다음을 포함합니다.
 | MDE-P0 | Interface Skeleton, Dummy Worker | Job·Log·Result Contract 시험 |
 | MDE-P1 | Material Profile·Contact Patch·기본 Response | 단위시험·단순 Coupon Test |
 | MDE-P2 | 실측 Calibration·State History | 실측–Simulation 비교 |
-| MDE-P3 | Edge Replay·Parameter Sweep | 동일 Seed 재현·계보시험 |
+| MDE-P3 | Edge Replay·Parameter Sweep·반사실 실행(같은 초기 상태에서 변수 하나만 변경, 6.8) | 동일 Seed 재현·계보시험·변수별 효과 재현 |
 | MDE-P4 | 다소재·다Task·성능 최적화 | KPI·처리량·적용한계 Report |
 
 각 실험은 Hypothesis, Input Dataset, Code SHA, Container Digest, Engine·Driver Version, Parameter,
@@ -943,6 +1048,7 @@ Release에는 다음 승인자가 필요합니다.
 | R-15 | 업로드 후 결과·Event 오기록 | 중/중 | 정정 요청 증가, 같은 시도의 Episode 중복 | 업로드 전 확인, 정정 담당 지정, 정정 이력 기능(FR-ING-017, 2026-12-11 구현)으로 원본 보존 정정 | Data |
 | R-16 | 평가 판정의 편향·불일치 (모델별 다른 조건, 자동 채점 과신) | 중/상 | 모델 비교 결론 오류, KPI 근거 신뢰 저하 | 같은 Benchmark Card끼리만 비교, 계약·안전 Gate, 사람 보정 일치도 기준, VLM 채점은 보조, Judge 버전 고정 (FR-RFM-004~010) | ML·Data |
 | R-17 | 시뮬레이션 원격조작 데이터를 실측으로 오인하거나, 원격조작 도구가 실로봇에 연결됨 | 저/상 | 학습 Dataset에 시뮬레이션이 섞여 성능 해석 오류, 실로봇 오동작 | source_type·시뮬레이션 시계·시나리오로 구분하고 Release에서 source_type으로 거름. 원격조작 다리는 시뮬레이션 시계가 없으면 시작하지 않고(끄는 옵션 없음) 로봇과 다른 ROS Domain에서 실행. 키트 데이터는 실습 Project에만 |
+| R-18 | 반사실 비교가 다른 변수·시편 차이에 오염됨 (초기 상태 재현 실패, Lot 물성 편차, 비가역 변형 시편 재사용) 또는 관찰(L1)을 인과 효과로 보고 | 중/상 | 균형 검사 제외 비율 상승, 같은 조건 반복의 분산 과다, MDE–실로봇 효과 방향 불일치 | 사전 등록·균형 검사(측정값 기준)·Trial마다 새 시편·Block 무작위화, 인과 수준 표기와 L1 효과 보고 금지, INCONCLUSIVE 판정 | MDE 담당 |
 
 위험은 매 Sprint 검토하고, 가능성·영향·완화상태가 바뀌면 Risk Register와 관련 Issue를 갱신합니다.
 
@@ -970,6 +1076,8 @@ Release에는 다음 승인자가 필요합니다.
 - 변형 생성 데이터가 RFM 성능에 주는 개선량
 - 정상 성능을 훼손하지 않는 Edge Case 강건성 개선량
 - Robot·Task·작업자·Asset·Material Coverage
+- 반사실 실험 변수별 효과·손상 임계값과 신뢰구간, MDE–실로봇 인과 일치도(효과 방향 일치율·크기 비)
+- CoC 구간 중 인과 설명(L2·L3 근거 포함)을 가진 비율
 
 Metric 정의, 분모, 제외조건, Dataset, Code Version을 함께 관리하며 보고서 수치만 별도로 복사하지
 않습니다.

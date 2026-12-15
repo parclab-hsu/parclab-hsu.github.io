@@ -69,6 +69,10 @@ noindex: true
     Episode 중심 DB, Object Storage, Portal, Edge Case 검수, MDE 재현·생성, Dataset Release
     요구사항과 개발·시험·배포 계획을 담았습니다.
 
+    CoC(Chain-of-Causation)를 물리적 인과 설명 구조로 쓰고, 같은 물체·같은 초기 상태에서 파지력·접촉 위치·접근
+    속도를 하나씩 바꾸는 반사실 실험으로 검증하는 연구 방법론은
+    **[CoC 인과 구조와 반사실 실험](coc-causal-reasoning.md)** 에 정리했습니다.
+
     제조 ODD·SOTIF Episode와 LG전자–한성대 2-Site Computing 구축 기준은
     **[ODD·SOTIF 시스템 개요](odd-sotif.md)** 에 정리했습니다. 상세 기준은
     **[ODD·SOTIF SRS](odd-sotif-srs.md)** 와 **[ODD·SOTIF SDP](odd-sotif-sdp.md)** 에 있으며,
@@ -454,6 +458,8 @@ flowchart TB
   MDE·Dataset Release 기능 및 비기능 요구사항, 데이터 모델, API, 인수 기준
 - **[SDP — 소프트웨어 개발계획서](sdp.md)** — Work Package, 43개월 일정, Sprint·Gate,
   RACI, 형상관리, CI/CD, 시험·보안·운영·위험관리
+- **[CoC 인과 구조와 반사실 실험](coc-causal-reasoning.md)** — CoC 물리적 인과 설명(원인 변수 → 기전 → 결과),
+  인과 주장 수준(관찰·개입·반사실), 종이컵 반사실 실험 설계, MDE–실로봇 인과 일치도
 - **[ODD·SOTIF Episode 시스템 개요](odd-sotif.md)** — 제조 M-ODD 9개 차원, SOTIF 인과사슬,
   LG전자 Production·한성대 HSU-PAC 2-Site 아키텍처와 Computing 기준안
 - **[ODD·SOTIF SRS](odd-sotif-srs.md)** — 제조 M-ODD·기능불충분·Trigger·Hazard·Coverage·
