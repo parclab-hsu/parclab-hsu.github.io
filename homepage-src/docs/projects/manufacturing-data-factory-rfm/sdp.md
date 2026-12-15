@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.25 검토안 |
+| 버전 | v0.9.26 검토안 |
 | 기준일 | 2026-12-15 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -54,6 +54,7 @@ noindex: true
 | 0.9.23 | 2026-12-15 | Episode ODD 자동 분류(SRS FR-ONT-008, `odd-v0.1`): `/episodes/{id}/odd` API와 분석 작업대 ODD 탭. 원본 NAS 보관과 저장 설정(SRS FR-ING-023): 8.5 수집 PC 설정 파일·대시보드 NAS 저장 카드·설정 변경 절차, 원본 옆 `.odd.json` 보관. 6.7 상태 3행 추가(통합 검토 R2 반영 포함) | 검토안 |
 | 0.9.24 | 2026-12-15 | 접수 원장(SRS FR-ING-022, R2-04): Migration 0019 `intake_agent`·`intake_request`·`intake_request_event`, 수집 PC 고정 식별자·주인 확인, 전달(CLAIMED)·재전달, 2분 무보고 RUNNING 실패 처리, 대시보드 PC 선택. 6.7 상태 1행 추가 | 검토안 |
 | 0.9.25 | 2026-12-15 | 기록 저장 위임 확인(SRS FR-ING-022, R2-09): 에이전트는 자기 계정 + 요청 id 헤더, 서버가 실행 중 요청·에이전트 주인·요청자 활성을 확인해 요청자 신원으로 등록(다른 기관 요청자 포함), 위임 범위는 요청자 Episode·실행 중 요청, 감사 `intake.delegated`. 개발 스택 0019 적용 반영 | 검토안 |
+| 0.9.26 | 2026-12-15 | 최적화 검토 재검증(기준 `21d1050`): 재현 스크립트·전체 묶음 PASS, 요구 근거 40 → 47(Save data, Split 근거, ODD 분류 4개). 대규모 측정(R2-11) 기준선: 재예약 시간이 Episode 수의 제곱으로 증가(`job.episode_id` Index 없음) 등 개선 목록 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -496,7 +497,7 @@ DB 확장(설계안, 미적용): 기존 Migration 0001~0018 위에 새 Migration
 | 수정의 기준 브랜치 반영(A-01) | 수정 브랜치(PR #2)에 기준 브랜치 최신(학생 포털 이관)을 병합하고 전체 시험 통과(API 171, 통합 79, QC 70, 수집 Client 23, 판정 70, 도구 48, LeRobot 26, 실사용자 권한 화면 점검) | 기준 브랜치 병합은 검토자 결정 |
 | 판정 반례(F-01~F-06) | 저협·결측·같은 뿌리·빈 group_by·빈/NaN 명령·float32 넘침 모두 거부 또는 미측정으로 회귀 | — |
 | 단일 셀 MVP 저장 무결성(M-01·M-02) | v0.8.14 수정, 시험 4건 추가(수정 전 실패) | 복구 actor·사유 기록, 복구와 검수 경합 |
-| 요구 추적(T-01·G-01) | 추출기가 목표·성공 기준을 본문에 보존, 정본 대비 본문 불일치 0. 시험이 직접 인용하는 요구를 연결해 근거 16 → 40개(모두 PARTIAL/NOT_RUN) | 나머지 257개 NOT_ASSESSED — 1차년도 일괄 평가 필요 |
+| 요구 추적(T-01·G-01) | 추출기가 목표·성공 기준을 본문에 보존, 정본 대비 본문 불일치 0. 시험이 직접 인용하는 요구를 연결해 근거 16 → 40 → 47개(2026-12-15: Save data, Split 근거, ODD 분류 FR-ODD-001·007·008·014; 모두 PARTIAL/NOT_RUN). 시험이 인용하는 요구 중 근거 없는 것 0개 | 나머지 266개 NOT_ASSESSED — 1차년도 일괄 평가 필요 |
 | 개발 DB 갱신 리허설 | 개발 DB 사본(0009)에 0010~0018 적용: 0018 사전 확인 0건, 행 수 동일, amcheck 오류 없음, 새 API로 기존 Episode 읽기. QC `qc-v0.12`는 기록 5분 기준 0.44 → 1.36 s | 실제 적용·재빌드는 담당자. 적용 뒤 PREVIEW·QC 다시 넣기 |
 | 현재 Git 검증 N-01~N-05 | Judge Rollout ID 유일성, 정본 Manifest 참조 권한, 신호 게시 시도 고정, QC 이름·상태 전수 — 새 시험은 모두 수정 전 코드에서 실패, 검토의 재현 스크립트도 기대값 | Worker 재빌드 후 QC 시간 증가 관찰. Judge 0.5 이하 Benchmark Card는 0.6으로 재작성 |
 | 성능(O-01~O-03) | 세션 목록 한 연결(단일 셀 MVP v0.8.15), 추적표 hash 1회, 허용 이름 집합 1회 — 결과 동일 | 함수 단위 측정이며 성능 인수(NFR-PERF)가 아님. 10만 Episode 규모는 SQL 단계 필터·keyset |
@@ -507,9 +508,10 @@ DB 확장(설계안, 미적용): 기존 Migration 0001~0018 위에 새 Migration
 | Episode 상세 카메라 재생(2026-12-15) | PREVIEW Job이 카메라마다 재생용 프레임 묶음(`filmstrip-v0.1`, 초당 최대 4장·폭 384px)과 색인을 신호 요약과 같은 고정 규칙으로 게시. 작업대에서 재생·구간 리플레이가 CoC 커서·신호를 움직이고, 구간을 누르면 그 프레임으로 이동 | 반사실 실험 묶음의 조건별 나란히 재생(6.8 C2~C3) |
 | ODD 자동 분류(2026-12-15, `odd-v0.1`) | 저장된 Episode를 9개 차원·23개 속성으로 분류(SRS FR-ONT-008). 현재 승인된 한계는 수집 Profile QC Rule뿐이라 Topic·카메라 주기·시각 동기·명령 주기·행동 내용만 IN/OUT, CoC 필수 단계·결과–실패 이벤트 일치·E-STOP·모터는 기록에서, 물성·조명·Cell 자세·작업 구역·파지력 한계·추종 오차 한계·Calibration은 UNRESOLVED(사유 표시). ODD Definition이 초안이라 결과는 잠정. 열 때마다 다시 계산 | ODD Definition·한계 승인과 Freeze, 판정 이력 DB 저장(FR-ODD-004~008, Migration), 이벤트의 승인 Ontology Term 참조(FR-ONT-004), RFM Judge를 저장 경로에 연결 |
 | 원본 NAS 보관·저장 설정(2026-12-15) | 수집 PC 에이전트가 설정 파일(8.5)을 읽어 NAS 장착·쓰기·여유 공간을 보고, 준비되지 않으면 Save 거부. 원본·`.sha256`·`.odd.json`을 NAS 날짜 폴더에 보관. 격리 스택에서 실제 NAS 시험 폴더로 E2E 2회(저장 66초, ODD 탭 표시) | 플랫폼 사본(Object Storage·DB)은 이 PC 디스크, NAS에는 restic 암호화 Backup(DB 매시간, 전체 매일 02:30). 실로봇 첫 기록 저장 |
-| 통합 검토 R2(2026-12-15, 기준 `e69ce32`) | Save data 완료 보고: 요청 id·attempt, 서버 확인(acks) 전까지 수집 PC 상태 파일에 보관·재보고, 같은 id 재실행 금지, API 재시작 시 끝난 보고로 복구(R2-01). 같은 설정 재시도는 rdf-pack.json 유지·수집자 불일치 거부(R2-02). Judge `parc-judge/0.8`: 공개 가능은 receipt의 미해결 뿌리 없음 + Card 평가 Episode 집합 일치(R2-03). `worker --retry-revalidation`(R2-05), CHECKSUM 재검증 중·실패 Episode는 PREVIEW 재예약 제외(R2-06), filmstrip `filmstrip-v0.2` SIM 시작 0(R2-07), 에이전트 시험 Windows 이식(R2-08), 요청자·실행 계정 분리(R2-09 일부). 새 시험은 수정 전 코드에서 실패 | 대규모 backfill 측정(R2-11), Judge 승인 원장 서버 조회 (R2-09 위임 확인은 아래 행) |
+| 통합 검토 R2(2026-12-15, 기준 `e69ce32`) | Save data 완료 보고: 요청 id·attempt, 서버 확인(acks) 전까지 수집 PC 상태 파일에 보관·재보고, 같은 id 재실행 금지, API 재시작 시 끝난 보고로 복구(R2-01). 같은 설정 재시도는 rdf-pack.json 유지·수집자 불일치 거부(R2-02). Judge `parc-judge/0.8`: 공개 가능은 receipt의 미해결 뿌리 없음 + Card 평가 Episode 집합 일치(R2-03). `worker --retry-revalidation`(R2-05), CHECKSUM 재검증 중·실패 Episode는 PREVIEW 재예약 제외(R2-06), filmstrip `filmstrip-v0.2` SIM 시작 0(R2-07), 에이전트 시험 Windows 이식(R2-08), 요청자·실행 계정 분리(R2-09 일부). 새 시험은 수정 전 코드에서 실패 | Judge 승인 원장 서버 조회 (R2-09 위임 확인·R2-11 측정은 아래 행) |
 | 접수 원장(2026-12-15, R2-04) | Migration `0019_intake_ledger`: 에이전트(상태 파일의 고정 agent_id, 처음 보고한 사용자가 주인 — 다른 사용자 보고 403·감사)·요청(에이전트·기록·attempt, 진행 중 하나·완료 하나는 부분 유일 Index, 끝난 결과는 trigger로 고정, 완료는 같은 Project Episode 복합 FK)·상태 변화(추가만, 끝난 보고 SHA-256). QUEUED→CLAIMED 전달, 시작 보고 전까지 재전달(에이전트가 id로 거름), 2분 넘게 보고되지 않는 RUNNING은 FAILED. 대시보드 PC 선택. 개발 DB 덤프 사본 리허설: 새 표 3개만, 기존 행 수 변화 없음 | NAS 설정 변경 요청의 DB 보관 (개발 스택 0019 적용 2026-12-15) |
 | 저장 위임(2026-12-15, R2-09) | 에이전트는 자기 계정(개발 헤더·OIDC 토큰)으로 올리고 `X-RDF-Intake-Request`에 요청 id. 서버(`uploader_principal`)가 요청 CLAIMED·RUNNING, 호출자 = 그 에이전트 주인, 요청자 활성·수집 역할을 확인하고 요청자 신원으로 처리 — Episode 작성자·소유기관 = 요청자, 등록 감사에 요청 id·실행 계정, 호출마다 `intake.delegated`(거부 포함). 위임은 요청자가 그 Project에 만든 Episode의 등록·조회·업로드 경로에만, 끝난 요청은 409. 원장 DONE도 요청자 Episode만 | 실제 IdP 에이전트 계정 연결(OIDC 전환 때) |
+| 대규모 측정(2026-12-15, R2-11) | 측정 도구(임시 DB, 합성 Episode, 저장소 요청 수 계수)로 수정 전 코드를 잼: 미검증 신호 재생성 대상 찾기·PREVIEW 재예약 1천·1만·5만 Episode 0.24·8.1·160 s(제곱 증가 — `job.episode_id` Index 없음, 10만 개 미완료), Episode당 SQL 3문장, QC 재예약 감사 한 행 5만 개 1.9 MB, MCAP 시각 배열 약 46 B/메시지(500만 메시지 RSS 964 MB). 메모리 일정 보장은 하지 않음 | Index Migration, keyset 묶음 commit, 집합 INSERT, 묶음별 감사, 객체 GET 병렬화, 시각 배열 `array('q')` 뒤 재측정 |
 
 
 ### 6.8 CoC 인과 구조와 반사실 실험 (SRS 4.9, FR-CAU)
