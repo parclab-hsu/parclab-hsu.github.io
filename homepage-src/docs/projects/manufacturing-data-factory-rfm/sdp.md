@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.22 검토안 |
+| 버전 | v0.9.23 검토안 |
 | 기준일 | 2026-12-15 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -51,6 +51,7 @@ noindex: true
 | 0.9.20 | 2026-12-15 | 6.8 CoC 인과 구조와 반사실 실험 설계(SRS 4.9 FR-CAU): 인과 Field Schema, 반사실 실험 묶음 데이터 모델·실행 절차, 종이컵 1차 실험 설계(파지력·접촉 위치·접근 속도), 분석 방법·판정, MDE–실로봇 인과 일치도, 단계 C0~C4. 10.1 MDE-P3에 반사실 실행 추가, 17 위험 R-18, 18.2 연구 Metric 보강. Episode 상세 카메라 재생이 CoC 커서와 연동(6.7) | 검토안 |
 | 0.9.21 | 2026-12-15 | 8.4 랜 게이트웨이(SRS FR-ADM-008): Caddy 공용 암호·HTTPS, 서명 URL만 통과, 접속 경로별 서명 주소, 14.2 공용 암호 위협·통제 추가. 로봇 code `Cloid-1` 변경 운영 기록 | 검토안 |
 | 0.9.22 | 2026-12-15 | 대시보드 기록 저장(SRS FR-ING-022): 수집 PC 접수 에이전트(받은 편지함 → API 보고 → 저장 요청 → episode_intake --upload → 진행 보고), UI-1 Save data 화면, 격리 스택 E2E | 검토안 |
+| 0.9.23 | 2026-12-15 | Episode ODD 자동 분류(SRS FR-ONT-008, `odd-v0.1`): `/episodes/{id}/odd` API와 분석 작업대 ODD 탭. 원본 NAS 보관과 저장 설정(SRS FR-ING-023): 8.5 수집 PC 설정 파일·대시보드 NAS 저장 카드·설정 변경 절차, 원본 옆 `.odd.json` 보관. 6.7 상태 3행 추가(통합 검토 R2 반영 포함) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -502,6 +503,9 @@ DB 확장(설계안, 미적용): 기존 Migration 0001~0018 위에 새 Migration
 | 최종 Git 검증 G-01~G-13 | 반영 9건: 신호 요약 입력·출력 고정과 상태 표시, 이전 요약 미게시(`rdf-signals/2`), 기대 hash 없는 계보는 미확인(`parc-judge/0.6`), 단일 셀 MVP 순위는 고정 Release 분할만(v0.8.16), 표본 검사 WARNING(`qc-v0.13`), 실행 기록 분리, 시험 순서 독립, Rollout 시각 경계. 새 시험은 모두 수정 전 코드에서 실패 | 미반영 4건은 실측·운영 인수와 다음 개발: 실측 1건 전 과정(V2), 모델·판정 실행 DB와 환류, 다중 장비 제어권, 운영 이관·복원 |
 | 요구 추적 실행 근거(G-10) | 근거 행의 "자동 시험 PASS"는 시험한 commit과 실행 기록(`docs/traceability/test-runs.md`: 명령·환경·묶음별 결과)을 가리키고, 공식 인수 전이라 검증 상태는 NOT_RUN 유지 | 요구별 공식 인수 시험과 원시 결과 보관 |
 | Episode 상세 카메라 재생(2026-12-15) | PREVIEW Job이 카메라마다 재생용 프레임 묶음(`filmstrip-v0.1`, 초당 최대 4장·폭 384px)과 색인을 신호 요약과 같은 고정 규칙으로 게시. 작업대에서 재생·구간 리플레이가 CoC 커서·신호를 움직이고, 구간을 누르면 그 프레임으로 이동 | 반사실 실험 묶음의 조건별 나란히 재생(6.8 C2~C3) |
+| ODD 자동 분류(2026-12-15, `odd-v0.1`) | 저장된 Episode를 9개 차원·23개 속성으로 분류(SRS FR-ONT-008). 현재 승인된 한계는 수집 Profile QC Rule뿐이라 Topic·카메라 주기·시각 동기·명령 주기·행동 내용만 IN/OUT, CoC 필수 단계·결과–실패 이벤트 일치·E-STOP·모터는 기록에서, 물성·조명·Cell 자세·작업 구역·파지력 한계·추종 오차 한계·Calibration은 UNRESOLVED(사유 표시). ODD Definition이 초안이라 결과는 잠정. 열 때마다 다시 계산 | ODD Definition·한계 승인과 Freeze, 판정 이력 DB 저장(FR-ODD-004~008, Migration), 이벤트의 승인 Ontology Term 참조(FR-ONT-004), RFM Judge를 저장 경로에 연결 |
+| 원본 NAS 보관·저장 설정(2026-12-15) | 수집 PC 에이전트가 설정 파일(8.5)을 읽어 NAS 장착·쓰기·여유 공간을 보고, 준비되지 않으면 Save 거부. 원본·`.sha256`·`.odd.json`을 NAS 날짜 폴더에 보관. 격리 스택에서 실제 NAS 시험 폴더로 E2E 2회(저장 66초, ODD 탭 표시) | 플랫폼 사본(Object Storage·DB)은 이 PC 디스크, NAS에는 restic 암호화 Backup(DB 매시간, 전체 매일 02:30). 실로봇 첫 기록 저장 |
+| 통합 검토 R2(2026-12-15, 기준 `e69ce32`) | Save data 완료 보고: 요청 id·attempt, 서버 확인(acks) 전까지 수집 PC 상태 파일에 보관·재보고, 같은 id 재실행 금지, API 재시작 시 끝난 보고로 복구(R2-01). 같은 설정 재시도는 rdf-pack.json 유지·수집자 불일치 거부(R2-02). Judge `parc-judge/0.8`: 공개 가능은 receipt의 미해결 뿌리 없음 + Card 평가 Episode 집합 일치(R2-03). `worker --retry-revalidation`(R2-05), CHECKSUM 재검증 중·실패 Episode는 PREVIEW 재예약 제외(R2-06), filmstrip `filmstrip-v0.2` SIM 시작 0(R2-07), 에이전트 시험 Windows 이식(R2-08), 요청자·실행 계정 분리(R2-09 일부). 새 시험은 수정 전 코드에서 실패 | 접수 요청 DB 원장·여러 수집 PC 분리(R2-04, Migration), OIDC 위임 확인(R2-09), 대규모 backfill 측정(R2-11), Judge 승인 원장 서버 조회 |
 
 
 ### 6.8 CoC 인과 구조와 반사실 실험 (SRS 4.9, FR-CAU)
@@ -742,6 +746,23 @@ M1에 실제 Sample 20개 이상을 이용해 평균·p95 Episode 크기와 변�
   `DOCKER-USER` 규칙으로 둔다.
 - 공용 암호는 저장소 밖 파일에만 두고, 운영 절차는 플랫폼 저장소 docs/18 4.1절.
 
+### 8.5 원본 NAS 보관 설정 (SRS FR-ING-023, 2026-12-15 Pilot 적용)
+
+수집 PC 접수 에이전트는 원본을 NAS에만 보관한다. 설정은 수집 PC의 사용자 설정 파일(`~/.config/robot-data-factory/intake-agent.json`)에 두며, 없으면 첫 실행 때 `--raw-dir` 값으로 만든다.
+
+| 항목 | 의미 | 웹에서 변경 |
+|---|---|---|
+| `nas_root` | NAS 마운트 지점. 보관 폴더는 반드시 이 안에 있어야 한다 | 불가(수집 PC 파일만) |
+| `raw_dir` | 원본 보관 폴더(`<날짜>/<기록 이름>/`) | 데이터 엔지니어·관리자 |
+| `min_free_gb` | 이보다 여유 공간이 적으면 저장 거부 | 데이터 엔지니어·관리자 |
+| `save_odd` | ODD 분류 결과 `<기록 이름>.odd.json`을 원본 옆에 보관 | 데이터 엔지니어·관리자 |
+| `require_mount` | NAS 루트가 마운트되어 있어야 저장 | 불가 |
+
+- 에이전트는 보고마다 NAS 상태(마운트, 루트 안 여부(실제 경로 기준), 폴더 존재, 쓰기 시험, 여유 공간)를 보내고, 대시보드 NAS 저장 카드가 이를 보여 준다. 준비되지 않으면 Save 버튼을 막고 에이전트도 저장을 거부한다(로컬 디스크 대체 저장 없음).
+- 대시보드의 설정 변경은 요청으로 전달되고(API는 절대 경로·`..` 금지·값 범위만 검사, 에이전트 오프라인이거나 변경 대기 중이면 거부), 에이전트가 저장 중이 아닐 때 폴더 위치·쓰기를 확인한 뒤 원자적으로 쓰며 이전 파일을 `intake-agent.json.bak-YYYYmmdd-HHMMSS`로 남긴다. 적용·거부 결과와 변경 전·후 값은 감사 이력(`intake.storage`)에 남는다.
+- 저장이 끝나면 에이전트가 ODD 결과를 받아(QC·Preview가 끝날 때까지 최대 30분 대기) 원본 옆에 쓰고 진행 상태에 NAS 경로와 ODD 보관 상태를 표시한다.
+- NAS CIFS 마운트는 파일 권한을 지키지 않으므로 비밀 값은 이 설정 파일이나 NAS에 두지 않는다. 플랫폼 사본(Object Storage·DB)의 NAS Backup은 16.3의 restic 절차를 따른다.
+
 ---
 
 ## 9. DB·Schema 개발계획
@@ -842,9 +863,9 @@ edge_score_vN
 
 | Release | 화면 | 핵심 기능 |
 |---|---|---|
-| UI-1 | Login·Dashboard | 인증, Project 선택, 수집·Job 상태. 2026-12 구현: 녹화 중 Live(2초 갱신, Topic 주기 3분 추이, XR 원격조작 상태). 2026-12-14: Task·Robot 범위 선택(주소에 보존), Robot × Task 수집 셀(서버 집계·같은 가시성), 검토 대기(안전·반려·업로드 실패·실패 Job·CoC 미라벨 순) 2026-12-15: Save data — 수집 PC로 복사된 기록에 수집자·결과·CoC 이벤트를 넣고 Save(FR-ING-022), Grafana D3 실시간 녹화(8.4). |
+| UI-1 | Login·Dashboard | 인증, Project 선택, 수집·Job 상태. 2026-12 구현: 녹화 중 Live(2초 갱신, Topic 주기 3분 추이, XR 원격조작 상태). 2026-12-14: Task·Robot 범위 선택(주소에 보존), Robot × Task 수집 셀(서버 집계·같은 가시성), 검토 대기(안전·반려·업로드 실패·실패 Job·CoC 미라벨 순) 2026-12-15: Save data — 수집 PC로 복사된 기록에 수집자·결과·CoC 이벤트를 넣고 Save(FR-ING-022), Grafana D3 실시간 녹화(8.4). NAS 저장 카드(장착·보관 폴더·여유 공간·ODD 보관, 저장 설정 변경 — FR-ING-023), NAS가 준비되지 않으면 Save 비활성. |
 | UI-2 | Episode Explorer | Filter, 권한 적용, Saved Query |
-| UI-3 | Episode Viewer | 다중 영상, Signal, Event/Edge Marker. 2026-12 구현: CoC 타임라인과 같은 시간축의 Topic 주기·지연·안전 신호 띠, 관절 상태/명령·추종 오차 그래프, 처리 중 자동 갱신 (FR-ING-021) 2026-12-14: 분석 작업대(어두운 화면) — 데이터 소스 / Preview·CoC·신호 / 근거 검사창(Evidence·QC·Details) / 공유 시간 이동(±10 ms~1 s, 시각 입력, 이전·다음 문제), 고른 정확한 시각에 커서 |
+| UI-3 | Episode Viewer | 다중 영상, Signal, Event/Edge Marker. 2026-12 구현: CoC 타임라인과 같은 시간축의 Topic 주기·지연·안전 신호 띠, 관절 상태/명령·추종 오차 그래프, 처리 중 자동 갱신 (FR-ING-021) 2026-12-14: 분석 작업대(어두운 화면) — 데이터 소스 / Preview·CoC·신호 / 근거 검사창(Evidence·QC·Details) / 공유 시간 이동(±10 ms~1 s, 시각 입력, 이전·다음 문제), 고른 정확한 시각에 커서 2026-12-15: 근거 검사창에 ODD 탭(차원별 판정·속성 사유·근거, 잠정 표시 — FR-ONT-008). |
 | UI-4 | Edge Review Queue | 할당, 1차 검수, 전문가 승인, 감사이력 |
 | UI-5 | Scenario/MDE Job | Replay, Parameter Range, 실행상태, 결과 비교 |
 | UI-6 | Dataset Release | 후보집합, QC, Split, Manifest, Export |
