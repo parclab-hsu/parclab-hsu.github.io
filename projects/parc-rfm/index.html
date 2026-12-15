@@ -1023,6 +1023,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#coc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        연구 방향 — 실패의 원인을 CoC로 묻습니다
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#structure" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1109,9 +1120,10 @@
 <h1 id="parc-rfm-v01">PARC RFM v0.1<a class="headerlink" href="#parc-rfm-v01" title="Permanent link">&para;</a></h1>
 <p class="rfm-hub-lead">잡는 데 성공했는가가 아니라, 망가뜨리지 않고 잡았는가를 봅니다.</p>
 <p>PARC RFM은 공개된 로봇 파운데이션 모델(RFM)·VLA에 PARC Lab의 <a href="../mde/">Manufacturing Deformation Engine(MDE)</a>을 결합해, 종이컵·포장재·연질 부품처럼 쉽게 변형되는 대상물을 <strong>작업은 성공하면서 손상 없이</strong> 다루는 로봇 조작 모델을 목표로 합니다. PARC RFM은 프로젝트 이름입니다. 현재 산출물은 <strong>공개 RFM 기반 변형 인지 로봇 조작 모델</strong>이며, 여러 작업과 로봇에 두루 통하는 독자 파운데이션 모델인지는 별도로 검증할 장기 목표입니다. PARC 고유의 부분은 <strong>MDE 결합 코어</strong> 하나로 고정하고, 그 위에 올리는 로봇 모델은 교체 가능한 모듈로 둡니다. 새 모델이 나오면 같은 절차와 같은 척도로 바로 붙여 검증합니다. v0.1은 그 출발점으로, 기존 RFM이 「성공」으로 집계해 온 결과 가운데 대상물을 망가뜨린 경우를 따로 드러내는 평가 척도를 세웠습니다.</p>
-<p class="rfm-hub-status">v0.1 · 평가 척도 수립, 기존 모델 측정, 후학습 모델 3종 측정, 첫 결합 실험(개선 미확인), 평가 실행 조건 확정, 모듈형 구조, 실행 시스템 설계 <small>2026년 12월 14일 기준</small></p>
+<p class="rfm-hub-status">v0.1 · 평가 척도 수립, 기존 모델 측정, 후학습 모델 3종 측정, 첫 결합 실험(개선 미확인), 평가 실행 조건 확정, CoC 반사실 실험 설계, 모듈형 구조, 실행 시스템 설계 <small>2026년 12월 15일 기준</small></p>
 <p><a class="md-button md-button--primary" href="#gap">측정 결과</a>
 <a class="md-button" href="#results">첫 결합 실험</a>
+<a class="md-button" href="#coc">CoC 연구 방향</a>
 <a class="md-button" href="#structure">구조</a>
 <a class="md-button" href="#system">실행 시스템</a>
 <a class="md-button" href="#roadmap">로드맵</a></p>
@@ -1257,6 +1269,39 @@
 <video controls="controls" muted="muted" playsinline="playsinline" poster="../../assets/parc-rfm/parc_rfm_act_compare_s0.jpg" preload="metadata" src="../../assets/parc-rfm/parc_rfm_act_compare_s0.mp4" width="100%"></video>
 <p><strong>SmolVLA — 표준 후학습, 하나씩 평가.</strong> 평가 시드 0입니다. 컵을 들어 올렸지만 MDE 판정에서는 컵이 변형되어 실패했습니다. 이전에 올린 영상(동시 실행 평가)에서는 같은 시드에서 변형 없이 성공했습니다. 같은 모델도 평가마다 판정이 바뀔 수 있다는 예입니다.</p>
 <video controls="controls" muted="muted" playsinline="playsinline" poster="../../assets/parc-rfm/parc_rfm_smolvla_solo_s0.jpg" preload="metadata" src="../../assets/parc-rfm/parc_rfm_smolvla_solo_s0.mp4" width="100%"></video>
+<h2 id="coc">연구 방향 — 실패의 원인을 CoC로 묻습니다<a class="headerlink" href="#coc" title="Permanent link">&para;</a></h2>
+<p>성공률 표만으로는 모델이 <strong>무엇을 바꿔야 하는지</strong> 알 수 없습니다. 위 결과처럼 반복 변동이 효과보다 클 때는 더 그렇습니다. PARC RFM은 연구실 <a href="../manufacturing-data-factory-rfm/">제조 데이터팩토리 과제</a>에서 정리하고 있는 CoC(Chain-of-Causation, 인과 사슬) 방법론을 평가에 가져옵니다. 컵이 찌그러진 에피소드를 「실패」 한 칸으로 끝내지 않고 <strong>원인 변수 → 물리 기전 → 결과</strong>의 사슬로 적고, 그 설명을 <strong>같은 초기 상태에서 한 변수만 바꾼 반사실 실행</strong>으로 확인합니다. MDE 시뮬레이션은 같은 초기 상태와 시드를 그대로 되돌릴 수 있어, 실물로는 할 수 없는 반사실(L3) 실행이 가능합니다.</p>
+<table>
+<thead>
+<tr>
+<th>인과 주장 수준</th>
+<th>PARC RFM에서 하는 일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1 관찰</strong></td>
+<td>스크립트 쥐기를 손 닫는 정도 3단계로 바꿔 같은 초기 상태 32개에서 실행하고, 실패가 어디서 갈리는지 봄</td>
+<td>탐색 완료(아래)</td>
+</tr>
+<tr>
+<td><strong>L3 반사실</strong></td>
+<td>같은 초기 상태에서 쥐기 조건 9가지(손 닫는 정도 3 × 손 방향 3)를 각각 실행. 반복 실행 두 번 중 한 번으로 조건을 고르고 다른 한 번으로 채점해, 평가 잡음을 뺀 「상태마다 맞는 쥐기를 고르면 얼마나 나아지는가」를 잼</td>
+<td>판정 규칙 사전 등록, π0.5 실험 뒤 자동 실행 대기</td>
+</tr>
+<tr>
+<td><strong>L2 개입 (실물)</strong></td>
+<td>실물 CLOiD에서 같은 변수를 바꿔 효과 방향·크기가 MDE와 일치하는지 확인</td>
+<td>계획(v1.0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>L1 탐색에서 본 것(판정 아님).</strong> 세 단계 모두에서 실패한 초기 상태가 32개 중 17개였고, 모두 손을 닫는 동안 컵이 찌그러졌습니다. 이 실패는 처음 컵 위치로는 거의 구분되지 않았고(AUC 0.47), <strong>손을 닫는 동안 컵이 밀린 정도</strong>로 잘 구분되었습니다(AUC 0.76–0.89). 그래서 지금의 가설 사슬은 「손 닫기 → 컵 밀림 → 한쪽으로 치우친 접촉 → 컵 벽 변형」입니다. 같은 데이터로 상태마다 가장 좋은 단계를 고르면 고정 최선(12/32)보다 3개 많은 15/32인데, 이 값은 고른 데이터로 채점한 낙관적 상한이라 L3 실험으로 다시 잽니다.</p>
+<ul>
+<li>관찰 수준의 상관은 효과 크기로 보고하지 않습니다. 원인 주장은 L3 반사실 실험의 판정 규칙을 통과한 뒤에만 합니다.</li>
+<li>MDE 반사실 효과와 실물 개입 효과가 일치하면, MDE가 외관이 아니라 <strong>실제 인과를 재현한다</strong>는 근거가 되고 대규모 반사실 데이터를 MDE에서 만들 수 있습니다. 어긋나면 그 변수가 MDE 보정 과제가 됩니다.</li>
+</ul>
 <h2 id="structure">구조 — 고정된 MDE 코어, 교체 가능한 모델<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h2>
 <p>로봇 파운데이션 모델은 몇 달 단위로 새로운 계열이 나옵니다. 특정 모델 하나에 결과를 묶으면, 그 모델이 밀려날 때 결과도 함께 낡습니다. PARC RFM은 그래서 두 부분을 나눕니다.</p>
 <table>
@@ -1414,6 +1459,11 @@
 <td>진행 중(2종 측정, 유의한 개선 없음)</td>
 </tr>
 <tr>
+<td>v0.2</td>
+<td>CoC 반사실 평가: 같은 초기 상태에서 쥐기 조건만 바꾼 MDE 실행으로 실패 원인 확인</td>
+<td>진행 중(관찰 탐색 완료, 반사실 실험 등록)</td>
+</tr>
+<tr>
 <td>v0.3</td>
 <td>결합 모델 고도화, 지연 시간 측정</td>
 <td>계획</td>
@@ -1439,6 +1489,7 @@
 <h2 id="_1">관련 페이지<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../mde/">Manufacturing Deformation Engine (MDE)</a></li>
+<li><a href="../manufacturing-data-factory-rfm/">제조 데이터팩토리 RFM 과제</a></li>
 <li><a href="../hsu-rfm-hub/progress/#cloid-t0">HSU RFM HUB · 종이컵 잡기 표준 시험 T0</a></li>
 </ul>
 </div>
