@@ -1,5 +1,8 @@
-/* Image lightbox: a link that wraps an <img> and points to an image file opens
- * the image in an overlay on the same page instead of a new tab.
+/* Image lightbox: a link that wraps an <img> and points to an image file, or a
+ * figure image in the article without a link, opens in an overlay on the same
+ * page instead of a new tab.
+ * Closing always returns to the same spot on the same page: the scroll position
+ * is saved on open and restored on close, and focus goes back without scrolling.
  * Close: 닫기 button, Esc, click on the backdrop, or the browser/phone back button
  * (opening pushes one history entry). Ctrl/Cmd/Shift/middle click keeps the
  * browser default (new tab). */
@@ -17,6 +20,7 @@
         dialog: "확대한 그림" };
 
   var css =
+    ".lb-ov[hidden]{display:none!important}" +
     ".lb-ov{position:fixed;inset:0;z-index:10000;background:rgba(10,14,24,.97);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column}" +
     ".lb-bar{display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem;color:#e8ecf3;font-size:.8rem;flex:0 0 auto}" +
     ".lb-cap{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85}" +
@@ -35,9 +39,13 @@
     ".lb-wrap.lb-zoom img{max-width:none;max-height:none;cursor:zoom-out;margin:auto}" +
     ".lb-hint{flex:0 0 auto;text-align:center;color:#aeb6c4;font-size:.7rem;padding:.4rem .75rem .6rem}" +
     "body.lb-lock{overflow:hidden}" +
+    ".md-content__inner figure img,.md-content__inner .lb-able{cursor:zoom-in}" +
     "@media (max-width:700px){.lb-open-t{display:none}.lb-cap{font-size:.72rem}}";
 
-  var ov = null, imgEl, capEl, openEl, wrapEl, closeEl, lastFocus = null, pushed = false;
+  var ov = null, imgEl, capEl, openEl, wrapEl, closeEl, lastFocus = null, pushed = false,
+      ignorePop = false, savedX = 0, savedY = 0, prevRestore = null;
+
+  function restoreScroll() { window.scrollTo(savedX, savedY); }
 
   function build() {
     var st = document.createElement("style");
@@ -82,13 +90,20 @@
       }
     });
     window.addEventListener("popstate", function () {
-      if (!ov.hidden) { pushed = false; hide(); }
+      if (ignorePop) {                     // the step back made by requestClose()
+        ignorePop = false; restoreScroll(); endRestore(); return;
+      }
+      if (!ov.hidden) { pushed = false; hide(); endRestore(); }   // phone/browser Back
     });
   }
 
   function show(href, alt, from) {
     if (!ov) build();
     lastFocus = from;
+    savedX = window.scrollX; savedY = window.scrollY;
+    if ("scrollRestoration" in history && prevRestore === null) {
+      prevRestore = history.scrollRestoration; history.scrollRestoration = "manual";
+    }
     imgEl.src = href;
     imgEl.alt = alt || "";
     capEl.textContent = alt || "";
@@ -97,33 +112,60 @@
     ov.hidden = false;
     document.body.classList.add("lb-lock");
     try { history.pushState({ lightbox: 1 }, "", location.href); pushed = true; } catch (e) { pushed = false; }
-    closeEl.focus();
+    try { closeEl.focus({ preventScroll: true }); } catch (e) { closeEl.focus(); }
   }
 
   function hide() {
     ov.hidden = true;
     document.body.classList.remove("lb-lock");
     imgEl.removeAttribute("src");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    restoreScroll();
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { /* old browser: skip */ }
+    }
+    restoreScroll();
+    requestAnimationFrame(restoreScroll);
+  }
+
+  function endRestore() {
+    if (prevRestore !== null) {
+      var p = prevRestore; prevRestore = null;
+      setTimeout(function () { try { history.scrollRestoration = p; } catch (e) {} }, 300);
+    }
   }
 
   // Close via button/Esc/backdrop: step back over the entry we pushed so the
   // Back button is not "used up"; popstate then hides the overlay.
   function requestClose() {
     if (ov.hidden) return;
-    if (pushed) { pushed = false; history.back(); setTimeout(function () { if (!ov.hidden) hide(); }, 400); }
-    else hide();
+    hide();                                // close at once, on the same spot
+    if (pushed) {
+      pushed = false; ignorePop = true;
+      history.back();                      // drop our history entry so Back still leaves the page
+      setTimeout(function () { if (ignorePop) { ignorePop = false; restoreScroll(); endRestore(); } }, 600);
+    } else endRestore();
   }
 
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest("a[href]");
-    if (!a || !a.querySelector("img")) return;
-    var href = a.getAttribute("href");
-    if (!IMG_RE.test(href)) return;
-    if (a.closest(".lb-ov")) return;
-    e.preventDefault();
-    var img = a.querySelector("img");
-    show(a.href, img.getAttribute("alt"), a);
+    var t = e.target;
+    if (!t.closest || t.closest(".lb-ov")) return;
+    var a = t.closest("a[href]");
+    if (a) {
+      if (!a.querySelector("img")) return;
+      var href = a.getAttribute("href");
+      if (!IMG_RE.test(href)) return;
+      e.preventDefault();
+      var img = a.querySelector("img");
+      show(a.href, img.getAttribute("alt"), a);
+      return;
+    }
+    // A figure image in the article with no link around it.
+    if (t.tagName === "IMG" && t.closest(".md-content__inner") && !t.closest(".twemoji,.md-logo") &&
+        (t.closest("figure") || t.classList.contains("lb-able")) && (t.naturalWidth || 0) >= 300) {
+      e.preventDefault();
+      if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+      show(t.currentSrc || t.src, t.getAttribute("alt"), t);
+    }
   });
 })();

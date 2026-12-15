@@ -51,11 +51,20 @@ noindex: true
 
 <div class="grid cards" markdown>
 
--   :material-hand-back-right-outline:{ .lg .middle } __A lab that already works with CLOiD__
+-   :material-hand-back-right-outline:{ .lg .middle } __A lab already at home with CLOiD__
 
     ---
 
-    Grasping research based on the CLOiD hand model and hands-on experience operating a real CLOiD, so the partnership can start right away.
+    We have operated a real CLOiD and **demonstrated paper-cup grasping with CLOiD** at the opening of LG Electronics' "Win-win Robot Data Factory" (3 December 2026).
+    With CLOiD-hand grasping research, an operating GUI and manual, and a CLOiD digital twin in Isaac Sim, classes and research can start on the day CLOiD arrives.
+    [Watch the demo (Korean page)](../../projects/mde.md#cloid-papercup)
+
+-   :material-database-outline:{ .lg .middle } __Test space for LG Electronics' national project: home and manufacturing__
+
+    ---
+
+    A **joint research and development institution** in the LG Electronics-led "Robot Data Factory and Robot Foundation Model (RFM)" national project, responsible for real-to-virtual data augmentation.
+    The **home (S3: refrigerator, sink, washing machine, dining table)** and **manufacturing (S2: racks, hangers, workbenches)** test spaces being built in Sangsang Park Plus serve as the stage for collecting and verifying the project's real-world data.
 
 -   :material-cube-scan:{ .lg .middle } __Contact and deformation simulation (MDE)__
 
@@ -63,23 +72,11 @@ noindex: true
 
     An in-house engine that judges how objects are pressed and deformed when a robot hand grasps them, a distinctive element for household manipulation.
 
--   :material-database-outline:{ .lg .middle } __The same national project as LG Electronics__
-
-    ---
-
-    Member of the LG Electronics-led "Robot Data Factory and Robot Foundation Model (RFM)" consortium, responsible for real-to-virtual data augmentation.
-
 -   :material-chip:{ .lg .middle } __Robot-hand hardware know-how__
 
     ---
 
     LG Electronics Hand Project: a 10-axis robot-hand motor driver (driver board, control firmware, fault protection), completed.
-
--   :material-home-outline:{ .lg .middle } __Home test space__
-
-    ---
-
-    A home setup (S3) with a refrigerator, sink, washing machine and dining table, being built in Sangsang Park Plus as the stage for CLOiD household tasks.
 
 -   :material-server-network:{ .lg .middle } __Sim-to-Real infrastructure__
 
@@ -103,7 +100,8 @@ noindex: true
 
 | What we can show today | What we are building for regular classes from spring 2027 |
 |---|---|
-| CLOiD grasping research and real-robot experience (operating GUI, manual, demo mode), MDE engine and demo videos | Reconfigurable home, manufacturing and driving test space (Sangsang Park Plus) |
+| Real CLOiD operation and the paper-cup grasping demo (LG Electronics Data Factory opening), CLOiD grasping research, operating GUI and manual, MDE engine and demo videos | Reconfigurable home, manufacturing and driving test space (Sangsang Park Plus) |
+| Joint R&D institution in LG Electronics' "Robot Data Factory and RFM" national project | National-project test space: real-world data collection and verification in home (S3) and manufacturing (S2) scenes |
 | HILS control network (Isaac Sim ↔ Jetson Orin ↔ HILS board, verified in simulation mode) | RTX PRO 6000 Blackwell GPU servers, shared NAS, 100GbE core network |
 | Existing AI Big Data Lab and Sangsang Park Plus spaces, campus GPU servers | JupyterHub education platform, XR and sensors, five Mission zones |
 | Completed LG Electronics Hand Project and Hyundai Motor Company L-Project | CLOiD placement (pursued through this partnership) |

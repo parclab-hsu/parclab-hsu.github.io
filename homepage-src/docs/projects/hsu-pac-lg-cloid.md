@@ -50,11 +50,20 @@ noindex: true
 
 <div class="grid cards" markdown>
 
--   :material-hand-back-right-outline:{ .lg .middle } __CLOiD를 이미 다뤄 본 연구실__
+-   :material-hand-back-right-outline:{ .lg .middle } __CLOiD가 이미 익숙한 연구실__
 
     ---
 
-    CLOiD 손 모델 기반 쥐기 연구와 실물 CLOiD 운용 경험이 있어, 협력을 바로 시작할 수 있습니다.
+    실물 CLOiD를 직접 운용해 왔고, LG전자 「상생형 로봇 데이터팩토리 개소식」(2026-12-03)에서 **CLOiD로 종이컵 쥐기를 시연**했습니다.
+    CLOiD 손 기반 쥐기 연구, 실물 운용 GUI · 매뉴얼, Isaac Sim CLOiD Digital Twin까지 갖춰 — CLOiD가 오는 첫날부터 수업과 연구를 시작할 수 있습니다.
+    [시연 영상 보기](mde.md#cloid-papercup)
+
+-   :material-database-outline:{ .lg .middle } __LG전자 국책과제의 실증 공간 — 가정 · 제조__
+
+    ---
+
+    LG전자가 주관하는 「로봇 데이터팩토리 구축 및 RFM 개발」 과제에 **공동연구개발기관**으로 참여합니다(실환경–가상환경 연계 데이터 증강 담당).
+    상상파크플러스에 조성하는 **가정(S3 — 냉장고 · 싱크대 · 세탁기 · 식탁)** 과 **제조(S2 — 랙 · 행거 · 작업대)** 실증 공간을 국책과제의 실환경 데이터 수집 · 검증 무대로 씁니다.
 
 -   :material-cube-scan:{ .lg .middle } __접촉·변형 시뮬레이션 (MDE)__
 
@@ -62,23 +71,11 @@ noindex: true
 
     로봇 손이 물체를 쥘 때의 눌림과 변형을 판정하는 자체 엔진 — 가사 조작 교육·연구의 차별점입니다.
 
--   :material-database-outline:{ .lg .middle } __LG전자와 같은 국책과제__
-
-    ---
-
-    LG전자가 주관하는 「로봇 데이터팩토리 구축 및 RFM 개발」 컨소시엄 참여 — 실환경–가상환경 연계 데이터 증강 담당.
-
 -   :material-chip:{ .lg .middle } __로봇 손 하드웨어 이해__
 
     ---
 
     LG전자 Hand Project — 10축 로봇 손 모터 드라이버 개발 완료(드라이버 보드 · 제어 펌웨어 · 고장 보호).
-
--   :material-home-outline:{ .lg .middle } __가정 실증 공간__
-
-    ---
-
-    냉장고 · 싱크대 · 세탁기 · 식탁을 갖춘 가정 환경(S3)을 상상파크플러스에 조성합니다 — CLOiD 가사 조작 과제의 무대.
 
 -   :material-server-network:{ .lg .middle } __Sim-to-Real 인프라__
 
@@ -102,7 +99,8 @@ noindex: true
 
 | 지금 보여드릴 수 있는 것 | 2027-1학기 정규 운영을 목표로 구축하는 것 |
 |---|---|
-| CLOiD 쥐기 연구 · 실물 운용 경험(운용 GUI · 매뉴얼 · 데모 모드), MDE 엔진 · 시연 영상 | 가정 · 제조 · 자율주행 가변형 실증 공간 (상상파크플러스) |
+| 실물 CLOiD 운용 · 종이컵 쥐기 시연(LG전자 데이터팩토리 개소식), CLOiD 쥐기 연구 · 운용 GUI · 매뉴얼, MDE 엔진 · 시연 영상 | 가정 · 제조 · 자율주행 가변형 실증 공간 (상상파크플러스) |
+| LG전자 「로봇 데이터팩토리 구축 및 RFM 개발」 국책과제 공동연구개발기관 참여 | 국책과제 실증 공간 — 가정(S3) · 제조(S2) 장면에서 실환경 데이터 수집 · 검증 |
 | HILS 제어망(Isaac Sim ↔ Jetson Orin ↔ HILS 보드, 시뮬레이션 모드 동작 확인) | RTX PRO 6000 Blackwell GPU 서버 · 공용 NAS · 100GbE 코어망 |
 | AI 빅데이터 실습실 · 상상파크플러스 기존 공간, 교내 GPU 서버 | JupyterHub 교육 플랫폼, XR · 센서, Mission 5존 |
 | LG전자 Hand Project · 현대자동차 L-Project 완료 실적 | CLOiD 배치 (이번 협력으로 추진) |
