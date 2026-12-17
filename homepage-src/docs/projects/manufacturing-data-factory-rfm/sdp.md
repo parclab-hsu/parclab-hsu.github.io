@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.32 검토안 |
+| 버전 | v0.9.33 검토안 |
 | 기준일 | 2026-12-17 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -61,6 +61,7 @@ noindex: true
 | 0.9.30 | 2026-12-17 | 미진 사항 개발(6.7, 6.9): Episode 검수 이력·자기 승인 금지(BR-EDGE-002, API·DB), 등급 변경 API(FR-ADM-002·003), Project 보존·수집 정책과 이력·보존 보고(FR-ADM-006 부분), 로봇별 동시 Upload 상한·Job 우선순위(FR-ING-012), CoC 정본 정렬 입력 순서 무관(R4-10). Migration 0024. R4-13 고아 저장 요청 정리, R4-14 요약 없는 긴 MCAP 카메라 재생 범위 | 검토안 |
 | 0.9.31 | 2026-12-17 | R5 검토 반영(6.10): 긴 MCAP 재생 `filmstrip-v0.4`, CoC 구간 안정 식별자(Migration 0025)와 LeRobot UID 열·`coc-uid-v1`, 저장 재시도 승계 공통 정책, 끝난 결과 디스크 확정, NAS 지정 원본 필수·쓰기 시점 재확인, CF Trial Lot 일치·Release 뒤 연결 금지, ODD 잠정 유지. 첫 실로봇 기록 전 과정 통과(QC WARNING: 명령 stamp 0) | 검토안 |
 | 0.9.32 | 2026-12-17 | R5 P2 후속(6.10): ACK 저장 결과 정규 해시, 첫 위임 등록 Event 구간 대조, 신호 요약 실패 Stream의 ODD 안전 신호 UNRESOLVED, 기한 없는 lease 만료, 근거 CSV 규칙 | 검토안 |
+| 0.9.33 | 2026-12-17 | R5 P2 후속 2(6.10): 원장 보존 정리 전용 역할·최소 보존 기한·정리 기록(Migration 0026), 이어 올릴 선행 요청 선택(Migration 0027)과 Save 양식 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -662,12 +663,13 @@ P1 5개와 P2 하나(ODD 잠정 표시)를 코드로 반영했다(플랫폼 docs
 | R5 P1-4 | Release 뒤 Episode가 새 실험 묶음에 연결됨 | Trial 등록은 Episode `FOR UPDATE` + RELEASED 구성원 거부, Release는 멤버 `FOR SHARE`(episode_id 순) | — |
 | R5 P1-5 | 시편 Lot 불일치 Trial 포함 | 묶음 물체 Lot과 다르면 포함하지 않고 이유 기록 | — |
 | R5 P2 | NAS ODD 파일이 서버 잠정 판정을 덮음 | `provisional` = 서버 잠정 또는 시간 초과 | — |
-| R5 P2 | 같은 상태의 ACK·유형만 대조·신호 실패 Stream 누락·기한 없는 lease·근거 중복 | 저장 결과 정규 해시(`stored_result_sha256`)와 다른 Episode 보고 CONFLICT, 첫 위임 등록의 Event 구간·설명 대조, 요약 실패 Stream은 안전 신호 UNRESOLVED, 기한 없는 실행 중 요청 만료, 근거 CSV 마지막 행 규칙 명시 | 보존 정리 전용 DB 역할, 게시 HTML 버전 차이 |
+| R5 P2 | 같은 상태의 ACK·유형만 대조·신호 실패 Stream 누락·기한 없는 lease·근거 중복 | 저장 결과 정규 해시(`stored_result_sha256`)와 다른 Episode 보고 CONFLICT, 첫 위임 등록의 Event 구간·설명 대조, 요약 실패 Stream은 안전 신호 UNRESOLVED, 기한 없는 실행 중 요청 만료, 근거 CSV 마지막 행 규칙 명시 | — |
+| R5 P2 | 원장 삭제가 세션 스위치 하나로 가능·선행 요청이 바로 앞 시도로 고정 | Migration 0026: 전용 역할 `rdf_intake_purge`·사유·끝난 행·최소 보존 기한(`intake_purge_policy`)을 트리거가 확인하고 `intake_purge_log`에 남김, 관리 명령 `app.intake_purge`(기본 후보만). Migration 0027: Save의 `continue_from`(auto·new·요청 id), Save와 위임 확인이 같은 조건을 확인, 대시보드 "Continue upload" 선택 | 앱 전용 DB 로그인 분리(운영 DB 서버), 게시 HTML 버전 차이 |
 
 **첫 실로봇 기록(CLOiD, 2026-12-17):** 60 s 기록 3개 중 컨트롤러 꺼짐(명령 0건)은 현장 점검에서 FAIL로 막혔고, 중재 노드 HOLD
 상태 기록은 저장하지 않았으며, ARMED 상태에서 PtoP plan을 실행한 기록이 로봇 → 수집 PC(SHA-256 대조) → Save → NAS → 업로드 →
 QC(WARNING)·Preview·신호·ODD까지 통과했다. WARNING은 중재 노드 명령 Topic의 `header.stamp`가 0인 것(`QC-TIME-ALIGN`)으로,
-임계는 바꾸지 않는다. 원인은 로봇 쪽 motion bridge(공급사 제공)가 중재 노드 명령을 다시 낼 때 stamp를 비우는 것이며(중재 노드가 낸 `/motion_bridge/command`의 stamp는 정상), 명령 시각 정렬은 `/motion_bridge/command`로 확인한다. 로봇 시계는 로봇 chrony가 수집 PC를 시간 원본으로 쓰도록 했고, 수집 PC의 로봇 LAN 시간 제공(chrony)을 켜면 영구 조치가 끝난다.
+임계는 바꾸지 않는다. 원인은 로봇 쪽 motion bridge(공급사 제공)가 중재 노드 명령을 다시 낼 때 stamp를 비우는 것이며(중재 노드가 낸 `/motion_bridge/command`의 stamp는 정상), 명령 시각 정렬은 `/motion_bridge/command`로 확인한다. 로봇 시계는 로봇 chrony가 수집 PC를 시간 원본으로 쓰고, 수집 PC가 로봇 LAN에만 시간을 제공한다(2026-12-17 적용, 차이 약 2 ms).
 
 ---
 
