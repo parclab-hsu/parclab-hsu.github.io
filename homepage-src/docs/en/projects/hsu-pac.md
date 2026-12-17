@@ -4,6 +4,8 @@ noindex: true
 
 # Hansung University Physical AI Education & Research Platform (HSU-PAC)
 
+> **⚠ Internal use only — do not copy or distribute externally**
+
 <span class="parc-status on">In development</span> · Hansung University Physical AI Computing Platform
 
 !!! abstract "HSU-PAC — a Physical AI campus where students learn, simulate and prove it on real robots"

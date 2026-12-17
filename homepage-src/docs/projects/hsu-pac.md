@@ -4,6 +4,8 @@ noindex: true
 
 # 한성대학교 Physical AI 교육·연구 플랫폼 (HSU-PAC)
 
+> **⚠ 내부용 자료 — 외부 복사·배포 금지**
+
 <span class="parc-status on">개발 중</span> · Hansung University Physical AI Computing Platform
 
 !!! abstract "HSU-PAC — 배우고, 시뮬레이션하고, 실물로 증명하는 Physical AI 캠퍼스"

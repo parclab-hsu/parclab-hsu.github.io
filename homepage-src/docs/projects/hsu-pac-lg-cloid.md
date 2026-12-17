@@ -4,6 +4,8 @@ noindex: true
 
 # LG전자 CLOiD 교육·연구 거점
 
+> **⚠ 내부용 자료 — 외부 복사·배포 금지**
+
 <span class="parc-status plan">추진 중</span> · 한성대학교 HSU-PAC × LG전자 CLOiD
 
 !!! abstract "제안 — 한성대를 CLOiD 교육·연구의 대학 거점으로"

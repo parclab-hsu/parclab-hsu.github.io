@@ -4,6 +4,8 @@ noindex: true
 
 # LG Electronics CLOiD Education & Research Hub
 
+> **⚠ Internal use only — do not copy or distribute externally**
+
 <span class="parc-status plan">In progress</span> · Hansung University HSU-PAC × LG Electronics CLOiD
 
 !!! abstract "Proposal: Hansung University as the university hub for CLOiD education and research"
