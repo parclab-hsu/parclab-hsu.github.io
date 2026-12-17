@@ -15,7 +15,7 @@ hide:
 
 <p class="parc-sub">
 PARC Lab at the Department of Future Mobility, Hansung University, researches and develops robotics and mobility systems built on vision, motion and control technology.
-Connecting the entire process — from system design through digital twin verification to deployment on real robots —
+By connecting the entire process from system design through digital twin verification to deployment on real robots,
 we turn ideas born in the lab into technology that works in the field.
 </p>
 

@@ -130,6 +130,13 @@ environment**.
 | Sensor studio | Camera and LiDAR calibration, data collection | Data collection |
 | Server room | GPU servers · NAS · equipment storage | Analysis and retraining |
 
+**We start from the spaces we already have.** The existing lab and Sangsang Park Plus keep their walls, entrances, furniture and utilities; test equipment and network and compute infrastructure are added in stages.
+
+<figure markdown>
+  ![Existing spaces and how they will be used](../../assets/hsu-pac-v6/s-04.jpg){ loading=lazy }
+  <figcaption>Existing spaces: AI Big Data Lab · Sangsang Park Plus (open area and team project zone) · Engineering Building B1 entrance (Korean)</figcaption>
+</figure>
+
 
 !!! tip "Explore in 3D"
     A 3D concept model built from the floor plan lets you switch between operating scenarios S1–S9.
@@ -157,6 +164,7 @@ environment**.
 
     <figure markdown>
       ![Home test environment](../../assets/hsu-pac-v6/s-08.jpg){ loading=lazy }
+      <figcaption>Reference-case pictures are illustrations redrawn from real-world examples.</figcaption>
     </figure>
 
     Opening a refrigerator door and taking items out, picking and moving everyday objects, operating a
@@ -167,6 +175,7 @@ environment**.
 
     <figure markdown>
       ![Manufacturing test environment](../../assets/hsu-pac-v6/s-09.jpg){ loading=lazy }
+      <figcaption>Reference-case pictures are illustrations redrawn from real-world examples.</figcaption>
     </figure>
 
     A mobile dual-arm robot recognizes, picks, hangs and stacks panels, repeats tasks at workbenches and

@@ -127,6 +127,13 @@ noindex: true
 | 센서 스튜디오 | 카메라·LiDAR 캘리브레이션, 데이터 수집 | 데이터 수집 |
 | 서버실 | GPU 서버 · NAS · 기자재실 | 분석 · 재학습 |
 
+**지금 있는 공간에서 시작합니다.** 기존 실습실과 상상파크플러스의 벽체·출입구·가구·설비를 그대로 살리고, 실증 장비와 통신·연산 인프라를 단계적으로 더합니다.
+
+<figure markdown>
+  ![기존 공간 현황 및 활용 방향](../assets/hsu-pac-v6/s-04.jpg){ loading=lazy }
+  <figcaption>기존 공간 현황 — AI 빅데이터 실습실 · 상상파크플러스(개방형 공간 · 팀 프로젝트 구역) · 공학관 B1 출입구</figcaption>
+</figure>
+
 !!! tip "3D로 둘러보기"
     도면을 바탕으로 만든 3D 개념 모델에서 운영 시나리오 S1–S9를 바꿔 가며 공간을 둘러볼 수 있습니다.
     LG전자 CLOiD는 가정 실증(S3), 발표(S8), 전시·관람(S9) 장면에 들어 있습니다.
@@ -153,6 +160,7 @@ noindex: true
 
     <figure markdown>
       ![가정환경 실증공간](../assets/hsu-pac-v6/s-08.jpg){ loading=lazy }
+      <figcaption>참고 사례 그림은 실제 사례를 바탕으로 다시 그린 것입니다.</figcaption>
     </figure>
 
     냉장고 문 개폐·물품 인출, 생활물품 집기·이동, 세탁기·가전 조작, 사람–로봇 상호작용.
@@ -162,6 +170,7 @@ noindex: true
 
     <figure markdown>
       ![제조환경 실증공간](../assets/hsu-pac-v6/s-09.jpg){ loading=lazy }
+      <figcaption>참고 사례 그림은 실제 사례를 바탕으로 다시 그린 것입니다.</figcaption>
     </figure>
 
     이동형 양팔 로봇의 판재 인식·집기·걸기·적재, 작업대·컨베이어 반복 조작,
