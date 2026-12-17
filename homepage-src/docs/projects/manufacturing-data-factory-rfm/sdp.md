@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.34 검토안 |
+| 버전 | v0.9.35 검토안 |
 | 기준일 | 2026-12-17 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -63,6 +63,7 @@ noindex: true
 | 0.9.32 | 2026-12-17 | R5 P2 후속(6.10): ACK 저장 결과 정규 해시, 첫 위임 등록 Event 구간 대조, 신호 요약 실패 Stream의 ODD 안전 신호 UNRESOLVED, 기한 없는 lease 만료, 근거 CSV 규칙 | 검토안 |
 | 0.9.33 | 2026-12-17 | R5 P2 후속 2(6.10): 원장 보존 정리 전용 역할·최소 보존 기한·정리 기록(Migration 0026), 이어 올릴 선행 요청 선택(Migration 0027)과 Save 양식 | 검토안 |
 | 0.9.34 | 2026-12-17 | R5 P2 후속 3(6.10): 앱 전용 DB 권한 묶음 `rdf_app_rw`(Migration 0028)와 로그인 도구, 통합 시험의 제한 로그인 실행 | 검토안 |
+| 0.9.35 | 2026-12-17 | 확인 필요 저장 보고 검토 화면·확인 기록(Migration 0029)(6.10) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -667,6 +668,7 @@ P1 5개와 P2 하나(ODD 잠정 표시)를 코드로 반영했다(플랫폼 docs
 | R5 P2 | 같은 상태의 ACK·유형만 대조·신호 실패 Stream 누락·기한 없는 lease·근거 중복 | 저장 결과 정규 해시(`stored_result_sha256`)와 다른 Episode 보고 CONFLICT, 첫 위임 등록의 Event 구간·설명 대조, 요약 실패 Stream은 안전 신호 UNRESOLVED, 기한 없는 실행 중 요청 만료, 근거 CSV 마지막 행 규칙 명시 | — |
 | R5 P2 | 원장 삭제가 세션 스위치 하나로 가능·선행 요청이 바로 앞 시도로 고정 | Migration 0026: 전용 역할 `rdf_intake_purge`·사유·끝난 행·최소 보존 기한(`intake_purge_policy`)을 트리거가 확인하고 `intake_purge_log`에 남김, 관리 명령 `app.intake_purge`(기본 후보만). Migration 0027: Save의 `continue_from`(auto·new·요청 id), Save와 위임 확인이 같은 조건을 확인, 대시보드 "Continue upload" 선택 | — |
 | R5 P2 | 앱이 표 소유자·superuser로 접속하면 보호 트리거를 끌 수 있음 | Migration 0028 `rdf_app_rw`(표 읽기·쓰기만, DDL·TRUNCATE·트리거 끄기·정리 역할 전환·정책/기록/이력 변경 불가), 로그인 생성 도구(비밀은 로컬 600 파일), compose·upgrade 스크립트 지원(Migration은 늘 소유자로), 통합 시험이 앱을 제한 로그인으로 실행 | 게시 HTML 버전 차이(사이트 배포 요청 때) |
+| FR-ING-022 잔여 | 서버가 받지 않은 끝난 보고(reconcile)를 닫을 방법이 수집 PC 상태 파일 수정뿐 | 에이전트가 항목 열쇠를 붙이고, 대시보드 Review…에서 데이터 담당·스튜어드·관리자가 사유와 함께 확인(Migration 0029 `intake_reconcile_check`, 추가만, 감사), 다음 보고 응답 `reconciled`로 에이전트가 디스크에 쓴 뒤 뺌 | 실 Bearer 위임 인수 |
 
 **첫 실로봇 기록(CLOiD, 2026-12-17):** 60 s 기록 3개 중 컨트롤러 꺼짐(명령 0건)은 현장 점검에서 FAIL로 막혔고, 중재 노드 HOLD
 상태 기록은 저장하지 않았으며, ARMED 상태에서 PtoP plan을 실행한 기록이 로봇 → 수집 PC(SHA-256 대조) → Save → NAS → 업로드 →
