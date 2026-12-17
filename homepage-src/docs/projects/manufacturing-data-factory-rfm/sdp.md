@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.30 검토안 |
+| 버전 | v0.9.31 검토안 |
 | 기준일 | 2026-12-17 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -59,6 +59,7 @@ noindex: true
 | 0.9.28 | 2026-12-16 | SRS 기준 진도 점검(`197ef2d`): 1차년도 CORE 143개 중 100개 대조(IMPLEMENTED 25·PARTIAL 62·없음 13), CoC 인과 설명·원인 구간 연결(FR-CAU-001~003, Migration 0021), 기관·Cell 검색, 시험 보강(BR-SEC-001·NFR-MNT-007·008). 6.7 상태 1행 추가 | 검토안 |
 | 0.9.29 | 2026-12-17 | 반사실 실험 구현(FR-CAU-004~010, Migration 0022 `cf_study`·`cf_trial`·`cf_analysis`, 분석 `cf-analysis-v1`, MDE–실로봇 일치도 API, LeRobot 확장 Field)과 6.8 예시·단계 표를 구현 Field에 맞춤(C1 부분 구현). 최신 Git 통합 검증 R4 반영(6.9): 저장 위임 결합·실행 기한·완료 확인 구분·NAS 식별(Migration 0023), Judge 평가 계보 J0, ODD Stream별 판정, 등록·정정·수집 PC 공통 Event 규칙. 교외 접속(8.6, SRS FR-ADM-009·NFR-SEC-011~014): 443 단일 게이트웨이·OIDC/OTP·관리 경로 비공개·접속 기록, 학교 신청 절차. 구조도 갱신 | 검토안 |
 | 0.9.30 | 2026-12-17 | 미진 사항 개발(6.7, 6.9): Episode 검수 이력·자기 승인 금지(BR-EDGE-002, API·DB), 등급 변경 API(FR-ADM-002·003), Project 보존·수집 정책과 이력·보존 보고(FR-ADM-006 부분), 로봇별 동시 Upload 상한·Job 우선순위(FR-ING-012), CoC 정본 정렬 입력 순서 무관(R4-10). Migration 0024. R4-13 고아 저장 요청 정리, R4-14 요약 없는 긴 MCAP 카메라 재생 범위 | 검토안 |
+| 0.9.31 | 2026-12-17 | R5 검토 반영(6.10): 긴 MCAP 재생 `filmstrip-v0.4`, CoC 구간 안정 식별자(Migration 0025)와 LeRobot UID 열·`coc-uid-v1`, 저장 재시도 승계 공통 정책, 끝난 결과 디스크 확정, NAS 지정 원본 필수·쓰기 시점 재확인, CF Trial Lot 일치·Release 뒤 연결 금지, ODD 잠정 유지. 첫 실로봇 기록 전 과정 통과(QC WARNING: 명령 stamp 0) | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -644,6 +645,27 @@ flowchart LR
 | R4-13 | 복원 Preview의 CHECKSUM, 쓰기 시험 이름 충돌, 고아 저장 요청 | 복원 예약에 Checksum 확인, 호출별 임시 이름, 실행 기한이 지난 요청은 상태 조회·Save 때 FAILED로 닫음(감사, `6348ced`) | — |
 | R4-10 | 같은 시각 구간 정렬 | 정본 정렬 키에 causal 본문과 원인 구간 내용까지 포함 — 입력 순서와 무관(2026-12-17 오후, `61112bd`) | 완전히 같은 두 구간의 구분 |
 | R4-14 | 긴 MCAP 썸네일 | `filmstrip-v0.3`: 요약 없는 기록도 상한을 넘을 때마다 간격 두 배·칸마다 한 장으로 솎아 전체 구간(`6348ced`) | — |
+
+### 6.10 R5 검토 반영과 첫 실로봇 기록 (2026-12-17)
+
+외부 검토 R5(기준 `eb0a086`)의 개발 패치(긴 MCAP 재생·CoC 구간 안정 식별자, Migration 0025)를 그대로 적용하고, 같은 문서의
+P1 5개와 P2 하나(ODD 잠정 표시)를 코드로 반영했다(플랫폼 docs/34). 결과 표시는 코드·자동 시험 기준이다.
+
+| ID | 문제 | 반영 | 남은 것 |
+|---|---|---|---|
+| R5-개발1 | 요약 없는 긴 MCAP의 전체 payload 적재 | `filmstrip-v0.4`: 물리 순서 두 번 읽기로 전체 시간 범위·Topic별 시간 버킷 대표 프레임만 보관, 공통 원점·뒤섞인 시각 | 기존 파생 프레임 재생성(재처리 대상·비용 결정), 수십 GB 실기록 RSS 측정 |
+| R5-개발2 | CoC 구간에 안정 식별자 없음 | Migration 0025 `event.event_uid`(기존 행 = event_id, Episode 안 유일), API·Manifest `event_uid`·`caused_by_uid`, 명시 null 거부, 식별자 승계 규칙, LeRobot 두 표 UID 열·`coc-uid-v1` | 화면에서 식별자 보존 정정 |
+| R5 P1-1 | 저장 재시도가 다른 요청자·삭제·검증 중 Episode를 이어받음 | 선행 요청 = 바로 앞 attempt, 승계 전 요청자·조직·Project·가시성·Soft Delete·CHECKSUM 진행 확인, 거부는 결합 없이 감사 | 화면에서 선행 요청 선택 |
+| R5 P1-2 | 끝난 결과를 디스크 기록 전에 지울 수 있음 | 다음 상태를 디스크에 확정한 뒤 메모리 교체, 기록 실패 결과는 ACK를 받아도 보존·다음 주기 재기록 | 실제 디스크 장애 시험 |
+| R5 P1-3 | 지정 NAS 미설정·확인 불가를 정상으로 봄 | NAS 모드에서 `nas_source` 필수·확인 불가 거부, 복사 전·보관 표시 전·ODD 쓰기 전 재확인 | 실 NAS 탈착·재장착 인수 |
+| R5 P1-4 | Release 뒤 Episode가 새 실험 묶음에 연결됨 | Trial 등록은 Episode `FOR UPDATE` + RELEASED 구성원 거부, Release는 멤버 `FOR SHARE`(episode_id 순) | — |
+| R5 P1-5 | 시편 Lot 불일치 Trial 포함 | 묶음 물체 Lot과 다르면 포함하지 않고 이유 기록 | — |
+| R5 P2 | NAS ODD 파일이 서버 잠정 판정을 덮음 | `provisional` = 서버 잠정 또는 시간 초과 | 나머지 P2(ACK 정규 해시, 신호 실패 Stream 전달, 보존 정리 전용 역할 등) |
+
+**첫 실로봇 기록(CLOiD, 2026-12-17):** 60 s 기록 3개 중 컨트롤러 꺼짐(명령 0건)은 현장 점검에서 FAIL로 막혔고, 중재 노드 HOLD
+상태 기록은 저장하지 않았으며, ARMED 상태에서 PtoP plan을 실행한 기록이 로봇 → 수집 PC(SHA-256 대조) → Save → NAS → 업로드 →
+QC(WARNING)·Preview·신호·ODD까지 통과했다. WARNING은 중재 노드 명령 Topic의 `header.stamp`가 0인 것(`QC-TIME-ALIGN`)으로,
+임계를 바꾸지 않고 MDE 쪽 조치로 남긴다. 로봇 시계가 부팅 때 1970년으로 돌아가는 문제는 수집 PC 기준 NTP 제공이 영구 조치다.
 
 ---
 
