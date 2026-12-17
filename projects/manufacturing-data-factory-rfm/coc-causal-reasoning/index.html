@@ -1,0 +1,1560 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="PARC Lab · Physical AI Real-Time Control for Mobility & Robotics · 한성대학교 미래모빌리티학과">
+      
+      
+        <meta name="author" content="KyungBok Lee">
+      
+      
+        <link rel="canonical" href="https://parclab-hsu.github.io/projects/manufacturing-data-factory-rfm/coc-causal-reasoning/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="/" hreflang="ko">
+        
+          <link rel="alternate" href="/en/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>CoC 인과 구조와 반사실 실험 — MDE 기반 Causal Reasoning 연구 방법론 - PARC Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#coc-mde-causal-reasoning" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../../.." title="PARC Lab" class="md-header__button md-logo" aria-label="PARC Lab" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PARC Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CoC 인과 구조와 반사실 실험 — MDE 기반 Causal Reasoning 연구 방법론
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="다크 모드로"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="라이트 모드로"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="언어설정">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/en/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/parclab-hsu/parclab-hsu.github.io" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    parclab-hsu.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  홈
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../research/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  연구분야
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  프로젝트
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../people/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  구성원
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../publications/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  논문·성과
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../courses/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  강의
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../news/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  소식
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../contact/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  연락처
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../en/" class="md-tabs__link">
+          
+  
+  
+  English
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="PARC Lab" class="md-nav__button md-logo" aria-label="PARC Lab" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    PARC Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/parclab-hsu/parclab-hsu.github.io" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    parclab-hsu.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연구분야
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    구성원
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    논문·성과
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../courses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    강의
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../news/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    소식
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연락처
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    English
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    People
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/news/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    News
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-coc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. CoC는 물리적 인과 설명 구조다
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 관찰만으로는 인과라고 말할 수 없다 — 인과 주장 수준
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 반사실 실험 — 같은 물체, 같은 초기 상태, 한 번에 한 변수
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 반사실 실험 — 같은 물체, 같은 초기 상태, 한 번에 한 변수">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        설계 원칙
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-cloid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1차 실험: CLOiD 종이컵 파지
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        무엇을 얻는가
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-mde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. MDE–실로봇 인과 일치도 — 연구 차별성
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 데이터팩토리 안에서의 흐름
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 단계와 일정
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        위험과 대응
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        관련 문서
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="coc-mde-causal-reasoning">CoC 인과 구조와 반사실 실험 — MDE 기반 Causal Reasoning 연구 방법론<a class="headerlink" href="#coc-mde-causal-reasoning" title="Permanent link">&para;</a></h1>
+<p><a href="../">과제 개요</a> · <a href="../srs/#49-coc-causal-reasoning">SRS 4.9</a> ·
+<a href="../sdp/#68-coc-srs-49-fr-cau">SDP 6.8</a> ·
+<a href="../coc-chain-of-causation-proposal/">연구 제안서 초안</a></p>
+<div class="admonition abstract">
+<p class="admonition-title">한눈에 보기</p>
+<p><strong>CoC(Chain-of-Causation)</strong> 는 로봇 Episode를 "무엇을 했는가"의 라벨이 아니라
+<strong>"왜 그 결과가 났는가"를 물리적으로 설명하는 구조</strong>로 기록합니다.
+그 설명을 <strong>같은 물체·같은 초기 상태에서 한 변수만 바꾸는 반사실 실험</strong>으로 검증합니다.
+MDE(Manufacturing Deformation Engine)에서는 반사실 실행을, 실로봇에서는 개입 실험을 합니다.
+두 결과의 효과가 일치하는지 보이는 것이 이 연구의 차별점입니다.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">문서 상태 (2026-12-15)</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>구현됨</strong></td>
+<td>CoC 구간(유형·시작·끝·설명)과 덮은 비율, LeRobot Frame별 CoC 라벨, PARC Judge의 CoC 구간 단위 판정, 대시보드 Episode 상세에서 카메라 재생과 CoC 타임라인 연동</td>
+</tr>
+<tr>
+<td><strong>설계 반영, 미구현</strong></td>
+<td>구간별 인과 Field(원인 변수·기전·결과), 반사실 실험 묶음, 균형 검사, 효과 분석, MDE–실로봇 인과 일치도 — SRS FR-CAU-001~011, SDP 6.8 단계 C1~C4</td>
+</tr>
+<tr>
+<td><strong>미결</strong></td>
+<td>조건 수준 값·반복 수·허용오차(TBC-014), 손상 판정 기준(TBC-015)</td>
+</tr>
+</tbody>
+</table>
+<p>이 페이지의 수치는 모두 구조를 설명하기 위한 <strong>예시이며 실측값이 아닙니다.</strong></p>
+</div>
+<hr />
+<h2 id="1-coc">1. CoC는 물리적 인과 설명 구조다<a class="headerlink" href="#1-coc" title="Permanent link">&para;</a></h2>
+<p>종이컵을 집다가 컵이 찌그러진 Episode가 있다고 합시다. 지금까지의 라벨은 대개
+"GRASP 구간, 실패: 컵 손상"에서 끝납니다. 이것만으로는 모델이 <strong>무엇을 바꿔야 하는지</strong> 알 수 없습니다.</p>
+<p>CoC는 구간마다 세 가지를 적습니다.</p>
+<table>
+<thead>
+<tr>
+<th>칸</th>
+<th>뜻</th>
+<th>종이컵 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>원인 변수</strong></td>
+<td>로봇이 정한 조건. 단위·설정값·측정값</td>
+<td>파지력 6 N, 접촉 위치 림 아래 8 mm, 접근 속도 0.10 m/s</td>
+</tr>
+<tr>
+<td><strong>물리 기전</strong></td>
+<td>원인이 결과로 이어지는 물리 과정</td>
+<td>벽면 국부 좌굴, 측면 충격, 미끄러짐</td>
+</tr>
+<tr>
+<td><strong>결과</strong></td>
+<td>측정한 물리 결과와 근거</td>
+<td>잔류 변형 2.4 mm, 손상 등급 "영구 변형"</td>
+</tr>
+</tbody>
+</table>
+<p>그리고 구간 사이를 잇습니다. 앞 구간의 결과가 다음 구간의 원인이 됩니다.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph A["구간 2 · APPROACH (접근)"]
+      a1["원인&lt;br/&gt;접근 속도 0.10 m/s"] --&gt; a2["기전&lt;br/&gt;측면 첫 접촉·충격"] --&gt; a3["결과&lt;br/&gt;컵 3° 기울어짐"]
+    end
+    subgraph B["구간 3 · GRASP (파지)"]
+      b1["원인&lt;br/&gt;파지력 6 N&lt;br/&gt;기울어진 컵에 편심 접촉"] --&gt; b2["기전&lt;br/&gt;벽면 국부 좌굴"] --&gt; b3["결과&lt;br/&gt;잔류 변형 2.4 mm&lt;br/&gt;영구 변형"]
+    end
+    subgraph C["구간 4 · RECOVERY (회복)"]
+      c1["원인&lt;br/&gt;손 열기·재정렬"] --&gt; c2["기전&lt;br/&gt;하중 제거"] --&gt; c3["결과&lt;br/&gt;변형 일부 복원"]
+    end
+    a3 --&gt;|caused_by| b1
+    b3 --&gt;|caused_by| c1</code></pre>
+<p>이렇게 적으면 Episode 하나가 <strong>"빠르게 접근 → 컵이 기울어짐 → 편심 파지 → 좌굴"이라는 인과 사슬</strong>이 됩니다.
+CoC 구간은 ROS Topic과 같은 시간축이므로, 각 칸은 그 시각의 힘·관절·카메라 데이터와 바로 연결됩니다.</p>
+<hr />
+<h2 id="2">2. 관찰만으로는 인과라고 말할 수 없다 — 인과 주장 수준<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<p>위 사슬은 기록 하나를 보고 쓴 <strong>가설</strong>입니다. 컵이 찌그러진 진짜 원인이 파지력이 아니라 컵 Lot의 물성이었을 수도 있습니다.
+접근 속도가 원인이었을 수도 있습니다. 그래서 인과 주장마다 수준을 적습니다(Pearl의 인과 사다리).</p>
+<table>
+<thead>
+<tr>
+<th>수준</th>
+<th>질문</th>
+<th>데이터</th>
+<th>보고할 수 있는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1 관찰</strong></td>
+<td>파지력이 큰 Episode에서 손상이 많은가?</td>
+<td>기존 기록</td>
+<td>가설과 상관. <strong>효과 크기로 보고하지 않음</strong></td>
+</tr>
+<tr>
+<td><strong>L2 개입</strong></td>
+<td>파지력을 정해서 바꾸면 손상이 달라지는가?</td>
+<td>조건을 바꾼 실로봇 실험</td>
+<td>평균 효과와 신뢰구간</td>
+</tr>
+<tr>
+<td><strong>L3 반사실</strong></td>
+<td><strong>바로 이 컵, 이 초기 상태에서</strong> 파지력만 낮았다면 찌그러지지 않았을까?</td>
+<td>같은 초기 상태를 되돌리는 MDE 실행</td>
+<td>개별 사례의 원인과 최소 변경</td>
+</tr>
+</tbody>
+</table>
+<p>실로봇은 L3에 직접 닿을 수 없습니다. 종이컵은 한 번 찌그러지면 되돌릴 수 없고, 같은 컵을 똑같이 두 번 쥘 수 없기 때문입니다.
+<strong>MDE는 같은 초기 상태와 Seed를 정확히 되돌릴 수 있으므로 L3 실행이 가능합니다.</strong></p>
+<hr />
+<h2 id="3">3. 반사실 실험 — 같은 물체, 같은 초기 상태, 한 번에 한 변수<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h3 id="_1">설계 원칙<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>같은 물체</strong> — 같은 SKU·Lot 종이컵을 씁니다. Lot마다 압축시험으로 물성을 기록합니다. 실로봇은 Trial마다 새 컵을 씁니다(비가역 변형).</li>
+<li><strong>같은 초기 상태</strong> — 컵 Pose와 손 시작 자세를 맞춥니다. 설정값이 아니라 <strong>측정값</strong>으로 허용오차 안인지 확인합니다(균형 검사).</li>
+<li><strong>한 번에 한 변수</strong> — 기준 조건 하나에서 파지력, 접촉 위치, 접근 속도를 각각 따로 바꿉니다.</li>
+<li><strong>사전 등록</strong> — 조건·수준·반복 수·측정법·비교 구간을 실행 전에 고정합니다(hash). 실행 뒤에 바꾸면 새 실험입니다.</li>
+<li><strong>무작위화와 반복</strong> — 조건 순서를 Seed로 섞고, Block 단위로 반복합니다. 시간·온습도·마모의 영향을 줄입니다.</li>
+</ol>
+<h3 id="1-cloid">1차 실험: CLOiD 종이컵 파지<a class="headerlink" href="#1-cloid" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>바꾸는 변수</th>
+<th>수준(예시)</th>
+<th>함께 고정하는 것</th>
+<th>보는 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>파지력</strong></td>
+<td>낮음 · 기준 · 높음 · 매우 높음</td>
+<td>접촉 위치, 접근 속도, 컵 Pose</td>
+<td>최대·잔류 변형, 손상 등급, 미끄러짐</td>
+</tr>
+<tr>
+<td><strong>접촉 위치</strong></td>
+<td>림 근처 · 몸통 중간 · 바닥 근처</td>
+<td>파지력, 접근 속도</td>
+<td>위 항목 + 접촉면(Contact Patch)</td>
+</tr>
+<tr>
+<td><strong>접근 속도</strong></td>
+<td>저속 · 중속 · 고속</td>
+<td>파지력, 접촉 위치</td>
+<td>첫 접촉 충격, 기울어짐, 위 항목</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TB
+    S["같은 규격 종이컵 · 같은 초기 상태&lt;br/&gt;(측정으로 확인)"] --&gt; B0["기준 조건"]
+    S --&gt; F["파지력만 변경&lt;br/&gt;4수준"]
+    S --&gt; P["접촉 위치만 변경&lt;br/&gt;3수준"]
+    S --&gt; V["접근 속도만 변경&lt;br/&gt;3수준"]
+    B0 &amp; F &amp; P &amp; V --&gt; M["비교 CoC 구간(GRASP~HOLD)에서&lt;br/&gt;변형·손상 측정"]
+    M --&gt; E["변수별 효과 · 신뢰구간 · 손상 임계값"]</code></pre>
+<h3 id="_2">무엇을 얻는가<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>결과</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>변수별 효과</strong></td>
+<td>기준 대비 변형량 차이, 손상 확률 차이와 95% 신뢰구간</td>
+</tr>
+<tr>
+<td><strong>손상 임계값</strong></td>
+<td>손상 확률이 50%가 되는 파지력 등. 그 부근 조건은 Edge Case 후보가 됩니다</td>
+</tr>
+<tr>
+<td><strong>변수 간 비교</strong></td>
+<td>같은 컵에서 무엇이 손상에 가장 민감한가(파지력 vs 접촉 위치 vs 접근 속도)</td>
+</tr>
+<tr>
+<td><strong>판정 불가</strong></td>
+<td>균형 검사를 통과한 Trial이 부족하거나 결과를 측정하지 못하면 INCONCLUSIVE. 성공·실패로 채우지 않습니다</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-mde">4. MDE–실로봇 인과 일치도 — 연구 차별성<a class="headerlink" href="#4-mde" title="Permanent link">&para;</a></h2>
+<p>같은 실험 묶음을 두 경로에서 실행합니다.</p>
+<pre class="mermaid"><code>flowchart LR
+    D["반사실 실험 묶음&lt;br/&gt;(사전 등록)"] --&gt; SIM["MDE&lt;br/&gt;같은 초기 상태·Seed&lt;br/&gt;변수 하나만 변경 (L3)"]
+    D --&gt; REAL["실로봇 CLOiD&lt;br/&gt;같은 규격 시편·측정된 초기 상태 (L2)"]
+    SIM --&gt; ES["변수별 효과 (MDE)"]
+    REAL --&gt; ER["변수별 효과 (실측)"]
+    ES &amp; ER --&gt; C{"효과 방향·크기&lt;br/&gt;일치하는가?"}
+    C --&gt;|일치| OK["MDE가 실제 인과를 재현&lt;br/&gt;→ MDE로 대규모 반사실 생성"]
+    C --&gt;|불일치| CAL["MDE Calibration 과제&lt;br/&gt;(물성·접촉 모델 보정)"]</code></pre>
+<ul>
+<li><strong>일치하면</strong> MDE는 외관만 바꾸는 증강기가 아니라 <strong>실제 인과를 재현하는 물리 모델</strong>이라는 근거가 됩니다.
+  그 뒤에는 실로봇으로 하기 어려운 많은 반사실 조건을 MDE에서 만들어 RFM 학습·평가에 쓸 수 있습니다.</li>
+<li><strong>불일치하면</strong> 어느 변수에서 어긋나는지가 바로 Calibration 과제가 됩니다. 예를 들어 파지력 효과는 맞는데
+  접근 속도 효과가 어긋나면, 충격·마찰 모델을 보정합니다.</li>
+<li>기존 합성 데이터는 대개 도메인 랜덤화(조명·텍스처·Pose)로 <strong>다양성</strong>을 늘립니다. 이 방법론은 <strong>인과 효과의 재현성</strong>을
+  측정 가능한 지표로 내놓는다는 점이 다릅니다.</li>
+</ul>
+<hr />
+<h2 id="5">5. 데이터팩토리 안에서의 흐름<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>데이터팩토리 기능</th>
+<th>요구사항</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사전 등록</td>
+<td>실험 묶음·조건·측정법을 hash로 고정</td>
+<td>FR-CAU-004</td>
+</tr>
+<tr>
+<td>수집</td>
+<td>실로봇·MDE Episode에 묶음·조건·시편 ID를 기록, 기존 Ingest·QC 그대로</td>
+<td>FR-CAU-004·006, FR-ING</td>
+</tr>
+<tr>
+<td>CoC</td>
+<td>구간마다 원인 변수·기전·결과, 구간 사이 인과 연결, 인과 수준</td>
+<td>FR-CAU-001~003</td>
+</tr>
+<tr>
+<td>균형 검사</td>
+<td>측정 초기 상태와 고정 변수 확인, 벗어난 Trial은 보존하되 비교에서 제외</td>
+<td>FR-CAU-005</td>
+</tr>
+<tr>
+<td>결과 측정</td>
+<td>비교 CoC 구간의 변형·손상·접촉력. 미측정은 미측정으로</td>
+<td>FR-CAU-007</td>
+</tr>
+<tr>
+<td>분석</td>
+<td>효과·신뢰구간·임계값, 재현 명령과 Code 버전</td>
+<td>FR-CAU-008</td>
+</tr>
+<tr>
+<td>일치도</td>
+<td>MDE vs 실로봇 효과 방향·크기</td>
+<td>FR-CAU-009</td>
+</tr>
+<tr>
+<td>환류</td>
+<td>Release 확장 Field, 묶음은 같은 Split, 임계값 부근 Edge Case 후보</td>
+<td>FR-CAU-010</td>
+</tr>
+<tr>
+<td>RFM 평가</td>
+<td>PARC Judge가 실패 구간을 MDE에서 변수 하나씩 바꿔 다시 실행해 원인 후보 제시(보조)</td>
+<td>FR-CAU-011</td>
+</tr>
+</tbody>
+</table>
+<p>대시보드 Episode 상세에서는 카메라 재생이 CoC 타임라인과 같은 시간축으로 움직입니다. 구간을 누르면 그 장면으로 가고,
+<strong>↺ Replay</strong>로 그 구간(예: GRASP)을 다시 봅니다. 반사실 묶음이 생기면 조건별 같은 구간을 나란히 재생하는 화면을 추가합니다.</p>
+<hr />
+<h2 id="6">6. 단계와 일정<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>내용</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0</td>
+<td>SRS·SDP 설계, CoC 커서와 카메라 재생 연동</td>
+<td>완료 (2026-12-15)</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Manifest <code>experiment</code>, Event <code>causal</code> Schema와 검사, 정정 API</td>
+<td>계획</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>MDE 종이컵 반사실 Sweep과 분석 도구</td>
+<td>계획</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>실로봇 종이컵 실험(손 촉각 센서 수리 후), MDE–실로봇 일치도</td>
+<td>계획</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Release 확장 Field, PARC Judge 반사실 재생 원인 후보</td>
+<td>계획</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">위험과 대응<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>위험</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>초기 상태 재현 실패, Lot 물성 편차, 찌그러진 컵 재사용으로 비교가 오염됨</td>
+<td>측정값 기준 균형 검사, Lot 물성 기록, Trial마다 새 컵, Block 무작위화</td>
+</tr>
+<tr>
+<td>관찰(L1)을 인과 효과로 보고</td>
+<td>인과 수준 표기를 필수로 하고, L1은 효과 크기로 내지 않음</td>
+</tr>
+<tr>
+<td>변형·손상 측정 장비 부족</td>
+<td>깊이 카메라·지그 측정·MDE Ground Truth 병행, 판정 기준 버전 관리(TBC-015)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_4">관련 문서<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../srs/#49-coc-causal-reasoning">SRS 4.9 CoC 인과 구조와 반사실 실험</a> — FR-CAU-001~011, AC-E2E-008, TBC-014·015</li>
+<li><a href="../sdp/#68-coc-srs-49-fr-cau">SDP 6.8 설계</a> — 인과 Field Schema, 실험 묶음 데이터 모델, 분석 방법, 단계 C0~C4, 위험 R-18</li>
+<li><a href="../technical/">기술 상세</a> — Deformation Engine</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 PARC Lab · Hansung University
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/parclab-hsu" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:kblee@hansung.ac.kr" target="_blank" rel="noopener" title="Email" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://hansung.ac.kr" target="_blank" rel="noopener" title="한성대학교" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m48 195.8 209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1c-9.8-4-20.2-6.1-30.8-6.1s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160v296c0 13.3 10.7 24 24 24s24-10.7 24-24zm48 71.7V384c0 53 86 96 192 96s192-43 192-96V267.4l-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.footer", "content.code.copy", "search.suggest", "search.highlight", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-prepare.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-render.js"></script>
+      
+        <script src="../../../javascripts/image-lightbox.js"></script>
+      
+    
+  </body>
+</html>
