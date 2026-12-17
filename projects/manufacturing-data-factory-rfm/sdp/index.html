@@ -1446,6 +1446,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#611-r6-2026-12-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11 R6 검토 반영 (2026-12-17)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2189,7 +2200,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.34 검토안</td>
+<td>v0.9.38 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2432,6 +2443,30 @@
 <td>0.9.34</td>
 <td>2026-12-17</td>
 <td>R5 P2 후속 3(6.10): 앱 전용 DB 권한 묶음 <code>rdf_app_rw</code>(Migration 0028)와 로그인 도구, 통합 시험의 제한 로그인 실행</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.35</td>
+<td>2026-12-17</td>
+<td>확인 필요 저장 보고 검토 화면·확인 기록(Migration 0029)(6.10)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.36</td>
+<td>2026-12-17</td>
+<td>에이전트 OIDC 저장 로그인 사용과 실 Bearer 위임 인수 시험(6.10)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.37</td>
+<td>2026-12-17</td>
+<td>R6 검토 반영(6.11): 위임 Save 재검사·서버 결정 영수증, 수집 PC 결과 복구, 변환 지문·시편 직렬화, Migration 0030, DB 로그인 전환 도구</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.38</td>
+<td>2026-12-17</td>
+<td>R6 적용 기록(개발 스택 Migration 0030·에이전트 재시작)과 SRS v0.9.26 연계(6.11)</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -4015,12 +4050,68 @@ P1 5개와 P2 하나(ODD 잠정 표시)를 코드로 반영했다(플랫폼 docs
 <td>Migration 0028 <code>rdf_app_rw</code>(표 읽기·쓰기만, DDL·TRUNCATE·트리거 끄기·정리 역할 전환·정책/기록/이력 변경 불가), 로그인 생성 도구(비밀은 로컬 600 파일), compose·upgrade 스크립트 지원(Migration은 늘 소유자로), 통합 시험이 앱을 제한 로그인으로 실행</td>
 <td>게시 HTML 버전 차이(사이트 배포 요청 때)</td>
 </tr>
+<tr>
+<td>FR-ING-022 잔여</td>
+<td>서버가 받지 않은 끝난 보고(reconcile)를 닫을 방법이 수집 PC 상태 파일 수정뿐</td>
+<td>에이전트가 항목 열쇠를 붙이고, 대시보드 Review…에서 데이터 담당·스튜어드·관리자가 사유와 함께 확인(Migration 0029 <code>intake_reconcile_check</code>, 추가만, 감사), 다음 보고 응답 <code>reconciled</code>로 에이전트가 디스크에 쓴 뒤 뺌</td>
+<td>—</td>
+</tr>
+<tr>
+<td>FR-ING-022 잔여</td>
+<td>OIDC에서 에이전트가 고정 토큰(5분 만료)만 쓰고 업로드에 개발 헤더 가명을 넘김</td>
+<td>에이전트가 <code>rdf-pack login</code> 저장 로그인을 요청마다 만료 전 갱신해 보고·업로드에 사용, 로그인 만료 시 멈추지 않고 안내. 실제 Keycloak 토큰(강제 refresh)으로 보고→Save→위임 등록→완료 인수 시험</td>
+<td>운영 realm의 offline_access 또는 서비스 계정(무인 장기 운영)</td>
+</tr>
 </tbody>
 </table>
 <p><strong>첫 실로봇 기록(CLOiD, 2026-12-17):</strong> 60 s 기록 3개 중 컨트롤러 꺼짐(명령 0건)은 현장 점검에서 FAIL로 막혔고, 중재 노드 HOLD
 상태 기록은 저장하지 않았으며, ARMED 상태에서 PtoP plan을 실행한 기록이 로봇 → 수집 PC(SHA-256 대조) → Save → NAS → 업로드 →
 QC(WARNING)·Preview·신호·ODD까지 통과했다. WARNING은 중재 노드 명령 Topic의 <code>header.stamp</code>가 0인 것(<code>QC-TIME-ALIGN</code>)으로,
 임계는 바꾸지 않는다. 원인은 로봇 쪽 motion bridge(공급사 제공)가 중재 노드 명령을 다시 낼 때 stamp를 비우는 것이며(중재 노드가 낸 <code>/motion_bridge/command</code>의 stamp는 정상), 명령 시각 정렬은 <code>/motion_bridge/command</code>로 확인한다. 로봇 시계는 로봇 chrony가 수집 PC를 시간 원본으로 쓰고, 수집 PC가 로봇 LAN에만 시간을 제공한다(2026-12-17 적용, 차이 약 2 ms).</p>
+<h3 id="611-r6-2026-12-17">6.11 R6 검토 반영 (2026-12-17)<a class="headerlink" href="#611-r6-2026-12-17" title="Permanent link">&para;</a></h3>
+<p>외부 검토 R6의 지적 12건(P1 7·P2 5)과 보조 지적을 현재 코드에서 확인하고 반영했다(저장소 docs/35). 모두 고치기 전 코드에서 실패하는
+시험을 먼저 두었다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>문제</th>
+<th>반영</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>위임 Save (R6-01·02)</td>
+<td>이미 결합된 요청의 재등록이 처음 결합 때의 검사를 다시 하지 않음. 대시보드 New/From 선택이 수집 PC의 기존 업로드 영수증 때문에 실행되지 않음</td>
+<td>쓰기 URL 발급을 reissue와 같은 정책 하나로(지금의 가시성·수집 역할·CHECKSUM·Upload 자리). 위임 업로드는 서버가 정한 Episode의 영수증만 쓰고 다른 Episode 영수증은 Episode별로 보존</td>
+</tr>
+<tr>
+<td>수집 PC 복구 (R6-03·08)</td>
+<td>끝난 결과의 디스크 재기록이 성공한 HTTP 뒤에만, 폴더 이동 뒤 DONE 기록, 재시작은 일반 실패로. 기다리던 ODD가 원래 NAS 식별 없이 씀. 해시 없는 확인 수락</td>
+<td>보내기 전 디스크 확정, 폴더 이동 전 마무리 기록·재시작 때 마저 처리, 영수증으로 이어 올릴 Episode 안내. ODD는 보관 때 NAS 마운트·공유 고정. 결과 해시 없는 확인은 확인 필요 목록으로</td>
+</tr>
+<tr>
+<td>재현성·실험 (R6-04·05·06)</td>
+<td>변환 지문에 CoC 규칙 모듈 누락. 다른 Study의 같은 시편 동시 기록. SIM 원점 0 누락</td>
+<td>출력 모듈 전체 지문, (Project·Lot·시편) 직렬화, 원점은 값 존재로 판단</td>
+</tr>
+<tr>
+<td>원장·DB 권한 (R6-09·10·11·12)</td>
+<td>이어 올리기 선택지·이력의 Episode 가시성. 끝난 요청의 NULL→값 결합. upgrade가 앱 로그인 전환·교체·복귀를 막음. 로그인 도구가 기존 역할 권한을 점검하지 않음</td>
+<td>자기·볼 수 있는 시도만, 숨김 표시. Migration 0030(끝난 결합 고정·원장 TRUNCATE 차단·시퀀스 setval 회수). <code>--switch-db-login</code>(DB URL만·같은 DB·로그인 정책 확인·실제 접속 계정 확인), 로그인 도구의 기존 권한 점검·비밀 선기록·실제 암호 접속 확인 — 격리 스택에서 전환·교체·복귀·rollback 가드 시험</td>
+</tr>
+<tr>
+<td>NTP 도구 (R6-07)</td>
+<td>형식만 검사하고 바로 활성 설정에 쓰며 복구 없음</td>
+<td>사설 IPv4 망 검사 후 변경, chronyd로 먼저 읽고 재시작 실패 시 이전 설정 복구</td>
+</tr>
+</tbody>
+</table>
+<p>추가·미개발 N01~N12(승인 ODD Snapshot, L2/L3 근거 결합, 일반 등록 멱등 키 등)는 다음 개발 묶음으로 둔다.</p>
+<p><strong>적용 (2026-12-17 15:58):</strong> 개발 스택을 Migration 0030으로 올렸다(백업 뒤 행 수 변화 없음, api·worker는 앱 전용 로그인 그대로,
+진단 발견 없음). 수집 PC 접수 에이전트를 새 코드로 다시 시작해 NAS 식별 확인·보고를 확인했다. 요구사항 문구는 SRS v0.9.26에
+반영했다(FR-ING-022·023, FR-REL-009, FR-CAT-004, FR-CAU-006, NFR-SEC-008). 남은 인수: 실 NAS 탈착·다중 사용자 장시간 운영, 로봇
+재부팅 뒤 시계.</p>
 <hr />
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
