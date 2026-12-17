@@ -1293,7 +1293,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-17 11:24 KST</strong></p>
+<p><strong>최종 갱신: 2026-12-17 12:38 KST</strong></p>
 <p>CLOiD 공정별 시뮬레이션, LIBERO 공개 벤치마크 재현, 16 GB GPU 학습·추론 검증을 모았습니다. 모델 구조와 학습 설정은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에서 확인할 수 있습니다.</p>
 <h2 id="rfm-follow-up">후속 진행 사항<a class="headerlink" href="#rfm-follow-up" title="Permanent link">&para;</a></h2>
 <p><strong>12월 17일 공식 요약 기준</strong></p>
@@ -1536,6 +1536,7 @@
 </tbody>
 </table>
 <p>P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.</p>
+<p><strong>잡기 실패 분석.</strong> 양쪽 손바닥으로 토트 옆면을 눌러 들어 올립니다. 진단 실행에서 손바닥의 누름 목표는 접촉면보다 약 20 mm 안쪽이었고, EO-1의 명령은 약 12 mm 안쪽에 머물렀습니다. 누르는 힘이 줄면서 토트가 손바닥 사이에서 회전하거나 미끄러지는 사례를 관찰했습니다. 192회 평가에서 잡기 실패는 SmolVLA 192건, EO-1 191건, GR00T N1.7 188건이었습니다.</p>
 <p><strong>시드 0</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p01_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p01_compare_s0.mp4"></video>
 
@@ -1596,6 +1597,7 @@
 </tbody>
 </table>
 <p>P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.</p>
+<p><strong>배치 실패 분석.</strong> 토트를 들어 올린 뒤 아래 토트 위로 옮겨 안정적으로 놓아야 합니다. 192회 평가에서 배치 실패는 SmolVLA 159건, EO-1 166건, GR00T N1.7 137건이었습니다. GR00T N1.7은 잡기 단계에서도 53건 실패했습니다.</p>
 <p><strong>시드 0</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p02_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p02_compare_s0.mp4"></video>
 
