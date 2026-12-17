@@ -1479,6 +1479,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#614-2026-12-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.14 후속 개발 (2026-12-18)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2222,7 +2233,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.40 검토안</td>
+<td>v0.9.41 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2483,6 +2494,12 @@
 <td>0.9.37</td>
 <td>2026-12-17</td>
 <td>R6 검토 반영(6.11): 위임 Save 재검사·서버 결정 영수증, 수집 PC 결과 복구, 변환 지문·시편 직렬화, Migration 0030, DB 로그인 전환 도구</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.41</td>
+<td>2026-12-18</td>
+<td>후속: NAS 보관 위치 고정·인과 근거 기관 가시성·NAS ODD 갱신, Edge Case·짝 보고서 화면, Dataset Version의 Edge Case 학습 효과(Migration 0040), 복원 뒤 Preview·Release 진단, 대용량 Release Multipart, 모델 실행 Worker 기동(6.14)</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -4255,6 +4272,46 @@ QC(WARNING)·Preview·신호·ODD까지 통과했다. WARNING은 중재 노드 �
 </table>
 <p>네 갈래로 나눠 각자 독립 사본에서 개발했고 새 시험은 모두 이전 코드에서 실패함을 확인한 뒤 합쳤다. 개발 스택 적용(0033~0038,
 Archive 버킷)과 저장 암호화 적용은 별도 승인 뒤에 한다. 남은 인수: 실제 짝 실험, 실제 힘 Stream 선언, GPU 학습 실행기, 운영 암호화.</p>
+<h3 id="614-2026-12-18">6.14 후속 개발 (2026-12-18)<a class="headerlink" href="#614-2026-12-18" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NAS 보관 위치</td>
+<td>수집 PC 도구가 보관한 위치를 알리고 에이전트가 업로드 전에 기록 — NAS를 다시 찾지 않는다</td>
+</tr>
+<tr>
+<td>인과 근거 가시성</td>
+<td>볼 수 없는 분석은 근거로 인용할 수 없고, 응답·내보내기에서 그 분석 id를 가린다</td>
+</tr>
+<tr>
+<td>NAS ODD 갱신</td>
+<td>판정 Snapshot이 바뀌면 원본 옆 ODD 파일을 갱신하고 이전 내용은 이력 파일에 남긴다</td>
+</tr>
+<tr>
+<td>Edge Case·짝 화면</td>
+<td>후보 검수·채택·후속 수집, MDE↔로봇 짝 보고서(조건별 짝 효과·구간·주장 가능 여부)</td>
+</tr>
+<tr>
+<td>Dataset Version 학습 효과</td>
+<td>채택된 제외 후보의 Episode는 빠지고 가중치는 Release에, 근거를 Version에 고정(Migration 0040)</td>
+</tr>
+<tr>
+<td>복원 뒤 처리</td>
+<td>Preview 재생성, Release가 가리키는 Stream의 Archive·불일치 진단</td>
+</tr>
+<tr>
+<td>모델 실행</td>
+<td>5 GiB 넘는 Release 파일 Multipart 준비, 개발 스택에 모델 실행 Worker 기동</td>
+</tr>
+</tbody>
+</table>
+<p>남은 인수는 6.13과 같다. 저장 암호화는 키 백업 매체가 정해진 뒤 적용한다.</p>
 <hr />
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
