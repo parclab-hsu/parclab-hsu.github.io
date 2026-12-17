@@ -7,13 +7,15 @@ noindex: true
 
 # RFM 실측 진행 현황
 
-**최종 갱신: 2026-12-17 09:41 KST**
+**최종 갱신: 2026-12-17 11:24 KST**
 
 CLOiD 공정별 시뮬레이션, LIBERO 공개 벤치마크 재현, 16 GB GPU 학습·추론 검증을 모았습니다. 모델 구조와 학습 설정은 [fine-tune 매뉴얼](finetune-manual.md)에서 확인할 수 있습니다.
 
 ## 후속 진행 사항 { #rfm-follow-up }
 
 **12월 17일 공식 요약 기준**
+
+- **보조 트랙 A 추가** · [P03 종이컵 분류](#cloid-p03-track-a)와 [P04 상자 포장](#cloid-p04-track-a)의 결과와 비교 영상을 공개했습니다.
 
 - **P01·P02 양팔 토트 작업** · EO-1은 토트 이송 1/192, 토트 적재 26/192였습니다. [P01 결과와 영상](#cloid-p01) · [P02 결과와 영상](#cloid-p02)
 - **P04 상자 포장** · WALL-OSS 0.5는 표준 시험에서 183/192였습니다. [결과와 영상](#cloid-p04)
@@ -174,6 +176,29 @@ P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 �
 
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p03_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p03_compare_s13.mp4"></video>
 
+### 보조 시험 트랙 A { #cloid-p03-track-a }
+
+트랙 A는 스크립트 경로 없이 정책이 팔·손 목표를 직접 내는 연구 비교용 시험입니다. 각 시드에서 64회 평가했습니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 64/64 | 64/64 | 63/64 | **191/192** |
+| ACT | 62/64 | 63/64 | 63/64 | **188/192** |
+| SmolVLA | 38/64 | 38/64 | 33/64 | **109/192** |
+| GR00T N1.7 | 51/64 | 53/64 | 47/64 | **151/192** |
+| WALL-OSS 0.5 | 28/64 | 27/64 | 34/64 | **89/192** |
+| EO-1 (연구 비교용) | 24/64 | 21/64 | 29/64 | **74/192** |
+
+ACT는 188/192를 기록했습니다. 잘못된 분류함에 넣은 사례는 WALL-OSS 99건, EO-1 90건이었습니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p03_trackA_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p03_trackA_compare_s0.mp4"></video>
+
+[시드 7 영상](../../../assets/hsu-rfm-hub/cloid_p03_trackA_compare_s7.mp4)
+
+[시드 13 영상](../../../assets/hsu-rfm-hub/cloid_p03_trackA_compare_s13.mp4)
+
 ## 상자 포장 P04 { #cloid-p04 }
 
 종이컵을 상자에 넣고 덮개를 닫는 시험입니다. 종료 시 덮개 각도가 8° 이하여야 하며, 잡기 실패, 낙하, 배치 실패, 덮개 열림과 트레이 접촉을 실패로 집계했습니다. 시드 0·7·13에서 각각 64개 환경을 평가했습니다. 정책은 스크립트 경로 주변의 제한된 보정 범위에서 동작했습니다.
@@ -200,6 +225,29 @@ P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 �
 **시드 13**
 
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p04_compare_s13.jpg" src="../../../assets/hsu-rfm-hub/cloid_p04_compare_s13.mp4"></video>
+
+### 보조 시험 트랙 A { #cloid-p04-track-a }
+
+트랙 A는 스크립트 경로 없이 정책이 팔·손 목표를 직접 내는 연구 비교용 시험입니다. 각 시드에서 64회 평가했습니다.
+
+| 방식 | 시드 0 | 시드 7 | 시드 13 | 성공 합계 |
+|---|---:|---:|---:|---:|
+| 스크립트 기준선 | 64/64 | 64/64 | 64/64 | **192/192** |
+| ACT | 64/64 | 63/64 | 64/64 | **191/192** |
+| SmolVLA | 5/64 | 9/64 | 4/64 | **18/192** |
+| GR00T N1.7 | 15/64 | 13/64 | 18/64 | **46/192** |
+| WALL-OSS 0.5 | 16/64 | 10/64 | 9/64 | **35/192** |
+| EO-1 (연구 비교용) | 1/64 | 0/64 | 2/64 | **3/192** |
+
+ACT는 종이컵 배치와 덮개 닫기를 191/192회 완료했습니다. WALL-OSS에서 덮개가 열린 채 끝난 사례는 149건이었고, GR00T N1.7의 배치 실패는 138건이었습니다.
+
+**시드 0**
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p04_trackA_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p04_trackA_compare_s0.mp4"></video>
+
+[시드 7 영상](../../../assets/hsu-rfm-hub/cloid_p04_trackA_compare_s7.mp4)
+
+[시드 13 영상](../../../assets/hsu-rfm-hub/cloid_p04_trackA_compare_s13.mp4)
 
 ## 상자에서 종이컵 꺼내 놓기 P05 { #cloid-p05 }
 

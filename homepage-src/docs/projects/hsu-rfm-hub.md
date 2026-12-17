@@ -34,7 +34,7 @@ CLOiD 시뮬레이션에서 종이컵 잡기와 양팔 토트 작업 등 일곱 
 | 양팔 토트 작업 | [P01 이송](hsu-rfm-hub/progress.md#cloid-p01) · [P02 적재](hsu-rfm-hub/progress.md#cloid-p02) |
 | 분류·포장 | [P03 종이컵 분류](hsu-rfm-hub/progress.md#cloid-p03) · [P04 상자 포장](hsu-rfm-hub/progress.md#cloid-p04) |
 | 집기·배치 | [P05 Bin Picking](hsu-rfm-hub/progress.md#cloid-p05) · [P06 Kitting](hsu-rfm-hub/progress.md#cloid-p06) |
-| 보조 트랙 A | [T0](hsu-rfm-hub/progress.md#cloid-t0-track-a) · [P05](hsu-rfm-hub/progress.md#cloid-p05-track-a) · [P06](hsu-rfm-hub/progress.md#cloid-p06-track-a) |
+| 보조 트랙 A | [T0](hsu-rfm-hub/progress.md#cloid-t0-track-a) · [P03](hsu-rfm-hub/progress.md#cloid-p03-track-a) · [P04](hsu-rfm-hub/progress.md#cloid-p04-track-a) · [P05](hsu-rfm-hub/progress.md#cloid-p05-track-a) · [P06](hsu-rfm-hub/progress.md#cloid-p06-track-a) |
 
 표준 시험에서는 정책이 스크립트 경로 주변에서 동작을 보정합니다. 보조 트랙 A에서는 정책이 스크립트 경로 없이 팔·손 목표를 직접 냅니다. 각 표에는 시드별 64회와 총 192회의 결과를 표시합니다. 영상은 각 시드의 대표 실행을 보여줍니다.
 
