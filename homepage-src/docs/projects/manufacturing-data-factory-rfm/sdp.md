@@ -58,7 +58,7 @@ noindex: true
 | 0.9.27 | 2026-12-15 | 대규모 개선(R2-11): Migration 0020(Episode별 Job Index), 재예약 keyset 묶음·집합 INSERT·묶음별 감사, 객체 확인 병렬, QC 시각열 배열 — 전후 측정 | 검토안 |
 | 0.9.28 | 2026-12-16 | SRS 기준 진도 점검(`197ef2d`): 1차년도 CORE 143개 중 100개 대조(IMPLEMENTED 25·PARTIAL 62·없음 13), CoC 인과 설명·원인 구간 연결(FR-CAU-001~003, Migration 0021), 기관·Cell 검색, 시험 보강(BR-SEC-001·NFR-MNT-007·008). 6.7 상태 1행 추가 | 검토안 |
 | 0.9.29 | 2026-12-17 | 반사실 실험 구현(FR-CAU-004~010, Migration 0022 `cf_study`·`cf_trial`·`cf_analysis`, 분석 `cf-analysis-v1`, MDE–실로봇 일치도 API, LeRobot 확장 Field)과 6.8 예시·단계 표를 구현 Field에 맞춤(C1 부분 구현). 최신 Git 통합 검증 R4 반영(6.9): 저장 위임 결합·실행 기한·완료 확인 구분·NAS 식별(Migration 0023), Judge 평가 계보 J0, ODD Stream별 판정, 등록·정정·수집 PC 공통 Event 규칙. 교외 접속(8.6, SRS FR-ADM-009·NFR-SEC-011~014): 443 단일 게이트웨이·OIDC/OTP·관리 경로 비공개·접속 기록, 학교 신청 절차. 구조도 갱신 | 검토안 |
-| 0.9.30 | 2026-12-17 | 미진 사항 개발(6.7, 6.9): Episode 검수 이력·자기 승인 금지(BR-EDGE-002, API·DB), 등급 변경 API(FR-ADM-002·003), Project 보존·수집 정책과 이력·보존 보고(FR-ADM-006 부분), 로봇별 동시 Upload 상한·Job 우선순위(FR-ING-012), CoC 정본 정렬 입력 순서 무관(R4-10). Migration 0024 | 검토안 |
+| 0.9.30 | 2026-12-17 | 미진 사항 개발(6.7, 6.9): Episode 검수 이력·자기 승인 금지(BR-EDGE-002, API·DB), 등급 변경 API(FR-ADM-002·003), Project 보존·수집 정책과 이력·보존 보고(FR-ADM-006 부분), 로봇별 동시 Upload 상한·Job 우선순위(FR-ING-012), CoC 정본 정렬 입력 순서 무관(R4-10). Migration 0024. R4-13 고아 저장 요청 정리, R4-14 요약 없는 긴 MCAP 카메라 재생 범위 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -641,9 +641,9 @@ flowchart LR
 | R4-08·09 | 등록·정정·pack의 정수·인과 규칙 차이 | 공통 `event_rules`(정수만·유한·원인 연결), 정정 strict, rdf-pack에 확장자 규칙도 | — |
 | R4-11 | ODD 대기에서 CHECKSUM 누락, 기한 뒤 SAVED | CHECKSUM·처리 전 상태 포함, 기한 뒤 TIMED_OUT(잠정), 대기 목록 재시작 보존 | processing/evidence revision 분리 |
 | R4-12 | 원장 DELETE·설정 결과가 메모리 | 요청·상태 기록 삭제 금지(보존 정리 스위치), 끝난 요청의 신원·결합 불변, NAS 설정 요청·결과 Table | 일반 app role 최소 권한 |
-| R4-13 | 복원 Preview의 CHECKSUM, 쓰기 시험 이름 충돌 | 복원 예약에 Checksum 확인, 호출별 임시 이름 | 중앙 sweeper |
+| R4-13 | 복원 Preview의 CHECKSUM, 쓰기 시험 이름 충돌, 고아 저장 요청 | 복원 예약에 Checksum 확인, 호출별 임시 이름, 실행 기한이 지난 요청은 상태 조회·Save 때 FAILED로 닫음(감사, `6348ced`) | — |
 | R4-10 | 같은 시각 구간 정렬 | 정본 정렬 키에 causal 본문과 원인 구간 내용까지 포함 — 입력 순서와 무관(2026-12-17 오후, `61112bd`) | 완전히 같은 두 구간의 구분 |
-| R4-14 | 긴 MCAP 썸네일 | — | 계획 (span sampling) |
+| R4-14 | 긴 MCAP 썸네일 | `filmstrip-v0.3`: 요약 없는 기록도 상한을 넘을 때마다 간격 두 배·칸마다 한 장으로 솎아 전체 구간(`6348ced`) | — |
 
 ---
 
