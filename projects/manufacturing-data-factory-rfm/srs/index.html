@@ -1628,7 +1628,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.26 검토안</td>
+<td>v0.9.27 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -1817,6 +1817,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>0.9.25</td>
 <td>2026-12-17</td>
 <td>확인 필요 저장 보고의 화면 검토·확인 기록·수집 PC 반영(FR-ING-022)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.27</td>
+<td>2026-12-17</td>
+<td>R7 검토·N01~N03: 일반 등록의 서버 멱등 키(FR-ING-016), 위임 Save의 저장 로그인 업로드·NEW/이어받기 Manifest(FR-ING-022)</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -2323,7 +2329,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>FR-ING-016</td>
-<td>같은 수집 단위의 등록·업로드를 다시 실행하면 새 Episode나 중복 Object를 만들지 않아야 한다. 미완료면 이어서 올리고, 완료됐으면 기존 Episode와 상태를 알려야 한다.</td>
+<td>같은 수집 단위의 등록·업로드를 다시 실행하면 새 Episode나 중복 Object를 만들지 않아야 한다. 미완료면 이어서 올리고, 완료됐으면 기존 Episode와 상태를 알려야 한다. 로컬 영수증을 잃어도 같아야 하므로 서버가 등록 요청의 멱등 키(등록자·Project 범위)와 제출 Manifest hash로 판단하고, 같은 키에 다른 본문은 거부한다.</td>
 <td style="text-align: right;">Must</td>
 <td>시험</td>
 </tr>
