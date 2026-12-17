@@ -17,8 +17,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.28 검토안 |
-| 기준일 | 2026-12-15 (KST) |
+| 버전 | v0.9.29 검토안 |
+| 기준일 | 2026-12-17 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
 | 적용 기간 | 착수일부터 사업 종료 및 기술이전·운영이관까지 |
@@ -57,6 +57,7 @@ noindex: true
 | 0.9.26 | 2026-12-15 | 최적화 검토 재검증(기준 `21d1050`): 재현 스크립트·전체 묶음 PASS, 요구 근거 40 → 47(Save data, Split 근거, ODD 분류 4개). 대규모 측정(R2-11) 기준선: 재예약 시간이 Episode 수의 제곱으로 증가(`job.episode_id` Index 없음) 등 개선 목록 | 검토안 |
 | 0.9.27 | 2026-12-15 | 대규모 개선(R2-11): Migration 0020(Episode별 Job Index), 재예약 keyset 묶음·집합 INSERT·묶음별 감사, 객체 확인 병렬, QC 시각열 배열 — 전후 측정 | 검토안 |
 | 0.9.28 | 2026-12-16 | SRS 기준 진도 점검(`197ef2d`): 1차년도 CORE 143개 중 100개 대조(IMPLEMENTED 25·PARTIAL 62·없음 13), CoC 인과 설명·원인 구간 연결(FR-CAU-001~003, Migration 0021), 기관·Cell 검색, 시험 보강(BR-SEC-001·NFR-MNT-007·008). 6.7 상태 1행 추가 | 검토안 |
+| 0.9.29 | 2026-12-17 | 반사실 실험 구현(FR-CAU-004~010, Migration 0022 `cf_study`·`cf_trial`·`cf_analysis`, 분석 `cf-analysis-v1`, MDE–실로봇 일치도 API, LeRobot 확장 Field)과 6.8 예시·단계 표를 구현 Field에 맞춤(C1 부분 구현). 최신 Git 통합 검증 R4 반영(6.9): 저장 위임 결합·실행 기한·완료 확인 구분·NAS 식별(Migration 0023), Judge 평가 계보 J0, ODD Stream별 판정, 등록·정정·수집 PC 공통 Event 규칙. 교외 접속(8.6, SRS FR-ADM-009·NFR-SEC-011~014): 443 단일 게이트웨이·OIDC/OTP·관리 경로 비공개·접속 기록, 학교 신청 절차. 구조도 갱신 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -515,6 +516,7 @@ DB 확장(설계안, 미적용): 기존 Migration 0001~0018 위에 새 Migration
 | 저장 위임(2026-12-15, R2-09) | 에이전트는 자기 계정(개발 헤더·OIDC 토큰)으로 올리고 `X-RDF-Intake-Request`에 요청 id. 서버(`uploader_principal`)가 요청 CLAIMED·RUNNING, 호출자 = 그 에이전트 주인, 요청자 활성·수집 역할을 확인하고 요청자 신원으로 처리 — Episode 작성자·소유기관 = 요청자, 등록 감사에 요청 id·실행 계정, 호출마다 `intake.delegated`(거부 포함). 위임은 요청자가 그 Project에 만든 Episode의 등록·조회·업로드 경로에만, 끝난 요청은 409. 원장 DONE도 요청자 Episode만 | 실제 IdP 에이전트 계정 연결(OIDC 전환 때) |
 | 대규모 측정·개선(2026-12-15, R2-11) | 측정 도구(임시 DB, 합성 Episode, 저장소 요청 수 계수)로 전후를 잼. Migration `0020_job_episode_index`(Episode별 Job Index — 없어서 재예약 시간이 제곱으로 늘었음), 재예약 episode_id keyset 500개 묶음(CLI 묶음마다 commit)·집합 INSERT·묶음별 감사 행·상한, 신호 요약 객체 확인 병렬, QC 시각열 8 B 배열. 10만 Episode 전체 PREVIEW 재예약 미완료 → 12.4 s, QC 재예약 감사 행 1.9 MB → 19 KB, 500만 메시지 MCAP RSS 964 → 140 MB. 메모리 일정 보장은 하지 않음 | 실제 저장소 지연 포함 측정, 운영 규모 Index 생성 시간 |
 | SRS 기준 진도 점검(2026-12-16, 기준 `197ef2d`) | 아직 평가하지 않은 1차년도 CORE 요구사항을 코드·시험과 대조. 인용한 시험이 있는지, PASS인지 확인했다. 1차년도 CORE 143개 = IMPLEMENTED 25 · PARTIAL 62 · PLANNED(없음) 13 · 미대조 43, 검증은 공식 인수 전이라 모두 NOT_RUN. 구현: CoC 구간 인과 설명 `events[].causal`(원인 변수 → 물리 기전 → 결과, 주장 수준 L1/L2/L3, L2·L3 근거 필수, L1은 가설 표시)과 원인 구간 `caused_by`(앞선 구간만, 순환 거부)를 등록·정정 같은 Schema로 받음. Migration `0021_event_causal`(같은 Episode 복합 FK)로 저장하고 대시보드 CoC 카드에 표시. 기관·Cell 검색 추가. 시험 보강: 관리자도 반출 금지 원본 경로 없음, 감시 계정 업무 Table 불가, 바뀐 Migration 중단. 개발 DB 사본 리허설 통과. 근거: 플랫폼 docs/29 | 반사실 실험 묶음·효과 추정(FR-CAU-004~011), LeRobot 확장 Field(FR-REL-008), 보존 정책(FR-ADM-006), PUBLIC/CONSORTIUM 구분·등급 변경, 검증 뒤 PUT 차단 여부, MDE·성능·인수 시나리오 대조 |
+| 반사실 실험·교외 접속·R4 (2026-12-17, 기준 `d118f8b`) | 반사실 실험 묶음·Trial·분석(FR-CAU-004~008·010 구현, 009 일치도 API 구현·실데이터 미실행), CoC 인과 Field와 실험 Field의 LeRobot 확장 열(FR-REL-008 부분: Edge Case ID 목록 없음), 실험 묶음 단위 Split(누설 방지). 교외 접속 게이트웨이·운영 realm·사전 점검 도구(FR-ADM-009, 개통 전). R4 P1 5개 반영(6.9). 전체 묶음 PASS(API 263, LeRobot 연동 107·1 SKIP(Keycloak 조건), Judge 91, QC 90, 도구 76, rdf-lerobot 27, rdf-pack 25). 근거: 플랫폼 docs/31·32 | 실측 반사실 묶음(MDE·실로봇), 학교 도메인·방화벽 승인과 개통, 실 NAS·Bearer 위임 결합 인수, event_uid(R4-10), 보존 정책 |
 
 
 ### 6.8 CoC 인과 구조와 반사실 실험 (SRS 4.9, FR-CAU)
@@ -542,37 +544,37 @@ flowchart LR
     E1 -- "caused_by" --> C2
 ```
 
-그림의 값은 구조를 보이는 예시다(실측 아님). Manifest·정정 API의 Event에 선택 Field `causal`을 둔다.
+그림의 값은 구조를 보이는 예시다(실측 아님). Manifest·정정 API의 Event에 선택 Field `causal`과 `caused_by`를 둔다
+(Migration 0021, 구현). 아래는 실제 Schema(`$defs/causal`) 형식이다.
 
 ```json
 {"event_type": "GRASP", "start_ns": 12400000000, "end_ns": 14400000000, "note": "...",
+ "caused_by": 1,
  "causal": {
-   "level": "L2",
-   "causes": [{"name": "grip_force", "unit": "N", "set": 6.0, "measured": 5.8,
-               "topic": "/hand/force", "role": "varied"}],
-   "mechanism": {"type": "LOCAL_BUCKLING", "note": "벽면 중간 높이 국부 좌굴"},
-   "effects": [{"name": "residual_deformation", "unit": "mm", "value": 2.4, "method": "depth-v1"},
-               {"name": "damage_grade", "value": "PERMANENT", "criterion": "cup-damage/0.1"}],
-   "caused_by": [2],
-   "evidence": {"set_id": "CF-CUP-0001", "analysis": "cf-analysis/0.1"}}}
+   "claim_level": "L2",
+   "cause": {"variable": "grip_force", "unit": "N", "setpoint": 6.0, "measured": 5.8, "topic": "/hand/force"},
+   "mechanism": {"type": "DEFORMATION", "description": "벽면 중간 높이 국부 좌굴"},
+   "outcome": {"deformation_mm": 2.4, "damage_grade": 2, "evidence": "depth-v1"},
+   "evidence_ref": "cf-analysis:<analysis_id>"}}
 ```
 
-- `level`: L1 관찰은 가설로만 표시하고 대시보드·보고서에 효과 크기로 내지 않는다. L2·L3는 `evidence`가 묶음·분석을 가리켜야 한다.
-- `caused_by`: 같은 Episode의 앞선 구간 번호만, 순환 거부. CoC 규칙 모듈(`rdf_pack/coc.py`와 복사본)에 검사를 추가한다.
-- 측정하지 못한 결과는 `value: null` + 사유 — 성공·실패로 채우지 않는다(FR-RFM-007과 같은 원칙).
+- `claim_level`: L1 관찰은 가설로만 표시(응답 `hypothesis: true`)하고 효과 크기로 내지 않는다. L2·L3는 `evidence_ref`가
+  필수이고, `cf-analysis:<id>` 형식이면 같은 Project에 그 분석이 있어야 등록·정정된다.
+- `caused_by`: 같은 Episode의 앞선(시작 시각이 같거나 이른) 구간 index 하나, 자기 자신·순환 거부. 저장은 event_id 연결.
+  이 규칙과 정수·유한 수치 규칙은 `event_rules`(rdf-pack 기준, API 사본, 시험으로 동일성 확인)에서 등록·정정·수집 PC가 같이 쓴다.
+- 측정하지 못한 결과는 Field를 비워 둔다 — 성공·실패로 채우지 않는다(FR-RFM-007과 같은 원칙).
 
 #### 반사실 실험 묶음 데이터 모델 (FR-CAU-004~006)
 
 | 객체 | 주요 Field | 비고 |
 |---|---|---|
-| `counterfactual_set` | set_id, project, 물체 규격(Asset·SKU·Lot·측정 물성), 초기 상태(물체 Pose·로봇 자세)와 허용오차, 비교 구간 CoC 유형, 결과 측정 방법·판정 기준 버전, 반복 수, 무작위 Seed, 사전 등록 시각·hash | 사전 등록 후 변경 불가(바꾸면 새 묶음) |
-| `cf_condition` | condition_id, role(BASELINE/VARIANT), 바꾼 변수 하나와 수준 값, 나머지 변수의 기준값 | VARIANT는 기준 대비 **변수 하나만** 다르다(등록 때 검사) |
-| Episode 확장 | set_id, condition_id, repeat, 시편 ID·Lot·누적 하중 이력, 측정 초기 상태 | Manifest `experiment` 블록. 실로봇·MDE·시뮬레이션 모두 같은 형식 |
-| `cf_trial_check` | Episode별 균형 검사 결과(PASS/EXCLUDED)와 사유, 측정값 | 제외해도 Episode는 보존 |
-| `cf_analysis` | 분석 버전·Code SHA·입력 Episode 목록 hash, 변수별 효과·신뢰구간·임계값, 판정(SUPPORTED/NOT_SUPPORTED/INCONCLUSIVE), 재현 명령 | Release·Benchmark Card처럼 불변 |
+| `cf_study` | study_id, project, code, title, executor(MDE·ROBOT), definition(물체 규격·초기 상태와 허용오차·기준 조건·변수별 수준·반복 수·순서 RANDOM/BLOCK·Seed·결과 구간 CoC 유형·손상 기준 버전)과 definition_sha256, 실행 순서 schedule | 등록 후 변경 불가(추가만), 같은 정의 hash = 같은 실험 |
+| `cf_trial` | condition·replicate·run_order, episode_id(하나에 한 Trial), 시편 ID·Lot·이전 사용 횟수·누적 하중, 측정값, 결과(변형·접촉·힘·미끄러짐·손상 등급), 결과 구간(Episode 이벤트에서), 균형 검사 결과·제외 사유 | 다음 순서의 조건만 등록, Episode 출처는 executor와 맞아야 함, 제외해도 보존 |
+| `cf_analysis` | verdict(COMPLETE·INCONCLUSIVE), code_version, 입력·입력 hash, 결과(변수별 효과·CI·반응 곡선·임계값·Edge 후보), 입력 Episode 목록, 재현 명령 | 불변, `cf-analysis:<id>`로 CoC `evidence_ref`가 가리킴 |
 
-1단계는 DB Table 없이 Manifest `experiment`·Event `causal` 블록과 분석 도구로 시작하고(Migration 없음), 묶음 조회·
-대시보드 비교 화면이 필요해지는 2단계에서 Migration으로 Table을 만든다.
+Migration 0022로 세 Table을 만들었다(추가만 허용하는 Trigger). API는 `/api/v1/cf-studies`(등록·조회·Trial·분석)와
+`/api/v1/cf-analyses/{id}`, `/api/v1/cf-studies/{id}/agreement?with=`(같은 정의의 MDE·실로봇 분석 비교)다. 분석은
+`python -m app.cf_analysis inputs.json`으로 같은 결과를 다시 계산할 수 있다.
 
 #### 1차 실험 설계 — CLOiD 종이컵 (AC-E2E-008)
 
@@ -615,10 +617,30 @@ flowchart LR
 | 단계 | 내용 | 산출물 | 상태 |
 |---|---|---|---|
 | C0 | SRS 4.9·SDP 6.8 설계, 대시보드 카메라 재생을 CoC 커서와 연동(결과 구간을 영상으로 확인) | 본 문서, 플랫폼 0859c82 | 설계 반영, 재생 구현 |
-| C1 | Manifest `experiment`·Event `causal` Schema와 검사(rdf-pack·API·CoC 규칙), 정정 API | Schema·시험 | 미구현 |
-| C2 | MDE 종이컵 반사실 Sweep(파지력·접촉 위치·접근 속도), 분석 도구 `cf-analysis/0.1` | 효과·임계값 Report(L3) | 미구현 |
-| C3 | 실로봇 종이컵 묶음(학생 수집, 손 촉각 수리 후), 균형 검사·결과 측정 | 실측 효과 Report(L2), 인과 일치도 | 미구현 |
-| C4 | Release 확장 Field·Split 묶음 보존, PARC Judge 반사실 재생 원인 후보(FR-CAU-011) | Release·Scorecard | 미구현 |
+| C1 | Event `causal`·`caused_by` Schema와 검사(rdf-pack·API 공통 `event_rules`), 정정 API(Migration 0021), 실험 묶음·Trial·분석 원장과 API(Migration 0022), 분석 `cf-analysis-v1`(효과·Bootstrap/Newcombe/Katz CI·임계값·INCONCLUSIVE), 일치도 API | Schema·API·시험 | **부분 구현** — 합성 입력 시험만, 실측 묶음 없음 |
+| C2 | MDE 종이컵 반사실 Sweep(파지력·접촉 위치·접근 속도)을 실험 묶음으로 실행 | 효과·임계값 Report(L3) | 계획 (MDE 실행기 연결 필요) |
+| C3 | 실로봇 종이컵 묶음(학생 수집, 손 촉각 수리 후), 균형 검사·결과 측정 | 실측 효과 Report(L2), 인과 일치도 | 계획 |
+| C4 | Release 확장 Field(LeRobot `cf_*`·`causal_*` 열 구현)·묶음 단위 Split(구현), Edge Case ID 목록·PARC Judge 반사실 재생 원인 후보(FR-CAU-011) | Release·Scorecard | Export·Split 구현, 나머지 계획 |
+
+### 6.9 최신 Git 통합 검증 R4 반영 (2026-12-17)
+
+외부 검토(R4, 기준 `42e1352`)의 P1 5개와 P2·P3 일부를 코드로 반영했다(플랫폼 `d118f8b`, Migration 0023). 결과 표시는
+코드·자동 시험 기준이며, 실 NAS·실제 Bearer 인증과 위임을 결합한 인수·장시간 운영 인수는 아직 하지 않았다.
+
+| ID | 문제 | 반영 | 남은 것 |
+|---|---|---|---|
+| R4-01 | 상태 기록 실패 뒤 실행, 받지 않은 완료 보고를 지움 | 실행 전 상태 기록(fsync·교체, 실패 시 실행 안 함), 완료 확인 COMMITTED·DUPLICATE·STALE·CONFLICT + 실제 저장 상태, 받지 않은 보고는 확인 필요 목록(대시보드 표시) | 관리자 정리 화면 |
+| R4-02 | NAS 루트를 추측해 로컬 디스크를 NAS로 채택 | 처음 설정 때 `--nas-root` 필수, 네트워크 파일시스템만 인정(`allow_local_nas` 예외), `nas_source`로 원본 고정, 대시보드에 공유 경로 표시 | Windows 식별(현재 '미확인' 표시) |
+| R4-03 | 평가 receipt 불일치가 공개만 제한 | `parc-judge/0.9`: 주어진 receipt가 Card와 다르면 J0 위반(INVALID), Scorecard에 평가 방식 VERIFIED/EXPLORATORY | 서버 승인 원장의 기대 digest |
+| R4-04 | 여러 Stream의 안전 Topic이 덮임 | Stream별 판정·순서 무관 합침·읽을 수 없는 Stream은 경보 근거를 남기고 UNRESOLVED | Profile의 필수 안전 Stream 목록 |
+| R4-05 | 위임이 요청자·Project 범위 | 위임 등록이 요청 ↔ Episode·제출 Manifest hash를 같은 트랜잭션에서 결합, 이후 그 Episode만, 같은 Manifest는 같은 영수증, 새 시도는 앞 시도의 같은 설정 결합만 승계 | — |
+| R4-06 | 역할 철회·기한 없음 | 실행 기한(전달·진행 보고로 10분 연장), 실행자·요청자의 현재 수집 역할 확인 | 발급된 서명 URL의 TTL(15분)은 별개 |
+| R4-07 | Preview 재예약 limit을 먼저 자름 | 대기 중 Job 제외 뒤 limit | — |
+| R4-08·09 | 등록·정정·pack의 정수·인과 규칙 차이 | 공통 `event_rules`(정수만·유한·원인 연결), 정정 strict, rdf-pack에 확장자 규칙도 | 안정적 event ID(R4-10) |
+| R4-11 | ODD 대기에서 CHECKSUM 누락, 기한 뒤 SAVED | CHECKSUM·처리 전 상태 포함, 기한 뒤 TIMED_OUT(잠정), 대기 목록 재시작 보존 | processing/evidence revision 분리 |
+| R4-12 | 원장 DELETE·설정 결과가 메모리 | 요청·상태 기록 삭제 금지(보존 정리 스위치), 끝난 요청의 신원·결합 불변, NAS 설정 요청·결과 Table | 일반 app role 최소 권한 |
+| R4-13 | 복원 Preview의 CHECKSUM, 쓰기 시험 이름 충돌 | 복원 예약에 Checksum 확인, 호출별 임시 이름 | 중앙 sweeper |
+| R4-10·14 | 같은 시각 구간 정렬, 긴 MCAP 썸네일 | — | 계획 (event_uid, span sampling) |
 
 ---
 
@@ -771,6 +793,26 @@ M1에 실제 Sample 20개 이상을 이용해 평균·p95 Episode 크기와 변�
 - 대시보드의 설정 변경은 요청으로 전달되고(API는 절대 경로·`..` 금지·값 범위만 검사, 에이전트 오프라인이거나 변경 대기 중이면 거부), 에이전트가 저장 중이 아닐 때 폴더 위치·쓰기를 확인한 뒤 원자적으로 쓰며 이전 파일을 `intake-agent.json.bak-YYYYmmdd-HHMMSS`로 남긴다. 적용·거부 결과와 변경 전·후 값은 감사 이력(`intake.storage`)에 남는다.
 - 저장이 끝나면 에이전트가 ODD 결과를 받아(QC·Preview가 끝날 때까지 최대 30분 대기) 원본 옆에 쓰고 진행 상태에 NAS 경로와 ODD 보관 상태를 표시한다.
 - NAS CIFS 마운트는 파일 권한을 지키지 않으므로 비밀 값은 이 설정 파일이나 NAS에 두지 않는다. 플랫폼 사본(Object Storage·DB)의 NAS Backup은 16.3의 restic 절차를 따른다.
+
+### 8.6 교외 접속 (SRS FR-ADM-009·NFR-SEC-011~014, 2026-12-17 구현·신청 준비)
+
+학교 밖에서 대시보드·API를 쓰기 위한 구성이다. 랜 게이트웨이(8.4)와 분리된 별도 Compose 구성(`public` profile)으로 두며,
+학교 정보운영 담당의 도메인·방화벽 승인(TBC-016) 뒤에 개통한다. 도메인 이름은 신청 예정이며 확정되면 여기에 적는다.
+
+| 경로 (`https://<승인 도메인>/`) | 처리 | 보호 |
+|---|---|---|
+| `/dashboard`, `/api/*` | Platform API (`X-RDF-Gateway: public`) | OIDC 로그인 + OTP 필수, 개발용 사용자 헤더 거부 |
+| `/auth/*` | Keycloak (운영 모드, 경로 `/auth`) | 무차별 대입 잠금, 비밀번호 정책, PKCE·기기 인증 흐름만(password grant 없음) |
+| `/<bucket>/…` | Object Storage | 서명 URL만 통과, 나머지 403 |
+| `/docs`, `/redoc`, `/openapi.json`, `/metrics`, `/auth/admin`, master realm | — | 404 (교외 비공개) |
+
+- 공개 포트는 443 하나(TLS-ALPN 인증서 발급, 80 미사용). DB·저장소·Keycloak·관측 도구·SSH는 외부에 열지 않는다.
+- 접속 기록은 게이트웨이가 2년 보관하고, 기록에서 서명 URL의 서명·자격 정보를 가린다. Authorization·Cookie는 기록하지 않는다.
+- 업로드는 파일 확장자가 선언한 형식과 같아야 등록된다(실행 파일·스크립트 거부).
+- 비밀값(Keycloak 관리자·DB 암호)은 저장소와 NAS가 아닌 서버 사용자 설정 폴더(권한 600)에만 둔다.
+- 개통 전 점검 `tools/public/preflight.sh`(포트 노출·인증 방식·Keycloak 모드·SSH 설정), 개통 후 `--live`로 HTTPS 경로 확인.
+- 학교 절차: 사전 검토 메일 → 도메인 신청서 → 방화벽 정책 신청서 → 보안 점검 → 개통. 작성안과 조건 ↔ 구현 대응은 플랫폼 저장소
+  docs/30.
 
 ---
 
