@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.29 검토안 |
+| 버전 | v0.9.30 검토안 |
 | 기준일 | 2026-12-17 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -58,6 +58,7 @@ noindex: true
 | 0.9.27 | 2026-12-15 | 대규모 개선(R2-11): Migration 0020(Episode별 Job Index), 재예약 keyset 묶음·집합 INSERT·묶음별 감사, 객체 확인 병렬, QC 시각열 배열 — 전후 측정 | 검토안 |
 | 0.9.28 | 2026-12-16 | SRS 기준 진도 점검(`197ef2d`): 1차년도 CORE 143개 중 100개 대조(IMPLEMENTED 25·PARTIAL 62·없음 13), CoC 인과 설명·원인 구간 연결(FR-CAU-001~003, Migration 0021), 기관·Cell 검색, 시험 보강(BR-SEC-001·NFR-MNT-007·008). 6.7 상태 1행 추가 | 검토안 |
 | 0.9.29 | 2026-12-17 | 반사실 실험 구현(FR-CAU-004~010, Migration 0022 `cf_study`·`cf_trial`·`cf_analysis`, 분석 `cf-analysis-v1`, MDE–실로봇 일치도 API, LeRobot 확장 Field)과 6.8 예시·단계 표를 구현 Field에 맞춤(C1 부분 구현). 최신 Git 통합 검증 R4 반영(6.9): 저장 위임 결합·실행 기한·완료 확인 구분·NAS 식별(Migration 0023), Judge 평가 계보 J0, ODD Stream별 판정, 등록·정정·수집 PC 공통 Event 규칙. 교외 접속(8.6, SRS FR-ADM-009·NFR-SEC-011~014): 443 단일 게이트웨이·OIDC/OTP·관리 경로 비공개·접속 기록, 학교 신청 절차. 구조도 갱신 | 검토안 |
+| 0.9.30 | 2026-12-17 | 미진 사항 개발(6.7, 6.9): Episode 검수 이력·자기 승인 금지(BR-EDGE-002, API·DB), 등급 변경 API(FR-ADM-002·003), Project 보존·수집 정책과 이력·보존 보고(FR-ADM-006 부분), 로봇별 동시 Upload 상한·Job 우선순위(FR-ING-012), CoC 정본 정렬 입력 순서 무관(R4-10). Migration 0024 | 검토안 |
 | 1.0 | TBC | Use Case, 인력, Production 인프라, KPI 반영 | 기준선 예정 |
 
 ### 0.2 계획의 우선순위
@@ -517,6 +518,7 @@ DB 확장(설계안, 미적용): 기존 Migration 0001~0018 위에 새 Migration
 | 대규모 측정·개선(2026-12-15, R2-11) | 측정 도구(임시 DB, 합성 Episode, 저장소 요청 수 계수)로 전후를 잼. Migration `0020_job_episode_index`(Episode별 Job Index — 없어서 재예약 시간이 제곱으로 늘었음), 재예약 episode_id keyset 500개 묶음(CLI 묶음마다 commit)·집합 INSERT·묶음별 감사 행·상한, 신호 요약 객체 확인 병렬, QC 시각열 8 B 배열. 10만 Episode 전체 PREVIEW 재예약 미완료 → 12.4 s, QC 재예약 감사 행 1.9 MB → 19 KB, 500만 메시지 MCAP RSS 964 → 140 MB. 메모리 일정 보장은 하지 않음 | 실제 저장소 지연 포함 측정, 운영 규모 Index 생성 시간 |
 | SRS 기준 진도 점검(2026-12-16, 기준 `197ef2d`) | 아직 평가하지 않은 1차년도 CORE 요구사항을 코드·시험과 대조. 인용한 시험이 있는지, PASS인지 확인했다. 1차년도 CORE 143개 = IMPLEMENTED 25 · PARTIAL 62 · PLANNED(없음) 13 · 미대조 43, 검증은 공식 인수 전이라 모두 NOT_RUN. 구현: CoC 구간 인과 설명 `events[].causal`(원인 변수 → 물리 기전 → 결과, 주장 수준 L1/L2/L3, L2·L3 근거 필수, L1은 가설 표시)과 원인 구간 `caused_by`(앞선 구간만, 순환 거부)를 등록·정정 같은 Schema로 받음. Migration `0021_event_causal`(같은 Episode 복합 FK)로 저장하고 대시보드 CoC 카드에 표시. 기관·Cell 검색 추가. 시험 보강: 관리자도 반출 금지 원본 경로 없음, 감시 계정 업무 Table 불가, 바뀐 Migration 중단. 개발 DB 사본 리허설 통과. 근거: 플랫폼 docs/29 | 반사실 실험 묶음·효과 추정(FR-CAU-004~011), LeRobot 확장 Field(FR-REL-008), 보존 정책(FR-ADM-006), PUBLIC/CONSORTIUM 구분·등급 변경, 검증 뒤 PUT 차단 여부, MDE·성능·인수 시나리오 대조 |
 | 반사실 실험·교외 접속·R4 (2026-12-17, 기준 `d118f8b`) | 반사실 실험 묶음·Trial·분석(FR-CAU-004~008·010 구현, 009 일치도 API 구현·실데이터 미실행), CoC 인과 Field와 실험 Field의 LeRobot 확장 열(FR-REL-008 부분: Edge Case ID 목록 없음), 실험 묶음 단위 Split(누설 방지). 교외 접속 게이트웨이·운영 realm·사전 점검 도구(FR-ADM-009, 개통 전). R4 P1 5개 반영(6.9). 전체 묶음 PASS(API 263, LeRobot 연동 107·1 SKIP(Keycloak 조건), Judge 91, QC 90, 도구 76, rdf-lerobot 27, rdf-pack 25). 근거: 플랫폼 docs/31·32 | 실측 반사실 묶음(MDE·실로봇), 학교 도메인·방화벽 승인과 개통, 실 NAS·Bearer 위임 결합 인수, event_uid(R4-10), 보존 정책 |
+| 검수·정책 (2026-12-17, 기준 `61112bd`) | Migration 0024: 검수 이력(추가만)·학생 추천/전문가 최종·만든 사람의 최종 승인 거부(API와 DB), 이력 없는 상태 변경 거부, 대시보드 Review 탭. 등급 변경(소유기관·사유·감사, RELEASED 구성원 거부). Project 보존·수집 정책(관리자·사유·이력·감사), 보존 보고(후보만), 로봇별 동시 Upload 상한(429), Job 종류별 우선순위(DB Trigger). 전체 묶음 PASS(API 268, LeRobot 연동 110·1 SKIP, Judge 91, QC 90, 도구 76, rdf-lerobot 27, rdf-pack 25). 근거: 플랫폼 docs/24 8절, docs/26, docs/32 5절 | Archive 계층·보존 기간(TBC-002), PUBLIC/CONSORTIUM 구분, 저장 데이터 서버측 암호화(NFR-SEC-002), Judge 반사실 재생(FR-CAU-011) |
 
 
 ### 6.8 CoC 인과 구조와 반사실 실험 (SRS 4.9, FR-CAU)
@@ -636,11 +638,12 @@ flowchart LR
 | R4-05 | 위임이 요청자·Project 범위 | 위임 등록이 요청 ↔ Episode·제출 Manifest hash를 같은 트랜잭션에서 결합, 이후 그 Episode만, 같은 Manifest는 같은 영수증, 새 시도는 앞 시도의 같은 설정 결합만 승계 | — |
 | R4-06 | 역할 철회·기한 없음 | 실행 기한(전달·진행 보고로 10분 연장), 실행자·요청자의 현재 수집 역할 확인 | 발급된 서명 URL의 TTL(15분)은 별개 |
 | R4-07 | Preview 재예약 limit을 먼저 자름 | 대기 중 Job 제외 뒤 limit | — |
-| R4-08·09 | 등록·정정·pack의 정수·인과 규칙 차이 | 공통 `event_rules`(정수만·유한·원인 연결), 정정 strict, rdf-pack에 확장자 규칙도 | 안정적 event ID(R4-10) |
+| R4-08·09 | 등록·정정·pack의 정수·인과 규칙 차이 | 공통 `event_rules`(정수만·유한·원인 연결), 정정 strict, rdf-pack에 확장자 규칙도 | — |
 | R4-11 | ODD 대기에서 CHECKSUM 누락, 기한 뒤 SAVED | CHECKSUM·처리 전 상태 포함, 기한 뒤 TIMED_OUT(잠정), 대기 목록 재시작 보존 | processing/evidence revision 분리 |
 | R4-12 | 원장 DELETE·설정 결과가 메모리 | 요청·상태 기록 삭제 금지(보존 정리 스위치), 끝난 요청의 신원·결합 불변, NAS 설정 요청·결과 Table | 일반 app role 최소 권한 |
 | R4-13 | 복원 Preview의 CHECKSUM, 쓰기 시험 이름 충돌 | 복원 예약에 Checksum 확인, 호출별 임시 이름 | 중앙 sweeper |
-| R4-10·14 | 같은 시각 구간 정렬, 긴 MCAP 썸네일 | — | 계획 (event_uid, span sampling) |
+| R4-10 | 같은 시각 구간 정렬 | 정본 정렬 키에 causal 본문과 원인 구간 내용까지 포함 — 입력 순서와 무관(2026-12-17 오후, `61112bd`) | 완전히 같은 두 구간의 구분 |
+| R4-14 | 긴 MCAP 썸네일 | — | 계획 (span sampling) |
 
 ---
 
