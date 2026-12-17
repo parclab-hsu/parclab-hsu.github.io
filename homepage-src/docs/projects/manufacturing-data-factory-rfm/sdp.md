@@ -667,7 +667,7 @@ P1 5개와 P2 하나(ODD 잠정 표시)를 코드로 반영했다(플랫폼 docs
 **첫 실로봇 기록(CLOiD, 2026-12-17):** 60 s 기록 3개 중 컨트롤러 꺼짐(명령 0건)은 현장 점검에서 FAIL로 막혔고, 중재 노드 HOLD
 상태 기록은 저장하지 않았으며, ARMED 상태에서 PtoP plan을 실행한 기록이 로봇 → 수집 PC(SHA-256 대조) → Save → NAS → 업로드 →
 QC(WARNING)·Preview·신호·ODD까지 통과했다. WARNING은 중재 노드 명령 Topic의 `header.stamp`가 0인 것(`QC-TIME-ALIGN`)으로,
-임계를 바꾸지 않고 MDE 쪽 조치로 남긴다. 로봇 시계가 부팅 때 1970년으로 돌아가는 문제는 수집 PC 기준 NTP 제공이 영구 조치다.
+임계는 바꾸지 않는다. 원인은 로봇 쪽 motion bridge(공급사 제공)가 중재 노드 명령을 다시 낼 때 stamp를 비우는 것이며(중재 노드가 낸 `/motion_bridge/command`의 stamp는 정상), 명령 시각 정렬은 `/motion_bridge/command`로 확인한다. 로봇 시계는 로봇 chrony가 수집 PC를 시간 원본으로 쓰도록 했고, 수집 PC의 로봇 LAN 시간 제공(chrony)을 켜면 영구 조치가 끝난다.
 
 ---
 
