@@ -18,8 +18,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SRS-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 시스템 요구사항 명세서 |
-| 버전 | v0.9.28 검토안 |
-| 기준일 | 2026-12-17 (KST) |
+| 버전 | v0.9.29 검토안 |
+| 기준일 | 2026-12-18 (KST) |
 | 작성 | 한성대학교 PARC Lab |
 | 검토 | 컨소시엄 PMO, 제조·로봇·RFM·Digital Twin 참여기관 |
 | 승인 | 컨소시엄 기술책임자 및 데이터 거버넌스 책임자(TBC) |
@@ -58,6 +58,7 @@ noindex: true
 | 0.9.28 | 2026-12-17 | 수집 당시 ODD 판정은 처리 경계에서 시스템이 기록(FR-ODD 계열, R8) | 검토안 |
 | 0.9.27 | 2026-12-17 | R7 검토·N01~N03: 일반 등록의 서버 멱등 키(FR-ING-016), 위임 Save의 저장 로그인 업로드·NEW/이어받기 Manifest(FR-ING-022) | 검토안 |
 | 0.9.26 | 2026-12-17 | R6 검토 반영: 위임 Save의 매 발급 재검사·서버 결정 Episode·수집 PC 결과 복구·이력 가시성(FR-ING-022), ODD 보관 NAS 고정(FR-ING-023), 변환 규칙 변경 시 새 Release(FR-REL-009), SIM 공통 원점(FR-CAT-004), 시편 사용 동시 기록(FR-CAU-006), 앱 DB 로그인 전환·원장 일괄 삭제 차단(NFR-SEC-008) | 검토안 |
+| 0.9.29 | 2026-12-18 | 센서 Calibration 정합: 센서 보정 Version 등록·불변·중지와 보정 파일 SHA-256 보관(FR-ING-024), 한 Stream에 여러 센서 연결·Profile Topic 기반 자동 연결(FR-ING-025), 연결된 모든 센서의 보정 판정(FR-QC-003 보강, FR-QC-009), 새 보정으로 기존 Episode 재연결(FR-QC-010), 보정 만료 감시(NFR-MNT-009) | 검토안 |
 | 1.0 | TBC | 컨소시엄 Use Case, KPI, 보안등급 반영 | 기준선 예정 |
 
 ### 0.2 요구사항 표기 규칙
@@ -277,6 +278,8 @@ flowchart LR
 | FR-ING-021 | 시스템은 업로드·검증된 ROS 기록마다 Topic별 주기와 시각 지연, 관절 상태와 명령, 안전 신호를 기록 시작 기준 시간 구간으로 요약해야 한다. 사용자는 Episode 상세에서 이를 CoC 구간과 같은 시간축으로 보고, 주기 저하·끊김·시각 지연·E-STOP 구간과 관절 추종 오차가 큰 시각으로 이동할 수 있어야 한다. 요약의 열람 권한은 원본 Stream·Preview와 같고, 기존 Episode는 다시 만들 수 있어야 한다. 요약은 성공으로 완료된 처리 시도가 채택한 결과(객체 Version·hash)만 보여 주며, 회수·실패한 시도의 결과를 게시하지 않는다. 요약은 검증된 입력 기록(Version·hash)에서만 만들고 입력과 출력의 Version·hash를 함께 기록한다. 고정 기록이 없는 이전 요약, 만든 뒤 입력이 바뀐 요약은 보여 주지 않고 상태(확인됨·미확인·없음·오류)와 사유를 표시하며, 확인되지 않은 Episode만 골라 다시 만들 수 있어야 한다. 요약은 기록마다 원점(첫 log_time, 정밀도 손실 없는 정수 문자열)과 Episode 시간축 위치를 보존해야 하고, 시작이 다른 기록을 0에 겹쳐 그리지 않는다. 추종 오차는 상태 표본마다 그 시각에 유효한 최근 명령(유지 허용 시간 이내)과 비교해 계산하고, 자료가 없는 시각은 빈칸으로 둔다(0으로 채우지 않음). 구간 요약 값끼리 뺀 근사를 쓸 때는 화면에 근사임을 표시한다. 안전 신호는 구간 안의 짧은 발생(구간 내 한 번이라도 발생)과 값이 바뀐 시각을 잃지 않아야 한다. | Should | 시연 |
 | FR-ING-022 | 수집 역할은 대시보드에서 수집 PC로 복사된 기록을 골라 설정(수집자 가명, 결과, CoC 이벤트 구간)을 입력하고 저장할 수 있어야 한다. 로봇·Task는 수집 Profile 값으로 고정해 보여 주고, 저장은 명령줄과 같은 접수 절차(원본 보관과 SHA-256 대조 → 현장 점검 → 등록 → 업로드 → 플랫폼 Checksum·QC)를 Save를 누른 사람의 이름으로 수행하며, 단계별 진행·실패 사유를 보여 주고 실패한 기록은 지우지 않고 다시 시도할 수 있어야 한다. 복사 중이거나 MCAP이 여럿인 폴더는 저장할 수 없다. 저장 기능은 로봇에 명령을 보내지 않는다. 저장 요청마다 식별자와 시도 번호를 두고, 수집 PC는 끝난 결과(완료·실패)를 서버가 그 요청·상태를 받았다고 확인할 때까지 디스크에 보관해 다시 보고해야 하며(응답 유실·재시작 포함), 이미 처리한 요청을 다시 실행하지 않아야 한다. 같은 설정의 재시도는 기록 설정 파일을 다시 쓰지 않고, 중단된 업로드의 Manifest와 수집자가 다르면 거부한다. 요청자와 실행한 수집 PC 계정을 따로 기록하며, 사람별 인증(OIDC)에서는 서버가 위임을 확인해야 한다. 수집 PC 에이전트·저장 요청·상태 변화는 DB 원장에 남겨 API가 다시 시작해도 유지하고, 수집 PC는 고정 식별자로 구분해(처음 등록한 사용자만 그 식별자로 보고) 같은 이름의 기록이 섞이지 않아야 한다. 한 기록에 진행 중인 요청은 하나, 완료는 하나이며, 끝난 요청의 결과는 바꿀 수 없고 완료는 같은 Project의 실제 Episode를 가리켜야 한다. 위임은 저장 요청 하나를 처음 등록한 Episode 하나와 제출 Manifest hash에 같은 트랜잭션에서 묶고, 이후 조회·업로드·완료는 그 Episode에만 허용해야 한다(같은 Manifest의 재등록은 같은 Episode 영수증, 다른 Manifest는 거부, 새 시도는 앞 시도가 같은 설정으로 묶은 Episode만 이어받음). 위임은 실행 기한(진행 보고로 연장) 안에서, 실행 계정과 요청자가 지금도 수집 역할일 때만 유효하다. 서버의 완료 확인은 반영·이미 같은 결과·모르는 요청·다른 결과로 저장됨을 구분해 실제 저장 상태와 함께 돌려주고, 수집 PC는 반영 확인만 지우며 나머지는 확인 필요로 남겨 대시보드에 보여야 한다. 수집 PC는 요청을 실행하기 전에 그 사실을 디스크에 기록하고, 기록하지 못하면 실행하지 않는다. 저장 원장의 요청·상태 기록은 관리자 보존 정리 절차 밖에서 지울 수 없다. 새 시도(attempt)는 같은 기록의 바로 앞 시도가 같은 설정으로 Episode에 결합한 경우에만 그 Episode를 이어받으며, 그 전에 요청자(앞 시도의 요청자·Episode 수집자와 같은 사람)·소유기관·Project·열람 권한·Soft Delete 여부·진행 중인 Checksum 검증을 공통 정책으로 확인하고, 통과하지 못하면 거부(감사 기록)한다. 수집 PC는 끝난 결과와 그 결과를 지우는 전이를 디스크에 먼저 확정한 뒤에만 반영하고, 기록에 실패하면 서버 확인을 받아도 결과를 지우지 않는다. 첫 위임 등록은 Save에서 정한 Event의 유형·시작·끝·설명까지 Manifest와 비교해야 한다. 완료 확인은 저장된 결과의 정규 해시(상태와 Episode)를 함께 돌려주고, 같은 상태라도 다른 Episode로 끝난 보고는 결과 불일치로 구분한다. 실행 기한이 없는 실행 중 요청은 만료로 본다. 이전 시도가 Episode를 만든 뒤 실패했으면 사용자는 Save 때 어느 시도를 이어 올릴지, 또는 새 Episode로 할지 고를 수 있어야 하고, 고른 시도가 이어 올릴 수 없으면 새로 등록하지 않고 거부해야 한다. 서버가 받지 않은 끝난 저장 보고는 권한 있는 사람이 화면에서 수집 PC 결과와 서버 결과를 비교하고 사유와 함께 확인 완료로 닫을 수 있어야 하며, 그 기록은 남아야 하고 수집 PC는 확인된 항목만 목록에서 빼야 한다. 이미 결합된 요청을 다시 실행해도 쓰기 URL을 줄 때마다 그 Episode의 지금 열람 권한·삭제 여부·수집 역할·진행 중 Checksum을 다시 확인하고, 업로드가 끝난 Episode에는 쓰기 URL 없이 영수증만 준다. 위임 업로드는 서버가 정한 Episode(새로·이어서·고른 시도)를 기준으로 하며 다른 Episode의 로컬 업로드 상태를 쓰지 않는다. 수집 PC는 끝난 결과를 서버에 보내기 전에 디스크에 확정하고, 기록 폴더를 정리하기 전에 결과(Episode·NAS 위치)를 확정해 재시작 뒤에도 같은 결과로 마무리하거나 이어 올릴 Episode를 알려야 한다. 저장 결과 해시가 없는 완료 확인은 반영으로 보지 않는다. 이어 올리기 선택지와 저장 이력은 보는 사람이 요청했고 지금 열람할 수 있는 Episode 정보만 보여야 한다. 끝난 요청의 Episode 결합은 비어 있던 경우에도 새로 정할 수 없다. | Should | 시험 |
 | FR-ING-023 | 수집 PC의 원본 보관은 NAS에 해야 한다. 보관 위치(NAS 루트 안의 폴더), 최소 여유 공간, ODD 결과 보관 여부는 수집 PC의 설정 파일로 관리하고 대시보드에 NAS 장착·쓰기 가능·여유 공간과 함께 보여 준다. 데이터 엔지니어·관리자는 대시보드에서 보관 폴더·최소 여유 공간·ODD 보관 여부를 바꿀 수 있으나, 수집 PC가 그 폴더가 NAS 루트 안에 있고 쓰기 가능한지 확인한 뒤에만 적용하고 이전 설정 파일을 남겨야 한다. NAS 루트 자체는 웹에서 바꿀 수 없다. NAS가 장착되지 않았거나 쓰기 불가·여유 공간 부족이면 저장을 거부하고 사유를 보여야 하며, 수집 PC 로컬 디스크로 대신 저장하지 않는다. 설정 변경은 변경 전·후 값과 함께 감사 이력에 남긴다. NAS 루트는 추측하지 않고 처음 설정할 때 명시해야 하며, 그 마운트가 네트워크 파일시스템(CIFS·NFS 등)이고 지정한 원본(공유 경로)과 같을 때만 NAS로 인정한다(로컬 디스크는 명시적 예외 설정이 있을 때만). 설정 변경 요청과 수집 PC의 적용·거부 결과는 DB에 남긴다. NAS 모드에서는 지정 원본(공유 경로)이 필수이며, 그 OS에서 마운트 원본을 확인할 수 없으면 정상으로 보지 않는다. 지정 원본은 원본 복사 전·보관 완료 표시(SHA-256 목록) 전·ODD 결과 쓰기 전에 다시 확인하고, 달라졌으면 저장을 중단한다. NAS에 보관하는 ODD 결과는 서버의 잠정 판정(승인 전 Definition 등)을 유지한다. 나중에 쓰는 ODD 결과는 원본을 보관한 NAS(마운트 지점·공유)와 같은지, 쓸 위치가 그 마운트 안인지 확인한 뒤에만 쓴다. | Should | 시험 |
+| FR-ING-024 | 센서는 보정(Calibration) Version 단위로 등록해야 한다. 등록된 보정 Version의 Modality·모델·보정 Version·유효기한은 바꿀 수 없고, 바꿔야 하면 새 보정 Version을 등록한다. 등록은 플랫폼 관리자만 하고 감사 Log에 남긴다. 보정 결과 파일(카메라 내부 Parameter 등)을 함께 올리면 서버가 SHA-256을 계산해 변경 불가로 보관하고 내려받을 수 있게 한다. 같은 Version에 다른 파일을 붙이는 요청은 거부한다. 쓰지 않을 보정 Version은 사유를 남겨 중지(RETIRED)할 수 있고, 중지된 Version은 다시 활성으로 되돌릴 수 없으며 새 Episode의 참조로 받지 않는다. 등록 화면은 센서별 보정 이력·만료 상태와 시뮬레이션 시나리오 목록(읽기 전용)을 보여 준다. | Must | 시험 |
+| FR-ING-025 | 한 Stream(예: 여러 Topic을 담은 ROS 기록)은 여러 센서 보정 Version을 참조할 수 있어야 한다. 수집 Profile의 센서마다 기록 Topic(하나 이상)을 두고, 기록에 그 Topic이 있으면 패키징 단계에서 자동으로 연결한다. 수집 PC의 저장은 등록된 최신 활성 보정 Version으로 연결한다. 등록 시 미등록·중지 보정 Version 참조는 거부한다(FR-ING-008). 시뮬레이션·생성 Source와 Profile과 다른 로봇의 기록은 자동 연결하지 않는다. | Must | 시험 |
 
 ### 4.2 품질검사·시간 동기화
 
@@ -284,12 +287,14 @@ flowchart LR
 |---|---|---:|---|
 | FR-QC-001 | 필수 Stream 존재 여부를 Task Profile 기준으로 검사해야 한다. | Must | 시험 |
 | FR-QC-002 | 영상·센서 Timestamp의 단조 증가, Gap, 중복, Drift를 검사해야 한다. | Must | 시험 |
-| FR-QC-003 | 단위·좌표계·Sampling Rate·Calibration Version을 검사해야 한다. | Must | 시험 |
+| FR-QC-003 | 단위·좌표계·Sampling Rate·Calibration Version을 검사해야 한다. Calibration은 Stream에 연결된 모든 센서 보정 Version을 대상으로 한다(FR-QC-009). | Must | 시험 |
 | FR-QC-004 | NaN, Infinity, 물리범위 이탈 및 비정상 고정값을 검출해야 한다. 행동 명령은 Topic 존재와 내용 유효(빈 명령·중복 이름·이름과 값 수 불일치·비유한 값·Profile 범위)를 구분해 기록하고, 내용이 무효이면 행동 라벨이 있는 것으로 보지 않는다. 명령 내용은 모든 메시지를 검사하고(처리 상한을 넘을 때만 표본 검사), 결과에 내용 상태(VALID·SAMPLED_VALID·INVALID·PARTIAL·UNCHECKED), 검사 방식(전수·표본), 검사 비율, 첫 위반 시각을 남긴다. 한 Topic에 타입이 다른 채널이 섞이면 FAIL로 기록하고 첫 타입으로 해석하지 않는다. 비유한 값에는 저장 형식(float32) 범위를 넘는 값도 포함한다. 처리 상한을 넘어 표본으로만 검사한 명령은 행동 라벨이 있는 것으로 보지 않고 경고(WARNING)로 판정한다. 관절 이름·상태 값·명령 관절 이름도 명령 내용과 같은 범위(전수, 처리 상한을 넘을 때만 표본)로 검사하며, 전수 검사 표시는 모든 내용·이름 검사가 전수일 때만 한다. 기록된 시계 품질이 나쁘거나 offset이 Profile 허용치를 넘으면 FAIL, 의미를 알 수 없으면 WARN으로 기록한다(외부 동기 측정을 대신하지 않는다). 시뮬레이션 시계 선언은 시뮬레이션 출처에서만 동기 검사에서 면제하고 면제 사실과 근거를 결과에 남긴다. 실측·원격조작·HIL 출처가 시뮬레이션 시계를 선언하면 FAIL이다. 시뮬레이션 출처는 기록 시각(log_time)의 역행(녹화기 시계 reset)을 따로 검사한다. 같은 값 반복은 정상이다. | Must | 시험 |
 | FR-QC-005 | QC 결과는 Rule ID, 결과, 측정값, 임계값, 증거 URI로 기록해야 한다. Episode 상세 화면은 규칙별 결과를 글자로(색만이 아니라) 보여주고, 결과가 없으면 '미실행'으로 표시해야 한다(PASS로 보이지 않음). 증거 URI는 권한 확인 없이 바로 열지 않는다. | Must | 검사 |
 | FR-QC-006 | QC 상태는 `PENDING/VALID/WARNING/REJECTED`로 관리해야 한다. | Must | 시험 |
 | FR-QC-007 | QC Rule과 임계값은 Version으로 관리되고 과거 결과의 적용 Version을 보존해야 한다. | Must | 검사 |
 | FR-QC-008 | 권한 보유자는 사유를 남기고 WARNING을 승인할 수 있으나 REJECTED를 직접 VALID로 변경할 수 없어야 한다. | Must | 시험 |
+| FR-QC-009 | 보정 검사는 Stream에 연결된 센서마다 판정하고 하나의 결과로 합쳐야 한다. 수집일이 보정 유효기한을 지났으면 FAIL, 보정 전(`uncalibrated` 표시) 센서는 WARN으로 하고, 결과에 센서별 판정과 해당 센서 목록을 남긴다. 연결된 센서가 없으면 Task Profile이 보정을 요구한 Modality만 WARN으로 한다. | Must | 시험 |
+| FR-QC-010 | 새 보정 Version이 등록되면 관리자는 기존 Episode의 센서 연결을 그 센서의 최신 활성 보정 Version(기존보다 나중에 등록된 것)으로 옮길 수 있어야 한다. 기본은 미리보기이고, 적용은 Stream별 감사 Log를 남기며 다시 실행해도 바뀌는 것이 없어야 한다. 옮긴 뒤 QC를 다시 실행해 판정을 갱신한다. 카메라·렌즈·장착이 바뀐 뒤의 보정으로 이전 기록을 옮기지 않는다. | Should | 시험 |
 
 ### 4.3 카탈로그·검색·재생
 
@@ -446,7 +451,9 @@ erDiagram
 | project | project_id | owner, security_policy, retention_policy |
 | factory_cell | cell_id | project_id, site, line, coordinate_frame |
 | robot | robot_id | embodiment, manufacturer, model, controller_version |
-| sensor | sensor_id | modality, model, serial_alias, calibration_version |
+| sensor | sensor_id | code, modality, model, serial_alias, calibration_version, valid_until, status, created_at |
+| stream_sensor | (stream_id, sensor_id) | topic, source(Manifest·Backfill·Recalibration) |
+| sensor_calibration_file | sensor_id | filename, sha256, size, content |
 | task | task_id | ontology_term, instruction, required_stream_profile |
 | asset_version | asset_version_id | asset_id, version, uri, semantic_id, license, checksum |
 | material_profile | material_profile_id | version, parameter, unit, uncertainty, evidence_uri |
@@ -679,6 +686,7 @@ POST   /api/v1/dataset-releases/{id}/publish
 | NFR-MNT-006 | DB Migration은 순방향과 Rollback 또는 Roll-forward 절차를 제공해야 한다. |
 | NFR-MNT-007 | DB Metric(연결 수, DB 크기, Commit·Rollback·Deadlock 비율)은 통계 조회 권한만 가진 감시 계정으로 수집해야 하며, 감시 계정은 업무 Table을 읽을 수 없어야 한다. |
 | NFR-MNT-008 | 적용된 Migration은 파일 Hash로 기록하고, 이미 적용된 Migration 파일이 바뀌면 적용을 중단해야 한다. |
+| NFR-MNT-009 | 센서마다 최신 활성 보정 Version의 남은 유효일을 Metric으로 내보내고, 30일 이내 만료는 경고, 만료는 심각 Alert로 올려야 한다. 대체된 이전 Version과 중지된 Version은 경고하지 않는다. 대시보드 등록 화면에도 같은 기준의 안내를 표시한다. |
 
 ---
 
