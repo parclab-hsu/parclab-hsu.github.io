@@ -1534,6 +1534,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#619-srs-2026-12-18-srs-v0929-0f1db21-8f26759" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.19 SRS 기준 진도 재평가 (2026-12-18, SRS v0.9.29, 기준 0f1db21, 기록 8f26759)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2277,7 +2288,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.45 검토안</td>
+<td>v0.9.46 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2538,6 +2549,12 @@
 <td>0.9.37</td>
 <td>2026-12-17</td>
 <td>R6 검토 반영(6.11): 위임 Save 재검사·서버 결정 영수증, 수집 PC 결과 복구, 변환 지문·시편 직렬화, Migration 0030, DB 로그인 전환 도구</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.46</td>
+<td>2026-12-18</td>
+<td>SRS v0.9.29 기준 진도 재평가(플랫폼 <code>8f26759</code>, docs/61): 1차년도 CORE 153개 전부 대조 — IMPLEMENTED 49·PARTIAL 93·없음 11·미대조 0. 6.19 추가</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -4495,6 +4512,55 @@ Archive 버킷)과 저장 암호화 적용은 별도 승인 뒤에 한다. 남�
 </tbody>
 </table>
 <p>운영 상태(2026-12-18): 개발 Pilot 환경은 Migration 0051, 실로봇 Project의 기존 기록 9개 Stream에 센서 64건을 연결했다. CLOiD 카메라 6대는 아직 보정 전(<code>uncalibrated</code>)이라 QC 재실행은 실제 보정 등록 뒤로 미뤘다. 순서는 체커보드 기록 → 보정 도구 → 대시보드 "New calibration"(파일 첨부) → 기존 Episode 재연결 → QC 재실행이다. 알림은 Prometheus·Grafana·대시보드에만 표시하며 메일·메신저 전달(Alertmanager)은 다음 단계다.</p>
+<h3 id="619-srs-2026-12-18-srs-v0929-0f1db21-8f26759">6.19 SRS 기준 진도 재평가 (2026-12-18, SRS v0.9.29, 기준 <code>0f1db21</code>, 기록 <code>8f26759</code>)<a class="headerlink" href="#619-srs-2026-12-18-srs-v0929-0f1db21-8f26759" title="Permanent link">&para;</a></h3>
+<p>1차년도 CORE 153개를 모두 코드·시험과 대조했다
+(NOT_ASSESSED 0).</p>
+<table>
+<thead>
+<tr>
+<th>범위</th>
+<th style="text-align: right;">전체</th>
+<th style="text-align: right;">IMPLEMENTED</th>
+<th style="text-align: right;">PARTIAL</th>
+<th style="text-align: right;">PLANNED</th>
+<th style="text-align: right;">NOT_ASSESSED</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1차년도 CORE (12-16, SRS v0.9.20)</td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr>
+<td>1차년도 CORE (12-18)</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>그중 Must</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>검증은 모두 NOT_RUN이다(자동 시험 PASS는 공식 인수 시험이 아님).</li>
+<li>없음(PLANNED) 11개 중 6개는 MDE 연동(Scenario Package·MDE Job·입력 계약·재현 허용오차와 그 인수 시나리오)이다. 나머지는 유사 검색,
+  Judge 반사실 재생, 동시 사용자 부하시험, 가용성 측정, 취약점 Scan.</li>
+<li>1차년도 KPI #32(유효 실로봇 Teleop 1,000시간)는 VALID Episode만 센다. 실제 CLOiD 카메라 보정 전이면 재QC 뒤 실로봇 Episode가
+  WARNING이 되므로, 카메라 Calibration 등록(R-19)과 실로봇 수집 세션 인수(AC-PIL-001)가 가장 앞선 과제다.</li>
+<li>상세: 플랫폼 저장소 docs/61-srs-progress-20261218.md, <code>docs/traceability/requirements.csv</code>.</li>
+</ul>
 <hr />
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
