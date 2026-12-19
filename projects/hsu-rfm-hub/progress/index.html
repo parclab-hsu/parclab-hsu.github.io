@@ -1304,7 +1304,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-19 11:14 KST</strong></p>
+<p><strong>최종 갱신: 2026-12-19 13:06 KST</strong></p>
 <p>CLOiD 공정별 시뮬레이션, LIBERO 공개 벤치마크 재현, 16 GB GPU 학습·추론 검증을 모았습니다. 모델 구조와 학습 설정은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에서 확인할 수 있습니다.</p>
 <h2 id="rfm-follow-up">후속 진행 사항<a class="headerlink" href="#rfm-follow-up" title="Permanent link">&para;</a></h2>
 <p><strong>12월 19일 공식 요약 기준</strong></p>
@@ -1561,8 +1561,16 @@
 <td style="text-align: right;">62/64</td>
 <td style="text-align: right;"><strong>188/192</strong></td>
 </tr>
+<tr>
+<td>WALL-OSS 0.5</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">구조상 해당 없음</td>
+</tr>
 </tbody>
 </table>
+<p>WALL-OSS 0.5의 상태·행동 공간은 각각 26차원으로 고정돼 있습니다. P01·P02 양팔 시험은 상태 34차원과 행동 32차원을 사용합니다.</p>
 <p>P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.</p>
 <p><strong>잡기 실패 분석.</strong> 양쪽 손바닥으로 토트 옆면을 눌러 들어 올립니다. 진단 실행에서 손바닥의 누름 목표는 접촉면보다 약 20 mm 안쪽이었고, EO-1의 명령은 약 12 mm 안쪽에 머물렀습니다. 누르는 힘이 줄면서 토트가 손바닥 사이에서 회전하거나 미끄러지는 사례를 관찰했습니다. 192회 평가에서 잡기 실패는 SmolVLA 192건, EO-1 191건, GR00T N1.7 188건이었습니다.</p>
 <p><strong>시드 0</strong></p>
@@ -1628,6 +1636,13 @@
 <td style="text-align: right;">64/64</td>
 <td style="text-align: right;">64/64</td>
 <td style="text-align: right;"><strong>192/192</strong></td>
+</tr>
+<tr>
+<td>WALL-OSS 0.5</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">구조상 해당 없음</td>
 </tr>
 </tbody>
 </table>
