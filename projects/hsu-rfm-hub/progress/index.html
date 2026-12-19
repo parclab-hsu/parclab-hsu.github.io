@@ -1164,6 +1164,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cloid-warehouse-background" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        물류 창고 배경 시험
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#libero" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1293,11 +1304,15 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-18 12:53 KST</strong></p>
+<p><strong>최종 갱신: 2026-12-19 11:14 KST</strong></p>
 <p>CLOiD 공정별 시뮬레이션, LIBERO 공개 벤치마크 재현, 16 GB GPU 학습·추론 검증을 모았습니다. 모델 구조와 학습 설정은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에서 확인할 수 있습니다.</p>
 <h2 id="rfm-follow-up">후속 진행 사항<a class="headerlink" href="#rfm-follow-up" title="Permanent link">&para;</a></h2>
-<p><strong>12월 18일 공식 요약 기준</strong></p>
+<p><strong>12월 19일 공식 요약 기준</strong></p>
 <ul>
+<li><strong>P02 토트 적재 π0.5</strong> · 시드 0·7·13에서 각각 64/64로 합계 192/192였습니다. <a href="#cloid-p02">결과와 영상</a></li>
+<li>
+<p><strong>물류 창고 배경 시험</strong> · P01 토트 이송의 창고 배경 비교 영상과 머리 카메라 화면을 공개했습니다. <a href="#cloid-warehouse-background">시험 장면</a></p>
+</li>
 <li>
 <p><strong>π0.5 추가 평가</strong> · P01 토트 이송 188/192, P03 종이컵 분류 표준 시험 191/192, 보조 트랙 A 192/192였습니다. <a href="#cloid-p01">P01</a> · <a href="#cloid-p03">P03 표준 시험</a> · <a href="#cloid-p03-track-a">P03 보조 트랙 A</a></p>
 </li>
@@ -1606,6 +1621,13 @@
 <td style="text-align: right;">5/64</td>
 <td style="text-align: right;">15/64</td>
 <td style="text-align: right;"><strong>26/192</strong></td>
+</tr>
+<tr>
+<td>π0.5</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;">64/64</td>
+<td style="text-align: right;"><strong>192/192</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2199,6 +2221,17 @@
 
 <p><a href="../../../assets/hsu-rfm-hub/cloid_p06_trackA_compare_s7.mp4">시드 7 영상</a></p>
 <p><a href="../../../assets/hsu-rfm-hub/cloid_p06_trackA_compare_s13.mp4">시드 13 영상</a></p>
+<h2 id="cloid-warehouse-background">물류 창고 배경 시험<a class="headerlink" href="#cloid-warehouse-background" title="Permanent link">&para;</a></h2>
+<p>CLOiD W-1A와 CLOiD 핸드로 P01 토트 이송을 시연했습니다. 배경에 NVIDIA Isaac Sim의 Small Warehouse Digital Twin과 Warehouse Multiple Shelves를 적용했습니다. 창고 배경의 물리 충돌은 비활성화했습니다.</p>
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_env_trial_compare.jpg" src="../../../assets/hsu-rfm-hub/cloid_env_trial_compare.mp4"></video>
+
+<figure>
+  <img src="../../../assets/hsu-rfm-hub/cloid_env_trial_headcam.jpg" alt="창고 배경 두 종류에서 본 머리 카메라 화면 네 장" loading="lazy">
+  <figcaption>머리 카메라 입력(160×96)을 확대했습니다.</figcaption>
+</figure>
+
+<p>Small Warehouse Digital Twin에서 시드 0의 스크립트 시연은 64회 모두 성공했습니다. 기본 장면도 64/64였고, 최종 위치 오차의 최대 차이는 0.8 mm였습니다. 동일한 64개 환경의 평가 시간은 177초에서 270초로 늘었습니다. 이 장면은 복잡한 배경에서 정책의 시각 강건성을 평가하기 위한 준비 단계이며, 위 성공 횟수는 스크립트 시연 수치입니다.</p>
+<p>배경 출처는 NVIDIA Isaac Sim 자산(Isaac Sim Additional Software and Materials License)입니다.</p>
 <h2 id="libero">LIBERO 시뮬레이터 재현<a class="headerlink" href="#libero" title="Permanent link">&para;</a></h2>
 <p>LeRobot 공개 체크포인트 <code>lerobot/pi05_libero_finetuned_v044</code>를 LIBERO 시뮬레이터(MuJoCo, 헤드리스 렌더링)에서 그대로 돌려 성공률을 잽니다. 제작사 보고값은 4개 suite 평균 96.85 %입니다.</p>
 <table>

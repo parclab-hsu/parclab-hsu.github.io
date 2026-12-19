@@ -7,13 +7,16 @@ noindex: true
 
 # RFM 실측 진행 현황
 
-**최종 갱신: 2026-12-18 12:53 KST**
+**최종 갱신: 2026-12-19 11:14 KST**
 
 CLOiD 공정별 시뮬레이션, LIBERO 공개 벤치마크 재현, 16 GB GPU 학습·추론 검증을 모았습니다. 모델 구조와 학습 설정은 [fine-tune 매뉴얼](finetune-manual.md)에서 확인할 수 있습니다.
 
 ## 후속 진행 사항 { #rfm-follow-up }
 
-**12월 18일 공식 요약 기준**
+**12월 19일 공식 요약 기준**
+
+- **P02 토트 적재 π0.5** · 시드 0·7·13에서 각각 64/64로 합계 192/192였습니다. [결과와 영상](#cloid-p02)
+- **물류 창고 배경 시험** · P01 토트 이송의 창고 배경 비교 영상과 머리 카메라 화면을 공개했습니다. [시험 장면](#cloid-warehouse-background)
 
 - **π0.5 추가 평가** · P01 토트 이송 188/192, P03 종이컵 분류 표준 시험 191/192, 보조 트랙 A 192/192였습니다. [P01](#cloid-p01) · [P03 표준 시험](#cloid-p03) · [P03 보조 트랙 A](#cloid-p03-track-a)
 
@@ -141,6 +144,7 @@ P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 �
 | SmolVLA | 11/64 | 4/64 | 18/64 | **33/192** |
 | GR00T N1.7 | 0/64 | 1/64 | 1/64 | **2/192** |
 | EO-1 (연구 비교용) | 6/64 | 5/64 | 15/64 | **26/192** |
+| π0.5 | 64/64 | 64/64 | 64/64 | **192/192** |
 
 P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.
 
@@ -371,6 +375,21 @@ EO-1의 실패 23건은 배치 실패 19건과 잡기 실패 4건이었습니다
 [시드 7 영상](../../../assets/hsu-rfm-hub/cloid_p06_trackA_compare_s7.mp4)
 
 [시드 13 영상](../../../assets/hsu-rfm-hub/cloid_p06_trackA_compare_s13.mp4)
+
+## 물류 창고 배경 시험 { #cloid-warehouse-background }
+
+CLOiD W-1A와 CLOiD 핸드로 P01 토트 이송을 시연했습니다. 배경에 NVIDIA Isaac Sim의 Small Warehouse Digital Twin과 Warehouse Multiple Shelves를 적용했습니다. 창고 배경의 물리 충돌은 비활성화했습니다.
+
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_env_trial_compare.jpg" src="../../../assets/hsu-rfm-hub/cloid_env_trial_compare.mp4"></video>
+
+<figure>
+  <img src="../../../assets/hsu-rfm-hub/cloid_env_trial_headcam.jpg" alt="창고 배경 두 종류에서 본 머리 카메라 화면 네 장" loading="lazy">
+  <figcaption>머리 카메라 입력(160×96)을 확대했습니다.</figcaption>
+</figure>
+
+Small Warehouse Digital Twin에서 시드 0의 스크립트 시연은 64회 모두 성공했습니다. 기본 장면도 64/64였고, 최종 위치 오차의 최대 차이는 0.8 mm였습니다. 동일한 64개 환경의 평가 시간은 177초에서 270초로 늘었습니다. 이 장면은 복잡한 배경에서 정책의 시각 강건성을 평가하기 위한 준비 단계이며, 위 성공 횟수는 스크립트 시연 수치입니다.
+
+배경 출처는 NVIDIA Isaac Sim 자산(Isaac Sim Additional Software and Materials License)입니다.
 
 ## LIBERO 시뮬레이터 재현
 
