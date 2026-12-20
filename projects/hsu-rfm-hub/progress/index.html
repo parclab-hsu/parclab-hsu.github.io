@@ -1172,6 +1172,23 @@
     </span>
   </a>
 
+    <nav class="md-nav" aria-label="물류 창고 배경 시험">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#cloid-warehouse-cross-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        창고 배경 교차 평가
+
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
 </li>
 
         <li class="md-nav__item">
@@ -1304,12 +1321,17 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-19 13:06 KST</strong></p>
+<p><strong>최종 갱신: 2026-12-20 17:21 KST</strong></p>
 <p>CLOiD 공정별 시뮬레이션, LIBERO 공개 벤치마크 재현, 16 GB GPU 학습·추론 검증을 모았습니다. 모델 구조와 학습 설정은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에서 확인할 수 있습니다.</p>
 <h2 id="rfm-follow-up">후속 진행 사항<a class="headerlink" href="#rfm-follow-up" title="Permanent link">&para;</a></h2>
-<p><strong>12월 19일 공식 요약 기준</strong></p>
+<p><strong>12월 20일 갱신</strong></p>
 <ul>
-<li><strong>P02 토트 적재 π0.5</strong> · 시드 0·7·13에서 각각 64/64로 합계 192/192였습니다. <a href="#cloid-p02">결과와 영상</a></li>
+<li>
+<p><strong>창고 배경 교차 평가</strong> · 두 배경을 반씩 섞어 학습한 ACT는 표준 배경에서 188/192, 창고 배경에서 190/192였습니다. <a href="#cloid-warehouse-cross-evaluation">결과와 영상</a></p>
+</li>
+<li>
+<p><strong>P02 토트 적재 π0.5</strong> · 시드 0·7·13에서 각각 64/64로 합계 192/192였습니다. <a href="#cloid-p02">결과와 영상</a></p>
+</li>
 <li>
 <p><strong>물류 창고 배경 시험</strong> · P01 토트 이송의 창고 배경 비교 영상과 머리 카메라 화면을 공개했습니다. <a href="#cloid-warehouse-background">시험 장면</a></p>
 </li>
@@ -2247,6 +2269,48 @@
 
 <p>Small Warehouse Digital Twin에서 시드 0의 스크립트 시연은 64회 모두 성공했습니다. 기본 장면도 64/64였고, 최종 위치 오차의 최대 차이는 0.8 mm였습니다. 동일한 64개 환경의 평가 시간은 177초에서 270초로 늘었습니다. 이 장면은 복잡한 배경에서 정책의 시각 강건성을 평가하기 위한 준비 단계이며, 위 성공 횟수는 스크립트 시연 수치입니다.</p>
 <p>배경 출처는 NVIDIA Isaac Sim 자산(Isaac Sim Additional Software and Materials License)입니다.</p>
+<h3 id="cloid-warehouse-cross-evaluation">창고 배경 교차 평가<a class="headerlink" href="#cloid-warehouse-cross-evaluation" title="Permanent link">&para;</a></h3>
+<p>P01 양팔 토트 이송에서 로봇, 토트, 초기 배치와 물리 설정을 유지한 채 배경을 바꿨습니다. 창고 배경의 물리 충돌은 비활성화했습니다. 각 조건은 시드 0·7·13에서 64회씩 평가했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>학습 데이터 배경</th>
+<th style="text-align: right;">표준 배경 평가</th>
+<th style="text-align: right;">창고 배경 평가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>스크립트 기준선</td>
+<td style="text-align: right;">192/192</td>
+<td style="text-align: right;">192/192</td>
+</tr>
+<tr>
+<td>ACT · 표준 배경만</td>
+<td style="text-align: right;">191/192</td>
+<td style="text-align: right;">30/192</td>
+</tr>
+<tr>
+<td>ACT · 창고 배경만</td>
+<td style="text-align: right;">66/192</td>
+<td style="text-align: right;">192/192</td>
+</tr>
+<tr>
+<td>ACT · 표준과 창고 반반</td>
+<td style="text-align: right;">188/192</td>
+<td style="text-align: right;">190/192</td>
+</tr>
+<tr>
+<td>π0.5 · 표준 배경만</td>
+<td style="text-align: right;">188/192</td>
+<td style="text-align: right;">186/192</td>
+</tr>
+</tbody>
+</table>
+<p>ACT는 학습 데이터와 다른 배경에서 성공 횟수가 크게 줄었습니다. 학습 데이터의 총량을 유지하고 두 배경을 반씩 섞은 ACT는 두 평가 배경에서 각각 188회와 190회 성공했습니다. 표준 배경 데이터만 사용한 π0.5는 창고 배경에서도 186회 성공했습니다.</p>
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_env_whE_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_env_whE_compare_s0.mp4"></video>
+
+<p>영상은 창고 배경에서 시드 0으로 별도 실행한 첫 번째 환경의 장면입니다. 영상의 수치는 그 실행의 64회 집계이며, 위 표는 공식 평가 192회 집계입니다. 배경 출처는 NVIDIA Isaac Sim의 Digital Twin Warehouse 자산입니다.</p>
 <h2 id="libero">LIBERO 시뮬레이터 재현<a class="headerlink" href="#libero" title="Permanent link">&para;</a></h2>
 <p>LeRobot 공개 체크포인트 <code>lerobot/pi05_libero_finetuned_v044</code>를 LIBERO 시뮬레이터(MuJoCo, 헤드리스 렌더링)에서 그대로 돌려 성공률을 잽니다. 제작사 보고값은 4개 suite 평균 96.85 %입니다.</p>
 <table>
