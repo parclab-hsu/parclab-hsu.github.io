@@ -17,8 +17,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.52 검토안 |
-| 기준일 | 2026-12-20 (KST) |
+| 버전 | v0.9.53 검토안 |
+| 기준일 | 2026-12-21 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
 | 적용 기간 | 착수일부터 사업 종료 및 기술이전·운영이관까지 |
@@ -66,6 +66,7 @@ noindex: true
 | 0.9.35 | 2026-12-17 | 확인 필요 저장 보고 검토 화면·확인 기록(Migration 0029)(6.10) | 검토안 |
 | 0.9.36 | 2026-12-17 | 에이전트 OIDC 저장 로그인 사용과 실 Bearer 위임 인수 시험(6.10) | 검토안 |
 | 0.9.37 | 2026-12-17 | R6 검토 반영(6.11): 위임 Save 재검사·서버 결정 영수증, 수집 PC 결과 복구, 변환 지문·시편 직렬화, Migration 0030, DB 로그인 전환 도구 | 검토안 |
+| 0.9.53 | 2026-12-21 | R16 검토 반영(플랫폼 `603f5a3`, docs/83), 원본 기록 stage-in(`e299b36`, docs/80), 500 Hz 명령 기록(`648efba`, docs/81), 기록 재생 E2E(`48ef57a`, docs/82), SRS v0.9.35 연계: 6.20 기록·재생 행 갱신 — Runner 출력 신원 충돌·업로드 실패 전파·시도별 폴더, GPU 실행별 폴더·실행 기록, Job 응답 접근 권한 투영, 목록 cursor | 검토안 |
 | 0.9.52 | 2026-12-21 | R15 검토 반영(플랫폼 `825e96e`, docs/78)·GPU 실행 대상(`4a8a02f`, docs/79), SRS v0.9.34 연계: 6.20 기록·재생 행 갱신 — Manifest µs 바깥쪽 시각 범위, Runner 출력 대응·구조화 오류 코드·스트리밍 업로드, Job 상세 접근 권한·목록 페이지, GPU 서버 선택·NAS 미러 | 검토안 |
 | 0.9.51 | 2026-12-20 | 재생·증강 run별 출력 연결 원장(플랫폼 `afb99aa`, Migration 0060, docs/77), SRS v0.9.33 연계: 6.20 재생·증강 행 갱신 | 검토안 |
 | 0.9.50 | 2026-12-20 | R14 검토 반영(플랫폼 `e900d25`, docs/76)·재생 화면(`84bd020`), SRS v0.9.32 연계: 6.20 상태 갱신 — 재개 재무장, 30·60 Hz 저장 경계, 재시도 출력 규칙, 수 비교, 파생 Episode·근거 미리 보기 화면 | 검토안 |
@@ -830,16 +831,16 @@ Quest 원격조작 기록을 RFM 학습까지 잇는 절차와 사용성을 검�
 
 | 단계 | 내용 | 상태 |
 |---|---|---|
-| 기록 | 기록 버튼으로 시작(그 전은 쓰지 않음), 일시 정지 = CoC IDLE, 작업 단계 버튼 = CoC stage, 정지 뒤 저장·버리기, 보조자 화면 | 구현 `a42cc6b`. R13 `e570248`: 저장 폴더가 접수 검증 통과(메모 위치·구간 끝 = 마지막 기록 시각·단계 어휘), 일시 정지·정지 즉시 입력 차단, 화면 경과 시각. R14 `e900d25`: 다시 시작 뒤 놓기→다시 쥐기 전 정지 유지, 30·60·100 Hz 저장 경계. R15 `825e96e`: 30·60 Hz 기록이 rdf-pack init·verify까지 통과(Manifest 시각 범위 µs 바깥쪽, 정수 ns) |
+| 기록 | 기록 버튼으로 시작(그 전은 쓰지 않음), 일시 정지 = CoC IDLE, 작업 단계 버튼 = CoC stage, 정지 뒤 저장·버리기, 보조자 화면 | 구현 `a42cc6b`. R13 `e570248`: 저장 폴더가 접수 검증 통과(메모 위치·구간 끝 = 마지막 기록 시각·단계 어휘), 일시 정지·정지 즉시 입력 차단, 화면 경과 시각. R14 `e900d25`: 다시 시작 뒤 놓기→다시 쥐기 전 정지 유지, 30·60·100 Hz 저장 경계. R15 `825e96e`: 30·60 Hz 기록이 rdf-pack init·verify까지 통과(Manifest 시각 범위 µs 바깥쪽, 정수 ns). `648efba`(docs/81): 명령 Topic 기록 주기 = Profile 선언(500 Hz면 정확히 2 ms), 2 ms 제어 루프는 로봇 실시간 계층. R16 `603f5a3`: 주기 시각 정수 계산(500 Hz 2 s 넘는 기록도 정확히 2 ms) |
 | 접수 | 저장한 기록만 받은 편지함에 보임 → 대시보드 Save data. 세션 파일이 있으면 ISAAC_SIM 시계·시작 시각·시나리오 | 구현 `a42cc6b`. R13: 버린 기록 이름은 에이전트·API 모두 제외 |
 | Release | QC VALID → LeRobot Export, Frame별 CoC 구간(FR-REL-009)으로 IDLE·SETUP·E_STOP을 뺄 수 있다 | 구현 |
 | 학습 (R1) | 모델 실행 원장 TRAIN을 실제 파인튜닝 실행기에 연결(GPU Worker), 제외 구간 기록, 체크포인트 → Model Card → EVAL·JUDGE | 감싸개 구현 `aa35a03`(제외 구간 마스크·영수증, docs/73), R13: 마스크를 배치로 흘려 쓰고 제외 Frame 가중치 0, 산출물은 디스크에서 흘려 올림 — 실제 학습기 연결은 GPU 확보 뒤 |
-| 재생 (R2) | 저장 기록을 Isaac Sim CLOiD 트윈에서 재생해 같은 Profile 기록, 원본을 Parent로 | 플랫폼 계약 구현 `5e26ee4`(기록 Package·REPLAY Job, Migration 0059, docs/74), 대시보드 `b00c1f4`, R13: 보고·승인 때 실행마다 신원·환경·연결 파생 Episode·계보·QC·CoC 확인, 원본·파생의 삭제 계보. `84bd020`: Package별 Job, 파생 Episode·ACCEPT 근거 미리 보기 화면. R14: 다시 가져간 실행은 자기 출력만. `afb99aa`(Migration 0060, docs/77): run별 출력 원장 — 시도 안의 (변형, 시드, 반복) 자리와 run_id마다 출력 하나(API 409·DB 유일 색인), 보고·승인 때 원장 대조, Runner가 출력을 만든 run 신원 전송. R15 `825e96e`: 출력↔run 대응을 추측하지 않음(모호하면 연결 없이 FAILED), STALE_ATTEMPT 코드, MCAP 스트리밍 업로드, Job 상세의 파생 Episode는 조회자 권한대로, 목록 Package 조건·페이지. `4a8a02f`(docs/79): GPU 실행 대상 선택(설정 파일, 여유 메모리·라벨)과 작업 폴더 NAS 미러 — Isaac Sim 실행·이전 출력 채택은 다음 |
+| 재생 (R2) | 저장 기록을 Isaac Sim CLOiD 트윈에서 재생해 같은 Profile 기록, 원본을 Parent로 | 플랫폼 계약 구현 `5e26ee4`(기록 Package·REPLAY Job, Migration 0059, docs/74), 대시보드 `b00c1f4`, R13: 보고·승인 때 실행마다 신원·환경·연결 파생 Episode·계보·QC·CoC 확인, 원본·파생의 삭제 계보. `84bd020`: Package별 Job, 파생 Episode·ACCEPT 근거 미리 보기 화면. R14: 다시 가져간 실행은 자기 출력만. `afb99aa`(Migration 0060, docs/77): run별 출력 원장 — 시도 안의 (변형, 시드, 반복) 자리와 run_id마다 출력 하나(API 409·DB 유일 색인), 보고·승인 때 원장 대조, Runner가 출력을 만든 run 신원 전송. R15 `825e96e`: 출력↔run 대응을 추측하지 않음(모호하면 연결 없이 FAILED), STALE_ATTEMPT 코드, MCAP 스트리밍 업로드, Job 상세의 파생 Episode는 조회자 권한대로, 목록 Package 조건·페이지. `4a8a02f`(docs/79): GPU 실행 대상 선택(설정 파일, 여유 메모리·라벨)과 작업 폴더 NAS 미러. `e299b36`(docs/80): Runner가 원본 기록을 정본 Manifest 크기·SHA-256으로 내려받아 MDE 명령에 넘김. `48ef57a`(docs/82): MDE 기록 재생 도구(kinematic·Isaac Lab)로 REPLAY→검수 대기 E2E, 실제 CLOiD 기록(60 s, 52 관절)을 이 PC에서 재생. R16 `603f5a3`(docs/83): 출력 신원 충돌 거절·순서 무관, 업로드 실패 전파·바이너리 PUT, 시도·실행별 작업 폴더와 실행 기록(입력 SHA-256), Job 응답 전체 접근 권한 투영, 목록 cursor 끝까지 — GPU 서버 실행 인수·이전 출력 채택은 다음 |
 | 증강 (R3) | Isaac Lab 무작위화(물체·마찰·조명·카메라), 변형마다 파생 Episode, 시드·환경 지문, CoC 단계 상속(MDE Job 계약 재사용) | 플랫폼 계약 구현 `5e26ee4`(AUGMENT Job, 증강 사전·원본 값 포함 범위, CoC 단계 상속), R13: CoC는 유형과 상대 시각까지, 원본 값 판단은 수치 비교(R14: 큰 정수 보존·signed zero) — Isaac Lab 실행은 GPU 확보 뒤 |
 | 실로봇 패널 (R4) | zgui에 같은 기록 상태 기계. 실로봇은 ARM·Motion 규칙과 정지 우선 | 실로봇 안전 검토 뒤 |
 
 - 키트 모드 기록은 운동학이 CLOiD가 아니므로 학습 Release에 넣지 않는다(실습 Project 전용).
-- 상세: 플랫폼 저장소 docs/72-teleop-recording-to-rfm.md, docs/73·74, R13·R14 검토 응답 docs/75·76, run 출력 원장 docs/77, R15 응답 docs/78, GPU 실행 대상 docs/79, 그림 6.5.
+- 상세: 플랫폼 저장소 docs/72-teleop-recording-to-rfm.md, docs/73·74, R13·R14 검토 응답 docs/75·76, run 출력 원장 docs/77, R15 응답 docs/78, GPU 실행 대상 docs/79, 원본 stage-in docs/80, 고주기 제어·기록 docs/81, 재생 E2E docs/82, R16 응답 docs/83, 그림 6.5.
 
 ---
 
