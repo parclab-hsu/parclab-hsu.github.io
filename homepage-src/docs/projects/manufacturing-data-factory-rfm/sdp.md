@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.53 검토안 |
+| 버전 | v0.9.54 검토안 |
 | 기준일 | 2026-12-21 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -66,6 +66,7 @@ noindex: true
 | 0.9.35 | 2026-12-17 | 확인 필요 저장 보고 검토 화면·확인 기록(Migration 0029)(6.10) | 검토안 |
 | 0.9.36 | 2026-12-17 | 에이전트 OIDC 저장 로그인 사용과 실 Bearer 위임 인수 시험(6.10) | 검토안 |
 | 0.9.37 | 2026-12-17 | R6 검토 반영(6.11): 위임 Save 재검사·서버 결정 영수증, 수집 PC 결과 복구, 변환 지문·시편 직렬화, Migration 0030, DB 로그인 전환 도구 | 검토안 |
+| 0.9.54 | 2026-12-21 | R17 검토 반영(플랫폼 `d182576`, MDE `b4d7cee`, docs/84), SRS v0.9.36 연계: 6.1 구현 기준 설명 갱신, 6.21 신설 — 원본 학습 경로 우선·재생/증강 병행의 개발 순서와 인수 Gate, 데이터 흐름 그림, 반복 출력·추종 지표·검수 오류 투영·NAS 오류·실행 출력 보존 | 검토안 |
 | 0.9.53 | 2026-12-21 | R16 검토 반영(플랫폼 `603f5a3`, docs/83), 원본 기록 stage-in(`e299b36`, docs/80), 500 Hz 명령 기록(`648efba`, docs/81), 기록 재생 E2E(`48ef57a`, docs/82), SRS v0.9.35 연계: 6.20 기록·재생 행 갱신 — Runner 출력 신원 충돌·업로드 실패 전파·시도별 폴더, GPU 실행별 폴더·실행 기록, Job 응답 접근 권한 투영, 목록 cursor | 검토안 |
 | 0.9.52 | 2026-12-21 | R15 검토 반영(플랫폼 `825e96e`, docs/78)·GPU 실행 대상(`4a8a02f`, docs/79), SRS v0.9.34 연계: 6.20 기록·재생 행 갱신 — Manifest µs 바깥쪽 시각 범위, Runner 출력 대응·구조화 오류 코드·스트리밍 업로드, Job 상세 접근 권한·목록 페이지, GPU 서버 선택·NAS 미러 | 검토안 |
 | 0.9.51 | 2026-12-20 | 재생·증강 run별 출력 연결 원장(플랫폼 `afb99aa`, Migration 0060, docs/77), SRS v0.9.33 연계: 6.20 재생·증강 행 갱신 | 검토안 |
@@ -338,7 +339,7 @@ flowchart TB
     OBS --- MDE
 ```
 
-위 그림은 **목표 구성**이다. 2026-12-14 구현(코드 `worker.HANDLERS`)과 다른 점: Job 큐는 별도 Queue가 아니라 PostgreSQL `job` 표(`FOR UPDATE SKIP LOCKED`, ADR-0004)이고, Worker Job은 CHECKSUM·QC(`qc-v0.13`)·PREVIEW(대표 프레임 + 신호 요약 `rdf-signals/2`) 세 가지다. Edge Detector Worker·MDE Adapter Worker·Dataset Builder Job은 없다 — Dataset Release는 API 요청 안에서 만들고, LeRobot 변환(`rdf-lerobot`)과 판정(`rdf-judge`)은 오프라인 CLI다. 구현 기준 실행 구조도는 저장소 `docs/assets/platform-runtime-architecture.svg`(docs/01 3.3).
+위 그림은 **목표 구성**이다. 구현 기준(2026-12-21)과 다른 점: Job 큐는 별도 Queue가 아니라 PostgreSQL `job` 표(`FOR UPDATE SKIP LOCKED`, ADR-0004)이고, Worker Job은 CHECKSUM·QC(`qc-v0.15`)·PREVIEW(대표 프레임 + 신호 요약) 세 가지다. 모델 실행(TRAIN·EVAL·JUDGE)은 별도 model-worker가 모델 실행 원장으로 받는다(실제 학습기 연결은 다음, 6.21 P1-C). MDE는 Queue Worker가 아니라 MDE Job 원장(Package·Job·run 출력 원장, Migration 0060까지)을 가져가는 외부 실행기다 — Runner(`tools/mde_job_runner.py`)가 원본을 내려받아 GPU 실행 대상(`tools/gpu_target.py`)에서 MDE 명령을 돌리고 파생 Episode를 등록·연결·보고한다. Edge Detector Worker·Dataset Builder Job은 없다 — Dataset Release는 API 요청 안에서 만들고, LeRobot 변환(`rdf-lerobot`)과 판정(`rdf-judge`)은 오프라인 CLI다. 구현 기준 실행 구조도는 플랫폼 저장소 `docs/assets/platform-runtime-architecture.svg`(2026-12-21 갱신, docs/01 3.3)이고, 데이터 흐름과 개발 순서는 6.21.
 
 #### 한성대 CLOiD Pilot 구현과 검증 순서
 
@@ -841,6 +842,44 @@ Quest 원격조작 기록을 RFM 학습까지 잇는 절차와 사용성을 검�
 
 - 키트 모드 기록은 운동학이 CLOiD가 아니므로 학습 Release에 넣지 않는다(실습 Project 전용).
 - 상세: 플랫폼 저장소 docs/72-teleop-recording-to-rfm.md, docs/73·74, R13·R14 검토 응답 docs/75·76, run 출력 원장 docs/77, R15 응답 docs/78, GPU 실행 대상 docs/79, 원본 stage-in docs/80, 고주기 제어·기록 docs/81, 재생 E2E docs/82, R16 응답 docs/83, 그림 6.5.
+
+### 6.21 R17 반영과 개발 순서 (2026-12-21, SRS v0.9.36, 플랫폼 `d182576`·MDE `b4d7cee`)
+
+원본 데이터로 학습·평가하는 경로를 먼저 닫고, 기록 재생·증강은 별도 검증 경로로 병행한다. 두 경로는 학습 Release로 합쳐지는
+지점에서 같은 QC·검수·계보·Split 검사를 받는다. 관절 추종 지표나 검수 대기(REVIEW_PENDING)는 작업 성공·학습 데이터 적합성이 아니다.
+
+```mermaid
+flowchart LR
+  A["ROS 2 다중 센서"] --> B["MCAP 원본 · 수집 Freeze"]
+  B --> C["업로드 무결성 · QC · CoC"]
+  C --> D["검수된 원본 Episode"]
+  D --> E["Dataset Freeze · Split · LeRobot Release"]
+  E --> F["실제 학습기 1개 · 평가 · Model Card"]
+  D --> G["기록 Package · MDE 재생/증강"]
+  G --> H["반복별 파생 Episode<br/>(지표 = 관절 추종, 결과 UNKNOWN)"]
+  H --> I["파생 QC · 검수 ACCEPT"]
+  I --> E
+```
+
+| 순서 | 범위 | 완료 증거 (인수 Gate) |
+|---|---|---|
+| P1-A 원본 1건 완전 수집 | 실제 Profile의 관측·명령·영상·Clock·Calibration → Save → 업로드 → 실제 QC → 화면 확인 | SQL로 VALID를 지정하지 않은 QC 결과, 원본 MCAP·Manifest Hash, Topic·Frame 측정, 실패·재시도 기록 |
+| P1-B 학습 Release 1개 고정 | schema·fps·재표본화(500 Hz → 학습 fps)·mask·원본/파생 같은 그룹 Split·불변 Release | 입력 Episode 집합·mapping·mask Hash, 누수 검사, 재생성 동일성 |
+| P1-C 실제 학습기 1개·평가 1회 | TRAIN → 체크포인트 → 고정 평가 Split → Model/Benchmark Card (FR-RFM-013) | 실제 소비 Frame·가중치(제외 Frame 기여 0), 체크포인트·평가 산출물, 실패·재개 영수증 |
+| 병행 P2-D 기록 재생 계약 | 반복별 고유 출력, 모델링하는 조건만 제시, 지표 의미, 오류 투영, 실행 receipt — **R17에서 구현** | 반복 1·2의 같은 실행 경로, 지원 조건 실제 적용, 미지원 사전 거절, 응답 전체 정책 시험 |
+| 이후 P2-E 물리·영상 증강 | 물체·카메라·접촉·조명 장면, 작업 판정기, 파생 QC·전문가 ACCEPT | 장면·asset·controller·gravity 고정, 관측 범위·실측 비교, 같은 Release mapping |
+| 운영 전 다중 사용자·로봇 | 운영 인증·권한, 동시 수집·quota·lease·백업/복구 | 다른 사용자·로봇 동시 세션, 점유 충돌·회수, DB·객체 복구 일치 |
+
+R17 조치(상세 플랫폼 docs/84):
+
+| ID | 조치 |
+|---|---|
+| R17-01 | MDE가 반복마다 파생 Episode(반복 k는 `_r<k>`·`:r<k>`) — repeats 2 → run 2·Episode 2 → REVIEW_PENDING |
+| R17-02 | 화면은 기록 재생 실행기가 모델링하는 조건(`action_delay_ms`)만 기본값·선택지로, 나머지는 보내기 전에 이유와 함께 막음. 이름 "Replay & augment" |
+| R17-03 | `success` → `tracking_within_tol`, 모델링 안 한 관절 제외, `metric_scope=joint_tracking`·`task_outcome_measured=false`, 파생 결과 UNKNOWN |
+| R17-04 | 보고·ACCEPT 실패 응답은 볼 수 없는 근거가 있으면 `EVIDENCE_NOT_VISIBLE`만 |
+| R17-05·06 | NAS 미러 폴더·프로세스 오류도 receipt의 미러 실패로, 직접 실행의 재사용 `--out`은 `out.previous-<실행>`으로 보존 |
+| R17-07·08 | 부분 Job 목록 보존·안내, 기록 재생 시험은 필요한 모듈만 probe, GUI pause 시험은 기록된 pause 길이와 비교 |
 
 ---
 
