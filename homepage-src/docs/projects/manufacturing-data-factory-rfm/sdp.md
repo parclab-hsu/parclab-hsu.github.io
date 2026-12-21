@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.55 검토안 |
+| 버전 | v0.9.56 검토안 |
 | 기준일 | 2026-12-21 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -66,6 +66,7 @@ noindex: true
 | 0.9.35 | 2026-12-17 | 확인 필요 저장 보고 검토 화면·확인 기록(Migration 0029)(6.10) | 검토안 |
 | 0.9.36 | 2026-12-17 | 에이전트 OIDC 저장 로그인 사용과 실 Bearer 위임 인수 시험(6.10) | 검토안 |
 | 0.9.37 | 2026-12-17 | R6 검토 반영(6.11): 위임 Save 재검사·서버 결정 실행 기록(Receipt), 수집 PC 결과 복구, 변환 지문·시편 직렬화, Migration 0030, DB 로그인 전환 도구 | 검토안 |
+| 0.9.56 | 2026-12-21 | R18 검토 반영(플랫폼 `d0d48ef`, docs/86), SRS v0.9.38 연계: 6.22 보강 — 실행기 설정 공유, validation 보조 입력 준비, 평가 상태, 비유한 손실 정지, 실제 ACT의 HTTP→Worker 연결 시험, 저장 사유 투영, 남은 인수 | 검토안 |
 | 0.9.55 | 2026-12-21 | 6.22 신설 — P1-C 실제 학습기 연결(플랫폼 `490409c`·`a8c48db`, docs/85), SRS v0.9.37 연계: LeRobot ACT 학습기의 마스크 준수(표본 가중치·행동 묶음 패딩), validation 개루프 평가, 인수 결과, rdf-dev model-worker 설정 | 검토안 |
 | 0.9.54 | 2026-12-21 | R17 검토 반영(플랫폼 `d182576`, MDE `b4d7cee`, docs/84), SRS v0.9.36 연계: 6.1 구현 기준 설명 갱신, 6.21 신설 — 원본 학습 경로 우선·재생/증강 병행의 개발 순서와 인수 Gate, 데이터 흐름 그림, 반복 출력·추종 지표·검수 오류 투영·NAS 오류·실행 출력 보존 | 검토안 |
 | 0.9.53 | 2026-12-21 | R16 검토 반영(플랫폼 `603f5a3`, docs/83), 원본 기록 stage-in(`e299b36`, docs/80), 500 Hz 명령 기록(`648efba`, docs/81), 기록 재생 E2E(`48ef57a`, docs/82), SRS v0.9.35 연계: 6.20 기록·재생 행 갱신 — Runner 출력 신원 충돌·업로드 실패 전파·시도별 폴더, GPU 실행별 폴더·실행 기록, Job 응답 접근 권한 투영, 목록 cursor | 검토안 |
@@ -902,6 +903,28 @@ TRAIN 감싸개(6.20, 플랫폼 docs/73) 뒤에 시연용 학습기 대신 실�
 읽기 전용으로 붙이고 실행기 명령을 설정으로 받는다(GPU 미연결, 내려받기 없음).
 
 남은 것: 실제 CLOiD Release(P1-A·P1-B 뒤) 학습·평가, GPU 학습, 다른 학습기(GR00T·π0)의 같은 마스크 계약, 폐루프 평가(작업 판정기).
+
+#### 6.22.1 R18 반영 (2026-12-21, 플랫폼 `d0d48ef`, 상세 플랫폼 docs/86)
+
+| ID | 문제 | 조치 | 증거 |
+|---|---|---|---|
+| R18-01 | 실행기 설정이 Worker에만 있어 API가 TRAIN 등록을 거절 | 실행기 설정을 api·worker·model-worker 공유 환경으로 — 등록 때 고정한 protocol = 실행 protocol | compose 두 서비스 → 같은 protocol 시험, HTTP 등록 201·QUEUED |
+| R18-02 | Worker가 학습 Split만 준비해 validation 평가가 빠짐 | 관리자 고정 명령의 `{validation_dir}` → protocol `auxiliary_splits: [validation]`(hash 포함). 같은 Manifest의 validation만 파일별 hash 확인, test 제외, 없으면 실행 전 INPUT 실패 | validation만 준비·test 없음, 없는 Release는 학습기 미호출, **실제 ACT HTTP→Worker→SUCCEEDED·평가 완료** |
+| R18-03 | 빈 평가가 0 오차, 잘못된 평가 예산·학습률 허용 | 평가 상태 DONE·NOT_RUN(사유, 값 null)·INVALID, 유효 측정 수·평가 Split hash, 비유한 손실 정지 | 학습기 경계 시험 9, 평가 상태 시험 |
+| R18-04 | 저장된 실패 사유가 다른 권한 조회에서 QC 사실 노출 | 구조화된 연결(Job↔파생 Episode)로 못 보는 근거가 있으면 상태·이력 사유 글 전체를 일반 사유로(목록·상세), 원장 유지 | 제한 검수자 일반 사유, 전체 검수자 원문 |
+
+```mermaid
+flowchart LR
+  A["관리자 실행기 설정 (api·worker 공유)"] --> B["TRAIN 등록 — protocol 고정 (auxiliary_splits)"]
+  B --> C["Worker: train + validation 준비 (Manifest hash, test 제외)"]
+  C --> D["TRAIN 감싸개: Frame 마스크"]
+  D --> E["ACT 학습 (제외 표본 0, 비유한 손실 정지)"]
+  E --> F["validation 개루프 평가: DONE · NOT_RUN · INVALID"]
+  F --> G["산출물 · 실행 기록(Receipt) → 원장 · Model Card"]
+```
+
+남은 인수: 실제 CLOiD 원본 QC(P1-A) → Release 고정(P1-B) → 그 Release의 TRAIN·평가, 체크포인트 묶음 hash·재로딩 → EVAL → JUDGE,
+GPU 학습, SSH GPU 서버, 다중 사용자·로봇, 실행기 capability API.
 
 ## 7. Repository와 형상 관리
 
