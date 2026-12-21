@@ -65,7 +65,7 @@ noindex: true
 | 0.9.34 | 2026-12-17 | R5 P2 후속 3(6.10): 앱 전용 DB 권한 묶음 `rdf_app_rw`(Migration 0028)와 로그인 도구, 통합 시험의 제한 로그인 실행 | 검토안 |
 | 0.9.35 | 2026-12-17 | 확인 필요 저장 보고 검토 화면·확인 기록(Migration 0029)(6.10) | 검토안 |
 | 0.9.36 | 2026-12-17 | 에이전트 OIDC 저장 로그인 사용과 실 Bearer 위임 인수 시험(6.10) | 검토안 |
-| 0.9.37 | 2026-12-17 | R6 검토 반영(6.11): 위임 Save 재검사·서버 결정 영수증, 수집 PC 결과 복구, 변환 지문·시편 직렬화, Migration 0030, DB 로그인 전환 도구 | 검토안 |
+| 0.9.37 | 2026-12-17 | R6 검토 반영(6.11): 위임 Save 재검사·서버 결정 실행 기록(Receipt), 수집 PC 결과 복구, 변환 지문·시편 직렬화, Migration 0030, DB 로그인 전환 도구 | 검토안 |
 | 0.9.55 | 2026-12-21 | 6.22 신설 — P1-C 실제 학습기 연결(플랫폼 `490409c`·`a8c48db`, docs/85), SRS v0.9.37 연계: LeRobot ACT 학습기의 마스크 준수(표본 가중치·행동 묶음 패딩), validation 개루프 평가, 인수 결과, rdf-dev model-worker 설정 | 검토안 |
 | 0.9.54 | 2026-12-21 | R17 검토 반영(플랫폼 `d182576`, MDE `b4d7cee`, docs/84), SRS v0.9.36 연계: 6.1 구현 기준 설명 갱신, 6.21 신설 — 원본 학습 경로 우선·재생/증강 병행의 개발 순서와 인수 Gate, 데이터 흐름 그림, 반복 출력·추종 지표·검수 오류 투영·NAS 오류·실행 출력 보존 | 검토안 |
 | 0.9.53 | 2026-12-21 | R16 검토 반영(플랫폼 `603f5a3`, docs/83), 원본 기록 stage-in(`e299b36`, docs/80), 500 Hz 명령 기록(`648efba`, docs/81), 기록 재생 E2E(`48ef57a`, docs/82), SRS v0.9.35 연계: 6.20 기록·재생 행 갱신 — Runner 출력 신원 충돌·업로드 실패 전파·시도별 폴더, GPU 실행별 폴더·실행 기록, Job 응답 접근 권한 투영, 목록 cursor | 검토안 |
@@ -662,7 +662,7 @@ flowchart LR
 | R4-02 | NAS 루트를 추측해 로컬 디스크를 NAS로 채택 | 처음 설정 때 `--nas-root` 필수, 네트워크 파일시스템만 인정(`allow_local_nas` 예외), `nas_source`로 원본 고정, 대시보드에 공유 경로 표시 | Windows 식별(현재 '미확인' 표시) |
 | R4-03 | 평가 receipt 불일치가 공개만 제한 | `parc-judge/0.9`: 주어진 receipt가 Card와 다르면 J0 위반(INVALID), Scorecard에 평가 방식 VERIFIED/EXPLORATORY | 서버 승인 원장의 기대 digest |
 | R4-04 | 여러 Stream의 안전 Topic이 덮임 | Stream별 판정·순서 무관 합침·읽을 수 없는 Stream은 경보 근거를 남기고 UNRESOLVED | Profile의 필수 안전 Stream 목록 |
-| R4-05 | 위임이 요청자·Project 범위 | 위임 등록이 요청 ↔ Episode·제출 Manifest hash를 같은 트랜잭션에서 결합, 이후 그 Episode만, 같은 Manifest는 같은 영수증, 새 시도는 앞 시도의 같은 설정 결합만 승계 | — |
+| R4-05 | 위임이 요청자·Project 범위 | 위임 등록이 요청 ↔ Episode·제출 Manifest hash를 같은 트랜잭션에서 결합, 이후 그 Episode만, 같은 Manifest는 같은 실행 기록(Receipt), 새 시도는 앞 시도의 같은 설정 결합만 승계 | — |
 | R4-06 | 역할 철회·기한 없음 | 실행 기한(전달·진행 보고로 10분 연장), 실행자·요청자의 현재 수집 역할 확인 | 발급된 서명 URL의 TTL(15분)은 별개 |
 | R4-07 | Preview 재예약 limit을 먼저 자름 | 대기 중 Job 제외 뒤 limit | — |
 | R4-08·09 | 등록·정정·pack의 정수·인과 규칙 차이 | 공통 `event_rules`(정수만·유한·원인 연결), 정정 strict, rdf-pack에 확장자 규칙도 | — |
@@ -705,8 +705,8 @@ QC(WARNING)·Preview·신호·ODD까지 통과했다. WARNING은 중재 노드 �
 
 | 구분 | 문제 | 반영 |
 |---|---|---|
-| 위임 Save (R6-01·02) | 이미 결합된 요청의 재등록이 처음 결합 때의 검사를 다시 하지 않음. 대시보드 New/From 선택이 수집 PC의 기존 업로드 영수증 때문에 실행되지 않음 | 쓰기 URL 발급을 reissue와 같은 정책 하나로(지금의 가시성·수집 역할·CHECKSUM·Upload 자리). 위임 업로드는 서버가 정한 Episode의 영수증만 쓰고 다른 Episode 영수증은 Episode별로 보존 |
-| 수집 PC 복구 (R6-03·08) | 끝난 결과의 디스크 재기록이 성공한 HTTP 뒤에만, 폴더 이동 뒤 DONE 기록, 재시작은 일반 실패로. 기다리던 ODD가 원래 NAS 식별 없이 씀. 해시 없는 확인 수락 | 보내기 전 디스크 확정, 폴더 이동 전 마무리 기록·재시작 때 마저 처리, 영수증으로 이어 올릴 Episode 안내. ODD는 보관 때 NAS 마운트·공유 고정. 결과 해시 없는 확인은 확인 필요 목록으로 |
+| 위임 Save (R6-01·02) | 이미 결합된 요청의 재등록이 처음 결합 때의 검사를 다시 하지 않음. 대시보드 New/From 선택이 수집 PC의 기존 업로드 실행 기록(Receipt) 때문에 실행되지 않음 | 쓰기 URL 발급을 reissue와 같은 정책 하나로(지금의 가시성·수집 역할·CHECKSUM·Upload 자리). 위임 업로드는 서버가 정한 Episode의 실행 기록(Receipt)만 쓰고 다른 Episode 실행 기록(Receipt)은 Episode별로 보존 |
+| 수집 PC 복구 (R6-03·08) | 끝난 결과의 디스크 재기록이 성공한 HTTP 뒤에만, 폴더 이동 뒤 DONE 기록, 재시작은 일반 실패로. 기다리던 ODD가 원래 NAS 식별 없이 씀. 해시 없는 확인 수락 | 보내기 전 디스크 확정, 폴더 이동 전 마무리 기록·재시작 때 마저 처리, 실행 기록(Receipt)으로 이어 올릴 Episode 안내. ODD는 보관 때 NAS 마운트·공유 고정. 결과 해시 없는 확인은 확인 필요 목록으로 |
 | 재현성·실험 (R6-04·05·06) | 변환 지문에 CoC 규칙 모듈 누락. 다른 Study의 같은 시편 동시 기록. SIM 원점 0 누락 | 출력 모듈 전체 지문, (Project·Lot·시편) 직렬화, 원점은 값 존재로 판단 |
 | 원장·DB 권한 (R6-09·10·11·12) | 이어 올리기 선택지·이력의 Episode 가시성. 끝난 요청의 NULL→값 결합. upgrade가 앱 로그인 전환·교체·복귀를 막음. 로그인 도구가 기존 역할 권한을 점검하지 않음 | 자기·볼 수 있는 시도만, 숨김 표시. Migration 0030(끝난 결합 고정·원장 TRUNCATE 차단·시퀀스 setval 회수). `--switch-db-login`(DB URL만·같은 DB·로그인 정책 확인·실제 접속 계정 확인), 로그인 도구의 기존 권한 점검·비밀 선기록·실제 암호 접속 확인 — 격리 스택에서 전환·교체·복귀·rollback 가드 시험 |
 | NTP 도구 (R6-07) | 형식만 검사하고 바로 활성 설정에 쓰며 복구 없음 | 사설 IPv4 망 검사 후 변경, chronyd로 먼저 읽고 재시작 실패 시 이전 설정 복구 |
@@ -725,12 +725,12 @@ R7 외부 검토의 지적 9건(P1 4·P2 5)이 모두 성립해 고쳤고, 새 �
 
 | 영역 | 문제 | 반영 |
 |---|---|---|
-| 수집 PC 업로드 (R7-01·02·05·07) | 저장 로그인 에이전트의 실제 업로드에 개발 사용자 헤더, 설정을 바꾼 NEW가 예전 Manifest 보호에 막힘, 재시작이 ODD·점검 파일을 잃고 로컬 정리 오류가 성공을 덮음, Episode별 영수증이 최신 Multipart를 잃음 | 업로드 인증 방식을 명시해 넘김(저장 로그인 그대로), 서버가 할 일에 이어받을 Episode·Manifest hash를 알려 에이전트가 맞는 Manifest를 준비, 마무리 기록에 ODD 계획·점검 파일을 넣고 정상·재시작이 같은 멱등 마무리, 전환 때마다 사본 갱신 |
+| 수집 PC 업로드 (R7-01·02·05·07) | 저장 로그인 에이전트의 실제 업로드에 개발 사용자 헤더, 설정을 바꾼 NEW가 예전 Manifest 보호에 막힘, 재시작이 ODD·점검 파일을 잃고 로컬 정리 오류가 성공을 덮음, Episode별 실행 기록(Receipt)이 최신 Multipart를 잃음 | 업로드 인증 방식을 명시해 넘김(저장 로그인 그대로), 서버가 할 일에 이어받을 Episode·Manifest hash를 알려 에이전트가 맞는 Manifest를 준비, 마무리 기록에 ODD 계획·점검 파일을 넣고 정상·재시작이 같은 멱등 마무리, 전환 때마다 사본 갱신 |
 | 서버 (R7-03·06) | 일반 URL 재발급이 잠그기 전에 판단, 숨긴 Episode의 로그·오류·NAS 위치·ODD 노출 | Episode 잠금 뒤 판단(업로드 확정과 같은 순서), 볼 수 없는 Episode의 저장 상태·확인 필요 보고는 상태만 |
 | DB 도구 (R7-04·08·09) | 전환 사전 검사가 역할만 봄, 로그인 도구가 한 트랜잭션이 아님, 권한 점검이 좁음 | 새 DB URL로 실제 접속을 변경 전에 확인, 한 트랜잭션 + 새 비밀로 결과 판정, 두 도구가 같은 정책 점검(모든 ACL·실효 권한·권한 묶음) — 일회용 Postgres에서 거부·롤백 시험 |
 | N01 ODD | 판정 규칙이 코드 상수, 수집 당시 판정 기록 없음 | ODD Definition Version(승인·중지, 본문 불변)을 Episode에 고정, 판정 Snapshot 추가 전용(수집 1회 + 재판정 사슬) — Migration 0031 |
 | N02 인과 근거 | L2/L3 근거가 임의 문자열 가능 | 같은 Project의 완료 분석(원인 변수 COMPLETE, L2 로봇·L3 MDE 실험)만, Event revision마다 근거 결합 추가 전용 — 0031 |
-| N03 등록 멱등 | 영수증을 잃으면 새 Episode | 서버 멱등 키(등록자·Project·키 → 본문 hash·Episode), 같은 키 동시 재전송도 Episode 하나, rdf-pack은 Manifest에서 정해지는 키 — Migration 0032 |
+| N03 등록 멱등 | 실행 기록(Receipt)을 잃으면 새 Episode | 서버 멱등 키(등록자·Project·키 → 본문 hash·Episode), 같은 키 동시 재전송도 Episode 하나, rdf-pack은 Manifest에서 정해지는 키 — Migration 0032 |
 
 **실로봇 점검 (17:46, 읽기 전용):** 로봇 시계는 수집 PC와 0.2 ms 차, 관절·카메라 6대·손 센서·안전 신호가 Profile 주기대로
 들어온다. 명령 Topic은 모션 컨트롤러가 꺼진 대기 상태라 없어 녹화는 하지 않았다. 개발 스택 적용(0031·0032)과 에이전트 재시작은
@@ -836,7 +836,7 @@ Quest 원격조작 기록을 RFM 학습까지 잇는 절차와 사용성을 검�
 | 기록 | 기록 버튼으로 시작(그 전은 쓰지 않음), 일시 정지 = CoC IDLE, 작업 단계 버튼 = CoC stage, 정지 뒤 저장·버리기, 보조자 화면 | 구현 `a42cc6b`. R13 `e570248`: 저장 폴더가 접수 검증 통과(메모 위치·구간 끝 = 마지막 기록 시각·단계 어휘), 일시 정지·정지 즉시 입력 차단, 화면 경과 시각. R14 `e900d25`: 다시 시작 뒤 놓기→다시 쥐기 전 정지 유지, 30·60·100 Hz 저장 경계. R15 `825e96e`: 30·60 Hz 기록이 rdf-pack init·verify까지 통과(Manifest 시각 범위 µs 바깥쪽, 정수 ns). `648efba`(docs/81): 명령 Topic 기록 주기 = Profile 선언(500 Hz면 정확히 2 ms), 2 ms 제어 루프는 로봇 실시간 계층. R16 `603f5a3`: 주기 시각 정수 계산(500 Hz 2 s 넘는 기록도 정확히 2 ms) |
 | 접수 | 저장한 기록만 받은 편지함에 보임 → 대시보드 Save data. 세션 파일이 있으면 ISAAC_SIM 시계·시작 시각·시나리오 | 구현 `a42cc6b`. R13: 버린 기록 이름은 에이전트·API 모두 제외 |
 | Release | QC VALID → LeRobot Export, Frame별 CoC 구간(FR-REL-009)으로 IDLE·SETUP·E_STOP을 뺄 수 있다 | 구현 |
-| 학습 (R1) | 모델 실행 원장 TRAIN을 실제 파인튜닝 실행기에 연결(GPU Worker), 제외 구간 기록, 체크포인트 → Model Card → EVAL·JUDGE | 감싸개 구현 `aa35a03`(제외 구간 마스크·영수증, docs/73), R13: 마스크를 배치로 흘려 쓰고 제외 Frame 가중치 0, 산출물은 디스크에서 흘려 올림 — 실제 학습기 연결은 GPU 확보 뒤 |
+| 학습 (R1) | 모델 실행 원장 TRAIN을 실제 파인튜닝 실행기에 연결(GPU Worker), 제외 구간 기록, 체크포인트 → Model Card → EVAL·JUDGE | 감싸개 구현 `aa35a03`(제외 구간 마스크·실행 기록(Receipt), docs/73), R13: 마스크를 배치로 흘려 쓰고 제외 Frame 가중치 0, 산출물은 디스크에서 흘려 올림 — 실제 학습기 연결은 GPU 확보 뒤 |
 | 재생 (R2) | 저장 기록을 Isaac Sim CLOiD 트윈에서 재생해 같은 Profile 기록, 원본을 Parent로 | 플랫폼 계약 구현 `5e26ee4`(기록 Package·REPLAY Job, Migration 0059, docs/74), 대시보드 `b00c1f4`, R13: 보고·승인 때 실행마다 신원·환경·연결 파생 Episode·계보·QC·CoC 확인, 원본·파생의 삭제 계보. `84bd020`: Package별 Job, 파생 Episode·ACCEPT 근거 미리 보기 화면. R14: 다시 가져간 실행은 자기 출력만. `afb99aa`(Migration 0060, docs/77): run별 출력 원장 — 시도 안의 (변형, 시드, 반복) 자리와 run_id마다 출력 하나(API 409·DB 유일 색인), 보고·승인 때 원장 대조, Runner가 출력을 만든 run 신원 전송. R15 `825e96e`: 출력↔run 대응을 추측하지 않음(모호하면 연결 없이 FAILED), STALE_ATTEMPT 코드, MCAP 스트리밍 업로드, Job 상세의 파생 Episode는 조회자 권한대로, 목록 Package 조건·페이지. `4a8a02f`(docs/79): GPU 실행 대상 선택(설정 파일, 여유 메모리·라벨)과 작업 폴더 NAS 미러. `e299b36`(docs/80): Runner가 원본 기록을 정본 Manifest 크기·SHA-256으로 내려받아 MDE 명령에 넘김. `48ef57a`(docs/82): MDE 기록 재생 도구(kinematic·Isaac Lab)로 REPLAY→검수 대기 E2E, 실제 CLOiD 기록(60 s, 52 관절)을 이 PC에서 재생. R16 `603f5a3`(docs/83): 출력 신원 충돌 거절·순서 무관, 업로드 실패 전파·바이너리 PUT, 시도·실행별 작업 폴더와 실행 기록(입력 SHA-256), Job 응답 전체 접근 권한 투영, 목록 cursor 끝까지 — GPU 서버 실행 인수·이전 출력 채택은 다음 |
 | 증강 (R3) | Isaac Lab 무작위화(물체·마찰·조명·카메라), 변형마다 파생 Episode, 시드·환경 지문, CoC 단계 상속(MDE Job 계약 재사용) | 플랫폼 계약 구현 `5e26ee4`(AUGMENT Job, 증강 사전·원본 값 포함 범위, CoC 단계 상속), R13: CoC는 유형과 상대 시각까지, 원본 값 판단은 수치 비교(R14: 큰 정수 보존·signed zero) — Isaac Lab 실행은 GPU 확보 뒤 |
 | 실로봇 패널 (R4) | zgui에 같은 기록 상태 기계. 실로봇은 ARM·Motion 규칙과 정지 우선 | 실로봇 안전 검토 뒤 |
@@ -866,7 +866,7 @@ flowchart LR
 |---|---|---|
 | P1-A 원본 1건 완전 수집 | 실제 Profile의 관측·명령·영상·Clock·Calibration → Save → 업로드 → 실제 QC → 화면 확인 | SQL로 VALID를 지정하지 않은 QC 결과, 원본 MCAP·Manifest Hash, Topic·Frame 측정, 실패·재시도 기록 |
 | P1-B 학습 Release 1개 고정 | schema·fps·재표본화(500 Hz → 학습 fps)·mask·원본/파생 같은 그룹 Split·불변 Release | 입력 Episode 집합·mapping·mask Hash, 누수 검사, 재생성 동일성 |
-| P1-C 실제 학습기 1개·평가 1회 | TRAIN → 체크포인트 → 고정 평가 Split → Model/Benchmark Card (FR-RFM-013) | 실제 소비 Frame·가중치(제외 Frame 기여 0), 체크포인트·평가 산출물, 실패·재개 영수증 |
+| P1-C 실제 학습기 1개·평가 1회 | TRAIN → 체크포인트 → 고정 평가 Split → Model/Benchmark Card (FR-RFM-013) | 실제 소비 Frame·가중치(제외 Frame 기여 0), 체크포인트·평가 산출물, 실패·재개 실행 기록(Receipt) |
 | 병행 P2-D 기록 재생 계약 | 반복별 고유 출력, 모델링하는 조건만 제시, 지표 의미, 오류 투영, 실행 receipt — **R17에서 구현** | 반복 1·2의 같은 실행 경로, 지원 조건 실제 적용, 미지원 사전 거절, 응답 전체 정책 시험 |
 | 이후 P2-E 물리·영상 증강 | 물체·카메라·접촉·조명 장면, 작업 판정기, 파생 QC·전문가 ACCEPT | 장면·asset·controller·gravity 고정, 관측 범위·실측 비교, 같은 Release mapping |
 | 운영 전 다중 사용자·로봇 | 운영 인증·권한, 동시 수집·quota·lease·백업/복구 | 다른 사용자·로봇 동시 세션, 점유 충돌·회수, DB·객체 복구 일치 |
@@ -894,7 +894,7 @@ TRAIN 감싸개(6.20, 플랫폼 docs/73) 뒤에 시연용 학습기 대신 실�
 | 표본 | Frame별 sampler 가중치 = keep × weight — 제외 Frame(IDLE·E_STOP·가중치 0 Episode)은 표본 시작점이 아님 | `train_log.json`의 소비 표본 수·그중 제외 Frame 수(0이 아니면 실패) |
 | 행동 묶음 | 다음 행동 묶음이 제외 Frame에 닿으면 그 뒤를 `action_is_pad`로 덮어 손실에서 뺌 | 마스크로 덮은 행동 수 |
 | 대조 | Split을 덮지 못하는 마스크·음수 가중치 거절 | 마스크 SHA-256 |
-| 산출물 | LeRobot 형식 체크포인트, 감싸개 영수증이 파일별 SHA-256으로 묶음 → 원장·Model Card | `train_receipt.json` |
+| 산출물 | LeRobot 형식 체크포인트, 감싸개 실행 기록(Receipt)이 파일별 SHA-256으로 묶음 → 원장·Model Card | `train_receipt.json` |
 | 평가 1회 | 같은 Release validation에서 개루프 행동 L1과 평균 행동 기준선 | `metric_scope=open_loop_action_l1`, `task_outcome_measured=false` |
 
 인수(CPU, 합성 Export, 300걸음): 표본 1,200 중 제외 Frame 0, 손실 56.0 → 2.4, validation 행동 L1은 기준선의 0.64배.
