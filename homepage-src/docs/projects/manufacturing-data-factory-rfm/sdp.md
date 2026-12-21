@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.56 검토안 |
+| 버전 | v0.9.57 검토안 |
 | 기준일 | 2026-12-21 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -66,6 +66,7 @@ noindex: true
 | 0.9.35 | 2026-12-17 | 확인 필요 저장 보고 검토 화면·확인 기록(Migration 0029)(6.10) | 검토안 |
 | 0.9.36 | 2026-12-17 | 에이전트 OIDC 저장 로그인 사용과 실 Bearer 위임 인수 시험(6.10) | 검토안 |
 | 0.9.37 | 2026-12-17 | R6 검토 반영(6.11): 위임 Save 재검사·서버 결정 실행 기록(Receipt), 수집 PC 결과 복구, 변환 지문·시편 직렬화, Migration 0030, DB 로그인 전환 도구 | 검토안 |
+| 0.9.57 | 2026-12-21 | R18 남은 사항(플랫폼 `09d317c`, MDE `4e95997`, docs/87), SRS v0.9.39 연계: 6.22.2 신설 — 정책 묶음·실제 EVAL·JUDGE 연결, validation 제외 규칙, 재생 능력 선언, 재시도 출처 id, 업그레이드 도구 설정 승인 | 검토안 |
 | 0.9.56 | 2026-12-21 | R18 검토 반영(플랫폼 `d0d48ef`, docs/86), SRS v0.9.38 연계: 6.22 보강 — 실행기 설정 공유, validation 보조 입력 준비, 평가 상태, 비유한 손실 정지, 실제 ACT의 HTTP→Worker 연결 시험, 저장 사유 투영, 남은 인수 | 검토안 |
 | 0.9.55 | 2026-12-21 | 6.22 신설 — P1-C 실제 학습기 연결(플랫폼 `490409c`·`a8c48db`, docs/85), SRS v0.9.37 연계: LeRobot ACT 학습기의 마스크 준수(표본 가중치·행동 묶음 패딩), validation 개루프 평가, 인수 결과, rdf-dev model-worker 설정 | 검토안 |
 | 0.9.54 | 2026-12-21 | R17 검토 반영(플랫폼 `d182576`, MDE `b4d7cee`, docs/84), SRS v0.9.36 연계: 6.1 구현 기준 설명 갱신, 6.21 신설 — 원본 학습 경로 우선·재생/증강 병행의 개발 순서와 인수 Gate, 데이터 흐름 그림, 반복 출력·추종 지표·검수 오류 투영·NAS 오류·실행 출력 보존 | 검토안 |
@@ -925,6 +926,27 @@ flowchart LR
 
 남은 인수: 실제 CLOiD 원본 QC(P1-A) → Release 고정(P1-B) → 그 Release의 TRAIN·평가, 체크포인트 묶음 hash·재로딩 → EVAL → JUDGE,
 GPU 학습, SSH GPU 서버, 다중 사용자·로봇, 실행기 capability API.
+
+#### 6.22.2 R18 남은 사항 (2026-12-21, 플랫폼 `09d317c`·MDE `4e95997`, 상세 플랫폼 docs/87)
+
+| 항목 | 구현 | 증거 |
+|---|---|---|
+| 정책 묶음 | 학습기가 정책·전처리·후처리·학습 기록을 결정적 tar 하나로 저장(파일별 SHA-256 목록). TRAIN의 CHECKPOINT는 하나, 그 hash가 Model Card·EVAL·JUDGE의 체크포인트 hash | 같은 파일 재묶음 = 같은 hash, 실행 기록(Receipt) hash = 묶음 hash |
+| 실제 EVAL | 묶음 검사(상대 경로·목록·hash) → 새 프로세스 재로딩 → Split Frame마다 예측(Judge J2 형식), 변조·목록 밖·경로 탈출은 거절 | 실제 ACT: HTTP TRAIN → 묶음 → EVAL → 검토 Model Card → JUDGE |
+| validation 제외 규칙 | 평가 Split의 CoC에서 학습과 같은 규칙(감싸개 policy)으로 자체 마스크 — 학습 마스크 재사용 안 함 | validation IDLE Frame 평가 제외 |
+| 재생 능력 선언 | Package 목록 응답에 실행기 능력(관리자 설정) → 화면이 고정 목록 대신 사용 | 마찰을 선언하면 마찰 증강 전송 |
+| 재시도 출처 id | MDE: 시도 k>1 파생 출력의 원천 사건 id에 `:a<k>` — 같으면 중복 캡처로 Release 거절되던 문제 | 시도 1 = 예전 id, 시도 2·3 서로 다름 |
+| 업그레이드 도구 | 재기동이 바꾸는 설정은 이름을 적어서만 받아들임(`--accept-config`), DB 접속은 기존 전환 모드만 | rdf-dev 반영 |
+
+```mermaid
+flowchart LR
+  T["TRAIN (ACT)"] --> B["policy_bundle.tar<br/>(파일별 SHA-256)"]
+  B --> MC["Model Card<br/>(묶음 hash, 검토)"]
+  B --> EV["EVAL: 묶음 검사 → 새 프로세스 재로딩 → 예측"]
+  EV --> J["JUDGE J2"]
+  MC --> J
+  J --> R["실행 기록(Receipt): 묶음·예측·Release hash"]
+```
 
 ## 7. Repository와 형상 관리
 
