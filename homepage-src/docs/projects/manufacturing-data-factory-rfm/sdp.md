@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.61 검토안 |
+| 버전 | v0.9.62 검토안 |
 | 기준일 | 2026-12-22 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -70,6 +70,7 @@ noindex: true
 | 0.9.59 | 2026-12-22 | 내부 점검 IR1 반영(플랫폼 `115728c`·`01eef62`·`89565a3`, tip `b597e37`, docs/92), SRS v0.9.41 연계: 6.23 신설 — 재시도 간격, 감사 기록 순서, 실행·Dataset 입력 검사, 모델 실행 취소·재예약·lease, 소유기관 범위, 게이트웨이 서명 경로, 대시보드 상태 처리, 남은 결정. API 0.1.1, Migration 없음. rdf-dev 미반영 | 검토안 |
 | 0.9.60 | 2026-12-22 | 내부 점검 IR1 후속(플랫폼 `c252fe0`·`1b71546`·`2e6bbe8`·`a2b3b75`, tip `787bc1a`, docs/92 2.3~2.6절), SRS v0.9.42 연계: 6.23.1 신설 — 대시보드 스크립트를 11개 파일로 나누고 하나로 내보냄, 로그인 뒤 주소 복원, 자산 재확인(ETag), 상태 표시 통일, 역할에 맞는 단추, 운영 명령 모듈 분리, 카드 목록 질의, 가시성 질의, 학생 포털 로그인 횟수 제한, 하지 않기로 한 것. rdf-dev 미반영 | 검토안 |
 | 0.9.61 | 2026-12-22 | SRS v0.9.43 연계: 6.24 신설 — Episode 속성의 세 종류(근거·QC·ODD) 구분: 정의와 경계, 속성 문서 `rdf-episode-attributes/1`, 대시보드 탭 재구성, 수집 PC 화면. 6.24.1 — 수집 PC 제어 화면의 녹화·저장·NAS 보관·CoC 편집(MDE 저장소)과 카메라 재생 30 fps. |
+| 0.9.62 | 2026-12-22 | SRS v0.9.44 연계: 6.24.2 신설 — 재생 묶음 filmstrip-v0.6(짧은 기록은 프레임을 모두 실음), QC Ruleset qc-v0.18(Profile이 선언한 stamp 없는 Topic), 대시보드 CoC 구간 정정 편집기. Migration 없음 | 검토안 |
 | 0.9.57 | 2026-12-21 | R18 남은 사항(플랫폼 `09d317c`, MDE `4e95997`, docs/87), SRS v0.9.39 연계: 6.22.2 신설 — 정책 묶음·실제 EVAL·JUDGE 연결, validation 제외 규칙, 재생 능력 선언, 재시도 출처 id, 업그레이드 도구 설정 승인 | 검토안 |
 | 0.9.56 | 2026-12-21 | R18 검토 반영(플랫폼 `d0d48ef`, docs/86), SRS v0.9.38 연계: 6.22 보강 — 실행기 설정 공유, validation 보조 입력 준비, 평가 상태, 비유한 손실 정지, 실제 ACT의 HTTP→Worker 연결 시험, 저장 사유 투영, 남은 인수 | 검토안 |
 | 0.9.55 | 2026-12-21 | 6.22 신설 — P1-C 실제 학습기 연결(플랫폼 `490409c`·`a8c48db`, docs/85), SRS v0.9.37 연계: LeRobot ACT 학습기의 마스크 준수(표본 가중치·행동 묶음 패딩), validation 개루프 평가, 인수 결과, rdf-dev model-worker 설정 | 검토안 |
@@ -1080,6 +1081,18 @@ Keycloak이 필요한 2건은 건너뜀. tools 342, QC Worker 107. MDE `32e90a3`
 확인: 실제 로봇 녹화 5건이 이 경로로 등록됐다(20~48 s, Topic 24개, 카메라 6대 각 30 Hz). 품질은 모두 WARNING이며
 원인은 카메라 Calibration 미등록(QC-CALIBRATION)과 로봇 쪽 재발행 명령의 시각 0(QC-TIME-ALIGN)으로, 녹화 경로와 무관하다.
 남은 것: 등록된 Episode의 CoC를 대시보드에서 고치는 화면은 없다(API의 정정 기록만 있음). Quest 단추는 실제 헤드셋 확인 전.
+
+#### 6.24.2 후속: 재생 프레임, stamp 없는 Topic, CoC 정정 화면 (2026-12-22, SRS v0.9.44)
+
+6.24.1 뒤에 남아 있던 세 가지를 처리했다(플랫폼 docs/93 8절). Migration은 없다.
+
+| 항목 | 설계 | 요구사항 |
+|---|---|---|
+| 재생 프레임 | `filmstrip-v0.6`. 기록이 짧아 간격을 넓힐 필요가 없고 Topic의 프레임이 상한(1,800장) 이하이면 모두 싣는다. 시간 칸에서 한 장씩 고르면 카메라 주기의 흔들림 때문에 한 칸에 두 장이 들어가 한 장이 빠졌다(30 Hz 기록에서 약 4%). 긴 기록은 전과 같이 모든 Topic이 같은 넓힌 간격을 쓴다 | FR-ING-021 |
+| stamp 없는 Topic | `qc-v0.18`. Task Profile의 `time_alignment.unstamped`에 Topic을 적는다. 그 Topic의 모든 메시지 stamp가 0이면 QC-TIME-ALIGN은 경고하지 않고 `declared_unstamped`와 `time_base: log_time`을 결과에 적는다. 하나라도 stamp가 있으면 선언과 다르므로 다른 Topic과 같이 잰다. CLOiD Profile은 `/joint_motion_controller/command`를 선언한다: 로봇의 motion bridge가 다시 내보내는 명령이라 stamp가 항상 0이다 | FR-QC-002 |
+| CoC 정정 화면 | Episode 상세 CoC 탭의 편집기. 수집자 구간의 종류·끝 시각·설명을 고치고, 커서 위치에서 나누고, 다음 구간과 합친다. 끝 시각을 옮기면 맞닿은 다음 구간의 시작이 함께 바뀐다. 저장은 기존 정정 API(`POST /episodes/{id}/corrections`)로 하며 사유가 필수다. 손대지 않은 구간은 받은 식별자와 ns 시각을 그대로 돌려보낸다. Data steward와 Platform admin에게만 보이고 배포된 Episode에는 없다. 권한과 규칙의 판정은 서버가 한다 | FR-ING-017 |
+
+이미 등록된 Episode는 재생 묶음과 QC를 다시 만들어야 새 규칙이 적용된다(Worker의 `--requeue-preview`, `--requeue-qc`).
 
 ## 7. Repository와 형상 관리
 
