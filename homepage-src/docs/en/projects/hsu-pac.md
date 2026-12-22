@@ -166,7 +166,7 @@ environment**.
 
     <figure markdown>
       ![Home test environment](../../assets/hsu-pac-v6/s-08.jpg){ loading=lazy }
-      <figcaption>Reference-case pictures are illustrations redrawn from real-world examples.</figcaption>
+      <figcaption>The build-out preview is an AI-generated photo-style image (robot modelled on LG Electronics CLOiD), not a real photograph. Reference-case pictures are illustrations redrawn from real-world examples.</figcaption>
     </figure>
 
     Opening a refrigerator door and taking items out, picking and moving everyday objects, operating a
@@ -177,7 +177,7 @@ environment**.
 
     <figure markdown>
       ![Manufacturing test environment](../../assets/hsu-pac-v6/s-09.jpg){ loading=lazy }
-      <figcaption>Reference-case pictures are illustrations redrawn from real-world examples.</figcaption>
+      <figcaption>The build-out preview is an AI-generated photo-style image (robot modelled on LG Electronics CLOiD), not a real photograph. Reference-case pictures are illustrations redrawn from real-world examples.</figcaption>
     </figure>
 
     A mobile dual-arm robot recognizes, picks, hangs and stacks panels, repeats tasks at workbenches and
@@ -187,6 +187,7 @@ environment**.
 
     <figure markdown>
       ![Autonomous-driving test environment](../../assets/hsu-pac-v6/s-10.jpg){ loading=lazy }
+      <figcaption>The build-out preview is an AI-generated photo-style image (robot modelled on LG Electronics CLOiD), not a real photograph.</figcaption>
     </figure>
 
     SLAM mapping and path following, lane, stop-line and sign recognition, obstacle avoidance, docking

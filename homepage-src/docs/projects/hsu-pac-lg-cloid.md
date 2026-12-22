@@ -119,7 +119,7 @@ noindex: true
 
 <figure markdown>
   ![가정환경 실증공간](../assets/hsu-pac-v6/s-08.jpg){ loading=lazy }
-  <figcaption>가정 실증 환경(S3) — CLOiD 배치 후보: 주방 · 생활물품 · 세탁·가전 · 실내 이동 · HRI</figcaption>
+  <figcaption>가정 실증 환경(S3) — CLOiD 배치 후보: 주방 · 생활물품 · 세탁·가전 · 실내 이동 · HRI. 구축 후 예상도는 AI로 생성한 사진풍 이미지입니다(로봇은 LG전자 CLOiD 모습을 참고). 실제 촬영 사진이 아닙니다.</figcaption>
 </figure>
 
 <figure markdown>

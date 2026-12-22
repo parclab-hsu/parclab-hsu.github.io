@@ -120,7 +120,7 @@ noindex: true
 
 <figure markdown>
   ![Home test environment](../../assets/hsu-pac-v6/s-08.jpg){ loading=lazy }
-  <figcaption>Home test setup (S3), the candidate location for CLOiD: kitchen · everyday objects · laundry and appliances · indoor navigation · HRI (Korean)</figcaption>
+  <figcaption>Home test setup (S3), the candidate location for CLOiD: kitchen · everyday objects · laundry and appliances · indoor navigation · HRI (Korean). The build-out preview is an AI-generated photo-style image (robot modelled on LG Electronics CLOiD), not a real photograph.</figcaption>
 </figure>
 
 <figure markdown>

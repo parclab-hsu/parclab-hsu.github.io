@@ -162,7 +162,7 @@ noindex: true
 
     <figure markdown>
       ![가정환경 실증공간](../assets/hsu-pac-v6/s-08.jpg){ loading=lazy }
-      <figcaption>참고 사례 그림은 실제 사례를 바탕으로 다시 그린 것입니다.</figcaption>
+      <figcaption>구축 후 예상도는 AI로 생성한 사진풍 이미지입니다(로봇은 LG전자 CLOiD 모습을 참고). 실제 촬영 사진이 아닙니다. 참고 사례 그림은 실제 사례를 바탕으로 다시 그린 것입니다.</figcaption>
     </figure>
 
     냉장고 문 개폐·물품 인출, 생활물품 집기·이동, 세탁기·가전 조작, 사람–로봇 상호작용.
@@ -172,7 +172,7 @@ noindex: true
 
     <figure markdown>
       ![제조환경 실증공간](../assets/hsu-pac-v6/s-09.jpg){ loading=lazy }
-      <figcaption>참고 사례 그림은 실제 사례를 바탕으로 다시 그린 것입니다.</figcaption>
+      <figcaption>구축 후 예상도는 AI로 생성한 사진풍 이미지입니다(로봇은 LG전자 CLOiD 모습을 참고). 실제 촬영 사진이 아닙니다. 참고 사례 그림은 실제 사례를 바탕으로 다시 그린 것입니다.</figcaption>
     </figure>
 
     이동형 양팔 로봇의 판재 인식·집기·걸기·적재, 작업대·컨베이어 반복 조작,
@@ -182,6 +182,7 @@ noindex: true
 
     <figure markdown>
       ![자율주행환경 실증공간](../assets/hsu-pac-v6/s-10.jpg){ loading=lazy }
+      <figcaption>구축 후 예상도는 AI로 생성한 사진풍 이미지입니다(로봇은 LG전자 CLOiD 모습을 참고). 실제 촬영 사진이 아닙니다.</figcaption>
     </figure>
 
     SLAM 지도 작성·경로 추종, 차선·정지선·표지 인식, 장애물 회피, 도킹·복귀,
