@@ -1050,8 +1050,9 @@ Migration 없음.
 
 기존 `/odd` 응답은 그대로 둔다(수집 PC 에이전트와 다른 판정용 Definition 조회가 쓴다).
 
-시험(플랫폼 작업본, 2026-12-22 G835LW, 아직 커밋 전): API·통합·브라우저(공식 LeRobot·MDE adapter 포함) 800 통과,
-Keycloak이 필요한 2건은 건너뜀. tools 342, QC Worker 107. MDE 쪽 녹화·Quest·zgui 시험 90 통과(node가 필요한 7건 건너뜀).
+시험(플랫폼 `56d781b`를 그대로 받아, 2026-12-22 G835LW): API·통합·브라우저(공식 LeRobot·MDE adapter 포함) 801 통과,
+Keycloak이 필요한 2건은 건너뜀. tools 342, QC Worker 107. MDE `32e90a3`의 녹화·Quest·zgui 시험 90 통과(node가 필요한 7건 건너뜀).
+추적성 행과 시험 기록은 플랫폼 `50a11e8`.
 
 **화면.**
 
