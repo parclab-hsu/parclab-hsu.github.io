@@ -1645,6 +1645,34 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#624-episode-qc-odd-2026-12-22-srs-v0943-fr-qc-011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.24 Episode 속성의 세 종류: 근거 · QC · ODD (2026-12-22, SRS v0.9.43 FR-QC-011)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.24 Episode 속성의 세 종류: 근거 · QC · ODD (2026-12-22, SRS v0.9.43 FR-QC-011)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6241-pc-2026-12-22-srs-fr-ing-021fr-ing-022" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.24.1 수집 PC 제어 화면의 녹화와 카메라 재생 주기 (2026-12-22, SRS FR-ING-021·FR-ING-022)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2388,7 +2416,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.60 검토안</td>
+<td>v0.9.61 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2668,6 +2696,12 @@
 <td>2026-12-22</td>
 <td>내부 점검 IR1 후속(플랫폼 <code>c252fe0</code>·<code>1b71546</code>·<code>2e6bbe8</code>·<code>a2b3b75</code>, tip <code>787bc1a</code>, docs/92 2.3~2.6절), SRS v0.9.42 연계: 6.23.1 신설 — 대시보드 스크립트를 11개 파일로 나누고 하나로 내보냄, 로그인 뒤 주소 복원, 자산 재확인(ETag), 상태 표시 통일, 역할에 맞는 단추, 운영 명령 모듈 분리, 카드 목록 질의, 가시성 질의, 학생 포털 로그인 횟수 제한, 하지 않기로 한 것. rdf-dev 미반영</td>
 <td>검토안</td>
+</tr>
+<tr>
+<td>0.9.61</td>
+<td>2026-12-22</td>
+<td>SRS v0.9.43 연계: 6.24 신설 — Episode 속성의 세 종류(근거·QC·ODD) 구분: 정의와 경계, 속성 문서 <code>rdf-episode-attributes/1</code>, 대시보드 탭 재구성, 수집 PC 화면. 6.24.1 — 수집 PC 제어 화면의 녹화·저장·NAS 보관·CoC 편집(MDE 저장소)과 카메라 재생 30 fps.</td>
+<td></td>
 </tr>
 <tr>
 <td>0.9.57</td>
@@ -5206,6 +5240,168 @@ Judge 100, rdf-lerobot 110, tools 342 — 실패 0.</p>
 <p><strong>하지 않기로 한 것.</strong> 대시보드의 ES module 전환(공유 상태 전면 수정과 브라우저 시험 18개 재작성이 필요하고, 읽고 고치는 단위는
 파일 분리로 이미 나뉨), 거부 감사를 별도 DB 연결로 쓰기(요청이 아직 커밋하지 않은 행을 기다리며 서로 멈출 수 있음), 네 대기열의
 재시도 계산을 한 함수로 모으기(규칙이 실제로 다르고 회귀 위험이 큼).</p>
+<h3 id="624-episode-qc-odd-2026-12-22-srs-v0943-fr-qc-011">6.24 Episode 속성의 세 종류: 근거 · QC · ODD (2026-12-22, SRS v0.9.43 FR-QC-011)<a class="headerlink" href="#624-episode-qc-odd-2026-12-22-srs-v0943-fr-qc-011" title="Permanent link">&para;</a></h3>
+<p>실제 로봇 녹화를 대시보드에서 보면서 나온 요청이다("Evidence, QC, ODD 기반 데이터 속성이 잘 구분되도록"). 세 가지는
+성격이 다른데 화면과 응답에서 섞여 있었다.</p>
+<table>
+<thead>
+<tr>
+<th>섞여 있던 곳</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ODD 응답과 ODD 탭</td>
+<td>수집 근거 고정 상태(<code>collection</code>, 시각·hash)가 ODD 판정과 함께 나왔다.</td>
+</tr>
+<tr>
+<td>ODD 속성의 <code>evidence</code> 목록</td>
+<td>QC Rule 결과, CoC 구간, 신호 표본이 한 이름 아래 들어 있었다. QC 측정값 전체가 ODD 쪽에 다시 실렸다.</td>
+</tr>
+<tr>
+<td>대시보드 "Evidence" 탭</td>
+<td>근거가 아니라 커서 위치의 CoC 구간 설명이었다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>정의와 경계.</strong></p>
+<table>
+<thead>
+<tr>
+<th>종류</th>
+<th>묻는 것</th>
+<th>값의 모양</th>
+<th>언제 바뀌나</th>
+<th>담지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>근거(EVIDENCE)</td>
+<td>무엇을 어떻게 기록했고, 그대로임을 어떻게 아는가</td>
+<td>값: 출처, 시각, Manifest·Stream hash, 수집 근거 고정 상태</td>
+<td>등록과 최초 처리 뒤 고정</td>
+<td>판정(PASS/WARN, IN/OUT)</td>
+</tr>
+<tr>
+<td>품질 판정(QC)</td>
+<td>이 데이터가 쓸 만한가</td>
+<td>Rule별 PASS/WARN/FAIL, 측정값, 기준, 종합 품질</td>
+<td>Ruleset이 바뀌어 다시 실행할 때</td>
+<td>운영 조건</td>
+</tr>
+<tr>
+<td>운영 조건(ODD)</td>
+<td>어떤 조건에서 얻은 데이터인가</td>
+<td>차원별 속성값과 IN/BOUNDARY/OUT/UNRESOLVED</td>
+<td>ODD Definition이 바뀌어 다시 판정할 때</td>
+<td>QC 측정값, 수집 근거 고정 상태</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>근거의 <code>FROZEN</code>은 "고정됐다"이지 "좋다"가 아니다. 근거 쪽에는 판정 배지를 쓰지 않는다.</li>
+<li>ODD 속성이 다른 것을 바탕으로 할 때는 바탕의 종류를 적는다: <code>QC</code>(Rule 이름과 결과), <code>COC</code>(구간), <code>SIGNAL</code>(신호 표본),
+  <code>REFERENCE</code>(등록 정보 등). QC 결과는 가리키기만 하고 측정값을 다시 싣지 않는다.</li>
+<li>CoC 구간은 세 종류 어디에도 넣지 않는다. 사람이 붙인 라벨이며 따로 다룬다(FR-ING-018).</li>
+</ul>
+<p><strong>데이터 구조.</strong> <code>GET /api/v1/episodes/{id}/attributes</code>가 문서 <code>rdf-episode-attributes/1</code>을 준다. 새로 계산하거나 저장하지
+않고, Episode 상세와 ODD 응답을 같은 권한으로 읽어 다시 묶는다(<code>app/episode_attributes.py</code>, 입출력 없는 순수 함수).
+Migration 없음.</p>
+<table>
+<thead>
+<tr>
+<th>부분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>evidence</code></td>
+<td><code>status</code>(수집 근거 고정 상태)와 묶음 <code>origin</code>·<code>integrity</code>·<code>streams</code>·<code>freeze</code>. 각 항목은 <code>id</code>·<code>name</code>·<code>value</code>.</td>
+</tr>
+<tr>
+<td><code>qc</code></td>
+<td><code>verdict</code>(종합 품질), <code>ruleset</code>, <code>ran</code>, <code>counts</code>, <code>not_passed</code>, <code>rules</code>.</td>
+</tr>
+<tr>
+<td><code>odd</code></td>
+<td><code>summary</code>, <code>recording</code>, <code>definition</code>, <code>classifier</code>, <code>dimensions[].attributes[]</code>(값·판정·사유·<code>basis</code>), <code>needs</code>, <code>snapshot</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>기존 <code>/odd</code> 응답은 그대로 둔다(수집 PC 에이전트와 다른 판정용 Definition 조회가 쓴다).</p>
+<p>시험(플랫폼 <code>56d781b</code>를 그대로 받아, 2026-12-22 G835LW): API·통합·브라우저(공식 LeRobot·MDE adapter 포함) 801 통과,
+Keycloak이 필요한 2건은 건너뜀. tools 342, QC Worker 107. MDE <code>32e90a3</code>의 녹화·Quest·zgui 시험 90 통과(node가 필요한 7건 건너뜀).
+추적성 행과 시험 기록은 플랫폼 <code>50a11e8</code>.</p>
+<p><strong>화면.</strong></p>
+<table>
+<thead>
+<tr>
+<th>화면</th>
+<th>바꾼 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대시보드 Episode 상세</td>
+<td>탭을 <code>CoC</code>(커서 구간, 예전 "Evidence" 탭) · <code>Evidence</code> · <code>QC</code> · <code>ODD</code> · <code>Review</code> · <code>Details</code>로 나눴다. 세 종류의 탭은 색 점(파랑·주황·청록)과 머리말(종류, 역할, 뜻)을 가진다. 수집 근거 고정 문구는 ODD 탭에서 Evidence 탭으로 옮겼다. ODD 속성의 "Based on QC" 단추를 누르면 QC 탭의 그 Rule 줄로 간다. 요청은 <code>/odd</code> 대신 <code>/attributes</code> 한 번이다.</td>
+</tr>
+<tr>
+<td>수집 PC 제어 화면(MDE <code>tools/cloid_recordings.py</code>)</td>
+<td>녹화 목록 창에 <code>Files</code>·<code>Evidence</code>·<code>QC</code>·<code>ODD</code> 탭. 등록 전에는 이 PC가 가진 근거만 나오고, QC·ODD는 "등록 뒤 계산"이라고 적는다. 등록된 녹화는 위 문서를 받아 보여 준다.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="6241-pc-2026-12-22-srs-fr-ing-021fr-ing-022">6.24.1 수집 PC 제어 화면의 녹화와 카메라 재생 주기 (2026-12-22, SRS FR-ING-021·FR-ING-022)<a class="headerlink" href="#6241-pc-2026-12-22-srs-fr-ing-021fr-ing-022" title="Permanent link">&para;</a></h4>
+<p>같은 날 실제 로봇(카메라 6대, 30 Hz)으로 녹화하며 넣은 것이다. 그때까지 녹화 한 번은 손으로 치는 네 단계였다
+(컨테이너에서 <code>ros2 bag record</code>, <code>rdf-pack.json</code> 작성, scp와 SHA-256 비교, 접수 명령).</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>설계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>녹화 상태 기계</td>
+<td><code>IDLE → RECORDING → STOPPED → SAVED → ARCHIVED</code>(MDE <code>tools/cloid_recorder.py</code>). 로봇에서는 Topic을 받아 적기만 한다. 명령·컨트롤러 전환·삭제 없음.</td>
+</tr>
+<tr>
+<td>단계(CoC 구간)</td>
+<td>시작 때 고른 단계가 첫 구간, 단계 표시마다 다음 구간. 시각은 PC 누른 시각을 로봇 시계로 옮겨(시작 때 ssh 왕복으로 잰 차이) bag 시작 기준으로 바꾼다. 구간은 기록 전체를 덮는다.</td>
+</tr>
+<tr>
+<td>plan 연동</td>
+<td>cup plan의 단계가 실행되기 시작하면 그 단계의 구간을 자동으로 표시한다(대응표는 설정 파일).</td>
+</tr>
+<tr>
+<td>저장</td>
+<td>로봇 → PC 복사, 파일마다 SHA-256 비교, 결과와 구간을 <code>rdf-pack.json</code>으로. 맞지 않으면 완성된 폴더로 두지 않는다.</td>
+</tr>
+<tr>
+<td>NAS 보관·등록</td>
+<td>플랫폼 접수 도구(NAS 원본 → 점검 → 등록 → 업로드)를 부른다. 접수 설정이 없는 PC는 NAS 복사와 SHA-256 기록만. 실패하면 PC 폴더는 그대로 두고 다시 누를 수 있다.</td>
+</tr>
+<tr>
+<td>CoC 편집</td>
+<td>등록 전의 녹화만: 단계 바꾸기, 경계 옮기기, 나누기, 합치기. 빈틈·겹침·모르는 단계는 저장 거절. 등록된 뒤에는 읽기 전용(등록본과 어긋나지 않게).</td>
+</tr>
+<tr>
+<td>Quest</td>
+<td>VR 안의 REC 단추로 시작·정지. 단추 글자가 PC의 녹화 상태를 따라간다. 저장은 PC에서만.</td>
+</tr>
+<tr>
+<td>카메라 재생 주기</td>
+<td>원본은 30 fps인데 재생용 묶음만 초당 4장이었다(<code>qc/filmstrip.py</code>). 카메라 주기로 뽑고 Topic당 1,800장(30 fps로 60 s)을 넘으면 간격을 넓힌다. 플레이어 넘김 간격 100 ms → 33 ms. <code>filmstrip-v0.5</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>확인: 실제 로봇 녹화 5건이 이 경로로 등록됐다(20~48 s, Topic 24개, 카메라 6대 각 30 Hz). 품질은 모두 WARNING이며
+원인은 카메라 Calibration 미등록(QC-CALIBRATION)과 로봇 쪽 재발행 명령의 시각 0(QC-TIME-ALIGN)으로, 녹화 경로와 무관하다.
+남은 것: 등록된 Episode의 CoC를 대시보드에서 고치는 화면은 없다(API의 정정 기록만 있음). Quest 단추는 실제 헤드셋 확인 전.</p>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/
