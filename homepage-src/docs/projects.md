@@ -80,9 +80,7 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
     [:octicons-arrow-right-24: 자세히 보기](projects/mobile-manipulator.md)
 
--   <span class="parc-status on">진행 중</span> <span class="parc-kind">자체 연구</span>
 
-    __EtherCAT 기반 실시간 모션 제어 시스템__
 
     ---
 
@@ -112,9 +110,16 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
     [:octicons-arrow-right-24: 연구개발 계획서](projects/hd-robotics-ots-calibration.md) · [:octicons-arrow-right-24: 핵심 논문·기술 동향](projects/hd-robotics-ots-literature.md) · [:octicons-arrow-right-24: 개발 컨셉·시뮬레이션](projects/hd-robotics-ots-concept.md)
 
--   <span class="parc-status plan">계획 중</span> <span class="parc-kind">자체 연구</span>
+-   :material-circle:{ style="color:#2e9e44" } [__RFM 데이터팩토리 · Genie Sim–MDE 천 접기 비교__](projects/genie-sim-mde-fold.md)
 
-    __Physical AI 기반 협동로봇 품질 검사__
+    ---
+
+    Genie Sim의 공개 천 접기 작업을 기준으로 MDE 시험 결과와 공통 재현 절차를 정리했습니다. MDE CPU 결과와 미완료인 동일 조건 비교를 구분해 공개합니다.
+
+    `RFM` · `MDE` · `Genie Sim` · `천 접기`
+
+    [:octicons-arrow-right-24: 비교와 시험 조건](projects/genie-sim-mde-fold.md)
+
 
     ---
 
