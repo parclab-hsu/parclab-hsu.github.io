@@ -1690,6 +1690,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#6244-2026-12-22-srs-v0946" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.24.4 녹화 설정 화면과 기준 대조 (2026-12-22, SRS v0.9.46)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2438,7 +2449,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.63 검토안</td>
+<td>v0.9.64 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2735,6 +2746,12 @@
 <td>0.9.63</td>
 <td>2026-12-22</td>
 <td>SRS v0.9.45 연계: 6.24.3 신설 — 수집 PC 녹화 화면의 간결화, 녹화 중 손실 방지(쓰기 버퍼·저장 공간·상태 확인·조용한 로봇 경고), 저장 때 손실 검사, 저장 한 번으로 등록과 QC 결과 표시(MDE <code>698f064</code>). 6.24.2에 플랫폼 커밋 <code>a113c49</code> 기재</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.64</td>
+<td>2026-12-22</td>
+<td>SRS v0.9.46 연계: 6.24.4 신설 — 수집 PC 녹화 설정 화면, 아키텍처·SRS·SDP 기준 대조 결과와 고친 것 2건(NAS 규칙, Task Version). 6.1 실로봇 데이터 경로 그림을 현재 구현으로 갱신, 8.5에 녹화 화면 설정과의 관계, 9장 UI-3에 2026-12-22 구현</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -3595,11 +3612,12 @@ Architect–Backend, MDE–Ontology, DevOps–Data 간 교차 검토자를 지�
 <pre class="mermaid"><code>flowchart LR
     OP["작업자&lt;br/&gt;MDE 시연 화면·XR"] --&gt; MED["MDE CLOiD mediator (R10)&lt;br/&gt;안전 규칙·모드 전환"]
     MED --&gt;|"/motion_bridge/command"| ROB["CLOiD 로봇 컨테이너&lt;br/&gt;허리·목·팔·손"]
-    ROB --&gt;|"joint_states·카메라·/motion_bridge/status"| REC["수집 PC&lt;br/&gt;ros2 bag(MCAP) · 기록 점검(구독만)"]
+    ROB --&gt;|"joint_states·카메라·/motion_bridge/status"| REC["수집 PC · 제어 화면의 녹화 칸&lt;br/&gt;ros2 bag(MCAP, 구독만) · 단계 표시 · 손실 검사"]
     MED --&gt;|"/mde/mode · /mde/state"| REC
     REC --&gt; INT["접수 도구&lt;br/&gt;원본 보관·SHA-256 → 등록·업로드"]
-    INT --&gt; PLT["플랫폼&lt;br/&gt;QC qc-v0.13 · CoC · 검토 · Release"]
+    INT --&gt; PLT["플랫폼&lt;br/&gt;QC · 속성 세 종류(근거·QC·ODD) · CoC · 검토 · Release"]
     PLT -.-&gt;|"링크만"| OP</code></pre>
+<p>2026-12-22 기준: 기록은 수집 PC 제어 화면의 녹화 칸이 한다(6.24.1, 6.24.3). 녹화 칸은 로봇에서 받기만 하고, 저장하면 같은 접수 도구로 넘긴다. Profile은 <code>cloid-v1-papercup-0.4</code>(Task <code>papercup-grasp@0.3</code>, Topic 24개는 0.3과 같음), QC Ruleset은 <code>qc-v0.18</code>이다.</p>
 <p>첫 실기 기록 전 확인할 것: 로봇 컨테이너 안에서 <code>/mde/*</code>·<code>/motion_bridge/*</code> Topic이 보이는지, 개발 스택 Migration 0010~0018 적용과 QC Worker 재빌드(<code>qc-v0.11</code>), Data Steward 계정. 로봇 주소·계정은 저장소 문서에 적지 않는다.</p>
 <p>2026-12-11 기준 플랫폼 API 142건, 수집 QC 39건, 수집 Client(rdf-pack) 23건, LeRobot 변환 14건, 현장 도구 22건, 판정 도구(rdf-judge) 6건의 자동 시험을 통과했다. 통합시험에는 대용량 Checksum, QC Job 결과 저장, 기관별 조회, 운영 지표 API, Soft Delete, 업로드 재실행과 업로드 후 정정(이력 보존)이 포함된다. 같은 날 공유 개발 DB와 분리한 임시 스택에서 실로봇과 같은 형식(실제 시각, CLOiD Profile의 Topic 20개·카메라 6대)의 기록을 아래 현장 순서로 처리해 QC VALID와 Preview 6장을 확인했다. 실물 임계값 검증, Foxglove 동기 재생, 변환 왕복시험, 모델 비교와 안전 검토는 Pilot 인수 단계에서 별도 증거로 확인한다.</p>
 <p>실측 수집 현장은 다음 순서로 운영하며(SRS AC-PIL-001), 각 단계는 실패하면 멈추고 고칠 방법을 보여 준다.</p>
@@ -5502,6 +5520,70 @@ Keycloak이 필요한 2건은 건너뜀. tools 342, QC Worker 107. MDE <code>32e
 <p>확인(2026-12-22): MDE 시험 100 통과(node가 필요한 7건 건너뜀). 같은 날 녹화 5건의 손실 검사에서 카메라 6대는 빈 구간이 없었고,
 한 건에서 관절 상태·IMU 약 10건의 유실(가장 긴 빈 구간 32 ms)이 나왔다. 실제 로봇 자체 검증 때는 로봇 제어기가 꺼져 있어
 조용한 로봇 경고와 자동 넘김 보류는 확인했고, 새 코드로 Episode 등록까지 가는 경로는 확인하지 못했다.</p>
+<h4 id="6244-2026-12-22-srs-v0946">6.24.4 녹화 설정 화면과 기준 대조 (2026-12-22, SRS v0.9.46)<a class="headerlink" href="#6244-2026-12-22-srs-v0946" title="Permanent link">&para;</a></h4>
+<p><strong>설정 화면.</strong> 녹화 칸의 Settings에서 PC마다 다른 값(PC 폴더, NAS 폴더, 대시보드 주소, 데이터 팩토리 주소, 로그인 이름, 접수 명령,
+저장 때 자동 넘김, 로봇 여유 공간 기준)을 바꾼다. Test는 아무것도 바꾸지 않고 폴더 쓰기·NAS 마운트·접수 프로그램·데이터 팩토리
+응답을 줄마다 알려 준다. Save는 수집 PC의 설정 파일(git 제외)에 합쳐 쓰고 실행 중인 녹화기에 바로 적용하며, 녹화 중에는 거부한다.
+접수 명령은 화면의 NAS 폴더·주소·이름을 인자로 받는다. 비밀번호·토큰을 넣는 칸이 없고, 명령에 들어 있으면 저장을 거부한다.</p>
+<p><strong>기준 대조.</strong> 2026-12-22에 넣은 것을 아키텍처(6.1 실로봇 데이터 경로), SRS, SDP와 맞춰 보았다.</p>
+<table>
+<thead>
+<tr>
+<th>기준</th>
+<th>본 것</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1 데이터 경로: 데이터 팩토리 쪽은 구독·기록만</td>
+<td>녹화기가 로봇에 보내는 명령(기록 시작·정지, 파일·디스크 읽기, Topic 한 건 받기)</td>
+<td>맞음. 동작 명령·제어기 전환·삭제가 없다(시험이 명령 문자열을 확인)</td>
+</tr>
+<tr>
+<td>FR-ING-022 접수 절차(원본 보관·SHA-256 → 점검 → 등록 → 업로드 → QC), 실패한 기록을 지우지 않음</td>
+<td>녹화 칸의 Save·To NAS</td>
+<td>맞음. 기존 접수 도구를 그대로 부르고, 실패하면 PC의 폴더가 그대로 남아 다시 넘길 수 있다</td>
+</tr>
+<tr>
+<td>FR-ING-023 원본은 NAS에, PC 디스크로 대신 보관하지 않음, 이전 설정과 변경 값 보존</td>
+<td>녹화 설정 화면, 접수 명령 없이 NAS에 복사하는 경로</td>
+<td><strong>다름 → 고침.</strong> 아무 폴더나 받았고 이전 값을 남기지 않았다. 네트워크 마운트만 받게 하고(손으로 적는 예외 설정 하나), 이전 파일과 바뀐 값을 남긴다</td>
+</tr>
+<tr>
+<td>FR-ING-008 등록된 기준정보 Version은 바꿀 수 없음</td>
+<td>CLOiD Profile에 stamp 없는 Topic 선언을 넣은 변경</td>
+<td><strong>다름 → 고침.</strong> Task Version을 그대로 두고 QC 기준만 바꿔, 이미 등록된 DB에서는 Profile 적재가 거부됐다. Task <code>papercup-grasp@0.3</code>, Profile <code>cloid-v1-papercup-0.4</code>로 올렸다(플랫폼 <code>a2bd7a4</code>, MDE <code>6a0adaf</code>). 0.2로 등록된 Episode는 그 기준 그대로 남는다</td>
+</tr>
+<tr>
+<td>FR-QC-002 선언된 stamp 없는 Topic</td>
+<td>새 Profile로 실제 기록을 판정</td>
+<td>맞음. QC-TIME-ALIGN 통과, 결과에 선언과 시간축(log_time) 기록</td>
+</tr>
+<tr>
+<td>FR-QC-011 속성 세 종류</td>
+<td>API 문서, 대시보드 탭, 녹화 목록 창</td>
+<td>맞음(6.24)</td>
+</tr>
+<tr>
+<td>FR-ING-017 정정 규칙(사유·이전 값·배포본 불가·식별자 유지)</td>
+<td>대시보드 CoC 정정 편집기</td>
+<td>맞음. 기존 정정 API만 쓰고 식별자를 그대로 돌려보낸다. 실제 Episode에서 저장까지 눌러 보지는 않았다</td>
+</tr>
+<tr>
+<td>FR-ING-021 재생</td>
+<td>다시 만든 재생 묶음</td>
+<td>맞음. 카메라 6대 프레임 수 = 메시지 수</td>
+</tr>
+<tr>
+<td>6.1 그림, 8.5, 9장 UI-3의 서술</td>
+<td>문서</td>
+<td>옛 내용(QC <code>qc-v0.13</code>, 기록 점검 도구, 탭 구성)이 남아 있어 현재 구현으로 고쳤다</td>
+</tr>
+</tbody>
+</table>
+<p>남은 차이: 수집 PC 녹화 설정의 변경 기록은 플랫폼 감사 이력에 올라가지 않는다(수집 PC 이벤트 기록에만 남음). 접수 에이전트의
+설정(8.5)처럼 대시보드에서 보거나 바꾸는 기능은 없다.</p>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/
@@ -5751,6 +5833,7 @@ Engine Source, Platform Source, 비공개 Parameter는 컨소시엄 접근통제
 <li>에이전트는 보고마다 NAS 상태(마운트, 루트 안 여부(실제 경로 기준), 폴더 존재, 쓰기 시험, 여유 공간)를 보내고, 대시보드 NAS 저장 카드가 이를 보여 준다. 준비되지 않으면 Save 버튼을 막고 에이전트도 저장을 거부한다(로컬 디스크 대체 저장 없음).</li>
 <li>대시보드의 설정 변경은 요청으로 전달되고(API는 절대 경로·<code>..</code> 금지·값 범위만 검사, 에이전트 오프라인이거나 변경 대기 중이면 거부), 에이전트가 저장 중이 아닐 때 폴더 위치·쓰기를 확인한 뒤 원자적으로 쓰며 이전 파일을 <code>intake-agent.json.bak-YYYYmmdd-HHMMSS</code>로 남긴다. 적용·거부 결과와 변경 전·후 값은 감사 이력(<code>intake.storage</code>)에 남는다.</li>
 <li>저장이 끝나면 에이전트가 ODD 결과를 받아(QC·Preview가 끝날 때까지 최대 30분 대기) 원본 옆에 쓰고 진행 상태에 NAS 경로와 ODD 보관 상태를 표시한다.</li>
+<li>수집 PC 제어 화면의 녹화 칸(6.24.3)은 접수 에이전트와 별개의 경로다. 자신의 설정(PC 폴더, NAS 폴더, 데이터 팩토리 주소, 로그인 이름)을 수집 PC의 파일에 두고 설정 화면으로 바꾼다(6.24.4). NAS 규칙은 같다: 네트워크 마운트 안의 폴더만, PC 디스크로 대신 보관하지 않음, 이전 설정과 바뀐 값을 남김. 차이: 이 설정은 웹에서 바꾸지 않고, 변경 기록은 플랫폼 감사 이력이 아니라 수집 PC의 이벤트 기록에 남는다.</li>
 <li>NAS CIFS 마운트는 파일 권한을 지키지 않으므로 비밀 값은 이 설정 파일이나 NAS에 두지 않는다. 플랫폼 사본(Object Storage·DB)의 NAS Backup은 16.3의 restic 절차를 따른다.</li>
 </ul>
 <h3 id="86-srs-fr-adm-009nfr-sec-011014-2026-12-17">8.6 교외 접속 (SRS FR-ADM-009·NFR-SEC-011~014, 2026-12-17 구현·신청 준비)<a class="headerlink" href="#86-srs-fr-adm-009nfr-sec-011014-2026-12-17" title="Permanent link">&para;</a></h3>
@@ -5999,7 +6082,7 @@ Seed, Metric, 결과 Artifact를 기록합니다.</p>
 <tr>
 <td>UI-3</td>
 <td>Episode Viewer</td>
-<td>다중 영상, Signal, Event/Edge Marker. 2026-12 구현: CoC 타임라인과 같은 시간축의 Topic 주기·지연·안전 신호 띠, 관절 상태/명령·추종 오차 그래프, 처리 중 자동 갱신 (FR-ING-021) 2026-12-14: 분석 작업대(어두운 화면) — 데이터 소스 / Preview·CoC·신호 / 근거 검사창(Evidence·QC·Details) / 공유 시간 이동(±10 ms~1 s, 시각 입력, 이전·다음 문제), 고른 정확한 시각에 커서 2026-12-15: 근거 검사창에 ODD 탭(차원별 판정·속성 사유·근거, 잠정 표시 — FR-ONT-008).</td>
+<td>다중 영상, Signal, Event/Edge Marker. 2026-12 구현: CoC 타임라인과 같은 시간축의 Topic 주기·지연·안전 신호 띠, 관절 상태/명령·추종 오차 그래프, 처리 중 자동 갱신 (FR-ING-021) 2026-12-14: 분석 작업대(어두운 화면) — 데이터 소스 / Preview·CoC·신호 / 근거 검사창(Evidence·QC·Details) / 공유 시간 이동(±10 ms~1 s, 시각 입력, 이전·다음 문제), 고른 정확한 시각에 커서 2026-12-15: 근거 검사창에 ODD 탭(차원별 판정·속성 사유·근거, 잠정 표시 — FR-ONT-008). 2026-12-22: 검사창 탭을 CoC·Evidence·QC·ODD·Review·Details로 나눔(FR-QC-011), 카메라 주기 재생(FR-ING-021), CoC 탭의 구간 정정 편집기(FR-ING-017).</td>
 </tr>
 <tr>
 <td>UI-4</td>
