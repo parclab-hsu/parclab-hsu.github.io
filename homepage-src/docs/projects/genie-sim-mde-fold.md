@@ -4,19 +4,19 @@ noindex: true
 
 # Genie Sim · MDE 천 접기 비교
 
-공개 영상에서 확인한 천 접기 작업을 기준으로 두 시뮬레이터의 아키텍처와 시험 방법을 비교합니다. 현재 수치는 MDE CPU 구성의 재현 시험 결과입니다. Genie Sim에서 동일 조건을 실행한 수치는 아직 확보되지 않았습니다.
+Genie Sim 공개 영상과 고정 커밋의 벤치마크 문서를 기준으로 천 접기 작업을 대조합니다. 현재 수치는 MDE ClothSim CPU 구성의 컴포넌트 시험이며, Genie Sim 동일 조건 결과는 아직 없습니다. 자세한 MDE 구조와 실험 범위는 [MDE 소개](mde.md), 영상·접촉력·토크 결과는 [MDE 실험 결과 사이트](https://parclab-hsu.github.io/hsu-mde/)에서 확인할 수 있습니다.
 
 !!! info "시험 상태"
     MDE ClothSim CPU에서 200 mm 정사각 수건을 9×9 표식으로 모델링하고, 60 Hz에서 모서리 집기·대각선 접기·놓기·1초 안정화를 시험했습니다. 초기 방향 0°, +15°, −15°와 집기 대조 조건을 합쳐 6회 실행했습니다. 천 물성, 메시, 접촉 지그와 궤적을 양쪽에서 맞춘 직접 비교는 진행 대기입니다.
 
-## 측정 결과
+## 측정 결과 · MDE CPU 컴포넌트 시험
 
 | 조건 | 시행 | 초기 접힘 오차 | 놓기 직전 | 놓고 1초 뒤 |
 |---|---:|---:|---:|---:|
 | 집기 활성 | 3 | 117.85 mm | 7.05 mm | 10.20 mm |
 | 집기 비활성 대조 | 3 | 117.85 mm | 117.85 mm | 117.85 mm |
 
-접힘 오차는 접힌 절반의 고정 재료 표식과 반대편 대응 표식 사이의 평면 거리 평균입니다. 집기 활성 시험에서 최대 인장 변형률은 약 5.39%였으며 MDE 재료 프로파일의 임계값 이내였습니다. 이 값은 실제 천 파단 시험 결과가 아닙니다. MDE 회귀시험 56건도 통과했습니다.
+접힘 오차는 접힌 절반의 고정 재료 표식과 반대편 대응 표식 사이의 평면 거리 평균입니다. 집기 활성 시험에서 최대 인장 변형률은 약 5.39%였으며 MDE 재료 프로파일의 임계값 이내였습니다. 이 값은 실제 천 파단 시험 결과가 아닙니다. 같은 실행 전 검증에서 MDE 천·컵·압궤·동기화 회귀시험 56건도 통과했습니다. 이 횟수는 천 접기 반복 수에 포함하지 않았습니다.
 
 ## 아키텍처 대응
 
@@ -36,6 +36,12 @@ noindex: true
 
 현재 호스트는 NVIDIA 드라이버에 연결되지 않아 MDE Allegro Isaac Lab 통합 실행이 중단돼 있습니다. Genie Sim 영상의 재료 수치와 손 궤적도 확인되지 않았습니다. 아래 파일에는 재현 가능한 MDE CPU 실행과 채점기가 있습니다.
 
-재현 코드와 상세 로그는 RFM 저장소의 outputs 폴더에 별도로 보관합니다.
+재현 코드와 상세 로그는 [RFM 작업 저장소](https://github.com/parclab-hsu/rfm-hansung-rr)의 outputs 폴더에 보관합니다.
 
 참고 자료: [Genie Sim 지정 커밋 README](https://github.com/AgibotTech/genie_sim/blob/4b0790ead644863c380e7b9e2c1ea25b2a57087e/README.md) · [Genie Sim 벤치마크 문서](https://github.com/AgibotTech/genie_sim/blob/4b0790ead644863c380e7b9e2c1ea25b2a57087e/source/geniesim_benchmark/README.md) · [MDE 실험 결과](https://parclab-hsu.github.io/hsu-mde/)
+
+## 관련 MDE 자료
+
+- [MDE 아키텍처와 구현 소개](mde.md)
+- [MDE 실험 결과 사이트 — 영상·이미지·접촉력·관절 토크](https://parclab-hsu.github.io/hsu-mde/)
+- [RFM 데이터팩토리 진행 현황](hsu-rfm-hub.md)

@@ -42,7 +42,7 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
     `Isaac Sim` · `Allegro Hand` · `Deformation` · `Contact Mechanics` · `Robot Learning Data`
 
-    [:octicons-arrow-right-24: 자세히 보기](projects/mde.md) · [:octicons-arrow-right-24: 실험 결과(영상·토크)](https://parclab-hsu.github.io/hsu-mde/)
+    [:octicons-arrow-right-24: MDE 소개](projects/mde.md) · [:octicons-arrow-right-24: 실험 결과(영상·토크)](https://parclab-hsu.github.io/hsu-mde/) · [:octicons-arrow-right-24: Genie Sim 비교](projects/genie-sim-mde-fold.md)
 
 -   <span class="parc-status on">진행 중</span> <span class="parc-kind">자체 연구</span>
 
