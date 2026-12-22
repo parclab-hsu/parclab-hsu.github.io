@@ -1628,7 +1628,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.41 검토안</td>
+<td>v0.9.42 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -1913,6 +1913,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>0.9.41</td>
 <td>2026-12-22</td>
 <td>내부 점검 IR1 반영(외부 검토가 아닌 저장소 안 코드·구조·대시보드 점검): 실패한 시도의 재시도 간격과 첫 QC 실패의 재예약 명령(FR-ING-011), 일부 거부가 섞인 요청에서도 허용된 반출의 감사 기록 보존(FR-ADM-003), Project 정책은 소유기관 관리자만·Archive와 보존 보고는 소유기관 범위(FR-ADM-006), 서명 URL 경로는 객체 내려받기·올리기만 통과(FR-ADM-008·009), 실행 설정 검사·철회된 Release의 대기 실행 차단·회수된 시도의 실행기 중단·산출물 이름 검사(FR-RFM-013), MDE Job 임대 만료 한도(FR-MDE-009). 새 요구사항 ID는 없다 — 기존 요구사항의 문장을 보완</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.42</td>
+<td>2026-12-22</td>
+<td>내부 점검 IR1 후속: 로그인을 거쳐도 열려던 화면 주소(Episode 바로가기·범위·구역) 유지(FR-ADM-001). 그 밖의 후속(대시보드 스크립트 분리, 상태 표시 통일, 운영 명령 모듈 분리 등)은 요구사항을 바꾸지 않아 SDP 6.23.1에만 적는다</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -2978,7 +2984,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <tbody>
 <tr>
 <td>FR-ADM-001</td>
-<td>OIDC 기반 사용자 인증과 Role/기관/Project 기반 접근통제를 지원해야 한다.</td>
+<td>OIDC 기반 사용자 인증과 Role/기관/Project 기반 접근통제를 지원해야 한다. 로그인을 거쳐도 사용자가 열려던 화면 주소(Episode 바로가기와 시각, 범위, 구역)는 유지되어 로그인 뒤 그 화면이 열려야 한다. 되돌리는 주소는 같은 화면의 주소로 한정하고 로그인 응답 값은 주소에 남기지 않는다.</td>
 <td style="text-align: right;">Must</td>
 <td>보안시험</td>
 </tr>

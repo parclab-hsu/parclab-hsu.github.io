@@ -1626,6 +1626,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6.23 내부 점검 IR1 반영 (2026-12-22, SRS v0.9.41, 플랫폼 b597e37)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6231-ir1-2026-12-22-srs-v0942-787bc1a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.23.1 IR1 후속 (2026-12-22, SRS v0.9.42, 플랫폼 787bc1a)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -2371,7 +2388,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.59 검토안</td>
+<td>v0.9.60 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2644,6 +2661,12 @@
 <td>0.9.59</td>
 <td>2026-12-22</td>
 <td>내부 점검 IR1 반영(플랫폼 <code>115728c</code>·<code>01eef62</code>·<code>89565a3</code>, tip <code>b597e37</code>, docs/92), SRS v0.9.41 연계: 6.23 신설 — 재시도 간격, 감사 기록 순서, 실행·Dataset 입력 검사, 모델 실행 취소·재예약·lease, 소유기관 범위, 게이트웨이 서명 경로, 대시보드 상태 처리, 남은 결정. API 0.1.1, Migration 없음. rdf-dev 미반영</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.60</td>
+<td>2026-12-22</td>
+<td>내부 점검 IR1 후속(플랫폼 <code>c252fe0</code>·<code>1b71546</code>·<code>2e6bbe8</code>·<code>a2b3b75</code>, tip <code>787bc1a</code>, docs/92 2.3~2.6절), SRS v0.9.42 연계: 6.23.1 신설 — 대시보드 스크립트를 11개 파일로 나누고 하나로 내보냄, 로그인 뒤 주소 복원, 자산 재확인(ETag), 상태 표시 통일, 역할에 맞는 단추, 운영 명령 모듈 분리, 카드 목록 질의, 가시성 질의, 학생 포털 로그인 횟수 제한, 하지 않기로 한 것. rdf-dev 미반영</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -5125,6 +5148,64 @@ Judge 100, rdf-lerobot 110, tools 342 — 실패 0.</p>
 사람의 기관 것이 되는 공동 수집은 정해 둔 동작이다(R2-04·R2-09 시험).</p>
 <p><strong>남은 결정.</strong> 다른 기관 사람이 수집 PC의 NAS 보관 폴더를 바꾸는 것, API가 저장소 root Key로 서명하는 것(권한을 줄인 계정으로),
 대시보드 스크립트(6,180줄)와 Worker 운영 명령의 분리, rdf-dev 반영(게이트웨이 설정은 게이트웨이를 다시 올려야 적용).</p>
+<h4 id="6231-ir1-2026-12-22-srs-v0942-787bc1a">6.23.1 IR1 후속 (2026-12-22, SRS v0.9.42, 플랫폼 <code>787bc1a</code>)<a class="headerlink" href="#6231-ir1-2026-12-22-srs-v0942-787bc1a" title="Permanent link">&para;</a></h4>
+<p>6.23 뒤에 같은 점검에서 이어서 한 것이다(docs/92 2.3~2.6절). 요구사항이 바뀐 것은 로그인 뒤 주소 유지(FR-ADM-001) 하나이고,
+나머지는 구조와 화면이다. Migration 없음.</p>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>한 것</th>
+<th>확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대시보드 스크립트</td>
+<td>한 파일(6,249줄)을 <code>app/dashboard/js/</code>의 11개 파일로 나눔(내용 변경 없음 — 이어 붙이면 나누기 전과 byte 동일). 내보낼 때는 목록 순서대로 이어 붙여 같은 주소 하나로(<code>app/dashboard_assets.py</code>). 빌드 단계 없음</td>
+<td>폴더 = 목록, 조각은 따로 내보내지 않음, 설치본에 11개 포함, 화면 콘솔 오류 없음</td>
+</tr>
+<tr>
+<td>로그인 뒤 주소</td>
+<td>OIDC 로그인을 거치면 Episode 바로가기·범위·구역이 사라지던 것 — 로그인 전 주소를 보관했다가 상태 확인 뒤 되돌리고 링크를 다시 읽음</td>
+<td>실제 Keycloak 개발 realm 왕복(Chrome): 고치기 전 실패, 고친 뒤 통과. 저장소 시험은 정적 확인</td>
+</tr>
+<tr>
+<td>자산 재확인</td>
+<td>자산에 내용 hash ETag·no-cache, 같으면 304</td>
+<td>단위 시험</td>
+</tr>
+<tr>
+<td>상태 표시</td>
+<td>모든 패널이 같은 상태→색 규칙, 글자로만 보이던 상태를 배지로, 잘린 목록(처리 8건·카드 200건) 안내</td>
+<td>브라우저 시험 묶음 통과</td>
+</tr>
+<tr>
+<td>단추와 역할</td>
+<td>서버가 거절할 단추를 숨김: Review 단계, Run checks, MDE Cancel, 마지막 검토자의 Publish</td>
+<td>Review 단계는 전용 브라우저 시험, 나머지는 묶음 통과</td>
+</tr>
+<tr>
+<td>Worker 구조</td>
+<td>다시 예약하는 운영 명령을 <code>app/requeue.py</code>로(내용 그대로, 이름 다시 내보냄)</td>
+<td>통합 시험 묶음 통과</td>
+</tr>
+<tr>
+<td>질의 정리</td>
+<td>Model Card 목록의 카드당 질의를 목록 전체 두 질의로, "볼 수 있는 Episode" 질의를 한 곳으로</td>
+<td>통합 시험 묶음 통과</td>
+</tr>
+<tr>
+<td>학생 포털</td>
+<td>로그인 시도를 암호 확인 전에 먼저 세고 실패가 아니면 되돌림 — 동시에 보낸 요청이 한도를 함께 지나가지 못하게</td>
+<td>단위 시험(SQLite·PostgreSQL). 동시 요청 자체는 재현하지 않음</td>
+</tr>
+</tbody>
+</table>
+<p>시험(플랫폼 <code>a2b3b75</code>, <code>git archive</code> 사본): API·통합·브라우저(Keycloak·공식 LeRobot·MDE adapter 포함) 799, tools 342 — 실패 0.</p>
+<p><strong>하지 않기로 한 것.</strong> 대시보드의 ES module 전환(공유 상태 전면 수정과 브라우저 시험 18개 재작성이 필요하고, 읽고 고치는 단위는
+파일 분리로 이미 나뉨), 거부 감사를 별도 DB 연결로 쓰기(요청이 아직 커밋하지 않은 행을 기다리며 서로 멈출 수 있음), 네 대기열의
+재시도 계산을 한 함수로 모으기(규칙이 실제로 다르고 회귀 위험이 큼).</p>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/
