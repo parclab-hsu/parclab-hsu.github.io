@@ -8,19 +8,19 @@ noindex: true
     본 문서는 [ODD·SOTIF SRS](odd-sotif-srs.md)를 구현하기 위한 Software Development Plan입니다.
     LG전자 Production Site와 한성대학교 HSU-PAC Pilot Site의 Server·GPU·DB·Storage·Network 구축,
     M-ODD·SOTIF Schema 개발, Episode 수집, Portal, MDE 재현, Dataset 교환, 시험과 운영이관을
-    43개월 연구개발 일정에 맞춰 정의합니다.
+    연구개발 일정에 맞춰 정의합니다.
 
 ## 0. 문서 관리
 
 | 항목 | 내용 |
 |---|---|
 | 문서 ID | HSU-RDF-ODD-SOTIF-SDP-001 |
-| 버전 | v0.9 Draft Baseline |
-| 기준일 | 2026-10-25 |
+| 버전 | v0.9.2 검토안 |
+| 기준일 | 2026-12-09 |
 | 요구사항 기준 | HSU-RDF-ODD-SOTIF-SRS-001 |
 | 적용 Site | LG전자 Production, 한성대 HSU-PAC Pilot |
 | 개발 주기 | 2주 Sprint, 분기 Release, 연차 Gate |
-| 작성 주체 | 한성대학교 PARC Lab |
+| 작성 | 한성대학교 PARC Lab |
 | 상태 | 컨소시엄 검토용 기준안 |
 
 ### 0.1 개정 이력
@@ -28,6 +28,8 @@ noindex: true
 | 버전 | 일자 | 변경 내용 | 상태 |
 |---|---|---|---|
 | 0.9 | 2026-10-25 | 2-Site 인프라·DB·ODD·SOTIF 개발계획 최초 작성 | 검토 요청 |
+| 0.9.1 | 2026-12-09 | CLOiD 수집·MDE 증강·ODD 분류와 RFM 평가 경로 보완 | 검토안 |
+| 0.9.2 | 2026-12-09 | 6대 공정, ODD·온톨로지 범위 및 KPI 성과 증거 정합화 | 검토안 |
 | 1.0 | TBC | Pilot·BOM·SLA·RACI·KPI 확정 | 기준선 예정 |
 
 ### 0.2 개발 원칙
@@ -52,7 +54,7 @@ noindex: true
 - LG↔한성대 간 데이터 소유권을 보존하는 Package 기반 협업체계 구축
 - 6대 대표공정 Digital Twin과 심화 작업 1~2개에 대한 Closed Loop 검증
 
-### 1.2 완료 정의
+### 1.2 완료 기준
 
 ```mermaid
 flowchart LR
@@ -69,7 +71,7 @@ flowchart LR
 
 시스템 완료는 기능 시연만이 아니라 다음 조건을 모두 충족해야 합니다.
 
-- SRS Must 요구사항과 End-to-End 인수시험 통과
+- SRS Must 요구사항과 End-to-End 인수 시험 통과
 - LG/HSU Site별 승인된 Hardware Inventory·Network Diagram·Backup Plan
 - DB Schema, Migration, API, ODD Ontology, SOTIF Workflow Version 동결
 - ODD Boundary를 포함한 실물 Episode와 MDE 재현·Mitigation Pair 확보
@@ -130,7 +132,9 @@ flowchart LR
 | M13~M14 | Site 교환·통합시험 | Signature Package, mTLS, 권한·반출·부하·장애시험 |
 | M14~M15 | Production Readiness | 운영교육, Runbook, DR, Pilot 인수·개선 Backlog |
 
-### 3.2 43개월 연차 정렬
+### 3.2 연차 정렬
+
+수정연구개발계획서 표지에는 39개월, 기존 로드맵에는 43개월이 기재되어 있다. 아래 표의 Gate는 개발 순서를 나타낸다. 공식 연차 마감은 3차년도 종료일 정정을 포함한 협약·PMO 일정 확정 후 적용한다.
 
 | 차년도 | 목표 | Release | Gate |
 |---|---|---|---|
@@ -265,7 +269,7 @@ flowchart TB
 | L3 Expansion | Object Capacity·GPU Node×1 추가 | 70% Capacity/Queue Threshold 지속 |
 | L4 DR | Secondary Site/Offline Copy | 데이터 중요도·RPO/RTO 승인 |
 
-### 5.5 Hardware 인수시험
+### 5.5 Hardware 인수 시험
 
 | 시험 | 방법 | 통과 기준 |
 |---|---|---|
@@ -440,12 +444,27 @@ flowchart LR
 ### 8.1 M-ODD Taxonomy 개발
 
 1. Pilot Task의 Robot Function과 Success/Failure를 정의한다.
-2. 9개 상위차원에서 실제 성패·위험에 영향을 주는 속성을 선별한다.
+2. 9개 상위차원에서 작업 결과와 안전에 영향을 주는 속성을 선별한다.
 3. 각 속성의 단위·자료형·측정방법·Uncertainty·Source를 지정한다.
 4. Nominal, Boundary, Out-of-ODD, Foreseeable Misuse를 정의한다.
 5. 현장전문가·Robot·MDE·RFM 담당자가 Constraint를 교차 검토한다.
 6. JSON Schema·Ontology·DB Migration·Sample로 Release한다.
 7. Episode 관측을 통해 불필요·누락 속성을 분기별 개정한다.
+
+#### CLOiD Pilot 분류 검증
+
+1. 로봇·카메라·환경 설정과 ODD Definition을 버전별로 고정하고, MCAP의 시간·좌표계와 필수 증거를 확인한다.
+2. 정상, 개별 경계, 복합 경계, 범위 이탈, 미관측과 적용 제외를 시험한다. 작업 성공과 ODD 이탈을 함께 기록할 수 있는지 확인한다.
+3. 실제 CLOiD와 MDE에서 같은 과제 프로토콜로 수집한 MCAP을 Foxglove로 검수한다. 두 검수자가 ODD 구간과 실패 유형을 독립 판정하고 차이와 근거를 남긴다.
+4. 보고서에는 판정 유형별 시도 수, 미해결 원인, 검수자 간 일치도, 프로토콜 버전 및 실측 근거를 포함한다. 이번 개발 검증은 합성 분류 규칙과 기존 API 통합 경로에 대한 증거다. 실물 임계값과 판정 일치도는 Pilot에서 확인한다.
+
+![한성대 CLOiD 데이터 생산 및 RFM 검증 아키텍처](hsu-cloid-architecture.svg)
+
+#### 공정별 인수와 분류 검증
+
+각 공정의 트윈에서 좌표·축척, LOD·Collision, Semantic Metadata, 물성 버전 및 승인된 기준 시나리오를 검사한다. 공정별 Task에 정상·경계·이탈·미해결·적용 제외 사례를 지정하고, 복합 조건·시간 정렬·공통 및 공정별 실패 Term을 시험한다. ODD 규칙과 별개로 작업 결과와 데이터 QC를 확인한다.
+
+심화 Task 1~2개는 같은 초기조건·판정 기준으로 실물과 가상 실행을 비교한다. 실패 재현, Checkpoint 복원, 복구 분기와 검수 결과를 원본 Episode에 연결한다. 검수 완료와 통과, 미학습 성공률과 유지율은 각 분자·분모를 보존한다. 전문가 입회 또는 공식 계상은 합성 규칙 검사와 별개의 인수 증거로 관리한다.
 
 ### 8.2 SOTIF 분석 Workflow
 
