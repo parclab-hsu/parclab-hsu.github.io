@@ -1617,6 +1617,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#623-ir1-2026-12-22-srs-v0941-b597e37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.23 내부 점검 IR1 반영 (2026-12-22, SRS v0.9.41, 플랫폼 b597e37)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2360,7 +2371,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.58 검토안</td>
+<td>v0.9.59 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2627,6 +2638,12 @@
 <td>0.9.58</td>
 <td>2026-12-22</td>
 <td>R19·R20 검토 반영(플랫폼 <code>0602c0c</code>·<code>d9ca293</code>·<code>c0d37e7</code>, docs/90·91), SRS v0.9.40 연계: 6.22.3 신설 — 학습 Split, 예측 생산 계보·체크포인트 artifact identity·원장 참조(Migration 0061·0062), 평가 CoC 근거 검사, 수치 guard, 진단 보존, 기록 시나리오 가시성, 손 속도·URDF 검사, rdf-dev 반영</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.59</td>
+<td>2026-12-22</td>
+<td>내부 점검 IR1 반영(플랫폼 <code>115728c</code>·<code>01eef62</code>·<code>89565a3</code>, tip <code>b597e37</code>, docs/92), SRS v0.9.41 연계: 6.23 신설 — 재시도 간격, 감사 기록 순서, 실행·Dataset 입력 검사, 모델 실행 취소·재예약·lease, 소유기관 범위, 게이트웨이 서명 경로, 대시보드 상태 처리, 남은 결정. API 0.1.1, Migration 없음. rdf-dev 미반영</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -5048,6 +5065,66 @@ GPU 학습, SSH GPU 서버, 다중 사용자·로봇, 실행기 capability API.<
 </tbody>
 </table>
 <p>rdf-dev: 2026-12-22 Migration 0062 적용(기존 행 위반 0). 남은 인수: 실제 CLOiD 원본 P1-A→B→C, 다중 사용자·로봇 운영, 같은 바이트의 다른 학습 산출물에 대한 계보 정규화 정책.</p>
+<h3 id="623-ir1-2026-12-22-srs-v0941-b597e37">6.23 내부 점검 IR1 반영 (2026-12-22, SRS v0.9.41, 플랫폼 <code>b597e37</code>)<a class="headerlink" href="#623-ir1-2026-12-22-srs-v0941-b597e37" title="Permanent link">&para;</a></h3>
+<p>외부 검토가 아니라 저장소 안에서 한 점검이다(백엔드 정확성, 인증·권한, 대시보드). 항목과 시험은 플랫폼 docs/92.
+Migration은 없고 API는 0.1.1이다. 다른 PC에서 고치고 시험했으며 rdf-dev에는 아직 반영하지 않았다.</p>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>닫은 것</th>
+<th>확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Job 재시도</td>
+<td>실패한 시도는 2·4·8…초(상한 설정값) 뒤에 다시 대기 — 지연 없이 다시 잡혀 실패 한도를 연달아 쓰던 것. 첫 QC가 재시도를 다 쓴 Episode는 <code>--retry-failed-qc</code>로 재예약</td>
+<td>통합 시험(대기 시각·재예약)</td>
+</tr>
+<tr>
+<td>감사 기록</td>
+<td>한 요청에 승인된 Stream과 승인 없는 Stream이 섞여도 반출 감사 행이 남는다(거부 감사가 요청 Transaction을 되돌리며 지우던 것)</td>
+<td>통합 시험 — 고치기 전 함수로는 실패</td>
+</tr>
+<tr>
+<td>입력 검사</td>
+<td>모델 실행 설정, Dataset 후보 조건, 분할 정책의 형식 오류는 500이 아니라 422</td>
+<td>단위 시험</td>
+</tr>
+<tr>
+<td>모델 실행</td>
+<td>재예약 때 남은 취소 요청 지움, 회수된 시도의 실행기 중단, 원장이 받을 수 없는 산출물 이름은 올리기 전 실패, 취소와 Worker의 잠금 순서 통일, 철회된 Release의 대기 실행은 시작하지 않음</td>
+<td>단위·통합 시험(잠금 순서와 실행기가 실제로 멈추는 것은 재현하지 않음)</td>
+</tr>
+<tr>
+<td>MDE Job</td>
+<td>임대가 한도(기본 5회, 설정값)만큼 끝나면 다시 대기시키지 않고 실패로 닫음</td>
+<td>통합 시험</td>
+</tr>
+<tr>
+<td>소유기관 범위</td>
+<td>Archive·복원·보존 보고는 호출자 기관 소유 Episode만(다른 기관은 개수), 정기 Archive는 정책을 켠 관리자의 기관, Project 정책은 소유기관 관리자·플랫폼 관리자만</td>
+<td>통합 시험(두 기관)</td>
+</tr>
+<tr>
+<td>게이트웨이</td>
+<td>서명 URL 경로는 객체 하나의 GET·HEAD·PUT만 저장소로(목록·DELETE·POST는 403). 교외 공개 점검이 개발용 저장소 Key를 FAIL로</td>
+<td>설정 검증, 임시 게이트웨이에서 요청별 응답 확인</td>
+</tr>
+<tr>
+<td>대시보드</td>
+<td>Project 변경·로그아웃 때 앞 수집 PC·앞 사용자 내용 정리, 입력 중인 양식을 새로 고침이 지우지 않음, 망 끊김 안내, 계보 거절 사유 표시, Review 상태 필터, 역할에 맞는 Review 단계, 작업 화면 자동 갱신 간격, 화면 대비·여백·좁은 화면</td>
+<td>브라우저 시험 묶음 통과(새 동작 전용 시험은 일부만)</td>
+</tr>
+</tbody>
+</table>
+<p>시험(플랫폼 <code>89565a3</code>, <code>git archive</code> 사본): API·통합·브라우저(Keycloak·공식 LeRobot·MDE adapter 포함) 792, QC 107, rdf-pack 43,
+Judge 100, rdf-lerobot 110, tools 342 — 실패 0.</p>
+<p><strong>넣지 않은 것.</strong> Save data의 기관 검사는 넣었다가 뺐다: 한 기관의 수집 PC에서 다른 기관 사람이 저장하고 Episode가 저장한
+사람의 기관 것이 되는 공동 수집은 정해 둔 동작이다(R2-04·R2-09 시험).</p>
+<p><strong>남은 결정.</strong> 다른 기관 사람이 수집 PC의 NAS 보관 폴더를 바꾸는 것, API가 저장소 root Key로 서명하는 것(권한을 줄인 계정으로),
+대시보드 스크립트(6,180줄)와 Worker 운영 명령의 분리, rdf-dev 반영(게이트웨이 설정은 게이트웨이를 다시 올려야 적용).</p>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/
