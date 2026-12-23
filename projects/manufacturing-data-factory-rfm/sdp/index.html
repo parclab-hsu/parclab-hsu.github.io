@@ -1706,6 +1706,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#625-6-isaac-sim-2026-12-23-srs-v0947-fr-mde-010-mde-fcdce73" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.25 6대 대표공정 Isaac Sim 환경 (2026-12-23, SRS v0.9.47 FR-MDE-010, MDE fcdce73)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2449,11 +2460,11 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.64 검토안</td>
+<td>v0.9.65 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
-<td>2026-12-22 (KST)</td>
+<td>2026-12-23 (KST)</td>
 </tr>
 <tr>
 <td>상위 요구사항</td>
@@ -2752,6 +2763,12 @@
 <td>0.9.64</td>
 <td>2026-12-22</td>
 <td>SRS v0.9.46 연계: 6.24.4 신설 — 수집 PC 녹화 설정 화면, 아키텍처·SRS·SDP 기준 대조 결과와 고친 것 2건(NAS 규칙, Task Version). 6.1 실로봇 데이터 경로 그림을 현재 구현으로 갱신, 8.5에 녹화 화면 설정과의 관계, 9장 UI-3에 2026-12-22 구현</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.65</td>
+<td>2026-12-23</td>
+<td>SRS v0.9.47 연계: 6.25 신설 — 6대 대표공정 Isaac Sim 환경(구성, 스스로 하는 검사, 실행 결과, 손 닿기 점검, 지금 값의 상태와 다음 순서). 6.1 「6대 공정 확장과 성과 인수」에 현재 상태 한 줄</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -3679,6 +3696,7 @@ Architect–Backend, MDE–Ontology, DevOps–Data 간 교차 검토자를 지�
 </tr>
 </tbody>
 </table>
+<p>2026-12-23 현재 6개 공정 모두 잠정 Isaac Sim 환경(배치·초기 상태·성공 판정)이 있다(6.25). 공칭 치수의 강체 장면이며, 위 표의 「트윈 연계」 인수는 공정 셀 치수와 대상물 실측값이 들어온 뒤(SRS TBC-017)에 본다.</p>
 <p>현행 FastAPI 웹 화면은 수집·QC와 Episode 조회를 지원한다. PostgreSQL Job 기반 Worker가 대용량 Checksum과 MCAP·Parquet QC를 처리한다. 공정별 센서 정합 검수, OIDC, ODD 저장/API, MDE·LeRobot·RFM 연결은 단계별 인수로 검증한다. 운영 통계와 오프라인 KPI 검토 계산은 각각 운영 점검과 산식 검토에 사용한다. 과제 보고는 합의된 집계 정의, 시도 목록과 원본 증거를 보존한다.</p>
 <h3 id="62">6.2 기술선정 기준<a class="headerlink" href="#62" title="Permanent link">&para;</a></h3>
 <table>
@@ -5584,6 +5602,154 @@ Keycloak이 필요한 2건은 건너뜀. tools 342, QC Worker 107. MDE <code>32e
 </table>
 <p>남은 차이: 수집 PC 녹화 설정의 변경 기록은 플랫폼 감사 이력에 올라가지 않는다(수집 PC 이벤트 기록에만 남음). 접수 에이전트의
 설정(8.5)처럼 대시보드에서 보거나 바꾸는 기능은 없다.</p>
+<h3 id="625-6-isaac-sim-2026-12-23-srs-v0947-fr-mde-010-mde-fcdce73">6.25 6대 대표공정 Isaac Sim 환경 (2026-12-23, SRS v0.9.47 FR-MDE-010, MDE <code>fcdce73</code>)<a class="headerlink" href="#625-6-isaac-sim-2026-12-23-srs-v0947-fr-mde-010-mde-fcdce73" title="Permanent link">&para;</a></h3>
+<p>SRS 3.4의 여섯 공정마다 공장 작업 셀(홀, 포장 테이블, 컨베이어) 위에 대상물을 놓은 Isaac Sim 5.0 장면과 성공 판정을 만들었다.
+지금은 <strong>장면, 초기 상태, 성공 판정</strong>까지이고 상태는 잠정이다.</p>
+<table>
+<thead>
+<tr>
+<th>공정</th>
+<th>환경에 놓이는 것</th>
+<th>성공 판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>토트 박스 이송</td>
+<td>짐 2개가 든 토트, 놓을 구역</td>
+<td>토트가 구역 안에 있고 짐이 토트 안에 남아 있다</td>
+</tr>
+<tr>
+<td>토트 박스 적층</td>
+<td>상자 3개, 쌓을 구역</td>
+<td>구역 위에 3단, 어긋남 0.03 m 이내</td>
+</tr>
+<tr>
+<td>비전 불량검사</td>
+<td>하우징 4개(1개에 흠 표시), 검사 받침, OK 통·NG 통, 검사 카메라·조명</td>
+<td>흠 있는 것은 NG 통, 나머지는 OK 통</td>
+</tr>
+<tr>
+<td>포장 마감</td>
+<td>덮개 4장이 열린 상자, 완충재, 제품, 테이프 건</td>
+<td>완충재·제품이 상자 안, 덮개 4장이 10° 이내로 닫힘</td>
+</tr>
+<tr>
+<td>Bin Picking</td>
+<td>부품 20개가 섞인 통, 내놓을 트레이</td>
+<td>부품 5개 이상이 트레이 안</td>
+</tr>
+<tr>
+<td>Kitting</td>
+<td>6칸 kit tray, 부품 통 3개(부품 3종 각 3개)</td>
+<td>칸마다 정해진 부품이 하나씩</td>
+</tr>
+</tbody>
+</table>
+<p><strong>구성.</strong> 설정 파일 하나(버전 0.1)가 공정별 대상물·초기 상태·목표를 담는다. 배치 계산과 성공 판정은 시뮬레이터 없이 도는
+모듈이라 CI에서 시험하고, 같은 판정을 Isaac Sim 장면의 물리 결과에 그대로 쓴다. 장면은 USD 파일로도 저장한다.</p>
+<p><strong>스스로 하는 검사.</strong> 장면을 띄우기 전에 배치를 본다: 대상물이 받침을 벗어나지 않는가, 서로 겹치지 않는가, 목표가 가리키는
+대상물이 있고 움직일 수 있는가, 시작 상태가 이미 목표를 채우고 있지 않은가. 장면에서는 상태 두 개를 물리 3 s(120 Hz) 돌린 뒤
+판정한다.</p>
+<table>
+<thead>
+<tr>
+<th>상태</th>
+<th>통과 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시작</td>
+<td>가만히 있어야 할 대상물이 10 mm 넘게 움직이지 않고, 아무것도 떨어지지 않고, 목표는 채워지지 않음</td>
+</tr>
+<tr>
+<td>정답</td>
+<td>목표대로 놓은 자리에서 물리가 가라앉은 뒤에도 목표가 채워짐</td>
+</tr>
+</tbody>
+</table>
+<p><strong>결과 (2026-12-23, 개발 PC, 공장 자산 + 로봇).</strong> 6개 공정 × 2개 상태 = 12개 모두 통과했다. 가라앉는 동안 대상물의 최대 이동은
+0.0~0.2 mm(Bin Picking은 부품을 20 mm 위에서 떨어뜨리므로 20 mm), 포장 상자 덮개는 시작 135°, 정답 0°였다. 시뮬레이터 없는
+시험은 17개가 통과한다.</p>
+<p>만들면서 그림과 실행으로 잡아 고친 것: 설정 파일의 키 하나가 참/거짓으로 읽혀 통 안 부품이 테이블 위에 놓인 것, 테이블 자산에
+이미 있던 상자와 배치가 겹친 것, Kitting 목표의 이름 무늬가 부품 통까지 가리켜 통을 옮겨도 성공으로 판정된 것(이제 목표가
+움직이지 않는 대상물을 가리키면 배치 검사가 막는다), 로봇이 관절이 풀려 테이블로 쓰러진 것.</p>
+<p><strong>손 닿기 점검.</strong> 목표가 옮기라고 하는 대상물마다 시작 위치와 정답 위치 위의 두 지점, 그리고 상자 덮개 끝 네 곳을 손 목표
+(모두 50개)로 삼아, 양팔 각각 관절 한계 안에서 1 cm 안에 닿는지 계산한다.</p>
+<table>
+<thead>
+<tr>
+<th>로봇 자세</th>
+<th>닿은 목표 (50개 중)</th>
+<th>몸통과 테이블 모서리 사이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>똑바로 선 자세</td>
+<td>1</td>
+<td>31 cm</td>
+</tr>
+<tr>
+<td>실제 로봇에서 쓰는 작업 자세</td>
+<td>8</td>
+<td>26 cm</td>
+</tr>
+<tr>
+<td>허리를 0.5 rad 숙인 자세 (환경의 현재 설정)</td>
+<td>50</td>
+<td>8 cm</td>
+</tr>
+</tbody>
+</table>
+<p>환경의 로봇은 셋째 자세를 잡고 서 있기만 한다. 이 자세는 닿는지만 본 것이다. 균형, 팔의 충돌, 손 방향, 쥐기는 보지 않았고
+실제 로봇에서 쓰는 자세도 아니다.</p>
+<p><strong>지금 값의 상태.</strong></p>
+<ul>
+<li>치수·질량은 측정값이 아니다. 토트 바닥 치수만 규격값이고 나머지는 공칭값, 질량은 자리 채움 값, 마찰은 시뮬레이터 기본값이다.</li>
+<li>대상물은 강체다. MDE의 변형 응답 모델은 아직 붙지 않았다.</li>
+<li>로봇은 움직이지 않는다. Isaac Lab 학습 환경으로 등록하지 않았다.</li>
+<li>모델이 없어 뺀 것: 테이프 점착, 필름·봉투, 케이블·호스, 투명 창, 폼 insert.</li>
+<li>공정 목록 자체가 연구계획서 문구 기준이다. 컨소시엄 최종 목록은 미결이다(SRS TBC-017).</li>
+</ul>
+<p><strong>다음 순서.</strong></p>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>작업</th>
+<th>선행 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>공정 목록, 공정 셀의 테이블 높이와 로봇 위치·작업 자세를 받아 배치를 다시 맞춘다(실제 작업 자세에서는 50개 중 8개만 닿는다)</td>
+<td>SRS TBC-017</td>
+</tr>
+<tr>
+<td>2</td>
+<td>대상물 치수·질량·마찰 실측값으로 공칭값을 바꾸고 잠정 표시를 뗀다</td>
+<td>시편·측정</td>
+</tr>
+<tr>
+<td>3</td>
+<td>우선 트윈 2개(6.1의 1차 단계)에 MDE 변형 응답 모델을 연결한다</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Isaac Lab 학습 환경 등록, 원격조작 기록 재생(FR-MDE-009)과 같은 수집 Profile로 기록</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>환경 버전을 Scenario Package(FR-MDE-002)의 Task·Asset Version으로 플랫폼에 등록</td>
+<td>1·2</td>
+</tr>
+</tbody>
+</table>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/
