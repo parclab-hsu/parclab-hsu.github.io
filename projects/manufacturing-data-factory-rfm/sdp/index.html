@@ -1717,6 +1717,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#626-2026-12-2324-srs-v0948-fr-rel-007fr-rfm-013-3c797c7faaa184" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.26 실측 기록 전주기: 학습 · 파인튜닝 · 판정 (2026-12-23~24, SRS v0.9.48 FR-REL-007·FR-RFM-013, 플랫폼 3c797c7·faaa184)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2460,11 +2471,11 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.66 검토안</td>
+<td>v0.9.67 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
-<td>2026-12-23 (KST)</td>
+<td>2026-12-24 (KST)</td>
 </tr>
 <tr>
 <td>상위 요구사항</td>
@@ -2775,6 +2786,12 @@
 <td>0.9.66</td>
 <td>2026-12-23</td>
 <td>6.25에 6대 공정 환경 렌더 그림 추가(공정별 시작 상태와 정답 상태)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.67</td>
+<td>2026-12-24</td>
+<td>SRS v0.9.48 연계: 6.26 신설 — 실측 CLOiD 기록으로 Release → LeRobot 변환 → 학습(ACT) → 파인튜닝(SmolVLA) → Model Card → 평가 → 판정까지 처음 돌린 결과, 드러난 것과 조치, 남은 것. 6.1 실로봇 데이터 경로 그림에 변환·모델 실행 단계 추가, 6.22 남은 것 갱신</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -3639,8 +3656,12 @@ Architect–Backend, MDE–Ontology, DevOps–Data 간 교차 검토자를 지�
     MED --&gt;|"/mde/mode · /mde/state"| REC
     REC --&gt; INT["접수 도구&lt;br/&gt;원본 보관·SHA-256 → 등록·업로드"]
     INT --&gt; PLT["플랫폼&lt;br/&gt;QC · 속성 세 종류(근거·QC·ODD) · CoC · 검토 · Release"]
-    PLT -.-&gt;|"링크만"| OP</code></pre>
+    PLT -.-&gt;|"링크만"| OP
+    PLT --&gt; EXP["LeRobot 변환&lt;br/&gt;승인 Manifest · 매핑 Version · Frame별 CoC"]
+    EXP --&gt; RUN["모델 실행 원장&lt;br/&gt;TRAIN(학습·파인튜닝) → Model Card → EVAL → JUDGE"]
+    RUN -.-&gt;|"판정·실패 구간"| PLT</code></pre>
 <p>2026-12-22 기준: 기록은 수집 PC 제어 화면의 녹화 칸이 한다(6.24.1, 6.24.3). 녹화 칸은 로봇에서 받기만 하고, 저장하면 같은 접수 도구로 넘긴다. Profile은 <code>cloid-v1-papercup-0.4</code>(Task <code>papercup-grasp@0.3</code>, Topic 24개는 0.3과 같음), QC Ruleset은 <code>qc-v0.18</code>이다.</p>
+<p>2026-12-24 기준: 이 경로로 기록한 실측 Episode로 Release 뒤의 변환·학습·파인튜닝·평가·판정까지 한 번 돌았다(6.26). 그림의 변환·모델 실행 단계가 그것이다.</p>
 <p>첫 실기 기록 전 확인할 것: 로봇 컨테이너 안에서 <code>/mde/*</code>·<code>/motion_bridge/*</code> Topic이 보이는지, 개발 스택 Migration 0010~0018 적용과 QC Worker 재빌드(<code>qc-v0.11</code>), Data Steward 계정. 로봇 주소·계정은 저장소 문서에 적지 않는다.</p>
 <p>2026-12-11 기준 플랫폼 API 142건, 수집 QC 39건, 수집 Client(rdf-pack) 23건, LeRobot 변환 14건, 현장 도구 22건, 판정 도구(rdf-judge) 6건의 자동 시험을 통과했다. 통합시험에는 대용량 Checksum, QC Job 결과 저장, 기관별 조회, 운영 지표 API, Soft Delete, 업로드 재실행과 업로드 후 정정(이력 보존)이 포함된다. 같은 날 공유 개발 DB와 분리한 임시 스택에서 실로봇과 같은 형식(실제 시각, CLOiD Profile의 Topic 20개·카메라 6대)의 기록을 아래 현장 순서로 처리해 QC VALID와 Preview 6장을 확인했다. 실물 임계값 검증, Foxglove 동기 재생, 변환 왕복시험, 모델 비교와 안전 검토는 Pilot 인수 단계에서 별도 증거로 확인한다.</p>
 <p>실측 수집 현장은 다음 순서로 운영하며(SRS AC-PIL-001), 각 단계는 실패하면 멈추고 고칠 방법을 보여 준다.</p>
@@ -5049,7 +5070,8 @@ Archive 버킷)과 저장 암호화 적용은 별도 승인 뒤에 한다. 남�
 <p>인수(CPU, 합성 Export, 300걸음): 표본 1,200 중 제외 Frame 0, 손실 56.0 → 2.4, validation 행동 L1은 기준선의 0.64배.
 합성 데이터라 성능 주장이 아니라 학습·마스크 동작 확인이다. rdf-dev의 model-worker는 플랫폼 <code>tools/</code>와 학습기 Python 환경을
 읽기 전용으로 붙이고 실행기 명령을 설정으로 받는다(GPU 미연결, 내려받기 없음).</p>
-<p>남은 것: 실제 CLOiD Release(P1-A·P1-B 뒤) 학습·평가, GPU 학습, 다른 학습기(GR00T·π0)의 같은 마스크 계약, 폐루프 평가(작업 판정기).</p>
+<p>남은 것: 실제 CLOiD Release(P1-A·P1-B 뒤) 학습·평가, GPU 학습, 다른 학습기(GR00T·π0)의 같은 마스크 계약, 폐루프 평가(작업 판정기).
+2026-12-24: 실제 CLOiD Release의 학습·평가와 GPU 학습은 6.26에서 했다. 다른 학습기 중 SmolVLA는 같은 마스크 계약으로 붙였다.</p>
 <h4 id="6221-r18-2026-12-21-d0d48ef-docs86">6.22.1 R18 반영 (2026-12-21, 플랫폼 <code>d0d48ef</code>, 상세 플랫폼 docs/86)<a class="headerlink" href="#6221-r18-2026-12-21-d0d48ef-docs86" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -5758,6 +5780,108 @@ Keycloak이 필요한 2건은 건너뜀. tools 342, QC Worker 107. MDE <code>32e
 </tr>
 </tbody>
 </table>
+<h3 id="626-2026-12-2324-srs-v0948-fr-rel-007fr-rfm-013-3c797c7faaa184">6.26 실측 기록 전주기: 학습 · 파인튜닝 · 판정 (2026-12-23~24, SRS v0.9.48 FR-REL-007·FR-RFM-013, 플랫폼 <code>3c797c7</code>·<code>faaa184</code>)<a class="headerlink" href="#626-2026-12-2324-srs-v0948-fr-rel-007fr-rfm-013-3c797c7faaa184" title="Permanent link">&para;</a></h3>
+<p>수집 PC 제어 화면으로 기록한 실측 CLOiD Episode로 Release → LeRobot 변환 → 학습 → 파인튜닝 → Model Card → 평가(EVAL) → 판정(JUDGE)을
+처음 끝까지 돌렸다. 모든 실행은 플랫폼 API와 모델 실행 원장을 거쳤고, 수집 PC(GPU 16 GB 1장)의 개발용 스택에서 했다.
+수치는 절차가 도는지를 본 것이고 <strong>성능 주장이 아니다</strong>(기록 5건, 작업자 1명). 상세는 플랫폼 docs/94, 학습기는 docs/85.</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>데이터</td>
+<td>12월 22일 기록 4건(Task 0.2, 2,747 Frame) = Dataset v3, 12월 24일 기록 1건(Task 0.3, 765 Frame) = Dataset v4. 모두 품질 WARNING(카메라 Calibration 기본값)</td>
+</tr>
+<tr>
+<td>LeRobot 변환</td>
+<td>상태 52, 행동 27(오른팔 7 + 양손 20), 카메라 6대(480×384), 30 fps</td>
+</tr>
+<tr>
+<td>학습</td>
+<td>LeRobot ACT를 처음부터 3,000걸음: v3 31분(손실 23.4 → 0.089), v4 26분</td>
+</tr>
+<tr>
+<td>파인튜닝</td>
+<td>공개 기반 모델 SmolVLA에서 1,500걸음: v3 11분(손실 1.00 → 0.098), v4 7분. 매개변수 4.5억 중 1.0억 학습</td>
+</tr>
+<tr>
+<td>Model Card · 평가</td>
+<td>실행마다 등록하고 다른 사람이 검토. 평가는 Frame별 예측을 원장에 남김</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>학습에 쓴 기록으로 평가한 것은 INVALID(규칙대로). <strong>v3으로 학습한 모델을 v4 기록으로 평가한 것은 REPORT</strong> — 처음 성립한 판정</td>
+</tr>
+</tbody>
+</table>
+<p>학습 대상 Frame의 개루프 행동 오차(rad, v4 기록 465 Frame, 평균 자세 기준선 0.064):</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>학습에 안 쓴 기록(v3 학습 → v4 평가)</th>
+<th>학습한 기록(v4 학습 → v4 평가)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACT</td>
+<td>0.092</td>
+<td>0.005</td>
+</tr>
+<tr>
+<td>SmolVLA 파인튜닝</td>
+<td>0.099</td>
+<td>0.013</td>
+</tr>
+</tbody>
+</table>
+<p>학습에 안 쓴 기록에서는 두 모델 모두 기준선보다 나쁘다. 4건으로 배운 모델은 새 기록으로 일반화하지 않으며, 기록 수가 답이다.</p>
+<p>실측 기록에서 처음 드러난 것과 조치:</p>
+<table>
+<thead>
+<tr>
+<th>드러난 것</th>
+<th>조치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작업자가 한 명이면 validation·test Split이 생기지 않는다(같은 작업자는 한 Split, 필수 규칙)</td>
+<td>규칙은 그대로 둔다. 다른 Dataset Version의 기록을 평가에 쓰면 판정이 성립한다. 두 번째 작업자의 기록이 있어야 한 Release 안에서 Split이 나뉜다</td>
+</tr>
+<tr>
+<td>명령 Topic이 연속이 아니다(목표 위치를 움직일 때만 보냄, 공백 최대 20 s)</td>
+<td>매핑에 Topic별 「직전 목표 유지」 선택지(FR-REL-007). 잰 유지 시간은 그대로 기록</td>
+</tr>
+<tr>
+<td>첫 명령이 올 때까지의 앞부분이 학습본에서 빠진다(Episode당 14~21 s)</td>
+<td>매핑에 고정 명령 관절 목록과 「첫 명령 전은 측정 위치」 선택지. 12월 24일 기록은 765 → 1,382 Frame. 그 구간에서 관절이 서 있었음을 실측으로 확인(0.5 mrad 이하)</td>
+</tr>
+<tr>
+<td>Episode마다 명령 관절 집합이 다르다(허리를 움직인 준비 기록)</td>
+<td>그 기록은 Release에서 뺐다. 고정 관절 목록을 주면 목록 밖 명령은 거절된다</td>
+</tr>
+<tr>
+<td>Task Version이 다른 기록은 한 Release로 변환되지 않는다</td>
+<td>Dataset Version을 나눴다. 같은 Task Version으로 기록을 모은다</td>
+</tr>
+<tr>
+<td>공개 기반 모델의 입력 한도(상태 32)보다 CLOiD 상태(52)가 길다</td>
+<td>학습기의 입력 적응 규칙: 명령 관절 27개를 상태로, 카메라 3대. 규칙과 기반 모델 파일 Hash를 기록(FR-RFM-013)</td>
+</tr>
+<tr>
+<td>ACT 학습 시간의 대부분이 영상 디코딩(CPU)이다</td>
+<td>그대로. 다음 개선 후보</td>
+</tr>
+</tbody>
+</table>
+<p>2026-12-24 재확인: 저장된 산출물 38개의 SHA-256 일치, 짧은 새 주기(v3 학습 → v4 평가 → 판정 REPORT) 통과. LeRobot 변환 패키지 자동 시험 113건 통과.</p>
+<p>남은 것: 두 번째 작업자의 기록과 같은 Task Version의 기록 추가, 컵으로 다가가는 동작부터 담은 기록, 폐루프 평가(Isaac 재생에서 정책 실행), 공유 개발 스택 적용(승인 뒤).</p>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/
