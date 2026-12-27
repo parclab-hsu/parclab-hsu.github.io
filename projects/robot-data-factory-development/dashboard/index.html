@@ -1,0 +1,1568 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="한성대학교 PARC Lab Robot Data Factory 운영 대시보드의 화면 구성과 사용 방법">
+      
+      
+        <meta name="author" content="KyungBok Lee">
+      
+      
+        <link rel="canonical" href="https://parclab-hsu.github.io/projects/robot-data-factory-development/dashboard/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="/" hreflang="ko">
+        
+          <link rel="alternate" href="/en/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Robot Data Factory 대시보드 — 소개 · 동영상 · 사용 설명서 - PARC Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#robot-data-factory" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../../.." title="PARC Lab" class="md-header__button md-logo" aria-label="PARC Lab" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PARC Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Robot Data Factory 대시보드 — 소개 · 동영상 · 사용 설명서
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="다크 모드로"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="라이트 모드로"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="언어설정">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/en/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/parclab-hsu/parclab-hsu.github.io" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    parclab-hsu.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  홈
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../research/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  연구분야
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  프로젝트
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../people/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  구성원
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../publications/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  논문·성과
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../courses/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  강의
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../news/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  소식
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../contact/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  연락처
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../en/" class="md-tabs__link">
+          
+  
+  
+  English
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="PARC Lab" class="md-nav__button md-logo" aria-label="PARC Lab" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    PARC Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/parclab-hsu/parclab-hsu.github.io" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    parclab-hsu.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연구분야
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    구성원
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    논문·성과
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../courses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    강의
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../news/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    소식
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연락처
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    English
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    People
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/news/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    News
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#intro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        무엇을 하는 화면인가
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        소개 동영상
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        화면 구성
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        사용 설명서
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="사용 설명서">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-collection-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 범위 좁히기 — Collection cells
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-review-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 지금 할 일 — Review now
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-episode-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Episode 목록과 Live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-episode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Episode 분석 작업대
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-training-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 학습 데이터 묶음 — Training datasets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-processing-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Processing · System
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 업무별 순서
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자주 묻는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        아직 없는 기능
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a href="../../">PARC Lab 프로젝트</a> / <a href="../../hsu-rfm-hub/">HSU RFM HUB</a> / <a href="../">Robot Data Factory</a> / 대시보드</p>
+<h1 id="robot-data-factory">Robot Data Factory 대시보드<a class="headerlink" href="#robot-data-factory" title="Permanent link">&para;</a></h1>
+<p>로봇이 한 번 작업을 시도한 기록(<strong>Episode</strong>)이 수집에서 검수, 학습 데이터 배포, 모델 평가까지 어디에 와 있는지 한 화면에서 보는 운영 화면입니다. 기록된 데이터를 보는 화면이며, 로봇을 움직이는 기능은 없습니다.</p>
+<div class="admonition note">
+<p class="admonition-title">이 페이지의 화면</p>
+<p>아래 동영상과 그림은 모두 대시보드에 들어 있는 <strong>예시 데이터(합성)</strong>로 찍었습니다. 실제 수집 기록이나 운영 수치가 아닙니다. 로그인하지 않은 예시 화면이라 일부 칸은 「Sign in to see …」로 보입니다.</p>
+</div>
+<p><a class="md-button md-button--primary" href="#video">동영상 보기</a>
+<a class="md-button" href="#layout">화면 구성</a>
+<a class="md-button" href="#manual">사용 설명서</a>
+<a class="md-button" href="#faq">자주 묻는 것</a></p>
+<h2 id="intro">무엇을 하는 화면인가<a class="headerlink" href="#intro" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>묻는 것</th>
+<th>보는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지금 얼마나 모였고 품질은 어떤가</td>
+<td>수집 지표, Collection cells, Quality breakdown</td>
+</tr>
+<tr>
+<td>지금 누가 봐야 할 일이 있는가</td>
+<td>Review now (급한 순서)</td>
+</tr>
+<tr>
+<td>이 Episode에서 언제 무슨 일이 있었는가</td>
+<td>Episode 분석 작업대 (카메라 · CoC 타임라인 · 신호 · QC)</td>
+</tr>
+<tr>
+<td>학습에 쓸 묶음은 어떻게 나뉘는가</td>
+<td>Training datasets (Split 미리 보기 · 사전검사 · Release)</td>
+</tr>
+<tr>
+<td>모델 실행과 판정은 어떻게 끝났는가</td>
+<td>Model runs (실행 상태와 판정을 따로 표시)</td>
+</tr>
+</tbody>
+</table>
+<p>핵심 원칙은 세 가지입니다.</p>
+<ul>
+<li><strong>사실과 판정을 나눕니다.</strong> 기록된 사실(Evidence), 규칙에 따른 판정(QC), 운영 조건 분류(ODD)는 서로 다른 탭입니다. 실행이 끝났다는 것(SUCCEEDED)과 모델 품질 판정도 다른 칸입니다.</li>
+<li><strong>모든 그림이 같은 시각을 가리킵니다.</strong> 카메라, CoC(Chain-of-Causation) 타임라인, 신호 그래프가 하나의 시각 커서를 씁니다.</li>
+<li><strong>없는 것을 통과로 보이지 않습니다.</strong> QC 결과가 없으면 "통과"가 아니라 "아직 없음"으로 표시합니다.</li>
+</ul>
+<h2 id="video">소개 동영상<a class="headerlink" href="#video" title="Permanent link">&para;</a></h2>
+<p>화면 흐름을 76초로 따라갑니다(소리 없음, 자막 포함).</p>
+<video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/robot-data-factory-dashboard/dashboard-tour.jpg" src="../../../assets/robot-data-factory-dashboard/dashboard-tour.mp4"></video>
+
+<p>순서: 수집 현황 → Collection cells로 범위 좁히기 → Review now → Live → Episode 목록 → 분석 작업대(재생, CoC 타임라인, Evidence · QC · ODD · Review 탭, 다음 문제로 이동) → Processing · System → Training datasets → Edge cases.</p>
+<h2 id="layout">화면 구성<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
+<p><img alt="수집 현황" src="../../../assets/robot-data-factory-dashboard/01-overview.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>위치</th>
+<th>이름</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>왼쪽</td>
+<td>단계 메뉴</td>
+<td>Overview → Live → Save data → Episodes → Processing → Datasets → Edge cases → Retention → Robots &amp; tasks → System. 점 색과 글자로 상태를 알립니다</td>
+</tr>
+<tr>
+<td>위</td>
+<td>도구 줄</td>
+<td>Project, Task, Robot, 기간(Window), 자동 갱신</td>
+</tr>
+<tr>
+<td>그 아래</td>
+<td>상태 줄</td>
+<td>데이터 종류, DB 스키마, 대기 작업, 24시간 실패, QC 규칙 판, 고른 범위</td>
+</tr>
+<tr>
+<td>가운데</td>
+<td>지표</td>
+<td>수집 Episode 수, 원시 수집 시간, QC 통과율, 업로드 실패</td>
+</tr>
+<tr>
+<td></td>
+<td>Collection cells</td>
+<td>로봇 × Task 표</td>
+</tr>
+<tr>
+<td></td>
+<td>Review now</td>
+<td>지금 볼 일, 급한 순서</td>
+</tr>
+<tr>
+<td>아래</td>
+<td>구역들</td>
+<td>Live, Episodes, Processing · System, Datasets · Model runs, Edge cases, Retention, Robots &amp; tasks</td>
+</tr>
+</tbody>
+</table>
+<p>밝은 화면은 관리용, 어두운 화면은 Episode 분석용입니다. 좁은 화면(태블릿 · 휴대폰)에서는 메뉴가 위에 한 줄로 붙고 내용이 한 열로 바뀝니다.</p>
+<div class="grid">
+<p><img alt="휴대폰 — 수집 현황" src="../../../assets/robot-data-factory-dashboard/12-phone-overview.jpg" width="280" /></p>
+<p><img alt="휴대폰 — 분석 작업대" src="../../../assets/robot-data-factory-dashboard/13-phone-workbench.jpg" width="280" /></p>
+</div>
+<p>키보드만으로도 씁니다. 페이지 처음에서 <code>Tab</code>을 누르면 본문으로 건너뛰는 링크가 나오고, 모든 버튼은 <code>Tab</code> · <code>Enter</code>로 누르며, 작업대는 <code>Esc</code>로 닫습니다.</p>
+<h2 id="manual">사용 설명서<a class="headerlink" href="#manual" title="Permanent link">&para;</a></h2>
+<h3 id="1-collection-cells">1. 범위 좁히기 — Collection cells<a class="headerlink" href="#1-collection-cells" title="Permanent link">&para;</a></h3>
+<p><img alt="Collection cells에서 범위를 고른 화면" src="../../../assets/robot-data-factory-dashboard/02-scope.jpg" /></p>
+<ul>
+<li>행은 로봇, 열은 Task, 칸은 고른 기간의 그 조합입니다.</li>
+<li>칸의 큰 숫자는 Episode 수, 막대는 QC 상태 비율(Valid · Warning · Rejected · Pending)이고, 그 아래 <strong>글자</strong>로 가장 나쁜 상태(<code>4 rejected</code>, <code>3 upload failed</code>, <code>all valid</code>)와 마지막 수집 시각(UTC)을 적습니다. 색을 구분하기 어려우면 글자를 봅니다.</li>
+<li><code>—</code>는 0이 아니라 "그 기간에 수집 없음"입니다.</li>
+<li>칸을 누르면 그 로봇 · Task로, 로봇 이름이나 Task 이름을 누르면 그 전체로 대시보드가 좁혀집니다. 다시 누르거나 <strong>Show all</strong>을 누르면 풀립니다.</li>
+<li>범위는 주소에 남습니다. 주소를 보내면 받는 사람도 같은 범위로 엽니다(받는 사람의 권한 안에서만 보입니다).</li>
+</ul>
+<h3 id="2-review-now">2. 지금 할 일 — Review now<a class="headerlink" href="#2-review-now" title="Permanent link">&para;</a></h3>
+<p>급한 순서로 최대 6개가 나옵니다. 범위를 고르면 그 범위만 셉니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>뜻</th>
+<th>버튼을 누르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>failure, safety or data intervals</td>
+<td>실패 · 안전 · 데이터 이상 구간이 있는 Episode</td>
+<td>첫 Episode의 작업대</td>
+</tr>
+<tr>
+<td>rejected by QC</td>
+<td>QC 반려</td>
+<td>반려된 Episode만 목록에</td>
+</tr>
+<tr>
+<td>upload failures</td>
+<td>업로드 실패</td>
+<td>해당 Episode 목록 (재업로드는 수집 PC에서)</td>
+</tr>
+<tr>
+<td>failed jobs in 24 h</td>
+<td>QC · 미리보기 작업 실패 (범위와 무관한 전체 수)</td>
+<td>Processing 구역</td>
+</tr>
+<tr>
+<td>unlabeled CoC</td>
+<td>CoC 구간이 빈 곳이나 결정 지점이 남음</td>
+<td>여러 Episode의 CoC 보드</td>
+</tr>
+<tr>
+<td>QC warnings / waiting for QC</td>
+<td>경고 / QC 대기</td>
+<td>해당 Episode만 목록에</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-episode-live">3. Episode 목록과 Live<a class="headerlink" href="#3-episode-live" title="Permanent link">&para;</a></h3>
+<p><img alt="Episode 목록" src="../../../assets/robot-data-factory-dashboard/05-episodes.jpg" /></p>
+<p>목록의 한 줄이 Episode 하나입니다. 수집 방식(실로봇 · 원격조작 · 시뮬레이션), 처리 상태, QC, CoC가 얼마나 채워졌는지를 함께 봅니다. ID를 누르면 분석 작업대가 열립니다. <strong>CoC timeline</strong> 버튼은 여러 Episode의 CoC 막대를 목록 위에 나란히 보여 줍니다.</p>
+<p><img alt="Live" src="../../../assets/robot-data-factory-dashboard/04-live.jpg" /></p>
+<p>Live 구역은 녹화 중인 로봇과 Topic 수신 상태를 보입니다. 구독만 하며 로봇에 명령을 보내지 않습니다.</p>
+<h3 id="4-episode">4. Episode 분석 작업대<a class="headerlink" href="#4-episode" title="Permanent link">&para;</a></h3>
+<p><img alt="분석 작업대" src="../../../assets/robot-data-factory-dashboard/06-workbench.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>위치</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>위</td>
+<td>Episode ID, QC 상태, Task · Robot · 수집 방식 · 처리 상태</td>
+</tr>
+<tr>
+<td>왼쪽 Data sources</td>
+<td>영상과 Topic별 주기(Hz) · 메시지 수 · 문제 수. ⚠ 표시 Topic은 <strong>Go to first issue</strong>로 바로 갑니다</td>
+</tr>
+<tr>
+<td>가운데</td>
+<td>카메라 재생(▶ Play, ↺ 현재 구간 다시, ⏮ 처음부터, 속도, 카메라 선택), CoC 타임라인, 신호 그래프</td>
+</tr>
+<tr>
+<td>오른쪽</td>
+<td><strong>CoC</strong> 현재 구간 · <strong>Evidence</strong> 기록된 사실 · <strong>QC</strong> 규칙별 판정 · <strong>ODD</strong> 운영 조건 · <strong>Review</strong> 검수 · <strong>Details</strong> 원본과 정정 이력</td>
+</tr>
+<tr>
+<td>아래</td>
+<td><code>− step</code> / <code>+ step</code>(10 ms · 100 ms · 1 s), 시각 입력 + <strong>Go</strong>, <strong>Previous issue</strong> / <strong>Next issue</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>열면 커서가 첫 번째 <strong>미라벨 구간</strong>(CoC가 없는 시간)에 놓이고, 아래 줄에 문제가 몇 개 남았는지 알려 줍니다.</li>
+<li><strong>Next issue</strong>는 시간 순서로 다음 문제(실패 · 안전 · 데이터 이상 · CoC 빈 곳 · 결정 지점 · 신호 문제)로 갑니다.</li>
+<li>CoC 구간, 그래프, 신호 띠를 누르면 그 <strong>정확한 시각</strong>으로 커서가 갑니다.</li>
+<li>재생 영상은 빠르게 보려고 줄인 것입니다. 원본 확인은 Details 탭의 원본 보기 링크(권한이 있을 때)로 합니다.</li>
+</ul>
+<p><img alt="CoC 타임라인" src="../../../assets/robot-data-factory-dashboard/07-timeline.jpg" /></p>
+<p><strong>CoC 타임라인</strong>은 기록 전체를 "로봇이 무엇을 했고 왜 그랬는가"의 구간으로 덮습니다. 빗금 칸은 아직 설명이 없는 시간입니다. 긴 기록에서 이름이 잘리면 구간에 마우스를 올리거나 구간을 눌러 오른쪽 카드에서 전체 이름을 봅니다.</p>
+<div class="grid">
+<p><img alt="QC 탭" src="../../../assets/robot-data-factory-dashboard/08-tab-qc.jpg" /></p>
+<p><img alt="ODD 탭" src="../../../assets/robot-data-factory-dashboard/08-tab-odd.jpg" /></p>
+</div>
+<ul>
+<li><strong>QC 탭</strong>: 실패 → 경고 → 통과 순서로, 규칙 · 대상 · 측정값 · 기준값을 보입니다. 결과가 없으면 "통과"가 아닙니다.</li>
+<li><strong>Review 탭</strong>: 학생 검수는 추천으로 남고, 최종 승인 · 반려는 전문가 검수자가 합니다. 자기가 만든 Episode는 스스로 승인할 수 없고, 이력은 지우거나 고칠 수 없습니다.</li>
+<li><strong>CoC 정정</strong>: 업로드 뒤의 구간 정정은 데이터 관리자 권한으로 하고, 사유와 이전 값이 이력에 남습니다. Release된 Episode는 고칠 수 없습니다.</li>
+</ul>
+<h3 id="5-training-datasets">5. 학습 데이터 묶음 — Training datasets<a class="headerlink" href="#5-training-datasets" title="Permanent link">&para;</a></h3>
+<p><img alt="Datasets" src="../../../assets/robot-data-factory-dashboard/10-datasets.jpg" /></p>
+<p>순서는 <strong>후보 저장 → Split 확인 → 사전검사 → Release</strong>입니다. Release된 판은 바뀌지 않으며, 고칠 일이 있으면 새 판을 만듭니다.</p>
+<p>Split(train · validation · test)은 <strong>같은 작업자, 같은 원천 기록, 같은 반사실 실험</strong>에서 나온 Episode를 한쪽에만 두도록 나눕니다. 학습한 것과 같은 출처로 평가하지 않기 위한 규칙이며 끌 수 없습니다. 그래서 Episode 수가 많아도 독립된 그룹이 적으면 validation · test가 빕니다.</p>
+<p><img alt="Split 미리 보기" src="../../../assets/robot-data-factory-dashboard/14-split-preview.jpg" width="640" /></p>
+<p>판을 만들기 전에 <strong>Preview splits</strong>를 누르면 같은 규칙으로 계산한 독립 그룹 수와 Split별 실제 개수, 비는 Split과 이유를 보여 줍니다. 아무것도 저장하지 않습니다. 기본 비율(80 : 10 : 10)에서 같은 크기의 독립 그룹 수에 따른 배정은 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>그룹 수</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>train / validation / test</td>
+<td>3/0/0</td>
+<td>3/1/0</td>
+<td>4/1/0</td>
+<td>5/1/0</td>
+<td>5/1/1</td>
+<td>6/1/1</td>
+<td>8/1/1</td>
+</tr>
+</tbody>
+</table>
+<p>그룹 크기가 다르면 필요한 수가 달라지므로 표보다 미리 보기로 확인합니다.</p>
+<p><strong>Model runs</strong>는 학습 · 평가 · 판정 실행을 보입니다. 실행 상태(SUCCEEDED · FAILED)와 판정(REPORT · INVALID 등)은 서로 다른 칸입니다. 실행이 끝났다는 것이 모델 품질이 좋다는 뜻은 아닙니다.</p>
+<h3 id="6-processing-system">6. Processing · System<a class="headerlink" href="#6-processing-system" title="Permanent link">&para;</a></h3>
+<p><img alt="Processing과 System" src="../../../assets/robot-data-factory-dashboard/09-processing.jpg" /></p>
+<p>Processing은 Checksum · QC · 미리보기 작업의 대기 · 실행 · 실패를 보입니다. System은 서버가 기대하는 판과 마지막으로 실행된 판(DB 스키마, QC 규칙)을 나란히 보이며, 서로 다르면 그 줄이 강조됩니다.</p>
+<h3 id="7">7. 업무별 순서<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<p><strong>현장 운영자 — "이 로봇에 무슨 문제가 있나"</strong></p>
+<ol>
+<li>Collection cells에서 로봇 이름을 누릅니다.</li>
+<li>Review now의 <strong>Show rejected</strong>를 누릅니다.</li>
+<li>Episode를 열고 <strong>QC</strong> 탭에서 맨 위 실패 규칙과 측정값 · 기준값을 봅니다.</li>
+</ol>
+<p><strong>데이터 관리자 — CoC 빈 곳 채우기</strong></p>
+<ol>
+<li>Review now의 <strong>Show CoC board</strong>로 빈 곳이 있는 Episode를 찾습니다.</li>
+<li>Episode를 열면 커서가 첫 빈 구간에 있습니다. 그 시간에 로봇이 한 일과 이유를 구간으로 채웁니다.</li>
+<li><strong>Next issue</strong>로 남은 문제를 차례로 확인합니다.</li>
+</ol>
+<p><strong>연구자 — 어떤 시각의 근거 확인</strong></p>
+<ol>
+<li>Episode를 열고 아래 시각 칸에 초를 넣어 이동합니다.</li>
+<li>Evidence 탭에서 그 시각을 덮는 CoC 구간과 신호 값을 보고, <code>± step</code>으로 앞뒤를 봅니다.</li>
+</ol>
+<p><strong>데이터 관리자 — 학습 데이터 배포</strong></p>
+<ol>
+<li>Datasets에서 후보를 고르고 <strong>Preview splits</strong>로 비는 Split이 없는지 확인합니다.</li>
+<li>판을 만들고 사전검사(품질 · 권한 · 중복 · 누설 · 필수 항목)를 봅니다.</li>
+<li>통과하면 Release합니다.</li>
+</ol>
+<h2 id="faq">자주 묻는 것<a class="headerlink" href="#faq" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인과 조치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>숫자와 목록이 비어 있다</td>
+<td>로그인 전입니다. 로그인하면 자기 Project의 데이터가 보입니다</td>
+</tr>
+<tr>
+<td>다른 기관의 Episode가 안 보인다</td>
+<td>정상입니다. 소유 기관이 아니면 공개 등급의 기록만 보입니다</td>
+</tr>
+<tr>
+<td>칸에 <code>—</code></td>
+<td>그 기간에 수집이 없습니다. 기간을 늘립니다</td>
+</tr>
+<tr>
+<td>QC 탭이 비어 있다</td>
+<td>QC 대기 중이거나 아직 실행 전입니다. 통과가 아닙니다</td>
+</tr>
+<tr>
+<td>범위를 골랐는데 실패 작업 수가 그대로다</td>
+<td>작업 실패는 범위와 무관한 전체 수입니다</td>
+</tr>
+<tr>
+<td>Episode가 많은데 validation · test가 비어 있다</td>
+<td>독립 그룹(작업자 · 원천)이 적습니다. 같은 작업자의 기록을 더 모아도 채워지지 않습니다</td>
+</tr>
+<tr>
+<td>카메라 재생이 흐리다</td>
+<td>재생용 영상은 줄인 것입니다. 원본은 Details 탭에서 엽니다</td>
+</tr>
+<tr>
+<td>신호가 "unverified"로 나온다</td>
+<td>요약을 만든 뒤 원본이 바뀌었거나 권한 등급 때문에 보이지 않는 경우입니다. 틀린 값을 보이는 대신 숨깁니다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">아직 없는 기능<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<ul>
+<li>로봇 예약 · 제어권, 원격 조작 시작은 이 화면에 없습니다.</li>
+<li>여러 사람이 같은 구간을 동시에 고칠 때의 충돌 처리, 모델 간 비교 화면은 준비 중입니다.</li>
+<li>비는 Split이 있어도 Release를 막지는 않고 경고로 알립니다.</li>
+<li>자동 시험과 예시 화면은 실제 운영 인수를 대신하지 않습니다. 실로봇 수집, 여러 사용자 · 여러 로봇의 동시 운영, 모델 품질 평가는 별도로 확인합니다.</li>
+</ul>
+<p><a class="md-button md-button--primary" href="../">Robot Data Factory 개발 현황</a>
+<a class="md-button" href="../../manufacturing-data-factory-rfm/srs/">요구사항 명세(SRS)</a>
+<a class="md-button" href="../../manufacturing-data-factory-rfm/sdp/">개발 계획(SDP)</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 PARC Lab · Hansung University
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/parclab-hsu" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:kblee@hansung.ac.kr" target="_blank" rel="noopener" title="Email" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://hansung.ac.kr" target="_blank" rel="noopener" title="한성대학교" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m48 195.8 209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1c-9.8-4-20.2-6.1-30.8-6.1s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160v296c0 13.3 10.7 24 24 24s24-10.7 24-24zm48 71.7V384c0 53 86 96 192 96s192-43 192-96V267.4l-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.footer", "content.code.copy", "search.suggest", "search.highlight", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-prepare.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-render.js"></script>
+      
+        <script src="../../../javascripts/image-lightbox.js"></script>
+      
+    
+  </body>
+</html>
