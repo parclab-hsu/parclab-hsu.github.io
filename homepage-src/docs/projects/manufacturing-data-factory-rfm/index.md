@@ -468,6 +468,8 @@ flowchart TB
   Episode DB와 LG/HSU Server·GPU·Storage 요구사항
 - **[ODD·SOTIF SDP](odd-sotif-sdp.md)** — 2-Site 인프라, 단계조달, DB 개발·Migration,
   MDE·RFM Closed Loop, 시험·HA/DR·운영이관 계획
+- **[6대 대표공정 검증용 공개 시뮬레이션 환경](public-sim-envs.md)** — 공정별 공개 Isaac Sim·RLBench 환경,
+  라이선스·실행 버전 확인 결과, GR00T 2 공개 현황
 - [한성대학교 Physical AI 교육·연구 플랫폼 HSU-PAC](../hsu-pac.md)
 
 ---
