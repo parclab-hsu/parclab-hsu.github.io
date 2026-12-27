@@ -17,8 +17,8 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.78 검토안 |
-| 기준일 | 2026-12-27 (KST) |
+| 버전 | v0.9.79 검토안 |
+| 기준일 | 2026-12-28 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
 | 적용 기간 | 착수일부터 사업 종료 및 기술이전·운영이관까지 |
@@ -87,6 +87,7 @@ noindex: true
 | 0.9.76 | 2026-12-27 | SRS v0.9.55 연계: 6.35 신설 — R27 검토 대응(수 입력 검사 한 곳, 지도 화면 대기·초점, 목록 검사 시점). 6.33의 남은 것에서 NAS 원본 시험 표기 정정 | 검토안 |
 | 0.9.77 | 2026-12-27 | SRS v0.9.56 연계: 6.36 신설 — 공정 실험 구성 0.3(장면 설정을 대시보드에서 함께 관리, 장면 실행 파일, Migration 0065) | 검토안 |
 | 0.9.78 | 2026-12-27 | 6.37 신설 — 외부 기술 답변(Quest 원격조작, π0.5 실험 환경) 대조와 반영, SRS 검증 후속 실행 기록. SRS 변경 없음(v0.9.56) | 검토안 |
+| 0.9.79 | 2026-12-28 | 6.38 신설 — 컨테이너 이미지 취약점 점검 첫 실행과 조치(Keycloak 26.8.4 · Grafana 12.4.18, PostgreSQL 이미지 gosu 교체·한 층), 예외 목록, π0.5 폐루프 실행 개수 10. SRS v0.9.57(NFR-SEC-009 보완) | 검토안 |
 | 0.9.57 | 2026-12-21 | R18 남은 사항(플랫폼 `09d317c`, MDE `4e95997`, docs/87), SRS v0.9.39 연계: 6.22.2 신설 — 정책 묶음·실제 EVAL·JUDGE 연결, validation 제외 규칙, 재생 능력 선언, 재시도 출처 id, 업그레이드 도구 설정 승인 | 검토안 |
 | 0.9.56 | 2026-12-21 | R18 검토 반영(플랫폼 `d0d48ef`, docs/86), SRS v0.9.38 연계: 6.22 보강 — 실행기 설정 공유, validation 보조 입력 준비, 평가 상태, 비유한 손실 정지, 실제 ACT의 HTTP→Worker 연결 시험, 저장 사유 투영, 남은 인수 | 검토안 |
 | 0.9.55 | 2026-12-21 | 6.22 신설 — P1-C 실제 학습기 연결(플랫폼 `490409c`·`a8c48db`, docs/85), SRS v0.9.37 연계: LeRobot ACT 학습기의 마스크 준수(표본 가중치·행동 묶음 패딩), validation 개루프 평가, 인수 결과, rdf-dev model-worker 설정 | 검토안 |
@@ -363,7 +364,7 @@ flowchart TB
     OBS --- MDE
 ```
 
-위 그림은 **목표 구성**이다. 구현 기준(2026-12-21)과 다른 점: Job 큐는 별도 Queue가 아니라 PostgreSQL `job` 표(`FOR UPDATE SKIP LOCKED`, ADR-0004)이고, Worker Job은 CHECKSUM·QC(`qc-v0.15`)·PREVIEW(대표 프레임 + 신호 요약) 세 가지다. 모델 실행(TRAIN·EVAL·JUDGE)은 별도 model-worker가 모델 실행 원장으로 받는다(실제 학습기 연결은 다음, 6.21 P1-C). MDE는 Queue Worker가 아니라 MDE Job 원장(Package·Job·run 출력 원장, Migration 0060까지)을 가져가는 외부 실행기다 — Runner(`tools/mde_job_runner.py`)가 원본을 내려받아 GPU 실행 대상(`tools/gpu_target.py`)에서 MDE 명령을 돌리고 파생 Episode를 등록·연결·보고한다. Edge Detector Worker·Dataset Builder Job은 없다 — Dataset Release는 API 요청 안에서 만들고, LeRobot 변환(`rdf-lerobot`)과 판정(`rdf-judge`)은 오프라인 CLI다. 구현 기준 실행 구조도는 플랫폼 저장소 `docs/assets/platform-runtime-architecture.svg`(2026-12-21 갱신, docs/01 3.3)이고, 데이터 흐름과 개발 순서는 6.21.
+위 그림은 **목표 구성**이다. 구현 기준(2026-12-28)과 다른 점: Job 큐는 별도 Queue가 아니라 PostgreSQL `job` 표(`FOR UPDATE SKIP LOCKED`, ADR-0004)이고, Worker Job은 CHECKSUM·QC(`qc-v0.18`)·PREVIEW(대표 프레임 + 신호 요약) 세 가지다. 모델 실행(TRAIN·EVAL·JUDGE)은 별도 model-worker가 모델 실행 원장으로 받는다(실제 학습기 연결은 다음, 6.21 P1-C). MDE는 Queue Worker가 아니라 MDE Job 원장(Package·Job·run 출력 원장, Migration 0060까지)을 가져가는 외부 실행기다 — Runner(`tools/mde_job_runner.py`)가 원본을 내려받아 GPU 실행 대상(`tools/gpu_target.py`)에서 MDE 명령을 돌리고 파생 Episode를 등록·연결·보고한다. Edge Detector Worker·Dataset Builder Job은 없다 — Dataset Release는 API 요청 안에서 만들고, LeRobot 변환(`rdf-lerobot`)과 판정(`rdf-judge`)은 오프라인 CLI다. 구현 기준 실행 구조도는 플랫폼 저장소 `docs/assets/platform-runtime-architecture.svg`(2026-12-28 갱신: Keycloak · Grafana 판, PostgreSQL 이미지, 이미지 취약점 점검 도구 표시, docs/01 3.3)이고, 데이터 흐름과 개발 순서는 6.21.
 
 #### 한성대 CLOiD Pilot 구현과 검증 순서
 
@@ -1565,6 +1566,28 @@ Scene file 내려받기 → 시뮬레이터가 그 파일로 공정 장면(물�
 Migration 업그레이드 리허설(사본 복원 → 적용 → 70개 표 행 수 동일, 인덱스 검사 통과, Release Manifest 지문 일치),
 응답 시간(30명 60초, 2,000 Episode에서 p95 최대 1.12초 · 오류 0 — 기준 2초 이내이나 12-18 측정보다 느려졌고 원인은 나누어 재지 않았다),
 60분 연속 처리(1,588회 순환 실패 · 재시도 0, 처리 시간과 API · Worker 메모리 증가 없음). 수집 PC의 임시 환경 결과이며 공식 인수가 아니다.
+
+### 6.38 컨테이너 이미지 취약점 점검과 조치 (2026-12-28)
+
+**첫 점검.** NFR-SEC-009(Release 전 Critical 0)를 처음 실행했다. 점검기(Trivy, 버전 고정)를 컨테이너로 돌려 수집 PC에 있는
+이미지 5개를 봤다: 우리가 만드는 플랫폼 이미지는 Critical 0, 같이 쓰는 Keycloak 26.0과 Grafana 11.2.0에 각 9건, PostgreSQL 이미지에 2건.
+같은 명령이 Critical이 있으면 실패로 끝나므로 Release 전 점검 단계로 그대로 쓴다(플랫폼 `tools/vuln_scan.py`).
+
+**조치.**
+
+| 이미지 | 조치 | Critical | 확인 |
+|---|---|---|---|
+| Keycloak | 26.0 → 26.8.4 (판과 Digest 고정) | 9 → 0 | 실제 Keycloak 토큰 통합 시험 2건 통과(처음 실행), 교외용 운영 realm 설정이 두 판에서 같음, 운영 모드 시작과 발급자 확인 |
+| Grafana | 11.2.0 → 12.4.18 (판과 Digest 고정) | 9 → 0 | 대시보드 3개, DB 패널 9개의 질의 결과가 옛 판과 같음 |
+| PostgreSQL | 기반 이미지의 gosu(사용자 전환용 Go 프로그램)를 시스템 도구 setpriv로 바꾸고 이미지를 한 층으로 합침 | 2 → 1 | 옛 이미지가 만든 데이터 볼륨 재사용, API 통합 시험 293건 통과(바꾸기 전과 같음) |
+
+남은 1건은 PostgreSQL의 XML 처리 라이브러리(libxml2)로, 배포판에 고친 판이 아직 없다. 우리 API는 XML을 DB에 넘기지 않지만 없앨 수는 없다.
+그래서 NFR-SEC-009를 보완했다(SRS v0.9.57): 고친 판이 없는 Critical은 사유 · 기한 · 승인자를 적은 예외로만 Release할 수 있고,
+기한이 지나면 다시 Critical로 센다. 예외 목록(플랫폼 `infra/security/vuln-exceptions.json`)은 비어 있다 — 이 1건을 받아들일지는 승인 사항이다.
+개발 서버 반영(Keycloak DB 백업 뒤 판 올림, PostgreSQL 이미지 다시 빌드)도 승인 뒤에 한다. 상세는 플랫폼 docs/106.
+
+**π0.5 폐루프 실행 개수.** 6.37의 권고대로 모델 허브의 π0.5 레시피가 폐루프 평가용 정책을 만들 때 예측 50개 중 10개만 실행하도록 고정했다
+(공개 벤치마크 재현에서 50은 10보다 평균 8.5%p 낮았다). 학습 설정은 바꾸지 않았다.
 
 ## 7. Repository와 형상 관리
 
