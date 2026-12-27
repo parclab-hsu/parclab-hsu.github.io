@@ -1761,6 +1761,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#630-r24-release-split-2026-12-27-srs-v0950-fr-rel-003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.30 R24 검토 확인과 Release 전 Split 미리 보기 (2026-12-27, SRS v0.9.50 FR-REL-003)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2504,7 +2515,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.70 검토안</td>
+<td>v0.9.71 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2843,6 +2854,12 @@
 <td>0.9.70</td>
 <td>2026-12-27</td>
 <td>6.29 신설 — R23 검토 확인과 대응(Save data 오류 줄의 줄바꿈, 스크롤 없이 길이가 바뀐 페이지의 메뉴 강조, 세 Split을 얻기 위한 수집 조건 안내). SRS 변경 없음(v0.9.49)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.71</td>
+<td>2026-12-27</td>
+<td>SRS v0.9.50 연계: 6.30 신설 — R24 검토 확인과 대응(메뉴 시험의 시작 조건, Release 전 Split 미리 보기). 6.29의 「독립 그룹 10개 안팎」 서술을 정정(같은 크기의 그룹이면 7개부터)</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -6079,10 +6096,77 @@ ACT 실행은 개루프 오차가 기준선보다 높았고 작업 성공은 재
 </tbody>
 </table>
 <p>수집 계획에 주는 뜻: 6.26의 「두 번째 작업자의 기록」만으로는 한 Release 안에서 세 Split이 생기지 않는다. 기본 비율에서는
-독립 그룹이 10개 안팎은 되어야 validation·test가 채워진다. 분할 규칙(같은 작업자는 한 Split)은 그대로 둔다.</p>
+같은 크기의 독립 그룹이 4개부터 validation, 7개부터 세 Split이 채워진다(6.30의 표. 처음 적은 「10개 안팎」은 틀렸다 —
+2026-12-27 정정). 분할 규칙(같은 작업자는 한 Split)은 그대로 둔다.</p>
 <p>검증: 화면 시험 32건(수정 전 파일에서 새 6건 중 4건 실패), 플랫폼 단위 시험 550건 통과.</p>
 <p>남은 것: Split이 비는 Release를 미리 알리는 기능(지금은 문서 안내뿐), 공유 개발 스택의 Migration 0063 적용, 실행 성공과
 모델 품질을 화면에서 더 분명히 나누는 일, 실제 로봇·GPU·여러 사용자 운영 인수.</p>
+<h3 id="630-r24-release-split-2026-12-27-srs-v0950-fr-rel-003">6.30 R24 검토 확인과 Release 전 Split 미리 보기 (2026-12-27, SRS v0.9.50 FR-REL-003)<a class="headerlink" href="#630-r24-release-split-2026-12-27-srs-v0950-fr-rel-003" title="Permanent link">&para;</a></h3>
+<p>외부 검토 R24(기준 플랫폼 <code>9890e27</code>)는 R23 수정의 반영을 확인했고(스크롤 없는 크기 변경: 옛 코드 실패 → 새 코드 통과 → 옛
+코드 실패), 선정 회귀 355건 중 실패 1건과 추가 개발 항목을 냈다. 상세는 플랫폼 docs/98.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>다시 본 결과</th>
+<th>조치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>새 메뉴 시험의 실패 1건</td>
+<td>예시 행이 그려지기 전에 첫 스크롤 위치를 잡는 시작 조건 경합. 그 시점의 메뉴 강조는 실제 위치와 맞았다(제품은 정상). API 응답을 늦춰 경합 구간을 훑으면 27회 중 7회 재현, 준비 확인을 넣으면 0회</td>
+<td>시험이 예시 행을 기다린 뒤 시작한다. 기대값은 그대로</td>
+</tr>
+<tr>
+<td>Release 전 Split 준비 상태 안내</td>
+<td>비는 Split 경고는 Version을 만든 뒤에야 나왔고 이유(그룹 수)가 없었다</td>
+<td>Version을 만들기 전에 미리 본다(아래)</td>
+</tr>
+<tr>
+<td>R23의 원래 간헐 실패</td>
+<td>같은 원인인지 확정하지 못함</td>
+<td>그대로 남김</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Split 미리 보기.</strong> 분할 규칙·비율·묶음 규칙은 바꾸지 않았다. 실제 배정과 안내 계산이 같은 배치 규칙 하나를 쓴다.
+Version 작성 화면의 「Preview splits」(또는 같은 API의 dry-run)는 만들 때와 같은 선택·정책·권한을 지나되 아무것도 저장하지
+않고, 독립 그룹 수, Split별 실제 Episode·그룹 수, 요청했는데 비는 Split과 이유를 돌려준다. Release 전 검사의 Split 항목도
+같은 수치를 싣는다. 판정은 전처럼 경고이며 Release를 막지 않는다.</p>
+<p>같은 크기의 독립 그룹 수에 따른 기본 비율(80:10:10) 배정:</p>
+<table>
+<thead>
+<tr>
+<th>그룹 수</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>train / validation / test</td>
+<td>3/0/0</td>
+<td>3/1/0</td>
+<td>4/1/0</td>
+<td>5/1/0</td>
+<td>5/1/1</td>
+<td>6/1/1</td>
+<td>8/1/1</td>
+</tr>
+</tbody>
+</table>
+<p>그룹 크기가 다르면 필요한 수가 달라지므로 표 대신 미리 보기로 확인한다. 실측 Dataset(기록 4건, 작업자 1명)은 「독립 그룹
+1개, validation·test 비어 있음」으로 나온다.</p>
+<p>검증: 플랫폼 단위 558건·통합 287건, 도구 346건 통과. 화면 시험 34건.</p>
+<p>남은 것(결정 필요): 비는 필수 Split이 있으면 Release를 막을지 — 지금 실측 Release는 경고로 나가고 있고, 막으려면 「어느
+Split이 필수인가」를 정책에 넣어야 한다. 그 밖에 미리 본 뒤 데이터가 바뀐 경우의 알림, 공유 개발 스택 적용(Migration 0063),
+학생 배정 인가와 다로봇 운영, 품질 인수.</p>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/

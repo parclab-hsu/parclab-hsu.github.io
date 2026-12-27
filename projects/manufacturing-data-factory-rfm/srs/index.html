@@ -1628,11 +1628,11 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.49 검토안</td>
+<td>v0.9.50 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
-<td>2026-12-26 (KST)</td>
+<td>2026-12-27 (KST)</td>
 </tr>
 <tr>
 <td>작성</td>
@@ -1961,6 +1961,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>0.9.49</td>
 <td>2026-12-26</td>
 <td>R21 검토 반영: 고정 명령 관절 가운데 명령을 받지 않은 관절의 행동 값을 측정 위치로 채우지 않음 — 명시된 경우에만(FR-REL-007). 체크포인트를 만든 실행의 Project·종류·성공 상태와 Model Card 문서의 체크포인트·학습 실행 식별자를 등록·실행·저장 경계에서 같은 규칙으로 확인하고 내려받기 전에 봄(FR-RFM-005). 새 요구사항 ID 없음</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.50</td>
+<td>2026-12-27</td>
+<td>R24 검토 반영: Version을 만들기 전에 같은 분할 규칙으로 Split별 실제 개수와 비는 Split·이유를 미리 보고, Release 전 검사가 같은 수치를 알림(FR-REL-003). 새 요구사항 ID 없음</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -2909,7 +2915,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>FR-REL-003</td>
-<td>Dataset은 Train/Validation/Test Split과 분할 근거를 저장해야 한다.</td>
+<td>Dataset은 Train/Validation/Test Split과 분할 근거를 저장해야 한다. Version을 만들기 전에 같은 분할 규칙으로 계산한 독립 그룹 수, Split별 실제 Episode 수, 요청했지만 비는 Split과 그 이유를 저장 없이 미리 볼 수 있어야 하고, Release 전 검사도 같은 수치를 알려야 한다. 미리 보기는 분할 규칙이나 묶음 규칙을 바꾸지 않는다.</td>
 <td style="text-align: right;">Must</td>
 <td>검사</td>
 </tr>
