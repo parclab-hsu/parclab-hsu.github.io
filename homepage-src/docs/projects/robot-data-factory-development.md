@@ -53,6 +53,10 @@ flowchart LR
 
     [Manufacturing Deformation Engine(MDE)](mde.md)은 물체 접촉과 변형을 재현하는 시뮬레이션 엔진입니다. 실물 기록과 증강 기록의 연결 및 자동 등록을 검증할 예정입니다.
 
+-   __설계 · 첫 판 구현 · 공정 실험 구성__
+
+    6대 대표공정마다 환경(Isaac Sim 시뮬레이션, 실제 셀의 디지털 트윈, 실제 셀), 데이터 수집 방법, 학습할 RFM을 고르는 화면을 만들었습니다. 선택지마다 어디까지 만들어져 있는지를 함께 보이며, 디지털 트윈과 일부 RFM은 아직 선택지로만 있습니다. [화면 설명](robot-data-factory-development/dashboard.md)
+
 -   __절차 확인 · 실물 Pilot 인수 예정 · 여러 RFM 평가__
 
     실측 CLOiD 기록 5건으로 배포 → LeRobot 변환 → 학습(ACT) · 파인튜닝(SmolVLA) → 평가 → 판정까지 절차를 한 번 끝까지 돌렸습니다. 절차가 도는지를 본 것이고 성능 주장은 아닙니다(기록 5건, 작업자 1명). 같은 작업 조건에서 여러 RFM을 비교하고 실패 근거를 다음 수집 계획에 반영하는 흐름은 Pilot에서 검증할 예정입니다. [개발 계획(SDP) 6.26](manufacturing-data-factory-rfm/sdp.md)

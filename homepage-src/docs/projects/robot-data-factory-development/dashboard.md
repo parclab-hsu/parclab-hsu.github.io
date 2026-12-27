@@ -27,6 +27,7 @@ noindex: true
 | 이 Episode에서 언제 무슨 일이 있었는가 | Episode 분석 작업대 (카메라 · CoC 타임라인 · 신호 · QC) |
 | 학습에 쓸 묶음은 어떻게 나뉘는가 | Training datasets (Split 미리 보기 · 사전검사 · Release) |
 | 모델 실행과 판정은 어떻게 끝났는가 | Model runs (실행 상태와 판정을 따로 표시) |
+| 어느 공정을 어디서 어떻게 모아 어느 모델로 실험할 것인가 | Experiment map (공정 · 환경 · 데이터 수집 · RFM 선택) |
 
 핵심 원칙은 세 가지입니다.
 
@@ -156,13 +157,35 @@ Split(train · validation · test)은 **같은 작업자, 같은 원천 기록, 
 
 **Model runs**는 학습 · 평가 · 판정 실행을 보입니다. 실행 상태(SUCCEEDED · FAILED)와 판정(REPORT · INVALID 등)은 서로 다른 칸입니다. 실행이 끝났다는 것이 모델 품질이 좋다는 뜻은 아닙니다.
 
-### 6. Processing · System
+### 6. 실험 구성 고르기 — Experiment map
+
+![Experiment map](../../assets/robot-data-factory-dashboard/15-experiment-map.jpg)
+
+왼쪽에서 오른쪽으로 네 가지를 고릅니다: ① 공정(6대 대표공정) ② 환경(Isaac Sim 시뮬레이션 · 실제 셀의 디지털 트윈 · 실제 로봇 셀) ③ 데이터 수집 방법 ④ 학습할 RFM.
+
+선택지마다 배지가 붙습니다.
+
+| 배지 | 뜻 |
+| --- | --- |
+| Available | 이 플랫폼에서 끝까지 써 본 것 |
+| Provisional | 있지만 한계가 있는 것 — 한계는 아래 구성안에 나옵니다 |
+| Planned | 선택지로 두었을 뿐 아직 만들지 않은 것 |
+
+- 고른 환경에서 쓸 수 없는 수집 방법은 흐리게 나오고 눌리지 않습니다.
+- 아래 **구성안**에 준비 여부, 준비를 막는 것, 알아야 할 한계, 다음 할 일이 나오고, **Download plan (JSON)**으로 내려받습니다.
+- 디지털 트윈처럼 아직 만들지 않은 선택도 고를 수 있습니다. 그러면 구성안이 「준비 안 됨」과 이유를 말합니다.
+
+![디지털 트윈을 고른 구성안](../../assets/robot-data-factory-dashboard/16-experiment-map-twin.jpg)
+
+이 화면은 아무것도 시작하지 않습니다. 장면을 띄우거나 학습을 예약하지 않고, 무엇을 고를 수 있고 그것이 어디까지 만들어져 있는지를 보여 줍니다. 소개 동영상에는 이 구역이 아직 없습니다.
+
+### 7. Processing · System
 
 ![Processing과 System](../../assets/robot-data-factory-dashboard/09-processing.jpg)
 
 Processing은 Checksum · QC · 미리보기 작업의 대기 · 실행 · 실패를 보입니다. System은 서버가 기대하는 판과 마지막으로 실행된 판(DB 스키마, QC 규칙)을 나란히 보이며, 서로 다르면 그 줄이 강조됩니다.
 
-### 7. 업무별 순서
+### 8. 업무별 순서
 
 **현장 운영자 — "이 로봇에 무슨 문제가 있나"**
 
@@ -203,6 +226,7 @@ Processing은 Checksum · QC · 미리보기 작업의 대기 · 실행 · 실�
 ## 아직 없는 기능 { #limits }
 
 - 로봇 예약 · 제어권, 원격 조작 시작은 이 화면에 없습니다.
+- Experiment map에서 고른 구성으로 시뮬레이션이나 학습을 바로 시작하는 연결은 아직 없습니다.
 - 여러 사람이 같은 구간을 동시에 고칠 때의 충돌 처리, 모델 간 비교 화면은 준비 중입니다.
 - 비는 Split이 있어도 Release를 막지는 않고 경고로 알립니다.
 - 자동 시험과 예시 화면은 실제 운영 인수를 대신하지 않습니다. 실로봇 수집, 여러 사용자 · 여러 로봇의 동시 운영, 모델 품질 평가는 별도로 확인합니다.
