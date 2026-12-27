@@ -55,7 +55,7 @@ noindex: true
 
 ## GR00T 2
 
-NVIDIA는 2026년 11월 CoRL에서 GR00T 2(미래 영상과 로봇 행동을 함께 예측하는 world-action model)를 발표했다. 2026-12-27 기준 [연구 페이지](https://research.nvidia.com/labs/gear/gr00t-2)는 코드를 "Available in December"로 표기하고 있고, NVIDIA Hugging Face에는 아직 GR00T 2 가중치가 없다(최신 공개 모델은 GR00T N1.7-3B). 백서와 사전학습 데이터셋 [PhysicalAI-Human-1M-100K](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K)는 공개되어 있다. 가중치가 공개되면 받아서 위 환경의 공통 평가 후보에 넣는다.
+NVIDIA는 2026년 11월 CoRL에서 GR00T 2(미래 영상과 로봇 행동을 함께 예측하는 world-action model)를 발표했다. 2026-12-27 기준 [연구 페이지](https://research.nvidia.com/labs/gear/gr00t-2)는 코드를 "Available in December"로 표기하고 있고, NVIDIA Hugging Face에는 아직 GR00T 2 가중치가 없다(최신 공개 모델은 GR00T N1.7-3B). 백서와 사전학습 데이터셋 [PhysicalAI-Human-1M-100K](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K)는 공개되어 있다. 가중치가 공개되면 받아서 위 환경의 공통 평가 후보에 넣는다. 같은 날 17시에 다시 확인했을 때도 상태는 같았다(Isaac-GR00T 저장소의 최신 배포 태그는 n1.7-release). 모델 구조와 공개 평가 결과는 [GR00T 2 분석](../gr00t-2-analysis.md)에 정리했다.
 
 ## 적용 전 확인
 
