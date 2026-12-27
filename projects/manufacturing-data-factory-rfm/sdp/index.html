@@ -1794,6 +1794,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#633-r26-2026-12-27-srs-v0953-fr-rel-003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.33 R26 검토 확인과 분할 비율 입력의 경계 (2026-12-27, SRS v0.9.53 FR-REL-003)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2537,7 +2548,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.73 검토안</td>
+<td>v0.9.74 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2894,6 +2905,12 @@
 <td>0.9.73</td>
 <td>2026-12-27</td>
 <td>SRS v0.9.52 연계: 6.32 신설 — 공정 실험 구성 지도(공정 · 환경 · 데이터 수집 · RFM 선택과 구성안)의 설계, 0.1의 범위, 선택지별 상태와 근거, 다음 단계</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.74</td>
+<td>2026-12-27</td>
+<td>SRS v0.9.53 연계: 6.33 신설 — R26 검토 확인(R25 수정 반영 확인)과 분할 비율 입력 경계의 보완. 대시보드 소개 동영상에 공정 실험 구성 지도 추가</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -6391,6 +6408,38 @@ Split이 필수인가」를 정책에 넣어야 한다. 그 밖에 미리 본 �
 </tr>
 </tbody>
 </table>
+<h3 id="633-r26-2026-12-27-srs-v0953-fr-rel-003">6.33 R26 검토 확인과 분할 비율 입력의 경계 (2026-12-27, SRS v0.9.53 FR-REL-003)<a class="headerlink" href="#633-r26-2026-12-27-srs-v0953-fr-rel-003" title="Permanent link">&para;</a></h3>
+<p>외부 검토 R26(기준 플랫폼 <code>c3d0634</code>)은 6.31의 수정 다섯 건이 반영됐음을 확인했다. R25의 추가 경계 시험 14건이 모두
+통과했고(이전 8건 실패), 선정 회귀 386건 중 실패는 없으며 건너뛴 1건은 지정 원본 기록 파일이 없는 시험이다. 새 회귀는
+없었고, 이전부터 있던 분할 비율 입력의 경계에 보완안이 나왔다. 상세는 플랫폼 docs/101.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>다시 본 결과</th>
+<th>조치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>합이 넘치는 비율</td>
+<td>각각은 유한한 비율 셋(아주 큰 값)의 합이 무한대가 되면 정규화 결과가 모두 0이 되고, 배정 단계에서 처리되지 않은 오류로 끝났다</td>
+<td>합이 유한하지 않으면 정규화 전에 사유와 함께 거절</td>
+</tr>
+<tr>
+<td>반올림으로 사라지는 Split</td>
+<td>다른 Split에 비해 아주 작은 양수 비율은 6자리 반올림에서 0이 되어, 요청한 Split이 말없이 빠졌다. 저장된 정책에서는 「요청하지 않은 Split」과 구분되지 않았다</td>
+<td>거절하고 무엇을 고칠지 알린다. 0은 전처럼 「그 Split을 쓰지 않음」</td>
+</tr>
+</tbody>
+</table>
+<p>두 번째 항목은 검토가 정책 결정으로 남긴 것이다. 거절을 고른 이유: Split 미리 보기의 목적이 「요청했는데 비는 Split」을 보이는
+것인데 반올림으로 0이 된 Split은 그 안내에서도 빠지기 때문이다. 보통 입력은 영향이 없다 — 이전 코드와 무작위 30,000건을
+비교해 정책과 배정의 차이 0, 새로 거절된 것 0이었다. 미리 보기와 만들기 두 경로 모두 입력 오류(422)로 답하는 것을 통합
+시험으로 확인했다.</p>
+<p>검증: 플랫폼 단위 586건 · 통합 289건, 도구 346건 통과.</p>
+<p>남은 것: 독립 그룹 수 안내 계산의 비용 측정, 비는 필수 Split의 Release 차단과 미리 본 뒤 데이터 변경 고지(정책 결정 대기),
+공유 개발 스택 적용, 학생 배정 인가와 다로봇 운영, 품질 인수, 지정 원본 기록이 필요한 시험 1건.</p>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/

@@ -1198,10 +1198,10 @@
 <li><strong>없는 것을 통과로 보이지 않습니다.</strong> QC 결과가 없으면 "통과"가 아니라 "아직 없음"으로 표시합니다.</li>
 </ul>
 <h2 id="video">소개 동영상<a class="headerlink" href="#video" title="Permanent link">&para;</a></h2>
-<p>화면 흐름을 76초로 따라갑니다(소리 없음, 자막 포함).</p>
+<p>화면 흐름을 1분 44초로 따라갑니다(소리 없음, 자막 포함).</p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/robot-data-factory-dashboard/dashboard-tour.jpg" src="../../../assets/robot-data-factory-dashboard/dashboard-tour.mp4"></video>
 
-<p>순서: 수집 현황 → Collection cells로 범위 좁히기 → Review now → Live → Episode 목록 → 분석 작업대(재생, CoC 타임라인, Evidence · QC · ODD · Review 탭, 다음 문제로 이동) → Processing · System → Training datasets → Edge cases.</p>
+<p>순서: 수집 현황 → Collection cells로 범위 좁히기 → Review now → Live → Episode 목록 → 분석 작업대(재생, CoC 타임라인, Evidence · QC · ODD · Review 탭, 다음 문제로 이동) → Processing · System → Training datasets → Edge cases → Experiment map(공정 · 환경 · 데이터 수집 · RFM 선택과 구성안).</p>
 <h2 id="layout">화면 구성<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
 <p><img alt="수집 현황" src="../../../assets/robot-data-factory-dashboard/01-overview.jpg" /></p>
 <table>
@@ -1395,7 +1395,7 @@
 </tr>
 </tbody>
 </table>
-<p>그룹 크기가 다르면 필요한 수가 달라지므로 표보다 미리 보기로 확인합니다.</p>
+<p>그룹 크기가 다르면 필요한 수가 달라지므로 표보다 미리 보기로 확인합니다. 비율에 0을 넣으면 그 Split을 쓰지 않는다는 뜻이고, 다른 Split에 비해 지나치게 작은 값은 반올림에서 사라지지 않도록 사유와 함께 거절됩니다.</p>
 <p><strong>Model runs</strong>는 학습 · 평가 · 판정 실행을 보입니다. 실행 상태(SUCCEEDED · FAILED)와 판정(REPORT · INVALID 등)은 서로 다른 칸입니다. 실행이 끝났다는 것이 모델 품질이 좋다는 뜻은 아닙니다.</p>
 <h3 id="6-experiment-map">6. 실험 구성 고르기 — Experiment map<a class="headerlink" href="#6-experiment-map" title="Permanent link">&para;</a></h3>
 <p><img alt="Experiment map" src="../../../assets/robot-data-factory-dashboard/15-experiment-map.jpg" /></p>
@@ -1429,7 +1429,7 @@
 <li>디지털 트윈처럼 아직 만들지 않은 선택도 고를 수 있습니다. 그러면 구성안이 「준비 안 됨」과 이유를 말합니다.</li>
 </ul>
 <p><img alt="디지털 트윈을 고른 구성안" src="../../../assets/robot-data-factory-dashboard/16-experiment-map-twin.jpg" /></p>
-<p>이 화면은 아무것도 시작하지 않습니다. 장면을 띄우거나 학습을 예약하지 않고, 무엇을 고를 수 있고 그것이 어디까지 만들어져 있는지를 보여 줍니다. 소개 동영상에는 이 구역이 아직 없습니다.</p>
+<p>이 화면은 아무것도 시작하지 않습니다. 장면을 띄우거나 학습을 예약하지 않고, 무엇을 고를 수 있고 그것이 어디까지 만들어져 있는지를 보여 줍니다.</p>
 <h3 id="7-processing-system">7. Processing · System<a class="headerlink" href="#7-processing-system" title="Permanent link">&para;</a></h3>
 <p><img alt="Processing과 System" src="../../../assets/robot-data-factory-dashboard/09-processing.jpg" /></p>
 <p>Processing은 Checksum · QC · 미리보기 작업의 대기 · 실행 · 실패를 보입니다. System은 서버가 기대하는 판과 마지막으로 실행된 판(DB 스키마, QC 규칙)을 나란히 보이며, 서로 다르면 그 줄이 강조됩니다.</p>
