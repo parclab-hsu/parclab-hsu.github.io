@@ -37,11 +37,11 @@ noindex: true
 
 ## 소개 동영상 { #video }
 
-화면 흐름을 76초로 따라갑니다(소리 없음, 자막 포함).
+화면 흐름을 1분 44초로 따라갑니다(소리 없음, 자막 포함).
 
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/robot-data-factory-dashboard/dashboard-tour.jpg" src="../../../assets/robot-data-factory-dashboard/dashboard-tour.mp4"></video>
 
-순서: 수집 현황 → Collection cells로 범위 좁히기 → Review now → Live → Episode 목록 → 분석 작업대(재생, CoC 타임라인, Evidence · QC · ODD · Review 탭, 다음 문제로 이동) → Processing · System → Training datasets → Edge cases.
+순서: 수집 현황 → Collection cells로 범위 좁히기 → Review now → Live → Episode 목록 → 분석 작업대(재생, CoC 타임라인, Evidence · QC · ODD · Review 탭, 다음 문제로 이동) → Processing · System → Training datasets → Edge cases → Experiment map(공정 · 환경 · 데이터 수집 · RFM 선택과 구성안).
 
 ## 화면 구성 { #layout }
 
@@ -153,7 +153,7 @@ Split(train · validation · test)은 **같은 작업자, 같은 원천 기록, 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | train / validation / test | 3/0/0 | 3/1/0 | 4/1/0 | 5/1/0 | 5/1/1 | 6/1/1 | 8/1/1 |
 
-그룹 크기가 다르면 필요한 수가 달라지므로 표보다 미리 보기로 확인합니다.
+그룹 크기가 다르면 필요한 수가 달라지므로 표보다 미리 보기로 확인합니다. 비율에 0을 넣으면 그 Split을 쓰지 않는다는 뜻이고, 다른 Split에 비해 지나치게 작은 값은 반올림에서 사라지지 않도록 사유와 함께 거절됩니다.
 
 **Model runs**는 학습 · 평가 · 판정 실행을 보입니다. 실행 상태(SUCCEEDED · FAILED)와 판정(REPORT · INVALID 등)은 서로 다른 칸입니다. 실행이 끝났다는 것이 모델 품질이 좋다는 뜻은 아닙니다.
 
@@ -177,7 +177,7 @@ Split(train · validation · test)은 **같은 작업자, 같은 원천 기록, 
 
 ![디지털 트윈을 고른 구성안](../../assets/robot-data-factory-dashboard/16-experiment-map-twin.jpg)
 
-이 화면은 아무것도 시작하지 않습니다. 장면을 띄우거나 학습을 예약하지 않고, 무엇을 고를 수 있고 그것이 어디까지 만들어져 있는지를 보여 줍니다. 소개 동영상에는 이 구역이 아직 없습니다.
+이 화면은 아무것도 시작하지 않습니다. 장면을 띄우거나 학습을 예약하지 않고, 무엇을 고를 수 있고 그것이 어디까지 만들어져 있는지를 보여 줍니다.
 
 ### 7. Processing · System
 
