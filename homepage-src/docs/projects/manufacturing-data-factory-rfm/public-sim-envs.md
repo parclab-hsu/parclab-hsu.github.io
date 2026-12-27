@@ -14,6 +14,28 @@ noindex: true
   max-width: 100%;
   overflow-x: auto;
 }
+.env-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.env-gallery figure {
+  margin: 0;
+}
+.env-gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+.env-gallery figcaption {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: left;
+  margin-top: 0.3rem;
+}
 </style>
 
 # 제조 6대 대표공정 RFM 검증용 공개 시뮬레이션 환경
@@ -30,10 +52,41 @@ noindex: true
 | 01 토트 박스 이송 | [NVIDIA Policy-Gated Factory Robot Orchestrator](https://github.com/NVIDIA-AI-IOT/Policy-Gated-Factory-Robot-Orchestrator-Reference) + A | Isaac Sim 6.0.1 | Apache-2.0 | 토트 이송 성공률, 이송 중 기울기, 낙하율, 선반 안착 오차 |
 | 02 토트 박스 적층 | [Isaac Sim UR10 Bin Stacking(Cortex 예제)](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/cortex_tutorials/tutorial_cortex_5_ur10_bin_stacking.html) + B | Isaac Sim 설치본에 포함 | NVIDIA Isaac Sim 이용 조건 | 정렬 오차, 적층 성공률, 충돌 횟수, 적층 후 흔들림 |
 | 03 비전 불량검사 | [NVIDIA CDF Simulation](https://github.com/NVIDIA/cdf-simulation) | Isaac Sim 6.1.0, Docker | 코드 Apache-2.0, 샘플 PCB 데이터 CC BY 4.0 | 결함 검출 정밀도·재현율, 미검출률, 조명별 성능 변화 |
-| 04 박스 포장 마감 | [RLBench Close Box](https://github.com/stepjam/RLBench/blob/master/rlbench/tasks/close_box.py) | CoppeliaSim | 저장소 라이선스 확인 필요 | 닫힘 각도, 벌어진 틈, 내용물 간섭, 포장 손상률 |
+| 04 박스 포장 마감 | [RLBench Close Box](https://github.com/stepjam/RLBench/blob/master/rlbench/tasks/close_box.py) | CoppeliaSim | Imperial College 라이선스: 비상업·연구용만, 상업 이용은 별도 계약 | 닫힘 각도, 벌어진 틈, 내용물 간섭, 포장 손상률 |
 | 05 Bin Picking | [Franka Panda Isaac Sim](https://github.com/pathik2595/Franka_Panda) + C | Isaac Sim(버전 미기재) | LICENSE 파일 없음 | 목표물 선택률, 가림 정도별 파지 성공률, 오파지율, 재시도 횟수 |
 | 06 Kitting | 01과 같은 NVIDIA Factory 장면의 구획별 분류 | Isaac Sim 6.0.1 | Apache-2.0 | 구획별 배치 정확도, 누락·중복률, 키트 완성률, 오류 복구율 |
 | 공통 평가 | [IsaacLabEvalTasks](https://github.com/isaac-sim/IsaacLabEvalTasks) (GR00T 폐루프 평가) | Isaac Lab | Apache-2.0 | 6대 공정에 관측 형식·행동 명령·종료 조건 연결 |
+
+## 대표 이미지
+
+각 저장소가 문서에 넣어 둔 화면을 크기만 줄여 실었다. 우리가 직접 실행해 얻은 화면이 아니다. 라이선스가 재게시를 허용하는 저장소(Apache-2.0)의 이미지만 실었고, 02·04·05·C는 원 페이지 링크로 대신한다.
+
+<div class="env-gallery" markdown>
+<figure markdown>
+![01 토트 박스 이송: 창고형 셀 전체](sim-envs/env01-cell-overview.jpg){ loading=lazy }
+<figcaption><b>01 토트 박스 이송</b>: 선반, 분류 작업대, 토트를 옮기는 AMR이 있는 셀 전체. 출처 NVIDIA-AI-IOT/Policy-Gated-Factory-Robot-Orchestrator-Reference, Apache-2.0</figcaption>
+</figure>
+<figure markdown>
+![06 Kitting: 색 구획 토트로 분류하는 Franka 두 대](sim-envs/env06-sorting-stations.jpg){ loading=lazy }
+<figcaption><b>06 Kitting</b>: 같은 장면의 분류 작업대. Franka 두 대가 물체를 색 구획 토트에 나눠 담는다. 출처 같은 저장소, Apache-2.0</figcaption>
+</figure>
+<figure markdown>
+![03 비전 불량검사: PCB 결함 렌더 확대](sim-envs/env03-defect-closeups.jpg){ loading=lazy }
+<figcaption><b>03 비전 불량검사</b>: ICT Baseboard 샘플의 결함 렌더(납 과다, 부품 세워짐 등)를 조명별로 확대한 화면. 출처 NVIDIA/cdf-simulation, Apache-2.0</figcaption>
+</figure>
+<figure markdown>
+![A 자재 운반: 물류 선반과 컨테이너가 있는 안전 펜스 구역](sim-envs/envA-material-handling.jpg){ loading=lazy }
+<figcaption><b>A. Material Handling</b>: 물류 선반, 물류 컨테이너, 안전 펜스가 있는 작업 구역. 출처 telekinesis-ai/isaacsim-examples, Apache-2.0</figcaption>
+</figure>
+<figure markdown>
+![B 팔레타이징: 컨베이어와 팔레트가 있는 로봇 셀](sim-envs/envB-palletizing.jpg){ loading=lazy }
+<figcaption><b>B. Palletizing</b>: 컨베이어로 들어온 박스를 팔레트에 쌓는 로봇 셀. 출처 같은 저장소, Apache-2.0</figcaption>
+</figure>
+<figure markdown>
+![공통 평가: GR-1 휴머노이드 폐루프 평가 장면](sim-envs/common-evaltasks.jpg){ loading=lazy }
+<figcaption><b>공통 평가</b>: IsaacLabEvalTasks의 GR-1 휴머노이드 폐루프 평가(배기관 분류 과제) 장면. 원본 GIF의 한 프레임. 출처 isaac-sim/IsaacLabEvalTasks, Apache-2.0</figcaption>
+</figure>
+</div>
 
 ## 추가 물류 작업 환경 3종
 
@@ -49,7 +102,7 @@ noindex: true
 2. **01의 이송 주체.** 저장소 설명은 고정형 Franka 두 대가 물체를 토트에 분류하고, AMR이 스크립트 제어로 토트를 수령 선반까지 옮기는 구성이다. 이동형 매니퓰레이터가 토트를 집어 올리는 장면은 아니다.
 3. **01·06 장면은 NVIDIA 에셋 서버를 참조한다.** 장면 파일이 Isaac 6.0 에셋 서버의 USD 8건을 인터넷 주소로 불러온다. 오프라인 실행에는 Isaac Sim 에셋 팩이 따로 필요하다.
 4. **03의 샘플 PCB.** 코드 저장소에는 없고, Hugging Face 데이터셋 [nvidia/cdf-pcb-usd-dataset](https://huggingface.co/datasets/nvidia/cdf-pcb-usd-dataset)(Artix DC-SCM, ICT Baseboard)으로 따로 공개되어 있다. 포장재 손상 검사에는 별도 박스 형상과 손상 데이터가 필요하다.
-5. **라이선스.** 05와 C는 LICENSE 파일이 없어 내부 시험에만 쓴다. 코드 라이선스와 모델·학습 데이터의 이용 조건은 따로 확인한다.
+5. **라이선스.** 05와 C는 LICENSE 파일이 없어 내부 시험에만 쓴다. 04(RLBench)는 Imperial College 라이선스로 비상업 연구에만 쓸 수 있고, 상업 목적 사용에는 별도 계약이 필요하다. 코드 라이선스와 모델·학습 데이터의 이용 조건은 따로 확인한다.
 6. **02의 Cortex.** Isaac Sim 6.0부터 사용 중단 예정으로 분류되어 있다. 최신 버전에서 제어 코드를 다시 쓰려면 호환성을 확인한다.
 7. **04는 CoppeliaSim 모델이다.** Isaac Sim에서 쓰려면 모델과 관절을 변환하거나 다시 만들어야 하고, 골판지 날개 접기와 테이핑은 들어 있지 않다.
 
