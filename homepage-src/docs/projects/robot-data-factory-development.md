@@ -14,6 +14,7 @@ noindex: true
 [개발 현황 보기](#status){ .md-button }
 [6대 대표공정 보기](#processes){ .md-button }
 [예시 에피소드 보기](#episode-example){ .md-button }
+[대시보드 사용 설명서](robot-data-factory-development/dashboard.md){ .md-button }
 
 ## 데이터 흐름 { #pipeline }
 
@@ -120,6 +121,7 @@ flowchart LR
 | **데이터셋 배포 재현** | 승인한 분할을 변환 결과와 비교하고, 배포 데이터에서 원본 에피소드를 역추적 |
 | **여러 RFM 평가** | 공통 평가 조건과 모델·데이터셋 버전을 기록하고, 모델별 실패 근거를 재수집 계획에 반영 |
 
-[검증 지표와 계산 예시](robot-data-factory-development/validation.md){ .md-button .md-button--primary }
+[대시보드 소개 · 동영상 · 사용 설명서](robot-data-factory-development/dashboard.md){ .md-button .md-button--primary }
+[검증 지표와 계산 예시](robot-data-factory-development/validation.md){ .md-button }
 [PARC Lab 프로젝트 목록](../projects.md){ .md-button }
 [연구실 문의](../contact.md){ .md-button }
