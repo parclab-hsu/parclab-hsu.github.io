@@ -54,7 +54,7 @@ PARC Lab이 수행하는 정부과제, 산학협력, 자체 연구 프로젝트�
 
     `RFM` · `VLA` · `MDE` · `Deformation-Aware` · `Benchmark`
 
-    [:octicons-arrow-right-24: 자세히 보기](projects/parc-rfm.md)
+    [:octicons-arrow-right-24: 자세히 보기](projects/parc-rfm.md) · [:octicons-arrow-right-24: GR00T 2 분석](projects/gr00t-2-analysis.md)
 
 -   <span class="parc-status on">개발 중</span> <span class="parc-kind">교육 인프라</span>
 
