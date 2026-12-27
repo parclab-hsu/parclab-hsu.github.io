@@ -1860,6 +1860,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#639-r29-2026-12-28-srs-v0958" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.39 R29 검토 대응 (2026-12-28, SRS v0.9.58)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2603,7 +2614,7 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.79 검토안</td>
+<td>v0.9.80 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -2996,6 +3007,12 @@
 <td>0.9.79</td>
 <td>2026-12-28</td>
 <td>6.38 신설 — 컨테이너 이미지 취약점 점검 첫 실행과 조치(Keycloak 26.8.4 · Grafana 12.4.18, PostgreSQL 이미지 gosu 교체·한 층), 예외 목록, π0.5 폐루프 실행 개수 10. SRS v0.9.57(NFR-SEC-009 보완)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.80</td>
+<td>2026-12-28</td>
+<td>6.39 신설 — R29 검토 대응(시험표·취약점 판정의 잘못된 통과 차단, 필수 이미지 대응, 장면·지도 입력 검사, 저장 목록 새로 고침·옛 구성·UTC·한글 줄바꿈, 저장 구성의 기록 수 범위), 12.2 High 처리 미결 표시, 8시간 Aging 결과. SRS v0.9.58</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -6704,6 +6721,45 @@ Migration 업그레이드 리허설(사본 복원 → 적용 → 70개 표 행 �
 개발 서버 반영(Keycloak DB 백업 뒤 판 올림, PostgreSQL 이미지 다시 빌드)도 승인 뒤에 한다. 상세는 플랫폼 docs/106.</p>
 <p><strong>π0.5 폐루프 실행 개수.</strong> 6.37의 권고대로 모델 허브의 π0.5 레시피가 폐루프 평가용 정책을 만들 때 예측 50개 중 10개만 실행하도록 고정했다
 (공개 벤치마크 재현에서 50은 10보다 평균 8.5%p 낮았다). 학습 설정은 바꾸지 않았다.</p>
+<h3 id="639-r29-2026-12-28-srs-v0958">6.39 R29 검토 대응 (2026-12-28, SRS v0.9.58)<a class="headerlink" href="#639-r29-2026-12-28-srs-v0958" title="Permanent link">&para;</a></h3>
+<p>R29 검토(24건, 참고 패치 8개)를 플랫폼에 반영했다. 참고 패치는 모두 그대로 들어갔고, 패치가 남긴 빈칸 세 가지를 이번에 메웠다. 상세는 플랫폼 docs/107.</p>
+<p><strong>검증 결과가 실제보다 좋게 나오던 것.</strong></p>
+<table>
+<thead>
+<tr>
+<th>도구</th>
+<th>전</th>
+<th>후</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS 시험표(docs/103)</td>
+<td>한 파일 안에서 일부가 건너뛰어도 PASS, 다른 클래스의 같은 이름 시험을 한 건으로 셈. 다시 돌린 묶음이 시작도 못 하면 옛 결과가 현재 결과로 남음</td>
+<td>일부 건너뜀은 PASS_WITH_GAPS, 사례를 파일·클래스·매개변수로 구분. 옛 결과는 실행 전에 이력 폴더로 옮겨 현재 결과가 없으면 NOT_RUN</td>
+</tr>
+<tr>
+<td>취약점 판정(NFR-SEC-009)</td>
+<td>빈 폴더나 보고서가 아닌 파일도 통과, 고친 판이 있는 Critical에도 예외 적용</td>
+<td>점검기 보고서가 아니면 거절, 고친 판이 있으면 예외 대상 아님. <strong>점검해야 할 이미지(명령과 compose가 부른 것 전부) 중 결과가 없는 것이 있으면 미완(INCOMPLETE)</strong> — 폴더에 남은 다른 이미지의 옛 보고서는 세지 않는다</td>
+</tr>
+</tbody>
+</table>
+<p>지금 이 PC의 최신 보고서로 판정을 다시 내면 compose가 부르는 이미지 12개 중 이번 이름으로 점검한 것이 없어 미완이다.
+SRS NFR-SEC-009에 이 두 규칙을 적었고, SDP 12.2(Critical/High)와 SRS(Critical)의 차이는 미결항목 TBC-018로 올렸다.</p>
+<p><strong>공정 실험 구성(FR-RFM-014).</strong> 장면 설정 등록은 <code>grid</code>가 객체가 아니거나 이름·Version·공정 code 끝에 줄바꿈이 있으면 입력 오류로
+거절하고, 환경 설정의 카메라 원소가 문자열이 아니면 서버 오류 대신 입력 오류다. 화면은 같은 목록으로 새로 고쳐도 저장 목록을 다시 읽어
+다른 사람이 저장한 구성이 보이고(쓰던 이름은 남는다), 지금 목록에 없는 선택이 든 옛 구성은 불러오지 않고 무엇이 없어졌는지 알린다.
+저장 시각은 UTC로 바꿔 보이고, 좁은 화면에서 한글 낱말·장면 이름표가 줄 사이에서 갈리지 않는다(375 · 768 · 1280 px 시험).
+<strong>저장 구성의 기록 수는 저장할 Project의 기록만 센다</strong> — 구성안은 그 Project 구성원 모두가 보므로 작성자가 다른 Project에서 보는 수치를
+섞지 않는다. 미리 보기도 지금 고른 Project 범위로 내서 저장된 구성안과 같다.</p>
+<p><strong>검증.</strong> 새 시험은 고치기 전 코드에서 실패하고 고친 뒤 통과한다: 도구·장면·지도 20건, 화면 3폭, 실제 DB 통합 1건.</p>
+<p><strong>8시간 Aging(NFR-AVL-006, Release 기준).</strong> 현재 코드로 다시 빌드한 학생 키트 스택에서 8시간 순환했다: 12,589회, 실패·재시도 0,
+판정 모두 기대와 같음. 데이터가 9배(Episode 1,590 → 14,168건, DB 131 → 987 MB)로 느는 동안 평균 순환 시간은 2.276 → 2.300 s(+1 %)였다.
+60분 실행에서 남긴 질문 — PostgreSQL·MinIO 메모리가 데이터와 함께 느는 것 — 은 파일 캐시였다(MinIO 프로세스 289 MiB, 나머지 캐시).
+Worker는 8시간에 10 MiB 늘었다 — 더 긴 실행에서 볼 항목이다. 상세는 플랫폼 docs/104 4절. 운영 이미지·운영 규모에서의 실행은 남았다.</p>
+<p><strong>남은 것.</strong> SRS 행을 원자적 조건으로 나누고 실행 기록(코드·정본·환경·결과·검수자)을 고정하는 구조 개정, 저장 구성 → 실행기 실행 기록 →
+Episode → Release → 학습·평가 연결, 운영 복구 리허설, 개발 서버 이미지 점검은 승인·별도 개발 사항이다.</p>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/
@@ -7336,7 +7392,7 @@ Seed, Metric, 결과 Artifact를 기록합니다.</p>
 <h3 id="122-release-gate">12.2 Release 품질 Gate<a class="headerlink" href="#122-release-gate" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Must 요구사항 관련 자동시험 통과율 100%</li>
-<li>Critical/High 보안취약점 0건 또는 승인된 Risk Acceptance</li>
+<li>Critical/High 보안취약점 0건 또는 승인된 Risk Acceptance — 자동 판정(플랫폼 <code>tools/vuln_scan.py</code>)은 SRS NFR-SEC-009대로 Critical만 막고, 점검하지 않은 이미지가 있으면 미완(INCOMPLETE)이다. High를 같은 Gate로 막을지는 SRS TBC-018에서 정한다</li>
 <li>실패 Migration 및 Rollback/완화 절차 검증</li>
 <li>SRS Traceability Matrix 갱신</li>
 <li>API·Schema·운영문서 갱신</li>
