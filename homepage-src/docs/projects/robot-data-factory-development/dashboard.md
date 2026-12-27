@@ -10,11 +10,6 @@ noindex: true
 
 로봇이 한 번 작업을 시도한 기록(**Episode**)이 수집에서 검수, 학습 데이터 배포, 모델 평가까지 어디에 와 있는지 한 화면에서 보는 운영 화면입니다. 기록된 데이터를 보는 화면이며, 로봇을 움직이는 기능은 없습니다.
 
-!!! note "이 페이지의 화면"
-    그림 대부분은 개발 플랫폼의 Pilot 프로젝트에 **실제로 저장된 Episode 14건**으로 2026-12-27에 다시 찍었습니다(예시 데이터 모드 아님). 실로봇 CLOiD 기록 1건(2026-12-17, 분석 작업대 화면), 원격조작 시험 기록, Isaac Sim 기록 1건이 들어 있습니다. 화면 속 수치는 시험 단계의 개발 플랫폼 값이며 운영 수치가 아닙니다. 로그인한 계정 이름과 수집 PC의 저장 경로가 나오는 Save data 구역은 가렸습니다.
-
-    소개 동영상, Split 미리 보기, Experiment map 그림은 아직 대시보드의 **예시 데이터(합성)** 화면입니다. Pilot 프로젝트에는 아직 학습 데이터 묶음이 없어 Training datasets 그림은 빈 상태로 보입니다.
-
 [동영상 보기](#video){ .md-button .md-button--primary }
 [화면 구성](#layout){ .md-button }
 [사용 설명서](#manual){ .md-button }
@@ -36,6 +31,11 @@ noindex: true
 - **사실과 판정을 나눕니다.** 기록된 사실(Evidence), 규칙에 따른 판정(QC), 운영 조건 분류(ODD)는 서로 다른 탭입니다. 실행이 끝났다는 것(SUCCEEDED)과 모델 품질 판정도 다른 칸입니다.
 - **모든 그림이 같은 시각을 가리킵니다.** 카메라, CoC(Chain-of-Causation) 타임라인, 신호 그래프가 하나의 시각 커서를 씁니다.
 - **없는 것을 통과로 보이지 않습니다.** QC 결과가 없으면 "통과"가 아니라 "아직 없음"으로 표시합니다.
+
+!!! note "이 페이지의 그림과 동영상"
+    그림 대부분은 개발 플랫폼의 Pilot 프로젝트에 **실제로 저장된 Episode 14건**으로 2026-12-27에 다시 찍었습니다(예시 데이터 모드 아님). 실로봇 CLOiD 기록 1건(2026-12-17, 분석 작업대 화면), 원격조작 시험 기록, Isaac Sim 기록 1건이 들어 있습니다. 화면 속 수치는 시험 단계의 개발 플랫폼 값이며 운영 수치가 아닙니다. 로그인한 계정 이름과 수집 PC의 저장 경로가 나오는 Save data 구역은 가렸습니다.
+
+    소개 동영상, Split 미리 보기, Experiment map 그림은 아직 대시보드의 **예시 데이터(합성)** 화면입니다. Pilot 프로젝트에는 아직 학습 데이터 묶음이 없어 Training datasets 그림은 빈 상태로 보입니다.
 
 ## 소개 동영상 { #video }
 
@@ -139,7 +139,13 @@ Live 구역은 녹화 중인 로봇과 Topic 수신 상태를 보입니다. 구�
 - **Review 탭**: 학생 검수는 추천으로 남고, 최종 승인 · 반려는 전문가 검수자가 합니다. 자기가 만든 Episode는 스스로 승인할 수 없고, 이력은 지우거나 고칠 수 없습니다.
 - **CoC 정정**: 업로드 뒤의 구간 정정은 데이터 관리자 권한으로 하고, 사유와 이전 값이 이력에 남습니다. Release된 Episode는 고칠 수 없습니다.
 
-### 5. 학습 데이터 묶음 — Training datasets
+### 5. Processing · System
+
+![Processing과 System](../../assets/robot-data-factory-dashboard/09-processing.jpg)
+
+Processing은 Checksum · QC · 미리보기 작업의 대기 · 실행 · 실패를 보입니다. System은 서버가 기대하는 판과 마지막으로 실행된 판(DB 스키마, QC 규칙)을 나란히 보이며, 서로 다르면 그 줄이 강조됩니다.
+
+### 6. 학습 데이터 묶음 — Training datasets
 
 ![Datasets](../../assets/robot-data-factory-dashboard/10-datasets.jpg)
 
@@ -159,7 +165,7 @@ Split(train · validation · test)은 **같은 작업자, 같은 원천 기록, 
 
 **Model runs**는 학습 · 평가 · 판정 실행을 보입니다. 실행 상태(SUCCEEDED · FAILED)와 판정(REPORT · INVALID 등)은 서로 다른 칸입니다. 실행이 끝났다는 것이 모델 품질이 좋다는 뜻은 아닙니다.
 
-### 6. 실험 구성 고르기 — Experiment map
+### 7. 실험 구성 고르기 — Experiment map
 
 ![Experiment map](../../assets/robot-data-factory-dashboard/15-experiment-map.jpg)
 
@@ -185,12 +191,6 @@ Split(train · validation · test)은 **같은 작업자, 같은 원천 기록, 
 ![디지털 트윈을 고른 구성안](../../assets/robot-data-factory-dashboard/16-experiment-map-twin.jpg)
 
 이 화면은 아무것도 시작하지 않습니다. 장면을 띄우거나 학습을 예약하지 않고, 무엇을 고를 수 있고 그것이 어디까지 만들어져 있는지를 보여 줍니다.
-
-### 7. Processing · System
-
-![Processing과 System](../../assets/robot-data-factory-dashboard/09-processing.jpg)
-
-Processing은 Checksum · QC · 미리보기 작업의 대기 · 실행 · 실패를 보입니다. System은 서버가 기대하는 판과 마지막으로 실행된 판(DB 스키마, QC 규칙)을 나란히 보이며, 서로 다르면 그 줄이 강조됩니다.
 
 ### 8. 업무별 순서
 
