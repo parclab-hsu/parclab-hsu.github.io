@@ -1628,11 +1628,11 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.56 검토안</td>
+<td>v0.9.57 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
-<td>2026-12-27 (KST)</td>
+<td>2026-12-28 (KST)</td>
 </tr>
 <tr>
 <td>작성</td>
@@ -2003,6 +2003,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>0.9.56</td>
 <td>2026-12-27</td>
 <td>공정 실험 구성: 시뮬레이션 장면 설정을 플랫폼에 등록해 대시보드에서 함께 관리, 저장한 구성의 장면 실행 파일(FR-RFM-014). 새 요구사항 ID 없음</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.57</td>
+<td>2026-12-28</td>
+<td>NFR-SEC-009 보완: 점검 대상(플랫폼이 쓰는 컨테이너 이미지 전부), 고친 판이 없는 Critical은 사유·기한·승인자를 적은 예외로만 Release 가능하고 기한이 지나면 다시 Critical로 센다. 새 요구사항 ID 없음</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -3809,7 +3815,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>NFR-SEC-009</td>
-<td>취약점 Scan 결과 Critical은 Release 전 0건이어야 한다.</td>
+<td>취약점 Scan 결과 Critical은 Release 전 0건이어야 한다. 대상은 플랫폼이 실행하는 컨테이너 이미지 전부(직접 빌드한 것과 외부 이미지)다. 고친 판이 아직 없는 Critical은 사유·기한·승인자를 적은 예외로만 Release할 수 있으며, 기한이 지나면 다시 Critical로 센다.</td>
 </tr>
 <tr>
 <td>NFR-SEC-010</td>

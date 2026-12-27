@@ -1849,6 +1849,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#638-2026-12-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.38 컨테이너 이미지 취약점 점검과 조치 (2026-12-28)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2592,11 +2603,11 @@
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.78 검토안</td>
+<td>v0.9.79 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
-<td>2026-12-27 (KST)</td>
+<td>2026-12-28 (KST)</td>
 </tr>
 <tr>
 <td>상위 요구사항</td>
@@ -2979,6 +2990,12 @@
 <td>0.9.78</td>
 <td>2026-12-27</td>
 <td>6.37 신설 — 외부 기술 답변(Quest 원격조작, π0.5 실험 환경) 대조와 반영, SRS 검증 후속 실행 기록. SRS 변경 없음(v0.9.56)</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.79</td>
+<td>2026-12-28</td>
+<td>6.38 신설 — 컨테이너 이미지 취약점 점검 첫 실행과 조치(Keycloak 26.8.4 · Grafana 12.4.18, PostgreSQL 이미지 gosu 교체·한 층), 예외 목록, π0.5 폐루프 실행 개수 10. SRS v0.9.57(NFR-SEC-009 보완)</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -3806,7 +3823,7 @@ Architect–Backend, MDE–Ontology, DevOps–Data 간 교차 검토자를 지�
     OBS --- ING
     OBS --- EDGE
     OBS --- MDE</code></pre>
-<p>위 그림은 <strong>목표 구성</strong>이다. 구현 기준(2026-12-21)과 다른 점: Job 큐는 별도 Queue가 아니라 PostgreSQL <code>job</code> 표(<code>FOR UPDATE SKIP LOCKED</code>, ADR-0004)이고, Worker Job은 CHECKSUM·QC(<code>qc-v0.15</code>)·PREVIEW(대표 프레임 + 신호 요약) 세 가지다. 모델 실행(TRAIN·EVAL·JUDGE)은 별도 model-worker가 모델 실행 원장으로 받는다(실제 학습기 연결은 다음, 6.21 P1-C). MDE는 Queue Worker가 아니라 MDE Job 원장(Package·Job·run 출력 원장, Migration 0060까지)을 가져가는 외부 실행기다 — Runner(<code>tools/mde_job_runner.py</code>)가 원본을 내려받아 GPU 실행 대상(<code>tools/gpu_target.py</code>)에서 MDE 명령을 돌리고 파생 Episode를 등록·연결·보고한다. Edge Detector Worker·Dataset Builder Job은 없다 — Dataset Release는 API 요청 안에서 만들고, LeRobot 변환(<code>rdf-lerobot</code>)과 판정(<code>rdf-judge</code>)은 오프라인 CLI다. 구현 기준 실행 구조도는 플랫폼 저장소 <code>docs/assets/platform-runtime-architecture.svg</code>(2026-12-21 갱신, docs/01 3.3)이고, 데이터 흐름과 개발 순서는 6.21.</p>
+<p>위 그림은 <strong>목표 구성</strong>이다. 구현 기준(2026-12-28)과 다른 점: Job 큐는 별도 Queue가 아니라 PostgreSQL <code>job</code> 표(<code>FOR UPDATE SKIP LOCKED</code>, ADR-0004)이고, Worker Job은 CHECKSUM·QC(<code>qc-v0.18</code>)·PREVIEW(대표 프레임 + 신호 요약) 세 가지다. 모델 실행(TRAIN·EVAL·JUDGE)은 별도 model-worker가 모델 실행 원장으로 받는다(실제 학습기 연결은 다음, 6.21 P1-C). MDE는 Queue Worker가 아니라 MDE Job 원장(Package·Job·run 출력 원장, Migration 0060까지)을 가져가는 외부 실행기다 — Runner(<code>tools/mde_job_runner.py</code>)가 원본을 내려받아 GPU 실행 대상(<code>tools/gpu_target.py</code>)에서 MDE 명령을 돌리고 파생 Episode를 등록·연결·보고한다. Edge Detector Worker·Dataset Builder Job은 없다 — Dataset Release는 API 요청 안에서 만들고, LeRobot 변환(<code>rdf-lerobot</code>)과 판정(<code>rdf-judge</code>)은 오프라인 CLI다. 구현 기준 실행 구조도는 플랫폼 저장소 <code>docs/assets/platform-runtime-architecture.svg</code>(2026-12-28 갱신: Keycloak · Grafana 판, PostgreSQL 이미지, 이미지 취약점 점검 도구 표시, docs/01 3.3)이고, 데이터 흐름과 개발 순서는 6.21.</p>
 <h4 id="cloid-pilot">한성대 CLOiD Pilot 구현과 검증 순서<a class="headerlink" href="#cloid-pilot" title="Permanent link">&para;</a></h4>
 <p><img alt="한성대 CLOiD 데이터 생산 및 RFM 검증 아키텍처" src="../hsu-cloid-architecture.svg" /></p>
 <table>
@@ -6646,6 +6663,47 @@ Scene file 내려받기 → 시뮬레이터가 그 파일로 공정 장면(물�
 Migration 업그레이드 리허설(사본 복원 → 적용 → 70개 표 행 수 동일, 인덱스 검사 통과, Release Manifest 지문 일치),
 응답 시간(30명 60초, 2,000 Episode에서 p95 최대 1.12초 · 오류 0 — 기준 2초 이내이나 12-18 측정보다 느려졌고 원인은 나누어 재지 않았다),
 60분 연속 처리(1,588회 순환 실패 · 재시도 0, 처리 시간과 API · Worker 메모리 증가 없음). 수집 PC의 임시 환경 결과이며 공식 인수가 아니다.</p>
+<h3 id="638-2026-12-28">6.38 컨테이너 이미지 취약점 점검과 조치 (2026-12-28)<a class="headerlink" href="#638-2026-12-28" title="Permanent link">&para;</a></h3>
+<p><strong>첫 점검.</strong> NFR-SEC-009(Release 전 Critical 0)를 처음 실행했다. 점검기(Trivy, 버전 고정)를 컨테이너로 돌려 수집 PC에 있는
+이미지 5개를 봤다: 우리가 만드는 플랫폼 이미지는 Critical 0, 같이 쓰는 Keycloak 26.0과 Grafana 11.2.0에 각 9건, PostgreSQL 이미지에 2건.
+같은 명령이 Critical이 있으면 실패로 끝나므로 Release 전 점검 단계로 그대로 쓴다(플랫폼 <code>tools/vuln_scan.py</code>).</p>
+<p><strong>조치.</strong></p>
+<table>
+<thead>
+<tr>
+<th>이미지</th>
+<th>조치</th>
+<th>Critical</th>
+<th>확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keycloak</td>
+<td>26.0 → 26.8.4 (판과 Digest 고정)</td>
+<td>9 → 0</td>
+<td>실제 Keycloak 토큰 통합 시험 2건 통과(처음 실행), 교외용 운영 realm 설정이 두 판에서 같음, 운영 모드 시작과 발급자 확인</td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>11.2.0 → 12.4.18 (판과 Digest 고정)</td>
+<td>9 → 0</td>
+<td>대시보드 3개, DB 패널 9개의 질의 결과가 옛 판과 같음</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>기반 이미지의 gosu(사용자 전환용 Go 프로그램)를 시스템 도구 setpriv로 바꾸고 이미지를 한 층으로 합침</td>
+<td>2 → 1</td>
+<td>옛 이미지가 만든 데이터 볼륨 재사용, API 통합 시험 293건 통과(바꾸기 전과 같음)</td>
+</tr>
+</tbody>
+</table>
+<p>남은 1건은 PostgreSQL의 XML 처리 라이브러리(libxml2)로, 배포판에 고친 판이 아직 없다. 우리 API는 XML을 DB에 넘기지 않지만 없앨 수는 없다.
+그래서 NFR-SEC-009를 보완했다(SRS v0.9.57): 고친 판이 없는 Critical은 사유 · 기한 · 승인자를 적은 예외로만 Release할 수 있고,
+기한이 지나면 다시 Critical로 센다. 예외 목록(플랫폼 <code>infra/security/vuln-exceptions.json</code>)은 비어 있다 — 이 1건을 받아들일지는 승인 사항이다.
+개발 서버 반영(Keycloak DB 백업 뒤 판 올림, PostgreSQL 이미지 다시 빌드)도 승인 뒤에 한다. 상세는 플랫폼 docs/106.</p>
+<p><strong>π0.5 폐루프 실행 개수.</strong> 6.37의 권고대로 모델 허브의 π0.5 레시피가 폐루프 평가용 정책을 만들 때 예측 50개 중 10개만 실행하도록 고정했다
+(공개 벤치마크 재현에서 50은 10보다 평균 8.5%p 낮았다). 학습 설정은 바꾸지 않았다.</p>
 <h2 id="7-repository">7. Repository와 형상 관리<a class="headerlink" href="#7-repository" title="Permanent link">&para;</a></h2>
 <h3 id="71-repository">7.1 권장 Repository 구조<a class="headerlink" href="#71-repository" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>robot-data-factory/
