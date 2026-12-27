@@ -1628,7 +1628,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>버전</td>
-<td>v0.9.50 검토안</td>
+<td>v0.9.51 검토안</td>
 </tr>
 <tr>
 <td>기준일</td>
@@ -1967,6 +1967,12 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 <td>0.9.50</td>
 <td>2026-12-27</td>
 <td>R24 검토 반영: Version을 만들기 전에 같은 분할 규칙으로 Split별 실제 개수와 비는 Split·이유를 미리 보고, Release 전 검사가 같은 수치를 알림(FR-REL-003). 새 요구사항 ID 없음</td>
+<td>검토안</td>
+</tr>
+<tr>
+<td>0.9.51</td>
+<td>2026-12-27</td>
+<td>R25 검토 반영: 같은 분할 알고리즘 판에서는 같은 입력·seed·정책이 같은 배정을 내고 구현 변경 때 이전 판과의 일치를 시험으로 확인, 미리 보기 결과는 현재 입력에 대한 것만 표시(FR-REL-003). 새 요구사항 ID 없음</td>
 <td>검토안</td>
 </tr>
 <tr>
@@ -2915,7 +2921,7 @@ Edge Case 추출·생성, 학생 Teleoperation, 제조환경 Digital Twin 및 RF
 </tr>
 <tr>
 <td>FR-REL-003</td>
-<td>Dataset은 Train/Validation/Test Split과 분할 근거를 저장해야 한다. Version을 만들기 전에 같은 분할 규칙으로 계산한 독립 그룹 수, Split별 실제 Episode 수, 요청했지만 비는 Split과 그 이유를 저장 없이 미리 볼 수 있어야 하고, Release 전 검사도 같은 수치를 알려야 한다. 미리 보기는 분할 규칙이나 묶음 규칙을 바꾸지 않는다.</td>
+<td>Dataset은 Train/Validation/Test Split과 분할 근거를 저장해야 한다. Version을 만들기 전에 같은 분할 규칙으로 계산한 독립 그룹 수, Split별 실제 Episode 수, 요청했지만 비는 Split과 그 이유를 저장 없이 미리 볼 수 있어야 하고, Release 전 검사도 같은 수치를 알려야 한다. 미리 보기는 분할 규칙이나 묶음 규칙을 바꾸지 않는다. 분할 알고리즘의 이름(판)이 같은 동안에는 같은 입력·seed·정책이 같은 배정을 내야 하며, 구현을 바꿀 때 이전 판과의 일치를 시험으로 확인한다. 화면의 미리 보기 결과는 현재 입력에 대한 것만 보여야 한다.</td>
 <td style="text-align: right;">Must</td>
 <td>검사</td>
 </tr>

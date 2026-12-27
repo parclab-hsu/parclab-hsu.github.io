@@ -1351,9 +1351,9 @@
 <h3 id="5-training-datasets">5. 학습 데이터 묶음 — Training datasets<a class="headerlink" href="#5-training-datasets" title="Permanent link">&para;</a></h3>
 <p><img alt="Datasets" src="../../../assets/robot-data-factory-dashboard/10-datasets.jpg" /></p>
 <p>순서는 <strong>후보 저장 → Split 확인 → 사전검사 → Release</strong>입니다. Release된 판은 바뀌지 않으며, 고칠 일이 있으면 새 판을 만듭니다.</p>
-<p>Split(train · validation · test)은 <strong>같은 작업자, 같은 원천 기록, 같은 반사실 실험</strong>에서 나온 Episode를 한쪽에만 두도록 나눕니다. 학습한 것과 같은 출처로 평가하지 않기 위한 규칙이며 끌 수 없습니다. 그래서 Episode 수가 많아도 독립된 그룹이 적으면 validation · test가 빕니다.</p>
+<p>Split(train · validation · test)은 <strong>같은 작업자, 같은 원천 기록, 같은 반사실 실험</strong>에서 나온 Episode를 한쪽에만 두도록 나눕니다. 같은 입력 · 같은 seed · 같은 비율이면 언제나 같은 배정이 나옵니다. 학습한 것과 같은 출처로 평가하지 않기 위한 규칙이며 끌 수 없습니다. 그래서 Episode 수가 많아도 독립된 그룹이 적으면 validation · test가 빕니다.</p>
 <p><img alt="Split 미리 보기" src="../../../assets/robot-data-factory-dashboard/14-split-preview.jpg" width="640" /></p>
-<p>판을 만들기 전에 <strong>Preview splits</strong>를 누르면 같은 규칙으로 계산한 독립 그룹 수와 Split별 실제 개수, 비는 Split과 이유를 보여 줍니다. 아무것도 저장하지 않습니다. 기본 비율(80 : 10 : 10)에서 같은 크기의 독립 그룹 수에 따른 배정은 다음과 같습니다.</p>
+<p>판을 만들기 전에 <strong>Preview splits</strong>를 누르면 같은 규칙으로 계산한 독립 그룹 수와 Split별 실제 개수, 비는 Split과 이유를 보여 줍니다. 판을 만들지 않고 보기만 합니다. 선택이나 비율을 바꾸면 결과가 사라지므로 다시 눌러 지금 입력에 대한 결과를 봅니다. 기본 비율(80 : 10 : 10)에서 같은 크기의 독립 그룹 수에 따른 배정은 다음과 같습니다.</p>
 <table>
 <thead>
 <tr>
@@ -1440,7 +1440,7 @@
 </tr>
 <tr>
 <td>Episode가 많은데 validation · test가 비어 있다</td>
-<td>독립 그룹(작업자 · 원천)이 적습니다. 같은 작업자의 기록을 더 모아도 채워지지 않습니다</td>
+<td>독립 그룹(작업자 · 원천)이 적습니다. 같은 작업자의 기록을 더 모아도 독립 그룹은 늘지 않습니다. 결과는 그룹의 크기에도 달려 있으므로 미리 보기로 확인합니다</td>
 </tr>
 <tr>
 <td>카메라 재생이 흐리다</td>
