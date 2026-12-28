@@ -105,7 +105,58 @@ markdown_extensions:
 nav:
   - 홈: index.md
   - 연구분야: research.md
-  - 프로젝트: projects.md
+  - 프로젝트:
+      - 전체 프로젝트: projects.md
+      - 제조 로봇 데이터팩토리 (RFM 국책과제):
+          - HSU RFM HUB: projects/hsu-rfm-hub.md
+          - 1. 과제 개요·계획:
+              - RFM 과제 개요: projects/manufacturing-data-factory-rfm/index.md
+              - RFM 연차별 목표·성과지표: projects/manufacturing-data-factory-rfm/roadmap.md
+              - RFM 기술 상세: projects/manufacturing-data-factory-rfm/technical.md
+          - 2. 요구사항·개발계획:
+              - 데이터팩토리 SRS (요구사항 명세서): projects/manufacturing-data-factory-rfm/srs.md
+              - 데이터팩토리 SDP (개발계획서): projects/manufacturing-data-factory-rfm/sdp.md
+          - 3. 개발 현황:
+              - Robot Data Factory: projects/robot-data-factory-development.md
+              - Robot Data Factory 대시보드: projects/robot-data-factory-development/dashboard.md
+              - 검증 지표와 증빙: projects/robot-data-factory-development/validation.md
+          - 4. RFM 모델 평가:
+              - RFM 실측 진행 현황: projects/hsu-rfm-hub/progress.md
+              - 모델별 fine-tune 매뉴얼: projects/hsu-rfm-hub/finetune-manual.md
+              - 공개 시뮬레이션 환경: projects/manufacturing-data-factory-rfm/public-sim-envs.md
+              - Genie Sim·MDE 천 접기 비교: projects/genie-sim-mde-fold.md
+              - NVIDIA GR00T 2 분석: projects/gr00t-2-analysis.md
+          - 5. ODD·SOTIF Episode 데이터:
+              - ODD·SOTIF 개요: projects/manufacturing-data-factory-rfm/odd-sotif.md
+              - ODD·SOTIF SRS (요구사항 명세서): projects/manufacturing-data-factory-rfm/odd-sotif-srs.md
+              - ODD·SOTIF SDP (개발·구축계획서): projects/manufacturing-data-factory-rfm/odd-sotif-sdp.md
+          - 6. 인과 추론 (CoC):
+              - PARC-RFM 인과 추론과 인과 사슬: projects/manufacturing-data-factory-rfm/coc-chain-of-causation-proposal.md
+              - CoC 인과 구조·반사실 실험: projects/manufacturing-data-factory-rfm/coc-causal-reasoning.md
+      - MDE · PARC RFM (자체 연구):
+          - Manufacturing Deformation Engine (MDE): projects/mde.md
+          - PARC RFM v0.1: projects/parc-rfm.md
+      - Physical AI 교육 클러스터 (HSU-PAC):
+          - HSU-PAC 플랫폼: projects/hsu-pac.md
+          - LG전자 CLOiD 교육·연구 거점: projects/hsu-pac-lg-cloid.md
+      - Mobile Manipulator: projects/mobile-manipulator.md
+      - HD현대로보틱스 OTS 캘리브레이션 (계획):
+          - OTS 연구개발 계획서: projects/hd-robotics-ots-calibration.md
+          - OTS 개발 컨셉·설계 시뮬레이션: projects/hd-robotics-ots-concept.md
+          - OTS 핵심 논문·기술 동향: projects/hd-robotics-ots-literature.md
+      - 현대자동차 L-Project (완료):
+          - L-Project 12축 HILS 시스템: projects/l-project-hils.md
+          - L-Project 중간 보고: projects/l-project-interim.md
+          - L-Project SRS (요구사항 명세서): projects/l-project-srs.md
+          - L-Project SDP (개발 계획서): projects/l-project-sdp.md
+          - 달 탐사 로버 USD 설명: projects/l-project-usd-asset.md
+          - OmniLRS 지형 변형 엔진 분석: projects/l-project-deformation.md
+          - 능동 서스펜션 강화학습: projects/l-project-active-suspension.md
+          - 차년도 과제 제안 (테라메카닉스): projects/l-project-terramechanics.md
+      - 완료 산학협력:
+          - Connecteve 의료·수술로봇 기술협력: projects/connecteve-shenzhen-partnership.md
+          - Connecteve 中文版: projects/connecteve-shenzhen-partnership-zh.md
+          - 가전 도어 속도 측정 (ArUco): projects/door-motion-aruco.md
   - 구성원: people.md
   - 논문·성과: publications.md
   - 강의: courses/index.md

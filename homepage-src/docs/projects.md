@@ -1,7 +1,5 @@
 ---
 noindex: true
-hide:
-  - navigation
 ---
 
 # 프로젝트 (Projects)
