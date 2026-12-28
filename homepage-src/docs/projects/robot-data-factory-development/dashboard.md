@@ -167,6 +167,12 @@ Split(train · validation · test)은 **같은 작업자, 같은 원천 기록, 
 
 ### 7. 실험 구성 고르기 — Experiment map
 
+[로컬 대시보드에서 Experiment map 열기](http://127.0.0.1:8000/dashboard#experiment){ .md-button .md-button--primary target="_blank" rel="noopener" }
+
+!!! info "링크가 열리는 곳"
+    위 버튼은 **로컬 대시보드가 켜져 있는 PC**(주소 `http://127.0.0.1:8000/dashboard`)에서만 열립니다. 다른 PC에서는 연결되지 않습니다.
+    개발 서버 대시보드에서는 그 주소 뒤에 `#experiment`를 붙이거나 왼쪽 메뉴의 **◆ Experiment map**을 누릅니다.
+
 ![Experiment map](../../assets/robot-data-factory-dashboard/15-experiment-map.jpg)
 
 왼쪽에서 오른쪽으로 네 가지를 고릅니다: ① 공정(6대 대표공정) ② 환경(Isaac Sim 시뮬레이션 · 실제 셀의 디지털 트윈 · 실제 로봇 셀) ③ 데이터 수집 방법 ④ 학습할 RFM.
