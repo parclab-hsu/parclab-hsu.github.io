@@ -17,7 +17,7 @@ noindex: true
 |---|---|
 | 문서 ID | HSU-RDF-SDP-001 |
 | 문서명 | MDE·Edge Case 로봇 데이터팩토리 소프트웨어 개발계획서 |
-| 버전 | v0.9.81 검토안 |
+| 버전 | v0.9.82 검토안 |
 | 기준일 | 2026-12-28 (KST) |
 | 상위 요구사항 | [HSU-RDF-SRS-001](srs.md) |
 | 작성 | 한성대학교 PARC Lab |
@@ -90,6 +90,7 @@ noindex: true
 | 0.9.79 | 2026-12-28 | 6.38 신설 — 컨테이너 이미지 취약점 점검 첫 실행과 조치(Keycloak 26.8.4 · Grafana 12.4.18, PostgreSQL 이미지 gosu 교체·한 층), 예외 목록, π0.5 폐루프 실행 개수 10. SRS v0.9.57(NFR-SEC-009 보완) | 검토안 |
 | 0.9.80 | 2026-12-28 | 6.39 신설 — R29 검토 대응(시험표·취약점 판정의 잘못된 통과 차단, 필수 이미지 대응, 장면·지도 입력 검사, 저장 목록 새로 고침·옛 구성·UTC·한글 줄바꿈, 저장 구성의 기록 수 범위), 12.2 High 처리 미결 표시, 8시간 Aging 결과. SRS v0.9.58 | 검토안 |
 | 0.9.81 | 2026-12-28 | 6.40 신설 — compose 이미지 12개 전부 점검: Release 판정 FAIL(Critical 38건, 37건은 외부 이미지의 낡은 판으로 고친 판 있음). SRS 변경 없음(v0.9.58) | 검토안 |
+| 0.9.82 | 2026-12-28 | 6.41 신설 — 외부 이미지 판 올림(Prometheus 3.17.0, postgres-exporter 0.21.1, dcgm-exporter 4.5.2, MLflow 3.19.0·MCAP Viewer는 저장소에서 빌드): Critical 38 → 2. SRS 변경 없음(v0.9.58) | 검토안 |
 | 0.9.57 | 2026-12-21 | R18 남은 사항(플랫폼 `09d317c`, MDE `4e95997`, docs/87), SRS v0.9.39 연계: 6.22.2 신설 — 정책 묶음·실제 EVAL·JUDGE 연결, validation 제외 규칙, 재생 능력 선언, 재시도 출처 id, 업그레이드 도구 설정 승인 | 검토안 |
 | 0.9.56 | 2026-12-21 | R18 검토 반영(플랫폼 `d0d48ef`, docs/86), SRS v0.9.38 연계: 6.22 보강 — 실행기 설정 공유, validation 보조 입력 준비, 평가 상태, 비유한 손실 정지, 실제 ACT의 HTTP→Worker 연결 시험, 저장 사유 투영, 남은 인수 | 검토안 |
 | 0.9.55 | 2026-12-21 | 6.22 신설 — P1-C 실제 학습기 연결(플랫폼 `490409c`·`a8c48db`, docs/85), SRS v0.9.37 연계: LeRobot ACT 학습기의 마스크 준수(표본 가중치·행동 묶음 패딩), validation 개루프 평가, 인수 결과, rdf-dev model-worker 설정 | 검토안 |
@@ -366,7 +367,7 @@ flowchart TB
     OBS --- MDE
 ```
 
-위 그림은 **목표 구성**이다. 구현 기준(2026-12-28)과 다른 점: Job 큐는 별도 Queue가 아니라 PostgreSQL `job` 표(`FOR UPDATE SKIP LOCKED`, ADR-0004)이고, Worker Job은 CHECKSUM·QC(`qc-v0.18`)·PREVIEW(대표 프레임 + 신호 요약) 세 가지다. 모델 실행(TRAIN·EVAL·JUDGE)은 별도 model-worker가 모델 실행 원장으로 받는다(실제 학습기 연결은 다음, 6.21 P1-C). MDE는 Queue Worker가 아니라 MDE Job 원장(Package·Job·run 출력 원장, Migration 0060까지)을 가져가는 외부 실행기다 — Runner(`tools/mde_job_runner.py`)가 원본을 내려받아 GPU 실행 대상(`tools/gpu_target.py`)에서 MDE 명령을 돌리고 파생 Episode를 등록·연결·보고한다. Edge Detector Worker·Dataset Builder Job은 없다 — Dataset Release는 API 요청 안에서 만들고, LeRobot 변환(`rdf-lerobot`)과 판정(`rdf-judge`)은 오프라인 CLI다. 구현 기준 실행 구조도는 플랫폼 저장소 `docs/assets/platform-runtime-architecture.svg`(2026-12-28 갱신: Keycloak · Grafana 판, PostgreSQL 이미지, 이미지 취약점 점검 도구 표시, docs/01 3.3)이고, 데이터 흐름과 개발 순서는 6.21.
+위 그림은 **목표 구성**이다. 구현 기준(2026-12-28)과 다른 점: Job 큐는 별도 Queue가 아니라 PostgreSQL `job` 표(`FOR UPDATE SKIP LOCKED`, ADR-0004)이고, Worker Job은 CHECKSUM·QC(`qc-v0.18`)·PREVIEW(대표 프레임 + 신호 요약) 세 가지다. 모델 실행(TRAIN·EVAL·JUDGE)은 별도 model-worker가 모델 실행 원장으로 받는다(실제 학습기 연결은 다음, 6.21 P1-C). MDE는 Queue Worker가 아니라 MDE Job 원장(Package·Job·run 출력 원장, Migration 0060까지)을 가져가는 외부 실행기다 — Runner(`tools/mde_job_runner.py`)가 원본을 내려받아 GPU 실행 대상(`tools/gpu_target.py`)에서 MDE 명령을 돌리고 파생 Episode를 등록·연결·보고한다. Edge Detector Worker·Dataset Builder Job은 없다 — Dataset Release는 API 요청 안에서 만들고, LeRobot 변환(`rdf-lerobot`)과 판정(`rdf-judge`)은 오프라인 CLI다. 구현 기준 실행 구조도는 플랫폼 저장소 `docs/assets/platform-runtime-architecture.svg`(2026-12-28 갱신: Keycloak · Grafana · Prometheus · exporter · MLflow · MCAP Viewer 판, PostgreSQL 이미지, 이미지 취약점 점검 도구 표시, docs/01 3.3)이고, 데이터 흐름과 개발 순서는 6.21.
 
 #### 한성대 CLOiD Pilot 구현과 검증 순서
 
@@ -1637,6 +1638,25 @@ Episode → Release → 학습·평가 연결, 운영 복구 리허설, 개발 �
 판이 낡은 다섯 이미지의 Critical 37건은 고친 판이 있다 — 6.38의 Keycloak·Grafana처럼 판을 올리면 대부분 없어진다. Prometheus 3,
 MLflow 3은 큰 판 변경이라 올리기 전에 동작 대조가 필요하다. 판 올림은 승인 뒤에 한다. 이 점검은 수집 PC의 이미지이며 개발 서버에서
 도는 이미지와의 대조는 개발 서버 접속 뒤다. 점검 도구는 판@Digest 이름으로 받은 이미지를 찾지 못하던 결함을 고쳤다. 상세는 플랫폼 docs/106 8절.
+
+### 6.41 외부 이미지 판 올림 (2026-12-28)
+
+6.40에서 판이 낡았던 외부 이미지 다섯 개를 올렸다. 각각 옛 판과 새 판을 임시 컨테이너로 나란히 띄워 대조했다.
+
+| 이미지 | 전 → 후 | Critical | 대조 |
+|---|---|---|---|
+| Prometheus | 2.54.1 → 3.17.0 | 4 → 0 | 경보 규칙 시험 통과, 규칙 19개 평가, DB 지표 수집·질의 |
+| postgres-exporter | 0.15.0 → 0.21.1 | 2 → 0 | 대시보드·경보가 쓰는 DB 지표 7개가 같은 값 |
+| dcgm-exporter | 4.4.1 → 4.5.2 | 2 → 1 | 이 PC의 GPU에서 대시보드 GPU 지표 5개 그대로 |
+| MLflow | 2.17.2 → 3.19.0 (저장소에서 빌드) | 21 → 0 | 옛 판이 쓴 실험·실행·지표·산출물이 새 판에서 그대로 읽힘, 백업 복원으로 되돌리기 확인 |
+| MCAP Viewer | Lichtblick 1.32.0 공식 이미지 → 1.32.1 웹 파일 + 저장소의 Caddy (저장소에서 빌드) | 8 → 0 | 같은 파일 제공, 기본 layout 동작, 앱 화면 |
+
+두 가지를 같이 바꿨다. MLflow는 시작할 때마다 판 없이 드라이버를 내려받던 것을 판 고정으로 이미지에 넣어, 점검한 것과 실제로 도는 것이 같다.
+Viewer는 공식 이미지가 2022년 웹 서버 위에 얹혀 있어 판을 올려도 Critical이 남으므로, 웹 파일만 가져와 게이트웨이와 같은 웹 서버 이미지에 얹었다.
+compose 이미지 12개를 다시 모두 점검하면 **Critical 2건** — PostgreSQL의 libxml2와 dcgm-exporter의 grpc로, 둘 다 고친 판이 아직 없다.
+
+남은 확인: Viewer에서 실제 MCAP 재생(헤드리스 브라우저에서는 옛·새 이미지 모두 원격 파일을 열지 않아 브라우저로 확인해야 함).
+개발 서버 반영 때 MLflow는 첫 시작에 DB 스키마를 올려 옛 판으로 못 돌아가므로 그 전에 mlflow DB를 백업한다. 상세는 플랫폼 docs/106 9절.
 
 ## 7. Repository와 형상 관리
 
