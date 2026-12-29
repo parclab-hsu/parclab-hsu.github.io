@@ -103,7 +103,7 @@ MDE ClothSim CPU에서 200 mm 정사각 수건을 9×9 표식으로 모델링하
 2. 초기 천 위치·재료 변형 조건을 바꿔 양쪽을 반복 실행하고 단계별 통과율을 냅니다.
 3. MDE 집기점 주변의 국부 늘어남을 줄이고, Genie Sim 물리 기록과 같은 시점의 입자 좌표로 형상 차이를 비교합니다.
 
-재현 코드와 상세 로그는 [RFM 작업 저장소](https://github.com/parclab-hsu/rfm-hansung-rr)의 outputs 폴더에 보관합니다.
+재현 코드와 상세 로그는 RFM 작업 저장소(비공개)의 outputs 폴더에 보관합니다.
 
 참고 자료: [Genie Sim 지정 커밋 README](https://github.com/AgibotTech/genie_sim/blob/4b0790ead644863c380e7b9e2c1ea25b2a57087e/README.md) · [Genie Sim 벤치마크 문서](https://github.com/AgibotTech/genie_sim/blob/4b0790ead644863c380e7b9e2c1ea25b2a57087e/source/geniesim_benchmark/README.md) · [MDE 실험 결과](https://parclab-hsu.github.io/hsu-mde/)
 
