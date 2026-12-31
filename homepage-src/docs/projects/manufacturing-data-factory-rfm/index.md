@@ -304,9 +304,9 @@ flowchart TB
 | 2 | 잔류변형 재현오차 | 8 % | 동일 반복하중·정규화 산식 공개값 미확인 <sup><a href="#kpi-reference-2">[주 2]</a></sup><br><small>과제 자체지표</small> | 동일 지표 공개치 미확인 | **≤ 25 %** |
 | 3 | 실제–가상 작업 성공률 차이 | 12 % | 성공률 상관 **r = 0.901~0.944**, MMRV **0.076~0.174** <sup><a href="#kpi-reference-2">[주 2]</a></sup><br><small>유사 선도사례</small> | 짝지은 Sim–Real 성공률 차이 공개치 미확인 | **≤ 20 %p** |
 | 4 | 주요 실패유형별 복구 데이터 확보율 | 10 % | Hi-WM rollback·branching, 실제 성공률 **+37.9 %p** <sup><a href="#kpi-reference-3">[주 3]</a></sup><br><small>유사 선도사례</small> | Failure Taxonomy별 Recovery Coverage 공개치 미확인 | **≥ 80 %** |
-| 5 | Edge Case 데이터 검수 완료율 | 8 % | SIM1 Quality Filtering·Pass Rate 공개 <sup><a href="#kpi-reference-4">[주 4]</a></sup><br><small>과제 자체지표</small> | 동일 완료율 공개치 미확인 | **≥ 90 %** |
+| 5 | Edge Case 데이터 품질 검수 통과율 | 8 % | SIM1 Quality Filtering·Pass Rate 공개 <sup><a href="#kpi-reference-4">[주 4]</a></sup><br><small>과제 자체지표</small> | 동일 통과율 공개치 미확인 | **≥ 90 %** |
 | 6 | 실제 주요 실패의 가상환경 재현율 | 12 % | **82.9 %** · 공개 replay confusion matrix 환산 <sup><a href="#kpi-reference-2">[주 2]</a></sup><br><small><span class="nowrap">공개 원자료 환산</span></small> | 실제 실패목록 대비 재현율 공개치 미확인 | **≥ 70 %** |
-| 7 | 미학습조건 성능 유지율 | 12 % | SimWeaver Zero-shot 실물 성공률 **91.30 %** <sup><a href="#kpi-reference-5">[주 5]</a></sup> · SIM1 **90 %** <sup><a href="#kpi-reference-4">[주 4]</a></sup><br><small>유사 선도사례</small> | 동일 유지율 공개치 미확인 | **≥ 70 %** |
+| 7 | 미학습조건 작업 성공률(Zero-shot) | 12 % | SimWeaver Zero-shot 실물 성공률 **91.30 %** <sup><a href="#kpi-reference-5">[주 5]</a></sup> · SIM1 **90 %** <sup><a href="#kpi-reference-4">[주 4]</a></sup><br><small>유사 선도사례</small> | 동일 조건의 성공률 공개치 미확인 | **≥ 70 %** |
 | 8 | Edge/Recovery 적용 후 실제 성공률 향상 | 10 % | 미국 MERL ReCoVLA: base 대비 **+35 %p**, 최우수 비교기법 대비 **+18.3 %p** <sup><a href="#kpi-reference-6">[주 6]</a></sup> | 국내 Illy-Net **+14.4 %p** <sup><a href="#kpi-reference-7">[주 7]</a></sup> | **≥ +15 %p** |
 | 9 | Tele-operation 유효 실로봇 데이터 확보량 | 16 % | RFP·기관 책임물량 기반 <small>과제 자체지표</small> | 동일 산정규칙 공개치 미확인 | **누적 ≥ 7,000시간** |
 
@@ -344,7 +344,7 @@ flowchart TB
 
 !!! note "SOTA 수치의 환산·비교 방법"
     KPI 6의 82.9 %는 Table VIII의 `320 ÷ 386 × 100` 환산값입니다. KPI 7의 90 %·91.30 %는
-    Zero-shot 성공률로서 본 과제의 유지율과는 다른 유사지표입니다. KPI 8은 ReCoVLA 실로봇 평균
+    Zero-shot 성공률로서 본 과제와 대상 작업·시험조건이 달라 직접 비교하지 않습니다. KPI 8은 ReCoVLA 실로봇 평균
     `27 % → 62 %`의 +35 %p와 최우수 비교기법 대비 +18.3 %p를 구분하며, 국내 Illy-Net은
     `77.3 % → 91.7 %`의 +14.4 %p입니다. 원자료가 없는 `0.99~8.33 %p`는 SOTA 값으로 사용하지 않습니다.
 

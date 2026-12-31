@@ -5862,9 +5862,9 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 </tr>
 <tr>
 <td style="text-align: center;">5</td>
-<td><strong>Edge Case 데이터 검수 완료율</strong></td>
+<td><strong>Edge Case 데이터 품질 검수 통과율</strong></td>
 <td style="text-align: center;">8 %</td>
-<td>SIM1의 합성궤적 Quality Filtering·Pass Rate 공개 <sup><a href="#kpi-reference-4">[주 4]</a></sup><br><small>과제 자체지표: 생성 전체 대비 검수 완료율은 미공개</small></td>
+<td>SIM1의 합성궤적 Quality Filtering·Pass Rate 공개 <sup><a href="#kpi-reference-4">[주 4]</a></sup><br><small>과제 자체지표: 생성 전체 대비 검수 통과율은 미공개</small></td>
 <td>동일 지표 공개치 미확인</td>
 <td style="text-align: center;"><strong>≥ 90 %</strong></td>
 </tr>
@@ -5878,10 +5878,10 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 </tr>
 <tr>
 <td style="text-align: center;">7</td>
-<td><strong>미학습조건 성능 유지율</strong></td>
+<td><strong>미학습조건 작업 성공률(Zero-shot)</strong></td>
 <td style="text-align: center;">12 %</td>
-<td>SimWeaver의 5개 변형 작업 Zero-shot 실물 성공률 <strong>91.30 %</strong> <sup><a href="#kpi-reference-5">[주 5]</a></sup> · SIM1 Zero-shot 성공률 <strong>90 %</strong> <sup><a href="#kpi-reference-4">[주 4]</a></sup><br><small>유사 선도사례: 기준조건 대비 유지율과는 다른 지표</small></td>
-<td>미학습 물체·배치·물성 유지율 공개치 미확인</td>
+<td>SimWeaver의 5개 변형 작업 Zero-shot 실물 성공률 <strong>91.30 %</strong> <sup><a href="#kpi-reference-5">[주 5]</a></sup> · SIM1 Zero-shot 성공률 <strong>90 %</strong> <sup><a href="#kpi-reference-4">[주 4]</a></sup><br><small>유사 선도사례: 같은 절대 성공률이나 대상 작업·시험조건이 다름</small></td>
+<td>미학습 물체·배치·물성 조건의 성공률 공개치 미확인</td>
 <td style="text-align: center;"><strong>≥ 70 %</strong></td>
 </tr>
 <tr>
@@ -5949,7 +5949,7 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 </tr>
 <tr>
 <td style="text-align: center;">5</td>
-<td>Edge Case 데이터 검수 완료율</td>
+<td>Edge Case 데이터 품질 검수 통과율</td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;"><strong>≥ 85 %</strong></td>
@@ -5965,7 +5965,7 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 </tr>
 <tr>
 <td style="text-align: center;">7</td>
-<td>미학습조건 성능 유지율</td>
+<td>미학습조건 작업 성공률(Zero-shot)</td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;"><strong>≥ 60 %</strong></td>
 <td style="text-align: center;"><strong>≥ 65 %</strong></td>
@@ -6005,7 +6005,7 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 <li><strong>KPI 6:</strong> Table VIII의 실제 실패 386건 중 가상환경에서도 실패로 재현된 320건을 사용해
   <code>320 ÷ 386 × 100 = 82.9 %</code>로 환산했습니다. 논문 직접 기재값이 아닌 <strong>본 과제 산출값</strong>입니다.</li>
 <li><strong>KPI 7:</strong> 90 %·91.30 %는 각각 논문의 Zero-shot 성공률이며, 본 과제의
-  <code class="nowrap">미학습 성공률 ÷ 기준환경 성공률</code>과는 다른 유사지표입니다.</li>
+  Zero-shot 성공률과 산식 유형은 같지만 대상 작업·시험조건이 달라 직접 비교하지 않습니다.</li>
 <li><strong>KPI 8:</strong> ReCoVLA 실로봇 평균 <code>27 % → 62 %</code>에서 <strong>+35 %p</strong>, 최우수 비교기법 대비
   <strong>+18.3 %p</strong>를 구분합니다. 국내 Illy-Net은 <code>77.3 % → 91.7 %</code>에서 <strong>+14.4 %p</strong>입니다.</li>
 </ul>
@@ -6080,7 +6080,7 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 <td>검수 절차 정의서</td>
 <td><strong>생성된 전체 데이터 건수</strong></td>
 <td style="text-align: center;">전수</td>
-<td>검수 완료 건수 ÷ 생성 건수</td>
+<td><strong>검수 통과 건수 ÷ 생성 건수</strong> — 검수를 마쳤어도 불합격이면 분자에서 제외</td>
 <td>비율</td>
 <td style="text-align: center;">3·4차</td>
 </tr>
@@ -6098,7 +6098,7 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 <td>기준환경 작업성공률</td>
 <td><strong>미학습 물체 / 배치 / 물성 / 복합조건을 각각 분리</strong></td>
 <td style="text-align: center;">조건당 30회 이상</td>
-<td>미학습 성공률 ÷ 기준환경 성공률 — <strong>조건별 Macro-average 와 최소값을 함께 보고</strong>, 측정은 경량 적응 <strong>전</strong></td>
+<td><strong>미학습 조건 성공 시도 ÷ 전체 시도</strong> — 조건별 Macro-average 와 최소값을 함께 보고, 측정은 경량 적응 <strong>전</strong>. 기준환경 대비 유지율은 보조지표로 병기</td>
 <td>평균 ± 95 % CI</td>
 <td style="text-align: center;">3·4차</td>
 </tr>
@@ -6123,8 +6123,8 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">검수 완료율과 유효 데이터 비율은 다른 지표입니다</p>
-<p>네 지표가 비슷해 보이지만 분모가 각각 다릅니다.</p>
+<p class="admonition-title">검수 완료율과 검수 통과율은 다른 지표입니다</p>
+<p>네 지표가 비슷해 보이지만 분모나 세는 대상이 다릅니다.</p>
 <table>
 <thead>
 <tr>
@@ -6145,18 +6145,18 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 <td>시험·재현된 <strong>조건</strong>의 비율</td>
 </tr>
 <tr>
-<td><strong>데이터 검수 완료율 ≥ 90 %</strong></td>
+<td><strong>품질 검수 통과율 ≥ 90 %</strong> (KPI 5)</td>
 <td>생성 데이터 전체</td>
-<td>검수 <strong>절차가 끝난</strong> 건의 비율</td>
+<td>검수를 <strong>통과해 실제로 쓸 수 있는</strong> 건의 비율</td>
 </tr>
 <tr>
-<td><strong>유효 데이터 통과율</strong></td>
-<td>검수 완료 데이터</td>
-<td>그중 <strong>실제로 쓸 수 있는</strong> 건의 비율</td>
+<td><strong>검수 완료율</strong> (연차 Gate·보조)</td>
+<td>생성 데이터 전체</td>
+<td>합격 여부와 관계없이 검수 <strong>절차가 끝난</strong> 건의 비율</td>
 </tr>
 </tbody>
 </table>
-<p>검수를 마쳤다고 모두 쓸 수 있는 것은 아닙니다. 통과율은 검수 완료율의 하위 지표입니다.</p>
+<p>검수를 마쳤다고 모두 쓸 수 있는 것은 아닙니다. 통과율은 검수 완료율보다 높을 수 없습니다.</p>
 </div>
 <h3 id="kpi_2">KPI 별 주관·협력 기관<a class="headerlink" href="#kpi_2" title="Permanent link">&para;</a></h3>
 <p>지표마다 책임 기관이 다릅니다. 측정에 다른 기관의 데이터가 필요한 항목은 협력 기관을
@@ -6191,7 +6191,7 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 <td>실로봇 기관 · 수요기업</td>
 </tr>
 <tr>
-<td>5. 데이터 검수 완료율 <small>(+ 유효 데이터 통과율)</small></td>
+<td>5. 데이터 품질 검수 통과율 <small>(보조: 검수 완료율)</small></td>
 <td style="text-align: center;"><strong>한성대</strong></td>
 <td>데이터·RFM 기관</td>
 </tr>
@@ -6201,7 +6201,7 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 <td>모빌테크 Geometry · 실로봇 기관 실패로그</td>
 </tr>
 <tr>
-<td>7. 미학습조건 성능 유지율</td>
+<td>7. 미학습조건 작업 성공률 <small>(보조: 성능 유지율)</small></td>
 <td style="text-align: center;"><strong>한성대</strong></td>
 <td>RFM 기관 모델·Checkpoint · 모빌테크 변동 Asset</td>
 </tr>
@@ -6227,11 +6227,11 @@ Real-to-Sim-to-Real·변형체 물리정합·Zero-shot/OOD·실패복구와의 �
 </tr>
 <tr>
 <td><strong>② Zero-shot Transfer</strong></td>
-<td>KPI 7 미학습조건 성능 유지율 <strong>≥ 70 %</strong> · 적응 후 성능 회복률 <strong>≥ 90 %</strong> · 전이 판정 일치도 <strong>≥ 80 %</strong></td>
+<td>KPI 7 미학습조건 작업 성공률 <strong>≥ 70 %</strong> · 적응 후 성능 회복률 <strong>≥ 90 %</strong> · 전이 판정 일치도 <strong>≥ 80 %</strong></td>
 </tr>
 <tr>
 <td><strong>③ 엣지 케이스 시뮬레이션</strong></td>
-<td>KPI 4 복구 데이터 확보율 <strong>≥ 80 %</strong> · KPI 5 검수 완료율 <strong>≥ 90 %</strong> · KPI 6 실패 재현율 <strong>≥ 70 %</strong></td>
+<td>KPI 4 복구 데이터 확보율 <strong>≥ 80 %</strong> · KPI 5 품질 검수 통과율 <strong>≥ 90 %</strong> · KPI 6 실패 재현율 <strong>≥ 70 %</strong></td>
 </tr>
 <tr>
 <td><strong>② + ③ 최종성과</strong></td>
