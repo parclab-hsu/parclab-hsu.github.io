@@ -124,7 +124,7 @@ nav:
               - RFM 실측 진행 현황: projects/hsu-rfm-hub/progress.md
               - 모델별 fine-tune 매뉴얼: projects/hsu-rfm-hub/finetune-manual.md
               - 공개 시뮬레이션 환경: projects/manufacturing-data-factory-rfm/public-sim-envs.md
-              - Genie Sim 설치·GPU 동작 시험: projects/genie-sim-test.md
+              - Genie Sim 설치·벤치마크 시험: projects/genie-sim-test.md
               - Genie Sim·MDE 천 접기 비교: projects/genie-sim-mde-fold.md
               - NVIDIA GR00T 2 분석: projects/gr00t-2-analysis.md
           - 5. ODD·SOTIF Episode 데이터:
