@@ -3564,7 +3564,7 @@
 
 <p><a href="../../../">PARC Lab</a> / <a href="../../">프로젝트</a> / <a href="../">HSU RFM HUB</a> / RFM 실측 진행 현황</p>
 <h1 id="rfm">RFM 실측 진행 현황<a class="headerlink" href="#rfm" title="Permanent link">&para;</a></h1>
-<p><strong>최종 갱신: 2026-12-20 17:21 KST</strong></p>
+<p><strong>최종 갱신: 2027-01-02 19:01 KST</strong></p>
 <p>CLOiD 공정별 시뮬레이션, LIBERO 공개 벤치마크 재현, 16 GB GPU 학습·추론 검증을 모았습니다. 모델 구조와 학습 설정은 <a href="../finetune-manual/">fine-tune 매뉴얼</a>에서 확인할 수 있습니다.</p>
 <h2 id="rfm-follow-up">후속 진행 사항<a class="headerlink" href="#rfm-follow-up" title="Permanent link">&para;</a></h2>
 <p><strong>12월 20일 갱신</strong></p>
@@ -3616,7 +3616,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>평가 조건.</strong> 표준 시험은 스크립트 경로 주변의 제한된 보정 범위에서 수행합니다. 보조 트랙 A는 정책이 팔·손 목표를 직접 내는 별도 시험입니다. 표의 수치는 각 시드 64회, 총 192회에 대한 성공 횟수입니다. P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 우열을 판단하지 않습니다.</p>
+<p><span id="cloid-eval-margin"></span><strong>평가 조건.</strong> 표준 시험은 스크립트 경로 주변의 제한된 보정 범위에서 수행합니다. 보조 트랙 A는 정책이 팔·손 목표를 직접 내는 별도 시험입니다. 표의 수치는 각 시드 64회, 총 192회에 대한 성공 횟수입니다. 같은 모델과 시드로 다시 평가해도 결과가 달라집니다. 시드 0의 64회 시험을 반복했을 때 성공 횟수는 P02 SmolVLA 4~20회(14번), P04 EO-1 17~35회(10번), P06 GR00T N1.7 32~50회(10번)였습니다. 이 편차를 반영해, 192회 합계의 차이가 성공률 50 % 안팎에서 약 30회, 90 % 안팎에서 약 20회보다 작으면 모델 간 우열을 판단하지 않습니다. 90 % 안팎의 기준은 위 반복 결과로 추정한 값입니다.</p>
 <p><strong>실로봇 검증 계획.</strong> 실측 데이터의 시간 동기와 관측값을 확인한 뒤 동일한 작업 조건에서 성공률과 실패 후 복구율을 측정합니다.</p>
 <h2 id="cloid-t0">CLOiD 핸드 종이컵 잡기 표준 시험 T0<a class="headerlink" href="#cloid-t0" title="Permanent link">&para;</a></h2>
 <p>시뮬레이션에서 <strong>CLOiD의 오른손</strong>으로 종이컵을 감싸 쥐고 들어 올렸습니다.</p>
@@ -3689,7 +3689,7 @@
 </tr>
 </tbody>
 </table>
-<p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05에서 시드 0을 반복 평가했을 때 스크립트 기준선은 59~62/64, ACT는 62~64/64였습니다. 192회 합계 기준 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다.</p>
+<p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05에서 시드 0을 반복 평가했을 때 스크립트 기준선은 59~62/64, ACT는 62~64/64였습니다. 모델 간 우열은 <a href="#cloid-eval-margin">평가 조건</a>의 기준으로 판단합니다.</p>
 <h3 id="_2">시드별 비교 영상<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>각 패널은 해당 정책의 대표 에피소드를 보여줍니다. 영상의 숫자는 해당 시드에서 실행한 64개 환경의 집계입니다.</p>
 <p><strong>시드 0</strong></p>
@@ -3836,7 +3836,7 @@
 </tbody>
 </table>
 <p>WALL-OSS 0.5의 상태·행동 공간은 각각 26차원으로 고정돼 있습니다. P01·P02 양팔 시험은 상태 34차원과 행동 32차원을 사용합니다.</p>
-<p>P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.</p>
+<p>모델 간 우열은 <a href="#cloid-eval-margin">평가 조건</a>의 기준으로 판단합니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.</p>
 <p><strong>잡기 실패 분석.</strong> 양쪽 손바닥으로 토트 옆면을 눌러 들어 올립니다. 진단 실행에서 손바닥의 누름 목표는 접촉면보다 약 20 mm 안쪽이었고, EO-1의 명령은 약 12 mm 안쪽에 머물렀습니다. 누르는 힘이 줄면서 토트가 손바닥 사이에서 회전하거나 미끄러지는 사례를 관찰했습니다. 192회 평가에서 잡기 실패는 SmolVLA 192건, EO-1 191건, GR00T N1.7 188건이었습니다.</p>
 <p><strong>시드 0</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p01_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p01_compare_s0.mp4"></video>
@@ -3911,7 +3911,7 @@
 </tr>
 </tbody>
 </table>
-<p>P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.</p>
+<p>모델 간 우열은 <a href="#cloid-eval-margin">평가 조건</a>의 기준으로 판단합니다. 영상은 각 시드의 환경 0을 보여주며, 상단 수치는 64회 집계입니다.</p>
 <p><strong>배치 실패 분석.</strong> 토트를 들어 올린 뒤 아래 토트 위로 옮겨 안정적으로 놓아야 합니다. 192회 평가에서 배치 실패는 SmolVLA 159건, EO-1 166건, GR00T N1.7 137건이었습니다. GR00T N1.7은 잡기 단계에서도 53건 실패했습니다.</p>
 <p><strong>시드 0</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p02_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p02_compare_s0.mp4"></video>
@@ -3986,7 +3986,7 @@
 </tr>
 </tbody>
 </table>
-<p>P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 각 영상은 해당 시드의 환경 0을 보여주며, 상단 수치는 64개 환경의 집계입니다.</p>
+<p>모델 간 우열은 <a href="#cloid-eval-margin">평가 조건</a>의 기준으로 판단합니다. 각 영상은 해당 시드의 환경 0을 보여주며, 상단 수치는 64개 환경의 집계입니다.</p>
 <p><strong>시드 0</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p03_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p03_compare_s0.mp4"></video>
 
@@ -4130,7 +4130,7 @@
 </tr>
 </tbody>
 </table>
-<p>P05 반복 평가를 참고해 192회 합계에서 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. 각 영상은 해당 시드의 환경 0을 보여주며, 상단 수치는 64개 환경의 집계입니다.</p>
+<p>모델 간 우열은 <a href="#cloid-eval-margin">평가 조건</a>의 기준으로 판단합니다. 각 영상은 해당 시드의 환경 0을 보여주며, 상단 수치는 64개 환경의 집계입니다.</p>
 <p><strong>시드 0</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p04_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p04_compare_s0.mp4"></video>
 
@@ -4274,7 +4274,7 @@
 </tr>
 </tbody>
 </table>
-<p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05에서 시드 0을 반복 평가했을 때 스크립트 기준선은 59~62/64, ACT는 62~64/64였습니다. 192회 합계 기준 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다.</p>
+<p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05에서 시드 0을 반복 평가했을 때 스크립트 기준선은 59~62/64, ACT는 62~64/64였습니다. 모델 간 우열은 <a href="#cloid-eval-margin">평가 조건</a>의 기준으로 판단합니다.</p>
 <p>EO-1의 실패 23건은 배치 실패 19건과 잡기 실패 4건이었습니다. GR00T N1.7의 실패 46건과 WALL-OSS 0.5의 실패 3건은 모두 배치 실패였습니다. WALL-OSS 0.5는 40,000 step 학습 체크포인트로 평가했습니다.</p>
 <p>각 영상은 같은 시드의 환경 0을 보여줍니다. 영상 상단의 성공 횟수는 해당 시드에서 실행한 64개 환경의 집계입니다.</p>
 <p><strong>시드 0</strong></p>
@@ -4420,7 +4420,7 @@
 </tr>
 </tbody>
 </table>
-<p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. P05 반복 평가를 참고해 192회 합계 기준 약 10회 이내 차이로 모델 간 우열을 판단하지 않습니다. P06에서 SmolVLA의 실패 38건 중 34건은 기존 부품 이동이었습니다.</p>
+<p>같은 환경과 시드에서도 결과가 달라질 수 있습니다. 모델 간 우열은 <a href="#cloid-eval-margin">평가 조건</a>의 기준으로 판단합니다. P06에서 SmolVLA의 실패 38건 중 34건은 기존 부품 이동이었습니다.</p>
 <p>각 영상은 같은 시드의 환경 0을 보여줍니다. 영상 상단의 수치는 해당 시드에서 실행한 64개 환경의 집계입니다.</p>
 <p><strong>시드 0</strong></p>
 <video controls preload="metadata" muted playsinline width="100%" poster="../../../assets/hsu-rfm-hub/cloid_p06_compare_s0.jpg" src="../../../assets/hsu-rfm-hub/cloid_p06_compare_s0.mp4"></video>
