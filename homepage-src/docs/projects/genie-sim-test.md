@@ -10,7 +10,7 @@ AgiBot의 공개 로봇 시뮬레이터 Genie Sim 3.6.0을 연구실 PC에 설�
 
 !!! info "시험 상태 (2027-01-02)"
     - **기준 모델(π0.5):** G2 태스크 78개를 장면 1개씩 모두 실행했습니다.
-    - **대역 서버:** 대표 태스크 15개가 시작부터 채점과 영상 저장까지 끝나는 것을 확인했고, 공개 모델이 없는 나머지 태스크를 실행하는 중입니다. 시작 자세에서 팔만 조금씩 움직이므로 작업 성능과는 관계가 없습니다.
+    - **대역 서버:** 대표 태스크 15개와 공개 모델이 없는 나머지 72개를 모두 끝까지 실행했습니다. 기준 모델 실행과 합치면 공식 태스크 161개를 모두 한 번 이상 실행했습니다. 다만 사무실 태스크 5개는 로봇의 시작 높이가 잘못됩니다. 시작 자세에서 팔만 조금씩 움직이므로 작업 성능과는 관계가 없습니다.
     - 이 페이지의 수치는 모두 시뮬레이션 결과이고 실물 로봇 시험이 아닙니다.
 
 ## 시험 환경
@@ -159,6 +159,110 @@ Genie Sim 문서가 안내하는 공개 기준 모델을 연결해 G2 로봇 태
 - **명령 추종:** 모든 태스크에서 팔 관절이 명령을 0.02 rad 이내로 따라갔습니다.
 - **실행 시간:** 시뮬레이터 시작과 종료를 포함하며, 일부 태스크는 동시에 실행했습니다. 엔진끼리 속도를 비교하는 값이 아닙니다.
 
+### 나머지 태스크 72개
+
+공개 모델이 없는 태스크 72개도 같은 방식으로 실행했습니다. **72개 모두** 정책 요청, 채점 파일, 카메라 영상 저장까지 끝났습니다. 다만 사무실 태스크 5개는 로봇의 시작 높이가 잘못되어, 제대로 된 장면에서 실행된 것은 67개입니다.
+
+| 분야 | 실행 완료 | 정책 요청 합계 | 실행 시간 |
+|---|---:|---:|---:|
+| 생활 공간 (집·호텔·사무실·식당·마트) | 24/24 | 504 | 49~159초 |
+| 전신 이동 | 7/7 | 354 | 94~322초 |
+| 정밀 조작 | 7/7 | 129 | 62~124초 |
+| Wuji 손 조작 | 6/6 | 328 | 65~517초 |
+| 실물 연계 (G1) | 7/7 | 154 | 45~118초 |
+| 다른 로봇: Agilex | 5/5 | 130 | 53~252초 |
+| 다른 로봇: ARX | 5/5 | 130 | 50~164초 |
+| 다른 로봇: G1 | 5/5 | 130 | 53~180초 |
+| 다른 로봇 비교용: G2 | 6/6 | 147 | 57~168초 |
+| **합계** | **72/72** | 2,006 | 45~517초 |
+
+- **점수:** 생활 공간 24개는 완료 점수가 없는 태스크이고, 나머지 48개는 모두 0점입니다. 대역 서버는 작업을 시도하지 않으므로 예상한 결과입니다.
+- **생활 공간 태스크:** 스스로 끝나지 않는 구조라, 정책 요청 20회 뒤에 서버가 종료 신호를 보냈습니다.
+- **다시 실행한 태스크:** 마트 계산(`store_checkout_juice`)은 GPU 메모리 부족, 컨베이어 물건 집기(`wbc_match_and_pick_from_conveyor`)는 그림 파일을 불러오다 멈추는 문제가 있었습니다. 둘 다 다른 태스크와 동시에 돌릴 때 생겼고, 단독으로 실행하자 정상으로 끝났습니다.
+- **사무실 태스크 5개는 시작 위치가 잘못됩니다.** 실행은 끝났지만 로봇이 바닥보다 약 1.5 m 높은 곳에서 시작해, 카메라에 작업 대상이 보이지 않았습니다. 설정 파일의 높이는 -1.45 m인데, 저장소 코드(`api_core.py`)가 바퀴형 로봇의 높이를 항상 0.04 m로 바꿉니다. 사무실 장면은 바닥이 약 -1.49 m에 있어 맞지 않습니다.
+- **원인 확인:** 시험용 사본에서 설정 파일의 높이를 그대로 쓰게 하자 5개 모두 사무실 안이 정상으로 보였습니다. 종이 버리기에서 최대 4.0 rad이던 팔 오차도 0.002 rad로 줄었습니다. 표의 값은 코드를 고치지 않고 실행한 결과입니다.
+
+![사무실 태스크 5개의 머리 카메라 화면 비교](../assets/genie-sim-test/office_height.jpg)
+
+위는 저장소 코드 그대로, 아래는 설정 파일의 높이를 쓴 결과입니다.
+
+??? note "72개 태스크 전체 목록"
+
+    | 태스크 | 정책 요청 | 실행 시간 |
+    |---|---:|---:|
+    | `g2crsb90d_sandbox_home_deliver_breakfast` | 21 | 92초 |
+    | `g2crsb90d_sandbox_home_open_bedroom_doors` | 21 | 84초 |
+    | `g2crsb90d_sandbox_home_store_bowls` | 21 | 92초 |
+    | `g2crsb90d_sandbox_home_tidy_sofa` | 21 | 86초 |
+    | `g2crsb90d_sandbox_hotel_deliver_cola` | 21 | 78초 |
+    | `g2crsb90d_sandbox_hotel_discard_tissue` | 21 | 80초 |
+    | `g2crsb90d_sandbox_hotel_retrieve_umbrella` | 21 | 69초 |
+    | `g2crsb90d_sandbox_hotel_store_suitcase` | 21 | 80초 |
+    | `g2crsb90d_sandbox_hotel_tidy_lounge` | 21 | 84초 |
+    | `g2crsb90d_sandbox_office_deliver_folder` | 21 | 61초 |
+    | `g2crsb90d_sandbox_office_discard_papers` | 21 | 117초 |
+    | `g2crsb90d_sandbox_office_supply_pens` | 21 | 107초 |
+    | `g2crsb90d_sandbox_office_supply_water` | 21 | 49초 |
+    | `g2crsb90d_sandbox_office_tuck_chairs` | 21 | 55초 |
+    | `g2crsb90d_sandbox_restaurant_clear_cup` | 21 | 105초 |
+    | `g2crsb90d_sandbox_restaurant_deliver_juice` | 21 | 86초 |
+    | `g2crsb90d_sandbox_restaurant_guide_guests` | 21 | 86초 |
+    | `g2crsb90d_sandbox_restaurant_replace_plate` | 21 | 78초 |
+    | `g2crsb90d_sandbox_restaurant_serve_tray` | 21 | 86초 |
+    | `g2crsb90d_sandbox_store_carry_carton` | 21 | 159초 |
+    | `g2crsb90d_sandbox_store_checkout_juice` | 21 | 132초 |
+    | `g2crsb90d_sandbox_store_discard_rubbish` | 21 | 126초 |
+    | `g2crsb90d_sandbox_store_return_juice` | 21 | 145초 |
+    | `g2crsb90d_sandbox_store_stack_crates` | 21 | 114초 |
+    | `g2crsb90d_wbc_clean_the_blackboard` | 32 | 99초 |
+    | `g2crsb90d_wbc_deliver_tissues` | 52 | 168초 |
+    | `g2crsb90d_wbc_match_and_pick_from_conveyor` | 32 | 94초 |
+    | `g2crsb90d_wbc_open_the_door` | 52 | 159초 |
+    | `g2crsb90d_wbc_open_the_roller_shutter` | 32 | 94초 |
+    | `g2crsb90d_wbc_put_the_plates_on_the_shelf` | 52 | 129초 |
+    | `g2crsb90d_wbc_transport_cartons_to_table` | 102 | 322초 |
+    | `g2crsb90d_finemanip_insert_building_block` | 22 | 79초 |
+    | `g2crsb90d_finemanip_insert_coin_into_money_box` | 17 | 70초 |
+    | `g2crsb90d_finemanip_insert_ethernet_cable` | 22 | 124초 |
+    | `g2crsb90d_finemanip_insert_straw_into_milk_tea_cup` | 17 | 79초 |
+    | `g2crsb90d_finemanip_install_bearing_shaft_seat5mm` | 17 | 67초 |
+    | `g2crsb90d_finemanip_plug_charging_cable_into_phone` | 17 | 102초 |
+    | `g2crsb90d_finemanip_put_the_cap_on_the_pen_new` | 17 | 62초 |
+    | `g2crsbwuji_dexmanip_cloth_hanger` | 80 | 517초 |
+    | `g2crsbwuji_dexmanip_cover_cup_lid` | 52 | 231초 |
+    | `g2crsbwuji_dexmanip_drawstring_bag` | 80 | 388초 |
+    | `g2crsbwuji_dexmanip_pick_up_a_package` | 22 | 65초 |
+    | `g2crsbwuji_dexmanip_take_the_book` | 62 | 294초 |
+    | `g2crsbwuji_dexmanip_take_the_scissors` | 32 | 148초 |
+    | `g1op_s2r_bimanual_chip_handover` | 12 | 46초 |
+    | `g1op_s2r_grasp_targets` | 32 | 63초 |
+    | `g1op_s2r_pack_in_supermarket` | 8 | 48초 |
+    | `g1op_s2r_place_block_into_drawer` | 32 | 118초 |
+    | `g1op_s2r_select_color` | 40 | 76초 |
+    | `g1op_s2r_size_recognize` | 8 | 45초 |
+    | `g1op_s2r_sort_fruit` | 22 | 57초 |
+    | `agilex_crsemb_keyboard_keycap_swap` | 32 | 66초 |
+    | `agilex_crsemb_open_short_trash_can_and_throw_garbage` | 17 | 252초 |
+    | `agilex_crsemb_pour_50ml_into_graduated_cylinder` | 22 | 156초 |
+    | `agilex_crsemb_scrape_chicken_bone_into_bin` | 17 | 53초 |
+    | `agilex_crsemb_write_uppercase_letter_with_pen` | 42 | 66초 |
+    | `arxone_crsemb_keyboard_keycap_swap` | 32 | 58초 |
+    | `arxone_crsemb_open_short_trash_can_and_throw_garbage` | 17 | 50초 |
+    | `arxone_crsemb_pour_50ml_into_graduated_cylinder` | 22 | 164초 |
+    | `arxone_crsemb_scrape_chicken_bone_into_bin` | 17 | 56초 |
+    | `arxone_crsemb_write_uppercase_letter_with_pen` | 42 | 65초 |
+    | `g1_crsemb_keyboard_keycap_swap` | 32 | 62초 |
+    | `g1_crsemb_open_short_trash_can_and_throw_garbage` | 17 | 53초 |
+    | `g1_crsemb_pour_50ml_into_graduated_cylinder` | 22 | 180초 |
+    | `g1_crsemb_scrape_chicken_bone_into_bin` | 17 | 58초 |
+    | `g1_crsemb_write_uppercase_letter_with_pen` | 42 | 87초 |
+    | `g2op_crsemb_hang_cups_on_cup_tree` | 17 | 65초 |
+    | `g2op_crsemb_keyboard_keycap_swap` | 32 | 67초 |
+    | `g2op_crsemb_open_short_trash_can_and_throw_garbage` | 17 | 57초 |
+    | `g2op_crsemb_pour_50ml_into_graduated_cylinder` | 22 | 168초 |
+    | `g2op_crsemb_scrape_chicken_bone_into_bin` | 17 | 60초 |
+    | `g2op_crsemb_write_uppercase_letter_with_pen` | 42 | 81초 |
+
 ### 대역 서버 영상
 
 !!! warning "학습된 정책의 동작이 아닙니다"
@@ -211,7 +315,8 @@ Newton 실패 1건도 카메라 영상 높이의 기대값(480)이 현재 설정
 - **기준 모델의 평균 성공률:** 태스크마다 장면 1개, 지시마다 1번씩만 실행했습니다. 장면을 늘리면 값이 달라질 수 있습니다.
 - **카메라 화질 변경의 원인:** 잡음, 가림, 프레임 누락 가운데 무엇이 성공률을 떨어뜨렸는지 나눠서 시험하지 않았습니다.
 - **공개 모델이 없는 태스크:** Wuji 손, 전신 이동, 생활 공간 태스크는 대역 서버로만 실행해 작업 성능을 알 수 없습니다.
-- **나머지 태스크와 장면:** 종류별 대표 태스크만 장면 1개씩 실행했습니다. 모든 태스크와 장면이 정상이라는 뜻은 아닙니다.
+- **다른 장면:** 태스크 161개를 장면 1개씩만 실행했습니다. 모든 장면이 정상이라는 뜻은 아닙니다.
+- **사무실 태스크의 시작 높이:** 수정 방법은 사무실 태스크 5개에서만 시험했고, 다른 태스크에 주는 영향은 확인하지 않았습니다.
 - **렌더러 경고:** 바닥만 있는 G2 장면을 PhysX로 실행할 때 `tf_scene set_xform_mat failed` 경고가 약 1초마다 나왔습니다. 로봇 영상은 정상이었지만 원인은 찾지 못했습니다.
 - **화면 모드:** 모든 시험은 화면 없이 실행했습니다.
 
